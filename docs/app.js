@@ -7,7 +7,7 @@
   const VARIANT_DOTS = {
     "cyclorama-dawn": "#FF9254",
     "cyclorama-steel": "#74B8E8",
-    "cyclorama-day": "#AD3D0A",
+    "cyclorama-day": "#F5F7F9",
   };
 
   // =========================================================================
@@ -51,7 +51,7 @@
         meta.content = target;
         syncTheme();
       };
-      if (!document.startViewTransition) return apply();
+      if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
       const r = themeBtn.getBoundingClientRect();
       const x = r.left + r.width / 2;
       const y = r.top + r.height / 2;
