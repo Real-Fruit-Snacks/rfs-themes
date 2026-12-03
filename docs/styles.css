@@ -101,6 +101,7 @@ body {
   }
 }
 
+.only-dark { display: block; }
 .only-light { display: none; }
 :root:has(> head > meta[name="color-scheme"][content="light"]) .only-dark { display: none; }
 :root:has(> head > meta[name="color-scheme"][content="light"]) .only-light { display: block; }
@@ -177,7 +178,7 @@ body::before {
   white-space: nowrap;
 }
 
-.brand-id img { border-radius: 6px; display: block; }
+.brand-id img { border-radius: 6px; }
 
 .brand-word {
   font: 800 1.38rem/1 var(--rfs-font-display);
