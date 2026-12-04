@@ -1,0 +1,14 @@
+# Changelog
+
+Each release publishes `rfs-themes-vX.Y.Z.zip` (all 28 application ports, canonical tokens, documentation, and builders) alongside `SHA256SUMS.txt`.
+
+## 1.0.0 (2026-12-04)
+
+First official release of **rfs-themes**: **28 application ports** and **84 verified Cyclorama Dawn variants** (`Cyclorama Dawn` LX 263 dark with Beacon Orange focus, `Cyclorama Steel` LX 263 dark with Steel Blue focus, and `Cyclorama Day` LX 512 light), built deterministically from [`rfs-brand`](https://github.com/Real-Fruit-Snacks/rfs-brand) (`v2.3.2`, `brand/rfs.tokens.json`) with zero external Python dependencies and automated WCAG AA contrast checks.
+
+- **Editors & IDEs (8):** VS Code, Neovim, Zed, JetBrains IDEs, Notepad++ (XML + backup-first Dark Mode `.ps1` appliers), Python IDLE, Windows PowerShell ISE (`.StorableColorTheme.ps1xml` + `.ps1` installers), and T3 Code (v1 JSON + CSS themes with 61 official color roles).
+- **Terminals & Consoles (8):** Windows Terminal (with PSReadLine 2.0-safe `.ps1` scripts), WezTerm, Alacritty, Ghostty, Kitty, Git Bash / Mintty + native Git CLI `.gitconfig`, QTerminal / QTermWidget6, and Windows Console Host (`HKCU\Console` `.reg` + restore defaults).
+- **CLI & TUI (5):** Starship, Oh My Posh v3, `bat`, `delta`, and `fzf` (`.sh` + `.ps1`).
+- **Notes & Writing (2):** PrivacyNotes (`pn1:` theme codes passing 17/17 WCAG checks + 4 brand logo icon options) and Obsidian (`theme.css` + snippets).
+- **Browsers & Desktop (5):** Windows 11 (`.theme` packs, Oklab-calibrated 1080p & 4K PNG wallpapers with multi-monitor auto-selection, and backup-first `.ps1` installers), Chromium MV3 browser themes, Discord (Vencord / BetterDiscord), qBittorrent (palettes + Qt QSS), and Flow Launcher (WPF XAML).
+- **Interactive Theme Gallery & Verification (`docs/`, `tools/`):** Self-hosted GitHub Pages showcase with live previews, category filtering, snippet copy, and direct config downloads across desktop, tablet, and mobile in LX 263 Dark and LX 512 Light modes, verified by `tools/build_all.py` and `tools/verify-themes.py`.

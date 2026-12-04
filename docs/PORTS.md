@@ -1,6 +1,6 @@
 # Cyclorama Dawn Application Ports (28 Apps · 84 Variants)
 
-Complete directory of all **28 everyday application ports** (**84 verified variants** across `Cyclorama Dawn`, `Cyclorama Steel`, and `Cyclorama Day`), built deterministically from [`brand/rfs.tokens.json`](../brand/rfs.tokens.json) (`rfs-brand` `v2.1.0`).
+Complete directory of all **28 everyday application ports** (**84 verified variants** across `Cyclorama Dawn`, `Cyclorama Steel`, and `Cyclorama Day`), built deterministically from [`brand/rfs.tokens.json`](../brand/rfs.tokens.json) (`rfs-brand` `v2.3.2`).
 
 Browse live previews, filter by category, copy snippets, and download configs at **[real-fruit-snacks.github.io/rfs-themes](https://real-fruit-snacks.github.io/rfs-themes/)**.
 
