@@ -387,12 +387,35 @@ def render_preview_svg(theme: dict, resolved: dict) -> str:
 
 
 # Logo icon options.
-# - "monogram" is the unmodified rfs-brand parent mark (rfs-mark-small-{dark,light}.svg,
-#   [dwg] rfs-01), with Dawn/Steel using the dark tile and Day the light tile.
+# - "monogram" uses the canonical rfs-brand master RFS stencil path (rfs-mark-dark.svg,
+#   [dwg] rfs-01 optical proportions: x 9.82..54.18) on the shared 64x64 rx 14 Cyclorama
+#   chassis with variant-calibrated Dawn (Steel->Beacon), Steel (Beacon->Steel + Steel-first
+#   wash), and Day (Alabaster Light) floor washes and horizon rule bars.
 # - "page-lock", "stencil-lock", and "shield-note" follow the rfs-brand [dwg] rfs-06
 #   Product Icon contract: bar-free 64x64 rx 14 Cyclorama rising-wash chassis, crisp
 #   square/miter silkscreen geometry filling the centered 44x44u slot (x 10..54, y 10..54),
 #   and distinct Dawn (Beacon-first), Steel (Steel-first), and Day (Alabaster Light) palettes.
+RFS_MASTER_PATH = (
+    "M18.54 40 16.22 31.46H16.07V27.65H16.19Q17.17 27.65 17.67 27.21Q18.17 26.78 18.21 25.95"
+    "Q18.26 25.09 18.27 24.21Q18.29 23.33 18.28 22.45Q18.26 21.57 18.21 20.71Q18.16 19.87 17.67 19.44"
+    "Q17.17 19.01 16.19 19.01H16.05V15.2H16.19Q19.49 15.2 20.96 16.53Q22.42 17.86 22.53 20.94"
+    "Q22.56 21.89 22.57 22.63Q22.58 23.36 22.57 24.09Q22.56 24.81 22.53 25.73Q22.39 29.44 20.18 30.66"
+    "L23.03 40ZM9.82 40V15.2H14.13V40Z M27.02 40V15.2H31.34V40ZM33.3 29.31V25.5H37.57V29.31Z"
+    "M33.3 19.01V15.2H37.88V19.01Z M46.67 40.26Q43.87 40.07 42.6 38.69Q41.32 37.31 41.2 34.36"
+    "Q41.19 33.81 41.19 33.18Q41.19 32.56 41.22 31.93Q41.24 31.31 41.32 30.75H45.38Q45.32 31.92 45.31 33.04"
+    "Q45.29 34.17 45.38 35.14Q45.43 35.73 45.75 36.11Q46.07 36.48 46.67 36.64ZM48.62 40.26V36.63"
+    "Q49.15 36.46 49.44 36.09Q49.74 35.72 49.81 35.14Q49.87 34.59 49.89 34.03Q49.91 33.48 49.89 32.92"
+    "Q49.86 32.36 49.81 31.81Q49.75 31.07 49.27 30.51Q48.8 29.96 48.01 29.79L45.34 29.17"
+    "Q43.76 28.81 42.85 28.05Q41.94 27.29 41.54 26.13Q41.14 24.98 41.09 23.43Q41.08 22.7 41.08 22.08"
+    "Q41.08 21.46 41.1 20.81Q41.21 17.87 42.51 16.49Q43.82 15.12 46.67 14.94V18.56Q46.09 18.72 45.79 19.09"
+    "Q45.48 19.45 45.41 20.03Q45.32 20.88 45.33 21.73Q45.33 22.58 45.41 23.43Q45.48 24.16 45.84 24.7"
+    "Q46.19 25.23 46.99 25.41L49.35 25.91Q51.04 26.28 52.08 27.06Q53.12 27.84 53.61 29.04"
+    "Q54.1 30.23 54.16 31.81Q54.18 32.21 54.18 32.65Q54.18 33.09 54.17 33.52Q54.15 33.96 54.14 34.36"
+    "Q54.02 37.29 52.73 38.69Q51.44 40.08 48.62 40.26ZM49.83 24.39Q49.87 23.27 49.89 22.19"
+    "Q49.9 21.11 49.85 20.03Q49.84 19.44 49.52 19.07Q49.21 18.7 48.62 18.55V14.94Q51.39 15.13 52.66 16.51"
+    "Q53.93 17.89 54.04 20.81Q54.07 21.52 54.05 22.51Q54.03 23.5 53.99 24.39Z"
+)
+
 ICON_PALETTES = {
     "cyclorama-dawn": {
         "mode": "dark",
@@ -400,6 +423,7 @@ ICON_PALETTES = {
         "border_w": "1.25",
         "wash_op": "0.78",
         "stops": (("#133954", "0%"), ("#1F547A", "44%"), ("#CC5016", "76%"), ("#F06E2B", "100%")),
+        "rule": (("#74B8E8", "0%"), ("#E06424", "55%"), ("#F06E2B", "100%")),
         "ink": "#F4F5F8",
         "primary": "#F06E2B",
         "secondary": "#74B8E8",
@@ -411,6 +435,7 @@ ICON_PALETTES = {
         "border_w": "1.25",
         "wash_op": "0.78",
         "stops": (("#0E2A40", "0%"), ("#18496B", "46%"), ("#2C6F9E", "78%"), ("#CC5016", "100%")),
+        "rule": (("#F06E2B", "0%"), ("#3B85B8", "42%"), ("#74B8E8", "100%")),
         "ink": "#F4F5F8",
         "primary": "#74B8E8",
         "secondary": "#F06E2B",
@@ -422,6 +447,7 @@ ICON_PALETTES = {
         "border_w": "1.5",
         "wash_op": "0.34",
         "stops": (("#133954", "0%"), ("#1F547A", "44%"), ("#CC5016", "76%"), ("#F06E2B", "100%")),
+        "rule": (("#18496B", "0%"), ("#1F547A", "48%"), ("#AD3D0A", "100%")),
         "ink": "#0D1016",
         "primary": "#AD3D0A",
         "secondary": "#18496B",
@@ -430,7 +456,11 @@ ICON_PALETTES = {
 }
 
 ICON_OPTIONS = {
-    "monogram": ("RFS", None),
+    "monogram": (
+        "RFS",
+        f'<path d="{RFS_MASTER_PATH}" fill="{{INK}}"/>'
+        '<rect x="9.82" y="45.26" width="44.36" height="3.60" rx="1.80" fill="url(#rule-g)"/>',
+    ),
     "page-lock": (
         "PrivacyNotes · page and lock",
         '<g fill="none" stroke-linecap="square" stroke-linejoin="miter">'
@@ -465,16 +495,17 @@ ICON_OPTIONS = {
 def icon_svg(theme: dict, option: str = "monogram") -> str:
     """One logo icon option for this theme's PrivacyNotes logo slot.
 
-    "monogram" returns the unmodified rfs-brand small mark tile (dark for Dawn/Steel,
-    light for Day). The three PrivacyNotes app icons use the bar-free [dwg] rfs-06
-    tile chassis with variant-specific Dawn, Steel, and Day accents.
+    "monogram" renders the canonical rfs-brand master RFS path with variant-calibrated
+    Dawn, Steel, and Day floor washes and horizon rule bars. The three PrivacyNotes app
+    icons use the bar-free [dwg] rfs-06 tile chassis with variant-specific accents.
     """
     label, glyph = ICON_OPTIONS[option]
-    if glyph is None:
-        with open(BRAND_MARKS[theme["mode"]], encoding="utf-8") as fh:
-            return fh.read()
     p = ICON_PALETTES[theme["id"]]
     stops = "".join(f'<stop offset="{off}" stop-color="{col}"/>' for col, off in p["stops"])
+    rule_def = ""
+    if "url(#rule-g)" in glyph:
+        r_stops = "".join(f'<stop offset="{off}" stop-color="{col}"/>' for col, off in p["rule"])
+        rule_def = f'<linearGradient id="rule-g" x1="0" y1="0" x2="1" y2="0">{r_stops}</linearGradient>'
     bg_rect = (
         '<rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="#FFFFFF"/>'
         if p["mode"] == "light"
@@ -497,6 +528,7 @@ def icon_svg(theme: dict, option: str = "monogram") -> str:
         f'<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.96"/>'
         f'</linearGradient>'
         f'<mask id="cyc-m" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#cyc-f)"/></mask>'
+        f'{rule_def}'
         f'</defs>'
         f'{bg_rect}'
         f'<rect width="64" height="64" rx="14" fill="url(#cyc-h)" opacity="{p["wash_op"]}" mask="url(#cyc-m)"/>'
