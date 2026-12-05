@@ -53,9 +53,15 @@ PRIVACYNOTES_META = {
         {"label": "Canonical Seeds & Overrides (themes.json)", "path": "apps/privacynotes/themes.json"},
         {"label": "Install & Token Guide (README.md)", "path": "apps/privacynotes/README.md"},
         {"label": "Logo Icons · RFS monogram (icons/monogram/)", "path": "apps/privacynotes/icons/monogram"},
+        {"label": "Logo Icons · PN monogram (icons/pn-monogram/)", "path": "apps/privacynotes/icons/pn-monogram"},
         {"label": "Logo Icons · Page and lock (icons/page-lock/)", "path": "apps/privacynotes/icons/page-lock"},
         {"label": "Logo Icons · Stencil lock (icons/stencil-lock/)", "path": "apps/privacynotes/icons/stencil-lock"},
         {"label": "Logo Icons · Shield note (icons/shield-note/)", "path": "apps/privacynotes/icons/shield-note"},
+        {"label": "Logo Icons · Vault book (icons/vault-book/)", "path": "apps/privacynotes/icons/vault-book"},
+        {"label": "Logo Icons · Folder vault (icons/folder-vault/)", "path": "apps/privacynotes/icons/folder-vault"},
+        {"label": "Logo Icons · Key frame (icons/key-frame/)", "path": "apps/privacynotes/icons/key-frame"},
+        {"label": "Logo Icons · Pen nib (icons/pen-nib/)", "path": "apps/privacynotes/icons/pen-nib"},
+        {"label": "Logo Icons · Cipher eye (icons/cipher-eye/)", "path": "apps/privacynotes/icons/cipher-eye"},
     ],
 }
 
