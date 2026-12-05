@@ -2,6 +2,14 @@
 
 Each release publishes `rfs-themes-vX.Y.Z.zip` (all 28 application ports, canonical tokens, documentation, and builders) alongside `SHA256SUMS.txt`.
 
+## 1.0.2 (2026-12-04)
+
+Refined the PrivacyNotes `RFS` monogram to master optical proportions with Dawn/Steel/Day differentiation and expanded the PrivacyNotes custom logo icon library from 4 to **10 options (30 self-contained SVGs)**.
+
+- **Master `RFS` & `PN` Monograms (`apps/privacynotes/icons/{monogram,pn-monogram}/`):** Upgraded `monogram` to the master `rfs-brand` `RFS` glyph proportions (`x: 9.82..54.18`) with distinct Dawn (`Steel → Beacon`), Steel (reversed `Beacon → Steel` + Steel-forward wash), and Day (`Alabaster Light`) floor washes and horizon rule bars, and added a matching `pn-monogram` (`PN`) stencil option.
+- **Six New `[dwg] rfs-06` PrivacyNotes Product Icons (`apps/privacynotes/icons/`):** Added `vault-book`, `folder-vault`, `key-frame`, `pen-nib`, `cipher-eye` (with SVG mask knockout over the floor wash), and `pn-monogram` alongside `monogram`, `page-lock`, `stencil-lock`, and `shield-note`.
+- **Gallery & Verification (`tools/build-privacynotes.py`, `tools/build_all.py`, `docs/assets/catalog.json`, `apps/privacynotes/README.md`):** Registered all 10 icon packs in the web gallery catalog and verified all 30 SVGs via `tools/verify-themes.py`.
+
 ## 1.0.1 (2026-12-04)
 
 Upgraded the PrivacyNotes custom logo icons to match the `rfs-brand` `[dwg] rfs-06` Product Icon standard with distinct Dawn, Steel, and Day chromatic hierarchy.

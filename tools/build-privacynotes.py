@@ -461,6 +461,14 @@ ICON_OPTIONS = {
         f'<path d="{RFS_MASTER_PATH}" fill="{{INK}}"/>'
         '<rect x="9.82" y="45.26" width="44.36" height="3.60" rx="1.80" fill="url(#rule-g)"/>',
     ),
+    "pn-monogram": (
+        "PrivacyNotes · PN monogram",
+        '<g fill="{INK}">'
+        '<path d="M12.5 40V15.2H17.6V40Z M19.9 29.8V25.2H22.2Q24.4 25.2 24.4 22.5Q24.4 19.8 22.2 19.8H19.9V15.2H22.6Q29.5 15.2 29.5 22.5Q29.5 29.8 22.6 29.8Z"/>'
+        '<path d="M34.2 40V15.2H39.1V40Z M46.4 40V15.2H51.5V40Z M40.9 15.2L44.8 31.2V40L40.9 24Z"/>'
+        '</g>'
+        '<rect x="12.5" y="45.26" width="39" height="3.60" rx="1.80" fill="url(#rule-g)"/>',
+    ),
     "page-lock": (
         "PrivacyNotes · page and lock",
         '<g fill="none" stroke-linecap="square" stroke-linejoin="miter">'
@@ -489,23 +497,76 @@ ICON_OPTIONS = {
         '<path stroke="{SEC}" stroke-width="3.4" d="M23 38.5H33.5"/>'
         '</g>',
     ),
+    "vault-book": (
+        "PrivacyNotes · vault book",
+        '<g fill="none" stroke-linecap="square" stroke-linejoin="miter">'
+        '<path stroke="{SEC}" stroke-width="3.6" d="M21 13V51"/>'
+        '<rect x="14.5" y="12" width="33.5" height="40" rx="2" stroke="{INK}" stroke-width="3.8"/>'
+        '<rect x="37" y="26.5" width="14.5" height="11" rx="1.5" fill="{PRI}"/>'
+        '<rect x="40.5" y="30.2" width="3.6" height="3.6" rx="0.8" fill="{CUT}"/>'
+        '<path stroke="{INK}" stroke-width="3.2" d="M26.5 21H39 M26.5 43H36"/>'
+        '</g>',
+    ),
+    "folder-vault": (
+        "PrivacyNotes · folder vault",
+        '<g fill="none" stroke-linecap="square" stroke-linejoin="miter">'
+        '<path stroke="{SEC}" stroke-width="3.6" d="M14.3 18V14.2H27.5L31.3 18"/>'
+        '<path stroke="{INK}" stroke-width="3.8" d="M12.5 19.5H51.5V49.5H12.5Z"/>'
+        '<path stroke="{INK}" stroke-width="3.2" d="M27.8 33.5V30A4.2 4.2 0 0 1 36.2 30V33.5"/>'
+        '<rect x="24" y="32.5" width="16" height="11" rx="1.5" fill="{PRI}"/>'
+        '<rect x="30.7" y="35.6" width="2.6" height="4.8" rx="0.8" fill="{CUT}"/>'
+        '</g>',
+    ),
+    "key-frame": (
+        "PrivacyNotes · key frame",
+        '<g fill="none" stroke-linecap="square" stroke-linejoin="miter">'
+        '<path stroke="{SEC}" stroke-width="3.2" d="M12.5 21V12.5H21 M43 51.5H51.5V43"/>'
+        '<rect x="15.5" y="24" width="15" height="16" rx="2" fill="{PRI}"/>'
+        '<rect x="20.2" y="29.2" width="5.6" height="5.6" rx="1" fill="{CUT}"/>'
+        '<path stroke="{INK}" stroke-width="4" d="M31.5 32H49.5 M42 32V39 M48.5 32V37.5"/>'
+        '</g>',
+    ),
+    "pen-nib": (
+        "PrivacyNotes · pen nib",
+        '<g fill="none" stroke-linecap="square" stroke-linejoin="miter">'
+        '<path stroke="{INK}" stroke-width="3.8" d="M32 11.5L47 31.5L41.5 42.5H22.5L17 31.5Z"/>'
+        '<path stroke="{PRI}" stroke-width="3.6" d="M32 14V27.5"/>'
+        '<rect x="28.6" y="27" width="6.8" height="6.8" rx="1" fill="{PRI}"/>'
+        '<rect x="20.5" y="46.5" width="23" height="5.5" rx="1.2" fill="{SEC}"/>'
+        '</g>',
+    ),
+    "cipher-eye": (
+        "PrivacyNotes · cipher eye",
+        '<g fill="none" stroke-linecap="square" stroke-linejoin="miter">'
+        '<g mask="url(#eye-cut)">'
+        '<path stroke="{INK}" stroke-width="3.8" d="M11.5 32L21.5 20.5H42.5L52.5 32L42.5 43.5H21.5Z"/>'
+        '<rect x="26.5" y="26.5" width="11" height="11" rx="1.5" fill="{SEC}"/>'
+        '</g>'
+        '<line x1="14.5" y1="49.5" x2="49.5" y2="14.5" stroke="{PRI}" stroke-width="4.2" stroke-linecap="square"/>'
+        '</g>',
+    ),
 }
 
 
 def icon_svg(theme: dict, option: str = "monogram") -> str:
     """One logo icon option for this theme's PrivacyNotes logo slot.
 
-    "monogram" renders the canonical rfs-brand master RFS path with variant-calibrated
-    Dawn, Steel, and Day floor washes and horizon rule bars. The three PrivacyNotes app
+    "monogram" and "pn-monogram" pair stencil lettering with variant-calibrated Dawn,
+    Steel, and Day floor washes and horizon rule bars. The eight PrivacyNotes product
     icons use the bar-free [dwg] rfs-06 tile chassis with variant-specific accents.
     """
     label, glyph = ICON_OPTIONS[option]
     p = ICON_PALETTES[theme["id"]]
     stops = "".join(f'<stop offset="{off}" stop-color="{col}"/>' for col, off in p["stops"])
-    rule_def = ""
+    extra_defs = []
     if "url(#rule-g)" in glyph:
         r_stops = "".join(f'<stop offset="{off}" stop-color="{col}"/>' for col, off in p["rule"])
-        rule_def = f'<linearGradient id="rule-g" x1="0" y1="0" x2="1" y2="0">{r_stops}</linearGradient>'
+        extra_defs.append(f'<linearGradient id="rule-g" x1="0" y1="0" x2="1" y2="0">{r_stops}</linearGradient>')
+    if "url(#eye-cut)" in glyph:
+        extra_defs.append(
+            '<mask id="eye-cut"><rect width="64" height="64" fill="#FFFFFF"/>'
+            '<line x1="14" y1="50" x2="50" y2="14" stroke="#000000" stroke-width="8.6" stroke-linecap="butt"/></mask>'
+        )
     bg_rect = (
         '<rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="#FFFFFF"/>'
         if p["mode"] == "light"
@@ -528,7 +589,7 @@ def icon_svg(theme: dict, option: str = "monogram") -> str:
         f'<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.96"/>'
         f'</linearGradient>'
         f'<mask id="cyc-m" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#cyc-f)"/></mask>'
-        f'{rule_def}'
+        f'{"".join(extra_defs)}'
         f'</defs>'
         f'{bg_rect}'
         f'<rect width="64" height="64" rx="14" fill="url(#cyc-h)" opacity="{p["wash_op"]}" mask="url(#cyc-m)"/>'
