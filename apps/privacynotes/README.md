@@ -10,7 +10,7 @@ Three **Cyclorama Dawn v2.0 (Steel & Beacon Orange)** color themes for **[Privac
 
 ## Logo icon
 
-PrivacyNotes can show an icon of your choice in the sidebar in place of its own logo. There are four options aligned with [`rfs-brand`](https://github.com/Real-Fruit-Snacks/rfs-brand): the unmodified parent **RFS monogram** (`[dwg] rfs-01`, dark tile for Dawn/Steel and light tile for Day), plus three bar-free **Product Icon** options (`[dwg] rfs-06`) filling the full centered `44×44u` slot with crisp silkscreen geometry and distinct **Dawn** (Beacon-first), **Steel** (Steel-first), and **Day** (Alabaster Light) chromatic accents.
+PrivacyNotes can show an icon of your choice in the sidebar in place of its own logo. There are four options aligned with [`rfs-brand`](https://github.com/Real-Fruit-Snacks/rfs-brand): the master **RFS monogram** (`[dwg] rfs-01` proportions with Dawn, Steel, and Day floor washes and horizon rule bars), plus three bar-free **Product Icon** options (`[dwg] rfs-06`) filling the full centered `44×44u` slot with crisp silkscreen geometry and distinct **Dawn** (Beacon-first), **Steel** (Steel-first), and **Day** (Alabaster Light) chromatic accents.
 
 | Option | Cyclorama Dawn | Cyclorama Steel | Cyclorama Day |
 |---|:---:|:---:|:---:|
