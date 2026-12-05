@@ -1,0 +1,151 @@
+{
+  "slug": "mobaxterm",
+  "app": "MobaXterm",
+  "category": "Terminals",
+  "homepage": "https://mobaxterm.mobatek.net/",
+  "format": "MobaXterm.ini [Colors]",
+  "install": "Close MobaXterm and replace the [Colors] section in MobaXterm.ini",
+  "installSteps": [
+    "Close MobaXterm completely so it does not overwrite `MobaXterm.ini` on exit.",
+    "Open `MobaXterm.ini` (in `%APPDATA%\\MobaXterm\\` or your Portable executable folder).",
+    "Replace the `[Colors]` section with the contents of `cyclorama-dawn.ini`, `cyclorama-steel.ini`, or `cyclorama-day.ini` and relaunch."
+  ],
+  "primaryFile": "apps/mobaxterm/cyclorama-dawn.ini",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn.ini)",
+      "path": "apps/mobaxterm/cyclorama-dawn.ini"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel.ini)",
+      "path": "apps/mobaxterm/cyclorama-steel.ini"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day.ini)",
+      "path": "apps/mobaxterm/cyclorama-day.ini"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/mobaxterm/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "MobaXterm `[Colors]` INI preset with Beacon Orange cursor and full 16-color RGB table.",
+      "file": "apps/mobaxterm/cyclorama-dawn.ini",
+      "copyLang": "ini",
+      "copyLabel": "Copy cyclorama-dawn.ini",
+      "copySnippet": "; Cyclorama Dawn (LX 263 · Dark) for MobaXterm\n; Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n; Close MobaXterm, then replace the [Colors] section in MobaXterm.ini with this block.\n\n[Colors]\nDefaultColorScheme=0\nForegroundColour=244,245,248\nBackgroundColour=5,5,7\nCursorColour=240,110,43\nBlack=12,12,16\nBoldBlack=140,143,157\nRed=255,92,108\nBoldRed=255,146,84\nGreen=61,220,151\nBoldGreen=108,232,178\nYellow=255,194,71\nBoldYellow=255,212,117\nBlue=116,184,232\nBoldBlue=153,205,242\nMagenta=201,150,245\nBoldMagenta=220,184,250\nCyan=86,212,224\nBoldCyan=133,227,236\nWhite=214,216,224\nBoldWhite=244,245,248\nSyntaxType=1\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Cursor",
+          "hex": "#F06E2B"
+        },
+        {
+          "label": "Blue",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Green",
+          "hex": "#3DDC97"
+        },
+        {
+          "label": "Red",
+          "hex": "#FF5C6C"
+        }
+      ],
+      "preview": "apps/mobaxterm/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue MobaXterm terminal color scheme for Windows SSH/X11 sessions.",
+      "file": "apps/mobaxterm/cyclorama-steel.ini",
+      "copyLang": "ini",
+      "copyLabel": "Copy cyclorama-steel.ini",
+      "copySnippet": "; Cyclorama Steel (LX 263 · Dark) for MobaXterm\n; Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n; Close MobaXterm, then replace the [Colors] section in MobaXterm.ini with this block.\n\n[Colors]\nDefaultColorScheme=0\nForegroundColour=244,245,248\nBackgroundColour=5,5,7\nCursorColour=116,184,232\nBlack=12,12,16\nBoldBlack=140,150,166\nRed=255,92,108\nBoldRed=255,146,84\nGreen=61,220,151\nBoldGreen=108,232,178\nYellow=255,194,71\nBoldYellow=255,212,117\nBlue=116,184,232\nBoldBlue=153,205,242\nMagenta=201,150,245\nBoldMagenta=220,184,250\nCyan=86,212,224\nBoldCyan=133,227,236\nWhite=214,216,224\nBoldWhite=244,245,248\nSyntaxType=1\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Cursor",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Blue",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Green",
+          "hex": "#3DDC97"
+        },
+        {
+          "label": "Red",
+          "hex": "#FF5C6C"
+        }
+      ],
+      "preview": "apps/mobaxterm/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light MobaXterm `[Colors]` preset with AA-verified legibility.",
+      "file": "apps/mobaxterm/cyclorama-day.ini",
+      "copyLang": "ini",
+      "copyLabel": "Copy cyclorama-day.ini",
+      "copySnippet": "; Cyclorama Day (LX 512 · Light) for MobaXterm\n; Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n; Close MobaXterm, then replace the [Colors] section in MobaXterm.ini with this block.\n\n[Colors]\nDefaultColorScheme=0\nForegroundColour=13,16,22\nBackgroundColour=245,247,249\nCursorColour=173,61,10\nBlack=13,16,22\nBoldBlack=88,96,110\nRed=185,28,46\nBoldRed=173,61,10\nGreen=18,114,71\nBoldGreen=13,90,55\nYellow=136,88,0\nBoldYellow=112,71,0\nBlue=22,70,105\nBoldBlue=31,84,122\nMagenta=107,56,184\nBoldMagenta=87,42,158\nCyan=14,102,116\nBoldCyan=10,82,94\nWhite=227,232,238\nBoldWhite=255,255,255\nSyntaxType=1\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Cursor",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Blue",
+          "hex": "#164669"
+        },
+        {
+          "label": "Green",
+          "hex": "#127247"
+        },
+        {
+          "label": "Red",
+          "hex": "#B91C2E"
+        }
+      ],
+      "preview": "apps/mobaxterm/previews/cyclorama-day.svg"
+    }
+  ]
+}

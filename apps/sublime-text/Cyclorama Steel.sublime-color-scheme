@@ -1,0 +1,196 @@
+{
+  "name": "Cyclorama Steel",
+  "author": "Real-Fruit-Snacks",
+  "variables": {
+    "bg": "#050507",
+    "surface": "#0C0C10",
+    "raised": "#131820",
+    "overlay": "#1A222E",
+    "border": "#27313D",
+    "border_strong": "#637284",
+    "text": "#F4F5F8",
+    "text_soft": "#D6DCE4",
+    "mute": "#B3B5C0",
+    "subtle": "#8C96A6",
+    "accent": "#74B8E8",
+    "accent_fill": "#18496B",
+    "secondary": "#FF9254",
+    "signal": "#3DDC97",
+    "warning": "#FFC247",
+    "fault": "#FF5C6C",
+    "cyan": "#56D4E0",
+    "magenta": "#C996F5",
+    "keyword": "#74B8E8",
+    "function": "#FF9254",
+    "string": "#FFC247",
+    "number": "#3DDC97",
+    "comment": "#8C96A6",
+    "type": "#56D4E0",
+    "constant": "#C996F5",
+    "operator": "#D6D8E0",
+    "property": "#99CDF2",
+    "parameter": "#FFB07A",
+    "tag": "#FF5C6C",
+    "punctuation": "#B3B5C0"
+  },
+  "globals": {
+    "background": "var(bg)",
+    "foreground": "var(text)",
+    "invisibles": "var(border)",
+    "caret": "#74B8E8",
+    "block_caret": "#74B8E866",
+    "line_highlight": "var(raised)",
+    "misspelling": "var(fault)",
+    "fold_marker": "var(accent)",
+    "minimap_border": "var(border)",
+    "accent": "var(accent)",
+    "gutter": "var(bg)",
+    "gutter_foreground": "var(subtle)",
+    "gutter_foreground_highlight": "var(accent)",
+    "line_diff_width": "3",
+    "line_diff_added": "var(signal)",
+    "line_diff_modified": "var(secondary)",
+    "line_diff_deleted": "var(fault)",
+    "selection": "#1D3B57",
+    "selection_foreground": "var(text)",
+    "selection_border": "var(border_strong)",
+    "inactive_selection": "#15293D",
+    "find_highlight": "#3B3117",
+    "find_highlight_foreground": "var(text)",
+    "guide": "var(border)",
+    "active_guide": "var(border_strong)",
+    "stack_guide": "var(accent)",
+    "highlight": "var(accent)",
+    "brackets_options": "underline",
+    "brackets_foreground": "var(accent)",
+    "bracket_contents_options": "underline",
+    "bracket_contents_foreground": "var(secondary)",
+    "tags_options": "stippled_underline",
+    "tags_foreground": "var(tag)",
+    "shadow": "#05050788"
+  },
+  "rules": [
+    {
+      "name": "Comments",
+      "scope": "comment, punctuation.definition.comment",
+      "foreground": "var(comment)",
+      "font_style": "italic"
+    },
+    {
+      "name": "Keywords & Storage",
+      "scope": "keyword, storage.type, storage.modifier",
+      "foreground": "var(keyword)",
+      "font_style": "bold"
+    },
+    {
+      "name": "Operators",
+      "scope": "keyword.operator",
+      "foreground": "var(operator)"
+    },
+    {
+      "name": "Functions & Methods",
+      "scope": "entity.name.function, support.function, meta.function-call variable.function",
+      "foreground": "var(function)",
+      "font_style": "bold"
+    },
+    {
+      "name": "Types & Classes",
+      "scope": "entity.name.type, entity.name.class, entity.name.struct, support.type, support.class",
+      "foreground": "var(type)",
+      "font_style": "bold"
+    },
+    {
+      "name": "Strings",
+      "scope": "string, string.quoted",
+      "foreground": "var(string)"
+    },
+    {
+      "name": "String Escapes & Regex",
+      "scope": "constant.character.escape, string.regexp",
+      "foreground": "var(cyan)"
+    },
+    {
+      "name": "Numbers",
+      "scope": "constant.numeric",
+      "foreground": "var(number)"
+    },
+    {
+      "name": "Constants & Booleans",
+      "scope": "constant.language, constant.other, support.constant",
+      "foreground": "var(constant)"
+    },
+    {
+      "name": "Parameters",
+      "scope": "variable.parameter",
+      "foreground": "var(parameter)"
+    },
+    {
+      "name": "Properties & Attributes",
+      "scope": "variable.other.member, entity.other.attribute-name, meta.mapping.key string, support.type.property-name",
+      "foreground": "var(property)"
+    },
+    {
+      "name": "HTML/XML Tags",
+      "scope": "entity.name.tag",
+      "foreground": "var(tag)",
+      "font_style": "bold"
+    },
+    {
+      "name": "Punctuation",
+      "scope": "punctuation",
+      "foreground": "var(punctuation)"
+    },
+    {
+      "name": "Invalid / Error",
+      "scope": "invalid, invalid.illegal",
+      "foreground": "#FFFFFF",
+      "background": "#C92438"
+    },
+    {
+      "name": "Markup Heading",
+      "scope": "markup.heading",
+      "foreground": "var(accent)",
+      "font_style": "bold"
+    },
+    {
+      "name": "Markup Bold",
+      "scope": "markup.bold",
+      "foreground": "var(text)",
+      "font_style": "bold"
+    },
+    {
+      "name": "Markup Italic",
+      "scope": "markup.italic",
+      "foreground": "var(text_soft)",
+      "font_style": "italic"
+    },
+    {
+      "name": "Markup Link",
+      "scope": "markup.underline.link",
+      "foreground": "var(secondary)"
+    },
+    {
+      "name": "Markup Raw / Code",
+      "scope": "markup.raw",
+      "foreground": "var(string)"
+    },
+    {
+      "name": "Diff Inserted",
+      "scope": "markup.inserted",
+      "foreground": "var(signal)",
+      "background": "#0D291E"
+    },
+    {
+      "name": "Diff Deleted",
+      "scope": "markup.deleted",
+      "foreground": "var(fault)",
+      "background": "#301218"
+    },
+    {
+      "name": "Diff Changed",
+      "scope": "markup.changed",
+      "foreground": "var(secondary)",
+      "background": "#13293D"
+    }
+  ]
+}

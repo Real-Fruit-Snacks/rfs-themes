@@ -1,0 +1,61 @@
+/* Cyclorama Day (LX 512 · Light) for Logseq
+ * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+ * Copy into <your-graph>/logseq/custom.css
+ */
+
+.light-theme, html[data-theme="light"] {
+  --ls-primary-background-color: #F5F7F9;
+  --ls-secondary-background-color: #FFFFFF;
+  --ls-tertiary-background-color: #E3E8EE;
+  --ls-quaternary-background-color: #D7DFE8;
+  --ls-table-tr-even-background-color: #FFFFFF;
+  --ls-callout-bg-color: #FFFFFF;
+  --ls-block-properties-background-color: #FFFFFF;
+  --ls-page-properties-background-color: #FFFFFF;
+  --ls-search-background-color: #E3E8EE;
+  --ls-border-color: #C8D0DA;
+  --ls-secondary-border-color: #6E7682;
+  --ls-guideline-color: #C8D0DA;
+  --ls-block-bullet-border-color: #6E7682;
+  --ls-block-bullet-color: #AD3D0A;
+  --ls-primary-text-color: #0D1016;
+  --ls-secondary-text-color: #474D59;
+  --ls-title-text-color: #0D1016;
+  --ls-link-text-color: #AD3D0A;
+  --ls-link-text-hover-color: #8B2F06;
+  --ls-link-ref-text-color: #164669;
+  --ls-link-ref-text-hover-color: #0F334E;
+  --ls-tag-text-color: #164669;
+  --ls-tag-text-hover-color: #AD3D0A;
+  --ls-active-primary-color: #AD3D0A;
+  --ls-active-secondary-color: #164669;
+  --ls-external-link-color: #164669;
+  --ls-selection-background-color: #C6DAEB;
+  --ls-block-highlight-color: #DCE7F0;
+  --ls-page-checkbox-color: #18496B;
+  --ls-page-checkbox-border-color: #6E7682;
+  --ls-page-blockquote-color: #252A34;
+  --ls-page-blockquote-bg-color: #FFFFFF;
+  --ls-page-blockquote-border-color: #164669;
+  --ls-page-inline-code-color: #885800;
+  --ls-page-inline-code-bg-color: #EEF2F5;
+  --ls-scrollbar-foreground-color: #6E7682;
+  --ls-scrollbar-background-color: #F5F7F9;
+  --ls-icon-color: #474D59;
+  --ls-a-chosen-bg: #E3E8EE;
+}
+
+.CodeMirror {
+  background-color: #EEF2F5;
+  color: #0D1016;
+  border: 1px solid #C8D0DA;
+  border-radius: 6px;
+}
+
+.cm-s-default .cm-keyword { color: #164669; font-weight: 600; }
+.cm-s-default .cm-def, .cm-s-default .cm-variable-2 { color: #AD3D0A; }
+.cm-s-default .cm-string { color: #885800; }
+.cm-s-default .cm-number { color: #127247; }
+.cm-s-default .cm-comment { color: #58606E; font-style: italic; }
+.cm-s-default .cm-type { color: #0E6674; }
+.cm-s-default .cm-atom { color: #6B38B8; }

@@ -1,0 +1,27 @@
+# Cyclorama Steel (LX 263 · Dark) for Warp Terminal
+# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+name: "Cyclorama Steel"
+accent: "#74B8E8"
+cursor: "#74B8E8"
+background: "#050507"
+foreground: "#F4F5F8"
+details: "darker"
+terminal_colors:
+  normal:
+    black: "#0C0C10"
+    red: "#FF5C6C"
+    green: "#3DDC97"
+    yellow: "#FFC247"
+    blue: "#74B8E8"
+    magenta: "#C996F5"
+    cyan: "#56D4E0"
+    white: "#D6D8E0"
+  bright:
+    black: "#8C96A6"
+    red: "#FF9254"
+    green: "#6CE8B2"
+    yellow: "#FFD475"
+    blue: "#99CDF2"
+    magenta: "#DCB8FA"
+    cyan: "#85E3EC"
+    white: "#F4F5F8"

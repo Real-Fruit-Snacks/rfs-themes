@@ -316,6 +316,162 @@
       "data": "apps/t3code/themes.json"
     },
     {
+      "slug": "vim",
+      "name": "Vim",
+      "category": "Editors & IDEs",
+      "homepage": "https://www.vim.org/",
+      "format": "Vimscript colors/*.vim",
+      "install": "Copy colors/cyclorama-*.vim to ~/.vim/colors/ and run :colorscheme cyclorama-dawn",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Pure Vimscript LX 263 dark scheme with Beacon Orange cursor/statusline and 256-color SSH fallback.",
+          "preview": "apps/vim/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "Cool Steel Blue LX 263 Vim colorscheme for servers, Kali, and WSL sessions.",
+          "preview": "apps/vim/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "Crisp #F5F7F9 Alabaster Day light Vim colorscheme with AA-verified syntax tokens.",
+          "preview": "apps/vim/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/vim",
+      "data": "apps/vim/themes.json"
+    },
+    {
+      "slug": "helix",
+      "name": "Helix",
+      "category": "Editors & IDEs",
+      "homepage": "https://helix-editor.com/",
+      "format": "Helix TOML Theme",
+      "install": "Copy cyclorama-*.toml to ~/.config/helix/themes/ and set theme = \"cyclorama-dawn\"",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "LX 263 matte dark Helix TOML theme with Beacon Orange mode statusline and curly LSP diagnostics.",
+          "preview": "apps/helix/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue Helix theme with full Tree-sitter scopes and inlay hint styling.",
+          "preview": "apps/helix/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Helix theme with crisp high-contrast Tree-sitter palette.",
+          "preview": "apps/helix/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/helix",
+      "data": "apps/helix/themes.json"
+    },
+    {
+      "slug": "sublime-text",
+      "name": "Sublime Text",
+      "category": "Editors & IDEs",
+      "homepage": "https://www.sublimetext.com/",
+      "format": ".sublime-color-scheme JSON",
+      "install": "Copy *.sublime-color-scheme to Packages/User/ and pick via UI: Select Color Scheme",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Modern JSON `.sublime-color-scheme` with Beacon Orange caret/accent, git gutter diffs, and AA TextMate scopes.",
+          "preview": "apps/sublime-text/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue Sublime Text color scheme calibrated for long editing sessions.",
+          "preview": "apps/sublime-text/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Sublime Text color scheme with crisp burnt Beacon & Steel tokens.",
+          "preview": "apps/sublime-text/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/sublime-text",
+      "data": "apps/sublime-text/themes.json"
+    },
+    {
+      "slug": "emacs",
+      "name": "GNU Emacs",
+      "category": "Editors & IDEs",
+      "homepage": "https://www.gnu.org/software/emacs/",
+      "format": "Emacs Lisp deftheme (.el)",
+      "install": "Add apps/emacs/ to custom-theme-load-path and run (load-theme 'cyclorama-dawn t)",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Emacs 27+ `deftheme` dark palette with Beacon Orange modeline, font-lock, diff, and Org faces.",
+          "preview": "apps/emacs/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue GNU Emacs theme with calibrated ANSI vector and mode-line contrast.",
+          "preview": "apps/emacs/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light GNU Emacs theme for daytime writing and Org-mode.",
+          "preview": "apps/emacs/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/emacs",
+      "data": "apps/emacs/themes.json"
+    },
+    {
       "slug": "windows-terminal",
       "name": "Windows Terminal",
       "category": "Terminals",
@@ -628,6 +784,201 @@
       "data": "apps/windows-console/themes.json"
     },
     {
+      "slug": "iterm2",
+      "name": "iTerm2",
+      "category": "Terminals",
+      "homepage": "https://iterm2.com/",
+      "format": "iTerm2 .itermcolors Plist",
+      "install": "Settings -> Profiles -> Colors -> Color Presets -> Import .itermcolors",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "sRGB-calibrated macOS iTerm2 color preset with Beacon Orange cursor and LX 263 dark canvas.",
+          "preview": "apps/iterm2/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue iTerm2 preset with cool selection and full ANSI 0-15 mapping.",
+          "preview": "apps/iterm2/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light iTerm2 preset calibrated for daylight legibility.",
+          "preview": "apps/iterm2/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/iterm2",
+      "data": "apps/iterm2/themes.json"
+    },
+    {
+      "slug": "konsole",
+      "name": "KDE Konsole",
+      "category": "Terminals",
+      "homepage": "https://konsole.kde.org/",
+      "format": "Konsole .colorscheme INI",
+      "install": "Copy *.colorscheme to ~/.local/share/konsole/ and select under Edit Profile -> Appearance",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "KDE Plasma & Kali Konsole `.colorscheme` with Normal, Faint, and Intense ANSI bands.",
+          "preview": "apps/konsole/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue Konsole color scheme with AA-calibrated foreground/intense tones.",
+          "preview": "apps/konsole/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Konsole scheme for bright KDE workspaces.",
+          "preview": "apps/konsole/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/konsole",
+      "data": "apps/konsole/themes.json"
+    },
+    {
+      "slug": "warp",
+      "name": "Warp",
+      "category": "Terminals",
+      "homepage": "https://www.warp.dev/",
+      "format": "Warp YAML Theme",
+      "install": "Copy cyclorama_*.yaml into ~/.warp/themes/ (or %APPDATA%\\warp\\Warp\\data\\themes\\)",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Official Warp YAML theme (`details: darker`) with Beacon Orange accent and calibrated ANSI-16.",
+          "preview": "apps/warp/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue Warp theme with Steel block accents and matte #050507 canvas.",
+          "preview": "apps/warp/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Warp theme (`details: lighter`) with AA-verified terminal colors.",
+          "preview": "apps/warp/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/warp",
+      "data": "apps/warp/themes.json"
+    },
+    {
+      "slug": "putty",
+      "name": "PuTTY",
+      "category": "Terminals",
+      "homepage": "https://www.putty.org/",
+      "format": "Windows Registry .reg",
+      "install": "Double-click cyclorama-dawn.reg (or reg import) and load the saved session in PuTTY",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Non-destructive PuTTY `.reg` session preset with all 22 `Colour0`..`Colour21` RGB slots.",
+          "preview": "apps/putty/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue PuTTY session registry file for SSH and serial lab workflows.",
+          "preview": "apps/putty/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light PuTTY session preset with high-contrast ANSI triples.",
+          "preview": "apps/putty/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/putty",
+      "data": "apps/putty/themes.json"
+    },
+    {
+      "slug": "mobaxterm",
+      "name": "MobaXterm",
+      "category": "Terminals",
+      "homepage": "https://mobaxterm.mobatek.net/",
+      "format": "MobaXterm.ini [Colors]",
+      "install": "Close MobaXterm and replace the [Colors] section in MobaXterm.ini",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "MobaXterm `[Colors]` INI preset with Beacon Orange cursor and full 16-color RGB table.",
+          "preview": "apps/mobaxterm/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue MobaXterm terminal color scheme for Windows SSH/X11 sessions.",
+          "preview": "apps/mobaxterm/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light MobaXterm `[Colors]` preset with AA-verified legibility.",
+          "preview": "apps/mobaxterm/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/mobaxterm",
+      "data": "apps/mobaxterm/themes.json"
+    },
+    {
       "slug": "starship",
       "name": "Starship",
       "category": "CLI & TUI",
@@ -823,6 +1174,357 @@
       "data": "apps/fzf/themes.json"
     },
     {
+      "slug": "tmux",
+      "name": "tmux",
+      "category": "CLI & TUI",
+      "homepage": "https://github.com/tmux/tmux",
+      "format": "tmux .conf Theme",
+      "install": "Source apps/tmux/cyclorama-dawn.tmux from ~/.tmux.conf and reload with tmux source-file",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "True-color tmux status bar, Beacon Orange session pill, active pane borders, and AA copy-mode highlights.",
+          "preview": "apps/tmux/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue tmux theme for WSL, Kali, and remote SSH multiplexers.",
+          "preview": "apps/tmux/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light tmux theme with crisp Steel & burnt Beacon indicators.",
+          "preview": "apps/tmux/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/tmux",
+      "data": "apps/tmux/themes.json"
+    },
+    {
+      "slug": "zellij",
+      "name": "Zellij",
+      "category": "CLI & TUI",
+      "homepage": "https://zellij.dev/",
+      "format": "Zellij KDL Theme",
+      "install": "Copy cyclorama.kdl to ~/.config/zellij/themes/ and set theme \"cyclorama-dawn\" in config.kdl",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Modern Zellij KDL theme defining all 14 official UI component blocks + multiplayer colors.",
+          "preview": "apps/zellij/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue Zellij workspace theme with high-contrast ribbons and active frames.",
+          "preview": "apps/zellij/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Zellij KDL theme for bright terminal panes.",
+          "preview": "apps/zellij/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/zellij",
+      "data": "apps/zellij/themes.json"
+    },
+    {
+      "slug": "btop",
+      "name": "btop++",
+      "category": "CLI & TUI",
+      "homepage": "https://github.com/aristocratos/btop",
+      "format": "btop .theme",
+      "install": "Copy cyclorama_*.theme to ~/.config/btop/themes/ and select in Options (Esc -> O)",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Complete 42-key btop++ `.theme` with Signal->Warning->Crimson thermal ramps and Beacon focus.",
+          "preview": "apps/btop/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue btop++ resource monitor theme with crisp box borders and meters.",
+          "preview": "apps/btop/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light btop++ theme calibrated for daytime terminal sessions.",
+          "preview": "apps/btop/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/btop",
+      "data": "apps/btop/themes.json"
+    },
+    {
+      "slug": "lazygit",
+      "name": "lazygit",
+      "category": "CLI & TUI",
+      "homepage": "https://github.com/jesseduffield/lazygit",
+      "format": "lazygit config.yml",
+      "install": "Merge gui.theme into ~/.config/lazygit/config.yml (or %LOCALAPPDATA%\\lazygit\\config.yml)",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "True-color lazygit `gui.theme` with Beacon Orange active panel borders and Signal Crimson unstaged markers.",
+          "preview": "apps/lazygit/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue lazygit TUI theme paired for `delta` and `fzf` workflows.",
+          "preview": "apps/lazygit/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light lazygit `gui.theme` with crisp burnt Beacon panel focus.",
+          "preview": "apps/lazygit/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/lazygit",
+      "data": "apps/lazygit/themes.json"
+    },
+    {
+      "slug": "yazi",
+      "name": "Yazi",
+      "category": "CLI & TUI",
+      "homepage": "https://yazi-rs.github.io/",
+      "format": "Yazi theme.toml (v25+)",
+      "install": "Copy cyclorama-dawn/theme.toml to ~/.config/yazi/theme.toml (or %APPDATA%\\yazi\\config\\theme.toml)",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Complete Yazi v25+ `theme.toml` with Beacon Orange hover/mode pills, markers, and filetype rules.",
+          "preview": "apps/yazi/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue Yazi file manager theme with calibrated status, pick, and confirm dialogs.",
+          "preview": "apps/yazi/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Yazi `theme.toml` with crisp AA-verified contrast.",
+          "preview": "apps/yazi/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/yazi",
+      "data": "apps/yazi/themes.json"
+    },
+    {
+      "slug": "eza",
+      "name": "eza + LS_COLORS",
+      "category": "CLI & TUI",
+      "homepage": "https://github.com/eza-community/eza",
+      "format": "eza theme.yml + LS_COLORS",
+      "install": "Copy cyclorama-dawn/theme.yml to ~/.config/eza/theme.yml or source ls-colors-*.sh/.ps1",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "True-color `eza` `theme.yml` plus matching `LS_COLORS` shell & PowerShell exports.",
+          "preview": "apps/eza/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue `eza` + `LS_COLORS` palette for directories, permissions, and git status.",
+          "preview": "apps/eza/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light `eza` `theme.yml` and `LS_COLORS` exports.",
+          "preview": "apps/eza/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/eza",
+      "data": "apps/eza/themes.json"
+    },
+    {
+      "slug": "lsd",
+      "name": "lsd",
+      "category": "CLI & TUI",
+      "homepage": "https://github.com/lsd-rs/lsd",
+      "format": "lsd colors.yaml",
+      "install": "Copy colors.yaml to ~/.config/lsd/colors.yaml and set color.theme: custom in config.yaml",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "True-color `lsd` `colors.yaml` mapping permissions, sizes, recency dates, tree edges, and git status.",
+          "preview": "apps/lsd/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue `lsd` custom color palette with AA-verified contrast.",
+          "preview": "apps/lsd/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light `lsd` `colors.yaml` for bright terminals.",
+          "preview": "apps/lsd/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/lsd",
+      "data": "apps/lsd/themes.json"
+    },
+    {
+      "slug": "k9s",
+      "name": "k9s",
+      "category": "CLI & TUI",
+      "homepage": "https://k9scli.io/",
+      "format": "k9s YAML Skin",
+      "install": "Copy cyclorama-*.yaml to ~/.config/k9s/skins/ and set k9s.ui.skin: cyclorama-dawn",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Complete k9s Kubernetes skin with Beacon Orange focus, Signal Running, and Crimson CrashLoop status.",
+          "preview": "apps/k9s/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue k9s skin for dark cluster operations and log inspection.",
+          "preview": "apps/k9s/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light k9s skin calibrated for bright screens.",
+          "preview": "apps/k9s/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/k9s",
+      "data": "apps/k9s/themes.json"
+    },
+    {
+      "slug": "glow",
+      "name": "glow (Glamour)",
+      "category": "CLI & TUI",
+      "homepage": "https://github.com/charmbracelet/glow",
+      "format": "Glamour JSON Style",
+      "install": "Run glow -s apps/glow/cyclorama-dawn.json README.md or set style in glow.yml",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Glamour JSON style for `glow` with Beacon Orange H1 badges and embedded Chroma syntax palette.",
+          "preview": "apps/glow/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue terminal Markdown theme with AA-verified headings and fenced code blocks.",
+          "preview": "apps/glow/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Glamour JSON stylesheet for daylight CLI docs.",
+          "preview": "apps/glow/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/glow",
+      "data": "apps/glow/themes.json"
+    },
+    {
       "slug": "privacynotes",
       "name": "PrivacyNotes",
       "category": "Notes & Writing",
@@ -899,6 +1601,45 @@
       ],
       "path": "apps/obsidian",
       "data": "apps/obsidian/themes.json"
+    },
+    {
+      "slug": "logseq",
+      "name": "Logseq",
+      "category": "Notes & Writing",
+      "homepage": "https://logseq.com/",
+      "format": "Logseq custom.css",
+      "install": "Copy cyclorama-dawn.css into <your-graph>/logseq/custom.css (Settings -> General -> Edit custom.css)",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "LX 263 dark Logseq `custom.css` with Beacon Orange bullets/links, Steel page refs, and CodeMirror syntax.",
+          "preview": "apps/logseq/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue Logseq outliner theme with crisp guidelines and AA block contrast.",
+          "preview": "apps/logseq/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Logseq `custom.css` for daytime graph writing.",
+          "preview": "apps/logseq/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/logseq",
+      "data": "apps/logseq/themes.json"
     },
     {
       "slug": "windows",
@@ -979,6 +1720,123 @@
       "data": "apps/chromium/themes.json"
     },
     {
+      "slug": "firefox",
+      "name": "Firefox",
+      "category": "Browsers & Desktop",
+      "homepage": "https://www.mozilla.org/firefox/",
+      "format": "Firefox WebExtension Theme",
+      "install": "Zip cyclorama-dawn/ as .xpi or load cyclorama-dawn/manifest.json via about:debugging",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Official Gecko WebExtension theme with Beacon Orange active tab line, matte frame, and AA omnibox contrast.",
+          "preview": "apps/firefox/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue Firefox / LibreWolf theme with calibrated sidebar, popup, and NTP surfaces.",
+          "preview": "apps/firefox/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Firefox theme with crisp white toolbars and burnt Beacon focus rings.",
+          "preview": "apps/firefox/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/firefox",
+      "data": "apps/firefox/themes.json"
+    },
+    {
+      "slug": "vivaldi",
+      "name": "Vivaldi",
+      "category": "Browsers & Desktop",
+      "homepage": "https://vivaldi.com/",
+      "format": "Vivaldi Theme JSON",
+      "install": "Zip cyclorama-dawn.json as settings.json and import in Settings -> Themes -> Open Theme",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Official Vivaldi theme JSON schema with matte #050507 window canvas and Beacon Orange highlight.",
+          "preview": "apps/vivaldi/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue Vivaldi browser theme with crisp 6px chrome radius and zero page-tint bleed.",
+          "preview": "apps/vivaldi/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Vivaldi theme with Steel highlight and white panels.",
+          "preview": "apps/vivaldi/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/vivaldi",
+      "data": "apps/vivaldi/themes.json"
+    },
+    {
+      "slug": "thunderbird",
+      "name": "Thunderbird",
+      "category": "Browsers & Desktop",
+      "homepage": "https://www.thunderbird.net/",
+      "format": "Thunderbird WebExtension Theme",
+      "install": "Zip cyclorama-dawn/ as .xpi and install via Add-ons and Themes -> Install Add-on From File",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Thunderbird 115+/128+ WebExtension theme with matte folder rail, Beacon tab line, and AA contrast.",
+          "preview": "apps/thunderbird/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue Thunderbird mail theme with crisp sidebar highlight and dark toolbars.",
+          "preview": "apps/thunderbird/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Thunderbird theme for bright desktop email sessions.",
+          "preview": "apps/thunderbird/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/thunderbird",
+      "data": "apps/thunderbird/themes.json"
+    },
+    {
       "slug": "discord",
       "name": "Discord (Vencord / BetterDiscord)",
       "category": "Browsers & Desktop",
@@ -1016,6 +1874,45 @@
       ],
       "path": "apps/discord",
       "data": "apps/discord/themes.json"
+    },
+    {
+      "slug": "spicetify",
+      "name": "Spicetify (Spotify)",
+      "category": "Browsers & Desktop",
+      "homepage": "https://spicetify.app/",
+      "format": "Spicetify color.ini",
+      "install": "Copy Cyclorama/color.ini to Spicetify Themes/ and run spicetify config color_scheme Dawn",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Official Spicetify `color.ini` scheme (`[Dawn]`) with matte #050507 canvas and Beacon Orange play/seek controls.",
+          "preview": "apps/spicetify/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue Spicetify scheme (`[Steel]`) with cool charcoal sidebar and Steel controls.",
+          "preview": "apps/spicetify/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Spicetify scheme (`[Day]`) with high-contrast player chrome.",
+          "preview": "apps/spicetify/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/spicetify",
+      "data": "apps/spicetify/themes.json"
     },
     {
       "slug": "qbittorrent",
@@ -1094,6 +1991,201 @@
       ],
       "path": "apps/flow-launcher",
       "data": "apps/flow-launcher/themes.json"
+    },
+    {
+      "slug": "rofi",
+      "name": "Rofi",
+      "category": "Browsers & Desktop",
+      "homepage": "https://github.com/davatorium/rofi",
+      "format": "Rofi .rasi Theme",
+      "install": "Copy cyclorama-*.rasi to ~/.config/rofi/themes/ and import via @theme in config.rasi",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Centered Linux/Kali Rofi `.rasi` launcher theme with Beacon Orange border and AA-verified selected rows.",
+          "preview": "apps/rofi/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue Rofi theme matching i3, Sway, and Hyprland setups.",
+          "preview": "apps/rofi/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Rofi `.rasi` launcher theme.",
+          "preview": "apps/rofi/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/rofi",
+      "data": "apps/rofi/themes.json"
+    },
+    {
+      "slug": "waybar",
+      "name": "Waybar",
+      "category": "Browsers & Desktop",
+      "homepage": "https://github.com/Alexays/Waybar",
+      "format": "Waybar GTK CSS",
+      "install": "Copy cyclorama-dawn.css to ~/.config/waybar/style.css and reload Waybar",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Native Waybar GTK CSS (`@define-color`) with Beacon active workspace pills and semantic telemetry.",
+          "preview": "apps/waybar/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue Waybar stylesheet for Sway, Hyprland, and River compositors.",
+          "preview": "apps/waybar/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Waybar GTK CSS theme.",
+          "preview": "apps/waybar/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/waybar",
+      "data": "apps/waybar/themes.json"
+    },
+    {
+      "slug": "yasb",
+      "name": "YASB Reborn",
+      "category": "Browsers & Desktop",
+      "homepage": "https://github.com/amnweb/yasb",
+      "format": "YASB styles.css (Windows 11)",
+      "install": "Copy cyclorama-dawn.css to %USERPROFILE%\\.config\\yasb\\styles.css (auto-reloads live)",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Windows 11 YASB Reborn `styles.css` with CSS variables, Beacon workspace pills, and live telemetry colors.",
+          "preview": "apps/yasb/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue YASB top bar stylesheet matching Cyclorama Steel Windows 11.",
+          "preview": "apps/yasb/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light YASB Reborn `styles.css`.",
+          "preview": "apps/yasb/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/yasb",
+      "data": "apps/yasb/themes.json"
+    },
+    {
+      "slug": "ghidra",
+      "name": "Ghidra",
+      "category": "Security & Analysis",
+      "homepage": "https://ghidra-sre.org/",
+      "format": "Ghidra .theme Properties",
+      "install": "Edit -> Theme -> Import Cyclorama_Dawn.theme (Ghidra 10.3+ / 11+)",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "Official Ghidra 10.3+/11+ Flat Dark `.theme` with AA-calibrated Disassembly Listing and Decompiler syntax.",
+          "preview": "apps/ghidra/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue Ghidra reverse-engineering theme built on Flat Dark defaults.",
+          "preview": "apps/ghidra/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Ghidra `.theme` built on Flat Light with high-contrast C & ASM tokens.",
+          "preview": "apps/ghidra/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/ghidra",
+      "data": "apps/ghidra/themes.json"
+    },
+    {
+      "slug": "wireshark",
+      "name": "Wireshark",
+      "category": "Security & Analysis",
+      "homepage": "https://www.wireshark.org/",
+      "format": "Wireshark colorfilters Profile",
+      "install": "Copy Cyclorama Dawn/ folder into Wireshark profiles/ directory and switch profile",
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Beacon Orange",
+          "summary": "20-rule Wireshark `colorfilters` profile (TCP/TLS/HTTP/DNS/SSH/SMB/Kerberos/Bad TCP) with AA-verified 16-bit RGB.",
+          "preview": "apps/wireshark/previews/cyclorama-dawn.svg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "lx": "LX 263",
+          "mode": "dark",
+          "accentRole": "Steel Blue",
+          "summary": "LX 263 Steel Blue Wireshark packet coloring rules calibrated for dark-mode PCAP analysis.",
+          "preview": "apps/wireshark/previews/cyclorama-steel.svg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "lx": "LX 512",
+          "mode": "light",
+          "accentRole": "Alabaster Day",
+          "summary": "LX 512 Alabaster Day light Wireshark `colorfilters` profile with soft pastel protocol tints.",
+          "preview": "apps/wireshark/previews/cyclorama-day.svg"
+        }
+      ],
+      "path": "apps/wireshark",
+      "data": "apps/wireshark/themes.json"
     }
   ]
 }

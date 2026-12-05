@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" width="660" height="390" role="img" aria-label="Ghidra Cyclorama Day (LX 512 LIGHT) theme preview">
+  <defs>
+    <linearGradient id="hbeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#18496B"/>
+      <stop offset="100%" stop-color="#AD3D0A"/>
+    </linearGradient>
+    <clipPath id="frame-clip"><rect x="1" y="1" width="658" height="388" rx="11"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame-clip)">
+    <rect width="660" height="390" fill="#F5F7F9"/>
+    <rect width="660" height="3" fill="url(#hbeam)"/>
+
+    <!-- Top chrome bar -->
+    <rect x="0" y="3" width="660" height="33" fill="#FFFFFF"/>
+    <line x1="0" y1="36" x2="660" y2="36" stroke="#C8D0DA" stroke-width="1"/>
+    <rect x="14" y="10" width="84" height="19" rx="4" fill="#E3E8EE" stroke="#C8D0DA" stroke-width="1"/>
+    <text x="23" y="23" fill="#AD3D0A" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">[ghidra]</text>
+    <text x="110" y="23" fill="#0D1016" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">Cyclorama Day</text>
+    <text x="646" y="23" text-anchor="end" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="600">LX 512 · LIGHT · GHIDRA 11</text>
+
+    
+    <rect x="0" y="36" width="660" height="310" fill="#F5F7F9"/>
+    <!-- Left Listing (Disassembly) Pane (x=10..336) -->
+    <rect x="10" y="46" width="326" height="290" rx="5" fill="#EEF2F5" stroke="#AD3D0A" stroke-width="1.2"/>
+    <rect x="10" y="46" width="326" height="24" rx="5" fill="#FFFFFF"/>
+    <line x1="10" y1="70" x2="336" y2="70" stroke="#C8D0DA" stroke-width="1"/>
+    <text x="22" y="61.5" fill="#AD3D0A" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">Listing: verify_sig.elf</text>
+    <rect x="12" y="128" width="322" height="21" fill="#C6DAEB"/>
+    <g font-family="ui-monospace,Consolas,monospace" font-size="8.8">
+      <text x="18" y="92"><tspan fill="#58606E">; FUN_001011a0 (XREF: main+0x1c)</tspan></text>
+      <text x="18" y="114"><tspan fill="#58606E">001011a0</tspan> <tspan fill="#474D59">55</tspan>          <tspan fill="#164669" font-weight="700">PUSH</tspan>   <tspan fill="#943207">RBP</tspan></text>
+      <text x="18" y="142"><tspan fill="#AD3D0A" font-weight="700">001011a1</tspan> <tspan fill="#474D59">48 89 e5</tspan>    <tspan fill="#164669" font-weight="700">MOV</tspan>    <tspan fill="#943207">RBP,RSP</tspan></text>
+      <text x="18" y="166"><tspan fill="#58606E">001011a4</tspan> <tspan fill="#474D59">48 83 ec 20</tspan> <tspan fill="#164669" font-weight="700">SUB</tspan>    <tspan fill="#943207">RSP,</tspan><tspan fill="#127247">0x20</tspan></text>
+      <text x="18" y="190"><tspan fill="#58606E">001011a8</tspan> <tspan fill="#474D59">e8 43 fe ff</tspan> <tspan fill="#AD3D0A" font-weight="700">CALL</tspan>   <tspan fill="#AD3D0A">sha256_init</tspan></text>
+      <text x="18" y="214"><tspan fill="#58606E">001011ad</tspan> <tspan fill="#474D59">85 c0</tspan>       <tspan fill="#164669" font-weight="700">TEST</tspan>   <tspan fill="#943207">EAX,EAX</tspan></text>
+      <text x="18" y="238"><tspan fill="#58606E">001011af</tspan> <tspan fill="#474D59">74 12</tspan>       <tspan fill="#B91C2E" font-weight="700">JZ</tspan>     <tspan fill="#6B38B8">LAB_001011c3</tspan></text>
+      <text x="18" y="262"><tspan fill="#58606E">001011b1</tspan> <tspan fill="#474D59">b8 01 00 00</tspan> <tspan fill="#164669" font-weight="700">MOV</tspan>    <tspan fill="#943207">EAX,</tspan><tspan fill="#127247">0x1</tspan></text>
+      <text x="18" y="286"><tspan fill="#58606E">001011b6</tspan> <tspan fill="#474D59">c9 c3</tspan>       <tspan fill="#164669" font-weight="700">LEAVE</tspan>; <tspan fill="#164669" font-weight="700">RET</tspan></text>
+      <text x="18" y="318" fill="#127247">[ok] FlatLaf + GColor AA calibrated</text>
+    </g>
+
+    <!-- Right Decompiler Pane (x=344..650) -->
+    <rect x="344" y="46" width="306" height="290" rx="5" fill="#EEF2F5" stroke="#C8D0DA" stroke-width="1"/>
+    <rect x="344" y="46" width="306" height="24" rx="5" fill="#FFFFFF"/>
+    <line x1="344" y1="70" x2="650" y2="70" stroke="#C8D0DA" stroke-width="1"/>
+    <text x="356" y="61.5" fill="#164669" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">Decompile: verify_sig</text>
+    <rect x="346" y="152" width="302" height="20" fill="#DCE7F0"/>
+    <g font-family="ui-monospace,Consolas,monospace" font-size="9.2">
+      <text x="356" y="96"><tspan fill="#0E6674">bool </tspan><tspan fill="#AD3D0A" font-weight="700">verify_sig</tspan><tspan fill="#474D59">(</tspan><tspan fill="#0E6674">byte *</tspan><tspan fill="#943207">buf</tspan><tspan fill="#474D59">, </tspan><tspan fill="#0E6674">size_t </tspan><tspan fill="#943207">len</tspan><tspan fill="#474D59">)</tspan></text>
+      <text x="356" y="118" fill="#474D59">&#123;</text>
+      <text x="356" y="140"><tspan fill="#0E6674">  int </tspan><tspan fill="#0D1016">rc</tspan><tspan fill="#474D59">;</tspan></text>
+      <text x="356" y="166"><tspan fill="#0D1016">  rc = </tspan><tspan fill="#AD3D0A">sha256_init</tspan><tspan fill="#474D59">(</tspan><tspan fill="#943207">buf</tspan><tspan fill="#474D59">, </tspan><tspan fill="#943207">len</tspan><tspan fill="#474D59">);</tspan></text>
+      <text x="356" y="190"><tspan fill="#164669" font-weight="700">  if </tspan><tspan fill="#474D59">(</tspan><tspan fill="#0D1016">rc == </tspan><tspan fill="#127247">0</tspan><tspan fill="#474D59">) &#123;</tspan></text>
+      <text x="356" y="214"><tspan fill="#164669" font-weight="700">    return </tspan><tspan fill="#6B38B8">false</tspan><tspan fill="#474D59">;</tspan></text>
+      <text x="356" y="238" fill="#474D59">  &#125;</text>
+      <text x="356" y="262"><tspan fill="#164669" font-weight="700">  return </tspan><tspan fill="#6B38B8">true</tspan><tspan fill="#474D59">; </tspan><tspan fill="#58606E">// valid</tspan></text>
+      <text x="356" y="286" fill="#474D59">&#125;</text>
+    </g>
+    
+
+    <!-- Bottom palette telemetry ribbon -->
+    <rect x="0" y="346" width="660" height="44" fill="#FFFFFF"/>
+    <line x1="0" y1="346" x2="660" y2="346" stroke="#C8D0DA" stroke-width="1"/>
+    <rect x="18.0" y="357" width="56" height="10" rx="2.5" fill="#F5F7F9" stroke="#C8D0DA" stroke-width="0.8"/><text x="46.0" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">BG</text><rect x="80.4" y="357" width="56" height="10" rx="2.5" fill="#FFFFFF" stroke="#C8D0DA" stroke-width="0.8"/><text x="108.4" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">SURF</text><rect x="142.8" y="357" width="56" height="10" rx="2.5" fill="#E3E8EE" stroke="#C8D0DA" stroke-width="0.8"/><text x="170.8" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">RAISED</text><rect x="205.2" y="357" width="56" height="10" rx="2.5" fill="#AD3D0A" stroke="#C8D0DA" stroke-width="0.8"/><text x="233.2" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ACCENT</text><rect x="267.6" y="357" width="56" height="10" rx="2.5" fill="#164669" stroke="#C8D0DA" stroke-width="0.8"/><text x="295.6" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">STEEL</text><rect x="330.0" y="357" width="56" height="10" rx="2.5" fill="#164669" stroke="#C8D0DA" stroke-width="0.8"/><text x="358.0" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">KW</text><rect x="392.4" y="357" width="56" height="10" rx="2.5" fill="#AD3D0A" stroke="#C8D0DA" stroke-width="0.8"/><text x="420.4" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">FN</text><rect x="454.8" y="357" width="56" height="10" rx="2.5" fill="#885800" stroke="#C8D0DA" stroke-width="0.8"/><text x="482.8" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">STR</text><rect x="517.2" y="357" width="56" height="10" rx="2.5" fill="#127247" stroke="#C8D0DA" stroke-width="0.8"/><text x="545.2" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">OK</text><rect x="579.6" y="357" width="56" height="10" rx="2.5" fill="#B91C2E" stroke="#C8D0DA" stroke-width="0.8"/><text x="607.6" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ERR</text>
+  </g>
+  <rect x="0.5" y="0.5" width="659" height="389" rx="11.5" fill="none" stroke="#C8D0DA" stroke-width="1"/>
+</svg>

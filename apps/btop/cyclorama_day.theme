@@ -1,0 +1,84 @@
+# Cyclorama Day (LX 512 · Light) for btop++
+# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+
+# Main background, empty for terminal default
+theme[main_bg]="#F5F7F9"
+
+# Main text color
+theme[main_fg]="#0D1016"
+
+# Title color for boxes
+theme[title]="#0D1016"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#AD3D0A"
+
+# Background and foreground of selected item in processes box
+theme[selected_bg]="#18496B"
+theme[selected_fg]="#FFFFFF"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="#58606E"
+
+# Color of text appearing on top of graphs
+theme[graph_text]="#252A34"
+
+# Background color of the percentage meters
+theme[meter_bg]="#E3E8EE"
+
+# Misc colors for processes box (mini CPU graphs, details memory graph, status text)
+theme[proc_misc]="#164669"
+
+# Box outline colors
+theme[cpu_box]="#AD3D0A"
+theme[mem_box]="#127247"
+theme[net_box]="#164669"
+theme[proc_box]="#0E6674"
+
+# Box divider line and small boxes line color
+theme[div_line]="#6E7682"
+
+# Temperature graph colors
+theme[temp_start]="#127247"
+theme[temp_mid]="#885800"
+theme[temp_end]="#B91C2E"
+
+# CPU graph colors
+theme[cpu_start]="#164669"
+theme[cpu_mid]="#AD3D0A"
+theme[cpu_end]="#B91C2E"
+
+# Mem/Disk free meter
+theme[free_start]="#127247"
+theme[free_mid]="#0E6674"
+theme[free_end]="#164669"
+
+# Mem/Disk cached meter
+theme[cached_start]="#164669"
+theme[cached_mid]="#0E6674"
+theme[cached_end]="#6B38B8"
+
+# Mem/Disk available meter
+theme[available_start]="#AD3D0A"
+theme[available_mid]="#885800"
+theme[available_end]="#127247"
+
+# Mem/Disk used meter
+theme[used_start]="#885800"
+theme[used_mid]="#AD3D0A"
+theme[used_end]="#B91C2E"
+
+# Download graph colors
+theme[download_start]="#164669"
+theme[download_mid]="#0E6674"
+theme[download_end]="#127247"
+
+# Upload graph colors
+theme[upload_start]="#6B38B8"
+theme[upload_mid]="#AD3D0A"
+theme[upload_end]="#885800"
+
+# Process box color gradient for threads, mem and cpu usage
+theme[process_start]="#164669"
+theme[process_mid]="#AD3D0A"
+theme[process_end]="#B91C2E"

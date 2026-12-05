@@ -1,0 +1,122 @@
+/* Cyclorama Dawn (LX 263 · Dark) for Rofi
+ * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+ */
+
+* {
+    bg:          #050507;
+    surface:     #0C0C10;
+    raised:      #14141A;
+    border-col:  #62646D;
+    fg:          #F4F5F8;
+    fg-soft:     #D6D8E0;
+    mute:        #B3B5C0;
+    accent:      #FF9254;
+    accent-fill: #BD4811;
+    secondary:   #74B8E8;
+    urgent:      #C92438;
+
+    background-color: transparent;
+    text-color:       @fg;
+    margin:           0px;
+    padding:          0px;
+    spacing:          0px;
+}
+
+window {
+    location:         center;
+    width:            560px;
+    background-color: @bg;
+    border:           2px;
+    border-color:     @accent;
+    border-radius:    8px;
+    padding:          12px;
+}
+
+mainbox {
+    spacing:          10px;
+    children:         [ inputbar, message, listview ];
+}
+
+inputbar {
+    background-color: @raised;
+    border:           1px;
+    border-color:     @border-col;
+    border-radius:    6px;
+    padding:          10px 12px;
+    spacing:          10px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color:       @accent;
+    font:             "JetBrains Mono Bold 11";
+}
+
+entry {
+    placeholder:       "Search applications...";
+    placeholder-color: @mute;
+    text-color:        @fg;
+    cursor:            text;
+}
+
+message {
+    background-color: @surface;
+    border:           1px;
+    border-color:     @border-col;
+    border-radius:    6px;
+    padding:          8px 10px;
+}
+
+textbox {
+    text-color:       @fg-soft;
+}
+
+listview {
+    lines:            8;
+    columns:          1;
+    fixed-height:     false;
+    scrollbar:        false;
+    spacing:          4px;
+}
+
+element {
+    padding:          8px 10px;
+    spacing:          10px;
+    border-radius:    6px;
+    background-color: transparent;
+    text-color:       @fg-soft;
+    cursor:           pointer;
+}
+
+element normal.active,
+element alternate.active {
+    text-color:       @secondary;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    background-color: @urgent;
+    text-color:       #FFFFFF;
+}
+
+element selected.normal,
+element selected.active {
+    background-color: @accent-fill;
+    text-color:       #FFFFFF;
+}
+
+element selected.urgent {
+    background-color: @urgent;
+    text-color:       #FFFFFF;
+}
+
+element-icon {
+    size:             1.2em;
+    background-color: inherit;
+}
+
+element-text {
+    background-color: inherit;
+    text-color:       inherit;
+    vertical-align:   0.5;
+}

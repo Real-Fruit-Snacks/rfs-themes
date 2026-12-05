@@ -1,0 +1,155 @@
+# Cyclorama Steel (LX 263 · Dark) for Helix Editor
+# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+
+# Syntax highlighting (Tree-sitter scopes)
+"attribute" = { fg = "parameter" }
+"comment" = { fg = "comment", modifiers = ["italic"] }
+"comment.block.documentation" = { fg = "mute", modifiers = ["italic"] }
+"constant" = { fg = "constant" }
+"constant.builtin" = { fg = "constant", modifiers = ["bold"] }
+"constant.character" = { fg = "string" }
+"constant.character.escape" = { fg = "parameter", modifiers = ["bold"] }
+"constant.numeric" = { fg = "number" }
+"constructor" = { fg = "type", modifiers = ["bold"] }
+"function" = { fg = "function", modifiers = ["bold"] }
+"function.builtin" = { fg = "function" }
+"function.macro" = { fg = "accent", modifiers = ["bold"] }
+"function.method" = { fg = "function" }
+"keyword" = { fg = "keyword", modifiers = ["bold"] }
+"keyword.control" = { fg = "keyword", modifiers = ["bold"] }
+"keyword.directive" = { fg = "property" }
+"keyword.operator" = { fg = "keyword" }
+"label" = { fg = "parameter" }
+"module" = { fg = "type" }
+"namespace" = { fg = "type" }
+"number" = { fg = "number" }
+"operator" = { fg = "operator" }
+"property" = { fg = "property" }
+"punctuation" = { fg = "punctuation" }
+"punctuation.bracket" = { fg = "punctuation" }
+"punctuation.delimiter" = { fg = "punctuation" }
+"punctuation.special" = { fg = "accent" }
+"special" = { fg = "parameter" }
+"string" = { fg = "string" }
+"string.regexp" = { fg = "cyan" }
+"string.special" = { fg = "secondary" }
+"tag" = { fg = "tag" }
+"type" = { fg = "type", modifiers = ["bold"] }
+"type.builtin" = { fg = "type" }
+"variable" = { fg = "text" }
+"variable.builtin" = { fg = "constant" }
+"variable.other.member" = { fg = "property" }
+"variable.parameter" = { fg = "parameter" }
+
+# Markup (Markdown, RST, Docs)
+"markup.heading" = { fg = "accent", modifiers = ["bold"] }
+"markup.heading.1" = { fg = "accent", modifiers = ["bold"] }
+"markup.heading.2" = { fg = "secondary", modifiers = ["bold"] }
+"markup.heading.3" = { fg = "cyan", modifiers = ["bold"] }
+"markup.list" = { fg = "accent" }
+"markup.bold" = { fg = "text", modifiers = ["bold"] }
+"markup.italic" = { fg = "text_soft", modifiers = ["italic"] }
+"markup.strikethrough" = { fg = "mute", modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "secondary", underline = { style = "line" } }
+"markup.link.text" = { fg = "accent" }
+"markup.quote" = { fg = "mute", modifiers = ["italic"] }
+"markup.raw" = { fg = "string", bg = "code_bg" }
+
+# Git diff gutter
+"diff.plus" = { fg = "signal" }
+"diff.delta" = { fg = "secondary" }
+"diff.minus" = { fg = "fault" }
+
+# Diagnostics
+"diagnostic.error" = { underline = { color = "fault", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "warning", style = "curl" } }
+"diagnostic.info" = { underline = { color = "secondary", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "cyan", style = "curl" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+"error" = { fg = "fault", modifiers = ["bold"] }
+"warning" = { fg = "warning", modifiers = ["bold"] }
+"info" = { fg = "secondary" }
+"hint" = { fg = "cyan" }
+
+# Editor UI
+"ui.background" = { bg = "bg" }
+"ui.background.separator" = { fg = "border" }
+"ui.bufferline" = { fg = "mute", bg = "rail" }
+"ui.bufferline.active" = { fg = "text", bg = "bg", modifiers = ["bold"] }
+"ui.bufferline.background" = { bg = "rail" }
+"ui.cursor" = { fg = "cursor_text", bg = "cursor" }
+"ui.cursor.insert" = { fg = "cursor_text", bg = "signal" }
+"ui.cursor.match" = { fg = "accent", bg = "overlay", modifiers = ["bold"] }
+"ui.cursor.primary" = { fg = "cursor_text", bg = "cursor" }
+"ui.cursor.select" = { fg = "cursor_text", bg = "secondary" }
+"ui.cursorcolumn.primary" = { bg = "surface" }
+"ui.cursorline.primary" = { bg = "raised" }
+"ui.cursorline.secondary" = { bg = "surface" }
+"ui.gutter" = { bg = "bg" }
+"ui.gutter.selected" = { bg = "raised" }
+"ui.help" = { fg = "text", bg = "surface" }
+"ui.linenr" = { fg = "subtle" }
+"ui.linenr.selected" = { fg = "accent", modifiers = ["bold"] }
+"ui.menu" = { fg = "text", bg = "surface" }
+"ui.menu.scroll" = { fg = "accent", bg = "raised" }
+"ui.menu.selected" = { fg = "on_accent", bg = "accent_fill", modifiers = ["bold"] }
+"ui.popup" = { fg = "text", bg = "surface" }
+"ui.popup.info" = { fg = "text", bg = "surface" }
+"ui.selection" = { bg = "selection_bg" }
+"ui.selection.primary" = { bg = "selection_active" }
+"ui.statusline" = { fg = "text", bg = "surface" }
+"ui.statusline.inactive" = { fg = "mute", bg = "rail" }
+"ui.statusline.insert" = { fg = "on_accent", bg = "secondary_fill", modifiers = ["bold"] }
+"ui.statusline.normal" = { fg = "on_accent", bg = "accent_fill", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "on_accent", bg = "fault_fill", modifiers = ["bold"] }
+"ui.statusline.separator" = { fg = "border_strong" }
+"ui.text" = { fg = "text" }
+"ui.text.focus" = { fg = "accent", modifiers = ["bold"] }
+"ui.text.inactive" = { fg = "mute" }
+"ui.text.info" = { fg = "secondary" }
+"ui.virtual.inlay-hint" = { fg = "subtle", bg = "surface", modifiers = ["italic"] }
+"ui.virtual.indent-guide" = { fg = "border" }
+"ui.virtual.ruler" = { bg = "surface" }
+"ui.virtual.whitespace" = { fg = "border" }
+"ui.window" = { fg = "border" }
+
+[palette]
+bg = "#050507"
+rail = "#07080B"
+code_bg = "#080A0E"
+surface = "#0C0C10"
+raised = "#131820"
+overlay = "#1A222E"
+border = "#27313D"
+border_strong = "#637284"
+text = "#F4F5F8"
+text_soft = "#D6DCE4"
+mute = "#B3B5C0"
+subtle = "#8C96A6"
+accent = "#74B8E8"
+accent_fill = "#18496B"
+on_accent = "#FFFFFF"
+secondary = "#FF9254"
+secondary_fill = "#BD4811"
+signal = "#3DDC97"
+warning = "#FFC247"
+fault = "#FF5C6C"
+fault_fill = "#C92438"
+cyan = "#56D4E0"
+selection_bg = "#15293D"
+selection_active = "#1D3B57"
+cursor = "#74B8E8"
+cursor_text = "#050507"
+keyword = "#74B8E8"
+function = "#FF9254"
+string = "#FFC247"
+number = "#3DDC97"
+comment = "#8C96A6"
+type = "#56D4E0"
+constant = "#C996F5"
+operator = "#D6D8E0"
+property = "#99CDF2"
+parameter = "#FFB07A"
+tag = "#FF5C6C"
+punctuation = "#B3B5C0"

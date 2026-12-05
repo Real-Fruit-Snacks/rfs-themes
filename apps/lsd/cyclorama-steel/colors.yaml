@@ -1,0 +1,42 @@
+# Cyclorama Steel (LX 263 · Dark) for lsd (LSDeluxe)
+# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Copy to ~/.config/lsd/colors.yaml and set `color: { theme: custom }` in config.yaml
+
+user: "#74B8E8"
+group: "#FF9254"
+permission:
+  read: "#3DDC97"
+  write: "#FFC247"
+  exec: "#FF5C6C"
+  exec-sticky: "#C996F5"
+  no-access: "#8C96A6"
+  octal: "#56D4E0"
+  acl: "#56D4E0"
+  context: "#FF9254"
+date:
+  hour-old: "#3DDC97"
+  day-old: "#56D4E0"
+  older: "#B3B5C0"
+size:
+  none: "#8C96A6"
+  small: "#3DDC97"
+  medium: "#FFC247"
+  large: "#FF5C6C"
+inode:
+  valid: "#FF9254"
+  invalid: "#8C96A6"
+links:
+  valid: "#56D4E0"
+  invalid: "#FF5C6C"
+tree-edge: "#637284"
+git-status:
+  default: "#8C96A6"
+  unmodified: "#8C96A6"
+  ignored: "#8C96A6"
+  new-in-index: "#3DDC97"
+  new-in-workdir: "#3DDC97"
+  typechange: "#C996F5"
+  deleted: "#FF5C6C"
+  renamed: "#FF9254"
+  modified: "#FFC247"
+  conflicted: "#FF5C6C"

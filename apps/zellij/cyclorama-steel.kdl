@@ -1,0 +1,131 @@
+// Cyclorama Steel (LX 263 · Dark) for Zellij (v0.41+ component KDL schema)
+// Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+
+themes {
+    cyclorama-steel {
+        text_unselected {
+            base 244 245 248
+            background 5 5 7
+            emphasis_0 116 184 232
+            emphasis_1 86 212 224
+            emphasis_2 61 220 151
+            emphasis_3 201 150 245
+        }
+        text_selected {
+            base 244 245 248
+            background 19 24 32
+            emphasis_0 116 184 232
+            emphasis_1 86 212 224
+            emphasis_2 61 220 151
+            emphasis_3 201 150 245
+        }
+        ribbon_unselected {
+            base 214 220 228
+            background 12 12 16
+            emphasis_0 255 92 108
+            emphasis_1 244 245 248
+            emphasis_2 255 146 84
+            emphasis_3 201 150 245
+        }
+        ribbon_selected {
+            base 255 255 255
+            background 24 73 107
+            emphasis_0 255 194 71
+            emphasis_1 255 255 255
+            emphasis_2 61 220 151
+            emphasis_3 86 212 224
+        }
+        table_title {
+            base 116 184 232
+            background 5 5 7
+            emphasis_0 116 184 232
+            emphasis_1 86 212 224
+            emphasis_2 61 220 151
+            emphasis_3 201 150 245
+        }
+        table_cell_unselected {
+            base 244 245 248
+            background 5 5 7
+            emphasis_0 116 184 232
+            emphasis_1 86 212 224
+            emphasis_2 61 220 151
+            emphasis_3 201 150 245
+        }
+        table_cell_selected {
+            base 244 245 248
+            background 29 59 87
+            emphasis_0 116 184 232
+            emphasis_1 86 212 224
+            emphasis_2 61 220 151
+            emphasis_3 201 150 245
+        }
+        list_unselected {
+            base 244 245 248
+            background 5 5 7
+            emphasis_0 116 184 232
+            emphasis_1 86 212 224
+            emphasis_2 61 220 151
+            emphasis_3 201 150 245
+        }
+        list_selected {
+            base 255 255 255
+            background 24 73 107
+            emphasis_0 255 194 71
+            emphasis_1 255 255 255
+            emphasis_2 61 220 151
+            emphasis_3 86 212 224
+        }
+        frame_unselected {
+            base 99 114 132
+            background 5 5 7
+            emphasis_0 116 184 232
+            emphasis_1 86 212 224
+            emphasis_2 61 220 151
+            emphasis_3 201 150 245
+        }
+        frame_selected {
+            base 116 184 232
+            background 5 5 7
+            emphasis_0 116 184 232
+            emphasis_1 86 212 224
+            emphasis_2 61 220 151
+            emphasis_3 201 150 245
+        }
+        frame_highlight {
+            base 255 146 84
+            background 5 5 7
+            emphasis_0 116 184 232
+            emphasis_1 255 146 84
+            emphasis_2 61 220 151
+            emphasis_3 201 150 245
+        }
+        exit_code_success {
+            base 61 220 151
+            background 5 5 7
+            emphasis_0 86 212 224
+            emphasis_1 5 5 7
+            emphasis_2 61 220 151
+            emphasis_3 255 146 84
+        }
+        exit_code_error {
+            base 255 92 108
+            background 5 5 7
+            emphasis_0 255 194 71
+            emphasis_1 5 5 7
+            emphasis_2 255 92 108
+            emphasis_3 201 150 245
+        }
+        multiplayer_user_colors {
+            player_1 116 184 232
+            player_2 255 146 84
+            player_3 61 220 151
+            player_4 255 194 71
+            player_5 86 212 224
+            player_6 201 150 245
+            player_7 255 92 108
+            player_8 153 205 242
+            player_9 255 176 122
+            player_10 214 220 228
+        }
+    }
+}

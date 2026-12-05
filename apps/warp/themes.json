@@ -1,0 +1,151 @@
+{
+  "slug": "warp",
+  "app": "Warp",
+  "category": "Terminals",
+  "homepage": "https://www.warp.dev/",
+  "format": "Warp YAML Theme",
+  "install": "Copy cyclorama_*.yaml into ~/.warp/themes/ (or %APPDATA%\\warp\\Warp\\data\\themes\\)",
+  "installSteps": [
+    "Copy `apps/warp/cyclorama_*.yaml` into `~/.warp/themes/` (macOS), `~/.local/share/warp-terminal/themes/` (Linux), or `%APPDATA%\\warp\\Warp\\data\\themes\\` (Windows).",
+    "Restart Warp or press `Ctrl+Shift+P` / `Cmd+P` and search `Change Theme`.",
+    "Select `Cyclorama Dawn`, `Cyclorama Steel`, or `Cyclorama Day`."
+  ],
+  "primaryFile": "apps/warp/cyclorama_dawn.yaml",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama_dawn.yaml)",
+      "path": "apps/warp/cyclorama_dawn.yaml"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama_steel.yaml)",
+      "path": "apps/warp/cyclorama_steel.yaml"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama_day.yaml)",
+      "path": "apps/warp/cyclorama_day.yaml"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/warp/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Official Warp YAML theme (`details: darker`) with Beacon Orange accent and calibrated ANSI-16.",
+      "file": "apps/warp/cyclorama_dawn.yaml",
+      "copyLang": "yaml",
+      "copyLabel": "Copy cyclorama_dawn.yaml",
+      "copySnippet": "# Cyclorama Dawn (LX 263 · Dark) for Warp Terminal\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\nname: \"Cyclorama Dawn\"\naccent: \"#FF9254\"\ncursor: \"#F06E2B\"\nbackground: \"#050507\"\nforeground: \"#F4F5F8\"\ndetails: \"darker\"\nterminal_colors:\n  normal:\n    black: \"#0C0C10\"\n    red: \"#FF5C6C\"\n    green: \"#3DDC97\"\n    yellow: \"#FFC247\"\n    blue: \"#74B8E8\"\n    magenta: \"#C996F5\"\n    cyan: \"#56D4E0\"\n    white: \"#D6D8E0\"\n  bright:\n    black: \"#8C8F9D\"\n    red: \"#FF9254\"\n    green: \"#6CE8B2\"\n    yellow: \"#FFD475\"\n    blue: \"#99CDF2\"\n    magenta: \"#DCB8FA\"\n    cyan: \"#85E3EC\"\n    white: \"#F4F5F8\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Cursor",
+          "hex": "#F06E2B"
+        },
+        {
+          "label": "Blue",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Green",
+          "hex": "#3DDC97"
+        },
+        {
+          "label": "Red",
+          "hex": "#FF5C6C"
+        }
+      ],
+      "preview": "apps/warp/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue Warp theme with Steel block accents and matte #050507 canvas.",
+      "file": "apps/warp/cyclorama_steel.yaml",
+      "copyLang": "yaml",
+      "copyLabel": "Copy cyclorama_steel.yaml",
+      "copySnippet": "# Cyclorama Steel (LX 263 · Dark) for Warp Terminal\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\nname: \"Cyclorama Steel\"\naccent: \"#74B8E8\"\ncursor: \"#74B8E8\"\nbackground: \"#050507\"\nforeground: \"#F4F5F8\"\ndetails: \"darker\"\nterminal_colors:\n  normal:\n    black: \"#0C0C10\"\n    red: \"#FF5C6C\"\n    green: \"#3DDC97\"\n    yellow: \"#FFC247\"\n    blue: \"#74B8E8\"\n    magenta: \"#C996F5\"\n    cyan: \"#56D4E0\"\n    white: \"#D6D8E0\"\n  bright:\n    black: \"#8C96A6\"\n    red: \"#FF9254\"\n    green: \"#6CE8B2\"\n    yellow: \"#FFD475\"\n    blue: \"#99CDF2\"\n    magenta: \"#DCB8FA\"\n    cyan: \"#85E3EC\"\n    white: \"#F4F5F8\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Cursor",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Blue",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Green",
+          "hex": "#3DDC97"
+        },
+        {
+          "label": "Red",
+          "hex": "#FF5C6C"
+        }
+      ],
+      "preview": "apps/warp/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light Warp theme (`details: lighter`) with AA-verified terminal colors.",
+      "file": "apps/warp/cyclorama_day.yaml",
+      "copyLang": "yaml",
+      "copyLabel": "Copy cyclorama_day.yaml",
+      "copySnippet": "# Cyclorama Day (LX 512 · Light) for Warp Terminal\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\nname: \"Cyclorama Day\"\naccent: \"#AD3D0A\"\ncursor: \"#AD3D0A\"\nbackground: \"#F5F7F9\"\nforeground: \"#0D1016\"\ndetails: \"lighter\"\nterminal_colors:\n  normal:\n    black: \"#0D1016\"\n    red: \"#B91C2E\"\n    green: \"#127247\"\n    yellow: \"#885800\"\n    blue: \"#164669\"\n    magenta: \"#6B38B8\"\n    cyan: \"#0E6674\"\n    white: \"#E3E8EE\"\n  bright:\n    black: \"#58606E\"\n    red: \"#AD3D0A\"\n    green: \"#0D5A37\"\n    yellow: \"#704700\"\n    blue: \"#1F547A\"\n    magenta: \"#572A9E\"\n    cyan: \"#0A525E\"\n    white: \"#FFFFFF\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Cursor",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Blue",
+          "hex": "#164669"
+        },
+        {
+          "label": "Green",
+          "hex": "#127247"
+        },
+        {
+          "label": "Red",
+          "hex": "#B91C2E"
+        }
+      ],
+      "preview": "apps/warp/previews/cyclorama-day.svg"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Cyclorama Dawn (LX 263 · Dark) for lazygit
+# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Merge into ~/.config/lazygit/config.yml (Linux/macOS) or %LOCALAPPDATA%\lazygit\config.yml (Windows)
+
+gui:
+  theme:
+    activeBorderColor:
+      - "#FF9254"
+      - bold
+    inactiveBorderColor:
+      - "#62646D"
+    searchingActiveBorderColor:
+      - "#FFC247"
+      - bold
+    optionsTextColor:
+      - "#74B8E8"
+    selectedLineBgColor:
+      - "#3D2B24"
+    inactiveViewSelectedLineBgColor:
+      - "#14141A"
+    cherryPickedCommitFgColor:
+      - "#FF9254"
+    cherryPickedCommitBgColor:
+      - "#14141A"
+    markedBaseCommitFgColor:
+      - "#74B8E8"
+    markedBaseCommitBgColor:
+      - "#FFC247"
+    unstagedChangesColor:
+      - "#FF5C6C"
+    defaultFgColor:
+      - "#F4F5F8"

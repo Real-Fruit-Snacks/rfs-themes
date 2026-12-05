@@ -1,0 +1,151 @@
+{
+  "slug": "btop",
+  "app": "btop++",
+  "category": "CLI & TUI",
+  "homepage": "https://github.com/aristocratos/btop",
+  "format": "btop .theme",
+  "install": "Copy cyclorama_*.theme to ~/.config/btop/themes/ and select in Options (Esc -> O)",
+  "installSteps": [
+    "Copy `apps/btop/cyclorama_*.theme` into `~/.config/btop/themes/` (or `%APPDATA%\\btop4win\\themes\\` on Windows).",
+    "Launch `btop`, press `Esc` -> `Options` -> `Color theme` and pick `cyclorama_dawn`, `cyclorama_steel`, or `cyclorama_day`.",
+    "Or set `color_theme = \"~/.config/btop/themes/cyclorama_dawn.theme\"` in `~/.config/btop/btop.conf`."
+  ],
+  "primaryFile": "apps/btop/cyclorama_dawn.theme",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama_dawn.theme)",
+      "path": "apps/btop/cyclorama_dawn.theme"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama_steel.theme)",
+      "path": "apps/btop/cyclorama_steel.theme"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama_day.theme)",
+      "path": "apps/btop/cyclorama_day.theme"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/btop/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Complete 42-key btop++ `.theme` with Signal->Warning->Crimson thermal ramps and Beacon focus.",
+      "file": "apps/btop/cyclorama_dawn.theme",
+      "copyLang": "conf",
+      "copyLabel": "Copy cyclorama_dawn.theme",
+      "copySnippet": "# Cyclorama Dawn (LX 263 · Dark) for btop++\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n# Main background, empty for terminal default\ntheme[main_bg]=\"#050507\"\n\n# Main text color\ntheme[main_fg]=\"#F4F5F8\"\n\n# Title color for boxes\ntheme[title]=\"#F4F5F8\"\n\n# Highlight color for keyboard shortcuts\ntheme[hi_fg]=\"#FF9254\"\n\n# Background and foreground of selected item in processes box\ntheme[selected_bg]=\"#BD4811\"\ntheme[selected_fg]=\"#FFFFFF\"\n\n# Color of inactive/disabled text\ntheme[inactive_fg]=\"#8C8F9D\"\n\n# Color of text appearing on top of graphs\ntheme[graph_text]=\"#D6D8E0\"\n\n# Background color of the percentage meters\ntheme[meter_bg]=\"#14141A\"\n\n# Misc colors for processes box (mini CPU graphs, details memory graph, status text)\ntheme[proc_misc]=\"#74B8E8\"\n\n# Box outline colors\ntheme[cpu_box]=\"#FF9254\"\ntheme[mem_box]=\"#3DDC97\"\ntheme[net_box]=\"#74B8E8\"\ntheme[proc_box]=\"#56D4E0\"\n\n# Box divider line and small boxes line color\ntheme[div_line]=\"#62646D\"\n\n# Temperature graph colors\ntheme[temp_start]=\"#3DDC97\"\ntheme[temp_mid]=\"#FFC247\"\ntheme[temp_end]=\"#FF5C6C\"\n\n# CPU graph colors\ntheme[cpu_start]=\"#74B8E8\"\ntheme[cpu_mid]=\"#FF9254\"\ntheme[cpu_end]=\"#FF5C6C\"\n\n# Mem/Disk free meter\ntheme[free_start]=\"#3DDC97\"\ntheme[free_mid]=\"#56D4E0\"\ntheme[free_end]=\"#74B8E8\"\n\n# Mem/Disk cached meter\ntheme[cached_start]=\"#74B8E8\"\ntheme[cached_mid]=\"#56D4E0\"\ntheme[cached_end]=\"#C996F5\"\n\n# Mem/Disk available meter\ntheme[available_start]=\"#FF9254\"\ntheme[available_mid]=\"#FFC247\"\ntheme[available_end]=\"#3DDC97\"\n\n# Mem/Disk used meter\ntheme[used_start]=\"#FFC247\"\ntheme[used_mid]=\"#FF9254\"\ntheme[used_end]=\"#FF5C6C\"\n\n# Download graph colors\ntheme[download_start]=\"#74B8E8\"\ntheme[download_mid]=\"#56D4E0\"\ntheme[download_end]=\"#3DDC97\"\n\n# Upload graph colors\ntheme[upload_start]=\"#C996F5\"\ntheme[upload_mid]=\"#FF9254\"\ntheme[upload_end]=\"#FFC247\"\n\n# Process box color gradient for threads, mem and cpu usage\ntheme[process_start]=\"#74B8E8\"\ntheme[process_mid]=\"#FF9254\"\ntheme[process_end]=\"#FF5C6C\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/btop/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue btop++ resource monitor theme with crisp box borders and meters.",
+      "file": "apps/btop/cyclorama_steel.theme",
+      "copyLang": "conf",
+      "copyLabel": "Copy cyclorama_steel.theme",
+      "copySnippet": "# Cyclorama Steel (LX 263 · Dark) for btop++\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n# Main background, empty for terminal default\ntheme[main_bg]=\"#050507\"\n\n# Main text color\ntheme[main_fg]=\"#F4F5F8\"\n\n# Title color for boxes\ntheme[title]=\"#F4F5F8\"\n\n# Highlight color for keyboard shortcuts\ntheme[hi_fg]=\"#74B8E8\"\n\n# Background and foreground of selected item in processes box\ntheme[selected_bg]=\"#18496B\"\ntheme[selected_fg]=\"#FFFFFF\"\n\n# Color of inactive/disabled text\ntheme[inactive_fg]=\"#8C96A6\"\n\n# Color of text appearing on top of graphs\ntheme[graph_text]=\"#D6DCE4\"\n\n# Background color of the percentage meters\ntheme[meter_bg]=\"#131820\"\n\n# Misc colors for processes box (mini CPU graphs, details memory graph, status text)\ntheme[proc_misc]=\"#FF9254\"\n\n# Box outline colors\ntheme[cpu_box]=\"#74B8E8\"\ntheme[mem_box]=\"#3DDC97\"\ntheme[net_box]=\"#FF9254\"\ntheme[proc_box]=\"#56D4E0\"\n\n# Box divider line and small boxes line color\ntheme[div_line]=\"#637284\"\n\n# Temperature graph colors\ntheme[temp_start]=\"#3DDC97\"\ntheme[temp_mid]=\"#FFC247\"\ntheme[temp_end]=\"#FF5C6C\"\n\n# CPU graph colors\ntheme[cpu_start]=\"#FF9254\"\ntheme[cpu_mid]=\"#74B8E8\"\ntheme[cpu_end]=\"#FF5C6C\"\n\n# Mem/Disk free meter\ntheme[free_start]=\"#3DDC97\"\ntheme[free_mid]=\"#56D4E0\"\ntheme[free_end]=\"#FF9254\"\n\n# Mem/Disk cached meter\ntheme[cached_start]=\"#FF9254\"\ntheme[cached_mid]=\"#56D4E0\"\ntheme[cached_end]=\"#C996F5\"\n\n# Mem/Disk available meter\ntheme[available_start]=\"#74B8E8\"\ntheme[available_mid]=\"#FFC247\"\ntheme[available_end]=\"#3DDC97\"\n\n# Mem/Disk used meter\ntheme[used_start]=\"#FFC247\"\ntheme[used_mid]=\"#74B8E8\"\ntheme[used_end]=\"#FF5C6C\"\n\n# Download graph colors\ntheme[download_start]=\"#FF9254\"\ntheme[download_mid]=\"#56D4E0\"\ntheme[download_end]=\"#3DDC97\"\n\n# Upload graph colors\ntheme[upload_start]=\"#C996F5\"\ntheme[upload_mid]=\"#74B8E8\"\ntheme[upload_end]=\"#FFC247\"\n\n# Process box color gradient for threads, mem and cpu usage\ntheme[process_start]=\"#FF9254\"\ntheme[process_mid]=\"#74B8E8\"\ntheme[process_end]=\"#FF5C6C\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/btop/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light btop++ theme calibrated for daytime terminal sessions.",
+      "file": "apps/btop/cyclorama_day.theme",
+      "copyLang": "conf",
+      "copyLabel": "Copy cyclorama_day.theme",
+      "copySnippet": "# Cyclorama Day (LX 512 · Light) for btop++\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n# Main background, empty for terminal default\ntheme[main_bg]=\"#F5F7F9\"\n\n# Main text color\ntheme[main_fg]=\"#0D1016\"\n\n# Title color for boxes\ntheme[title]=\"#0D1016\"\n\n# Highlight color for keyboard shortcuts\ntheme[hi_fg]=\"#AD3D0A\"\n\n# Background and foreground of selected item in processes box\ntheme[selected_bg]=\"#18496B\"\ntheme[selected_fg]=\"#FFFFFF\"\n\n# Color of inactive/disabled text\ntheme[inactive_fg]=\"#58606E\"\n\n# Color of text appearing on top of graphs\ntheme[graph_text]=\"#252A34\"\n\n# Background color of the percentage meters\ntheme[meter_bg]=\"#E3E8EE\"\n\n# Misc colors for processes box (mini CPU graphs, details memory graph, status text)\ntheme[proc_misc]=\"#164669\"\n\n# Box outline colors\ntheme[cpu_box]=\"#AD3D0A\"\ntheme[mem_box]=\"#127247\"\ntheme[net_box]=\"#164669\"\ntheme[proc_box]=\"#0E6674\"\n\n# Box divider line and small boxes line color\ntheme[div_line]=\"#6E7682\"\n\n# Temperature graph colors\ntheme[temp_start]=\"#127247\"\ntheme[temp_mid]=\"#885800\"\ntheme[temp_end]=\"#B91C2E\"\n\n# CPU graph colors\ntheme[cpu_start]=\"#164669\"\ntheme[cpu_mid]=\"#AD3D0A\"\ntheme[cpu_end]=\"#B91C2E\"\n\n# Mem/Disk free meter\ntheme[free_start]=\"#127247\"\ntheme[free_mid]=\"#0E6674\"\ntheme[free_end]=\"#164669\"\n\n# Mem/Disk cached meter\ntheme[cached_start]=\"#164669\"\ntheme[cached_mid]=\"#0E6674\"\ntheme[cached_end]=\"#6B38B8\"\n\n# Mem/Disk available meter\ntheme[available_start]=\"#AD3D0A\"\ntheme[available_mid]=\"#885800\"\ntheme[available_end]=\"#127247\"\n\n# Mem/Disk used meter\ntheme[used_start]=\"#885800\"\ntheme[used_mid]=\"#AD3D0A\"\ntheme[used_end]=\"#B91C2E\"\n\n# Download graph colors\ntheme[download_start]=\"#164669\"\ntheme[download_mid]=\"#0E6674\"\ntheme[download_end]=\"#127247\"\n\n# Upload graph colors\ntheme[upload_start]=\"#6B38B8\"\ntheme[upload_mid]=\"#AD3D0A\"\ntheme[upload_end]=\"#885800\"\n\n# Process box color gradient for threads, mem and cpu usage\ntheme[process_start]=\"#164669\"\ntheme[process_mid]=\"#AD3D0A\"\ntheme[process_end]=\"#B91C2E\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        },
+        {
+          "label": "Signal",
+          "hex": "#127247"
+        }
+      ],
+      "preview": "apps/btop/previews/cyclorama-day.svg"
+    }
+  ]
+}

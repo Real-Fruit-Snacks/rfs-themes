@@ -1,0 +1,175 @@
+{
+  "slug": "eza",
+  "app": "eza + LS_COLORS",
+  "category": "CLI & TUI",
+  "homepage": "https://github.com/eza-community/eza",
+  "format": "eza theme.yml + LS_COLORS",
+  "install": "Copy cyclorama-dawn/theme.yml to ~/.config/eza/theme.yml or source ls-colors-*.sh/.ps1",
+  "installSteps": [
+    "For `eza`: copy `apps/eza/cyclorama-dawn/theme.yml` (or `steel` / `day`) into `~/.config/eza/theme.yml`.",
+    "Ensure `LS_COLORS` and `EZA_COLORS` are unset when using `theme.yml` (eza gives env vars higher precedence).",
+    "For GNU `ls` / `fd` / `tree` / `ripgrep`: source `ls-colors-cyclorama-dawn.sh` (Bash/Zsh) or `ls-colors-cyclorama-dawn.ps1` (PowerShell)."
+  ],
+  "primaryFile": "apps/eza/cyclorama-dawn/theme.yml",
+  "files": [
+    {
+      "label": "Cyclorama Dawn eza theme (cyclorama-dawn/theme.yml)",
+      "path": "apps/eza/cyclorama-dawn/theme.yml"
+    },
+    {
+      "label": "Cyclorama Dawn LS_COLORS Bash/Zsh (ls-colors-cyclorama-dawn.sh)",
+      "path": "apps/eza/ls-colors-cyclorama-dawn.sh"
+    },
+    {
+      "label": "Cyclorama Dawn LS_COLORS PowerShell (ls-colors-cyclorama-dawn.ps1)",
+      "path": "apps/eza/ls-colors-cyclorama-dawn.ps1"
+    },
+    {
+      "label": "Cyclorama Steel eza theme (cyclorama-steel/theme.yml)",
+      "path": "apps/eza/cyclorama-steel/theme.yml"
+    },
+    {
+      "label": "Cyclorama Steel LS_COLORS Bash/Zsh (ls-colors-cyclorama-steel.sh)",
+      "path": "apps/eza/ls-colors-cyclorama-steel.sh"
+    },
+    {
+      "label": "Cyclorama Steel LS_COLORS PowerShell (ls-colors-cyclorama-steel.ps1)",
+      "path": "apps/eza/ls-colors-cyclorama-steel.ps1"
+    },
+    {
+      "label": "Cyclorama Day eza theme (cyclorama-day/theme.yml)",
+      "path": "apps/eza/cyclorama-day/theme.yml"
+    },
+    {
+      "label": "Cyclorama Day LS_COLORS Bash/Zsh (ls-colors-cyclorama-day.sh)",
+      "path": "apps/eza/ls-colors-cyclorama-day.sh"
+    },
+    {
+      "label": "Cyclorama Day LS_COLORS PowerShell (ls-colors-cyclorama-day.ps1)",
+      "path": "apps/eza/ls-colors-cyclorama-day.ps1"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/eza/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "True-color `eza` `theme.yml` plus matching `LS_COLORS` shell & PowerShell exports.",
+      "file": "apps/eza/cyclorama-dawn/theme.yml",
+      "copyLang": "yaml",
+      "copyLabel": "Copy cyclorama-dawn/theme.yml",
+      "copySnippet": "# Cyclorama Dawn (LX 263 · Dark) for eza\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n# Copy to ~/.config/eza/theme.yml (unset LS_COLORS / EZA_COLORS so theme.yml takes full effect)\n\ncolourful: true\n\nfilekinds:\n  normal: { foreground: \"#F4F5F8\" }\n  directory: { foreground: \"#74B8E8\", is_bold: true }\n  symlink: { foreground: \"#56D4E0\" }\n  pipe: { foreground: \"#FFC247\" }\n  block_device: { foreground: \"#FFC247\", is_bold: true }\n  char_device: { foreground: \"#FFC247\", is_bold: true }\n  socket: { foreground: \"#C996F5\", is_bold: true }\n  special: { foreground: \"#C996F5\" }\n  executable: { foreground: \"#3DDC97\", is_bold: true }\n  mount_point: { foreground: \"#FF9254\", is_bold: true, is_underline: true }\n\nperms:\n  user_read: { foreground: \"#3DDC97\" }\n  user_write: { foreground: \"#FFC247\" }\n  user_execute_file: { foreground: \"#FF5C6C\", is_bold: true }\n  user_execute_other: { foreground: \"#FF5C6C\" }\n  group_read: { foreground: \"#D6D8E0\" }\n  group_write: { foreground: \"#FFC247\" }\n  group_execute: { foreground: \"#FF5C6C\" }\n  other_read: { foreground: \"#8C8F9D\" }\n  other_write: { foreground: \"#FFC247\" }\n  other_execute: { foreground: \"#FF5C6C\" }\n  special_user_file: { foreground: \"#C996F5\", is_bold: true }\n  special_other: { foreground: \"#C996F5\" }\n  attribute: { foreground: \"#B3B5C0\" }\n\nsize:\n  major: { foreground: \"#D6D8E0\" }\n  minor: { foreground: \"#56D4E0\" }\n  number_byte: { foreground: \"#8C8F9D\" }\n  number_kilo: { foreground: \"#3DDC97\" }\n  number_mega: { foreground: \"#FFC247\" }\n  number_giga: { foreground: \"#FF9254\", is_bold: true }\n  number_huge: { foreground: \"#FF5C6C\", is_bold: true }\n  unit_byte: { foreground: \"#8C8F9D\" }\n  unit_kilo: { foreground: \"#3DDC97\" }\n  unit_mega: { foreground: \"#FFC247\" }\n  unit_giga: { foreground: \"#FF9254\" }\n  unit_huge: { foreground: \"#FF5C6C\" }\n\nusers:\n  user_you: { foreground: \"#FF9254\", is_bold: true }\n  user_root: { foreground: \"#FF5C6C\", is_bold: true }\n  user_other: { foreground: \"#D6D8E0\" }\n  group_yours: { foreground: \"#74B8E8\" }\n  group_other: { foreground: \"#B3B5C0\" }\n  group_root: { foreground: \"#FF5C6C\" }\n\nlinks:\n  normal: { foreground: \"#56D4E0\" }\n  multi_link_file: { foreground: \"#FFC247\", is_bold: true }\n\ngit:\n  new: { foreground: \"#3DDC97\", is_bold: true }\n  modified: { foreground: \"#FFC247\", is_bold: true }\n  deleted: { foreground: \"#FF5C6C\", is_bold: true }\n  renamed: { foreground: \"#74B8E8\" }\n  typechange: { foreground: \"#C996F5\" }\n  ignored: { foreground: \"#8C8F9D\" }\n  conflicted: { foreground: \"#FF5C6C\", is_bold: true, is_underline: true }\n\ngit_repo:\n  branch_main: { foreground: \"#FF9254\", is_bold: true }\n  branch_other: { foreground: \"#74B8E8\" }\n  git_clean: { foreground: \"#3DDC97\" }\n  git_dirty: { foreground: \"#FFC247\" }\n\nsecurity_context:\n  colon: { foreground: \"#8C8F9D\" }\n  user: { foreground: \"#D6D8E0\" }\n  role: { foreground: \"#74B8E8\" }\n  typ: { foreground: \"#56D4E0\" }\n  range: { foreground: \"#C996F5\" }\n\nfile_type:\n  image: { foreground: \"#FFC247\" }\n  video: { foreground: \"#C996F5\" }\n  music: { foreground: \"#C996F5\" }\n  lossless: { foreground: \"#C996F5\" }\n  crypto: { foreground: \"#FF9254\", is_bold: true }\n  document: { foreground: \"#D6D8E0\" }\n  compressed: { foreground: \"#FF5C6C\" }\n  temp: { foreground: \"#8C8F9D\" }\n  compiled: { foreground: \"#8C8F9D\" }\n  build: { foreground: \"#3DDC97\" }\n  source: { foreground: \"#F4F5F8\" }\n\npunctuation: { foreground: \"#8C8F9D\" }\ndate: { foreground: \"#56D4E0\" }\ninode: { foreground: \"#B3B5C0\" }\nblocks: { foreground: \"#B3B5C0\" }\nheader: { foreground: \"#B3B5C0\", is_bold: true, is_underline: true }\nsymlink_path: { foreground: \"#56D4E0\" }\ncontrol_char: { foreground: \"#FF5C6C\" }\nbroken_symlink: { foreground: \"#FF5C6C\", is_bold: true }\nbroken_path_overlay: { foreground: \"#FF5C6C\", is_underline: true }\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/eza/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue `eza` + `LS_COLORS` palette for directories, permissions, and git status.",
+      "file": "apps/eza/cyclorama-steel/theme.yml",
+      "copyLang": "yaml",
+      "copyLabel": "Copy cyclorama-steel/theme.yml",
+      "copySnippet": "# Cyclorama Steel (LX 263 · Dark) for eza\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n# Copy to ~/.config/eza/theme.yml (unset LS_COLORS / EZA_COLORS so theme.yml takes full effect)\n\ncolourful: true\n\nfilekinds:\n  normal: { foreground: \"#F4F5F8\" }\n  directory: { foreground: \"#FF9254\", is_bold: true }\n  symlink: { foreground: \"#56D4E0\" }\n  pipe: { foreground: \"#FFC247\" }\n  block_device: { foreground: \"#FFC247\", is_bold: true }\n  char_device: { foreground: \"#FFC247\", is_bold: true }\n  socket: { foreground: \"#C996F5\", is_bold: true }\n  special: { foreground: \"#C996F5\" }\n  executable: { foreground: \"#3DDC97\", is_bold: true }\n  mount_point: { foreground: \"#74B8E8\", is_bold: true, is_underline: true }\n\nperms:\n  user_read: { foreground: \"#3DDC97\" }\n  user_write: { foreground: \"#FFC247\" }\n  user_execute_file: { foreground: \"#FF5C6C\", is_bold: true }\n  user_execute_other: { foreground: \"#FF5C6C\" }\n  group_read: { foreground: \"#D6DCE4\" }\n  group_write: { foreground: \"#FFC247\" }\n  group_execute: { foreground: \"#FF5C6C\" }\n  other_read: { foreground: \"#8C96A6\" }\n  other_write: { foreground: \"#FFC247\" }\n  other_execute: { foreground: \"#FF5C6C\" }\n  special_user_file: { foreground: \"#C996F5\", is_bold: true }\n  special_other: { foreground: \"#C996F5\" }\n  attribute: { foreground: \"#B3B5C0\" }\n\nsize:\n  major: { foreground: \"#D6DCE4\" }\n  minor: { foreground: \"#56D4E0\" }\n  number_byte: { foreground: \"#8C96A6\" }\n  number_kilo: { foreground: \"#3DDC97\" }\n  number_mega: { foreground: \"#FFC247\" }\n  number_giga: { foreground: \"#74B8E8\", is_bold: true }\n  number_huge: { foreground: \"#FF5C6C\", is_bold: true }\n  unit_byte: { foreground: \"#8C96A6\" }\n  unit_kilo: { foreground: \"#3DDC97\" }\n  unit_mega: { foreground: \"#FFC247\" }\n  unit_giga: { foreground: \"#74B8E8\" }\n  unit_huge: { foreground: \"#FF5C6C\" }\n\nusers:\n  user_you: { foreground: \"#74B8E8\", is_bold: true }\n  user_root: { foreground: \"#FF5C6C\", is_bold: true }\n  user_other: { foreground: \"#D6DCE4\" }\n  group_yours: { foreground: \"#FF9254\" }\n  group_other: { foreground: \"#B3B5C0\" }\n  group_root: { foreground: \"#FF5C6C\" }\n\nlinks:\n  normal: { foreground: \"#56D4E0\" }\n  multi_link_file: { foreground: \"#FFC247\", is_bold: true }\n\ngit:\n  new: { foreground: \"#3DDC97\", is_bold: true }\n  modified: { foreground: \"#FFC247\", is_bold: true }\n  deleted: { foreground: \"#FF5C6C\", is_bold: true }\n  renamed: { foreground: \"#FF9254\" }\n  typechange: { foreground: \"#C996F5\" }\n  ignored: { foreground: \"#8C96A6\" }\n  conflicted: { foreground: \"#FF5C6C\", is_bold: true, is_underline: true }\n\ngit_repo:\n  branch_main: { foreground: \"#74B8E8\", is_bold: true }\n  branch_other: { foreground: \"#FF9254\" }\n  git_clean: { foreground: \"#3DDC97\" }\n  git_dirty: { foreground: \"#FFC247\" }\n\nsecurity_context:\n  colon: { foreground: \"#8C96A6\" }\n  user: { foreground: \"#D6DCE4\" }\n  role: { foreground: \"#FF9254\" }\n  typ: { foreground: \"#56D4E0\" }\n  range: { foreground: \"#C996F5\" }\n\nfile_type:\n  image: { foreground: \"#FFC247\" }\n  video: { foreground: \"#C996F5\" }\n  music: { foreground: \"#C996F5\" }\n  lossless: { foreground: \"#C996F5\" }\n  crypto: { foreground: \"#74B8E8\", is_bold: true }\n  document: { foreground: \"#D6DCE4\" }\n  compressed: { foreground: \"#FF5C6C\" }\n  temp: { foreground: \"#8C96A6\" }\n  compiled: { foreground: \"#8C96A6\" }\n  build: { foreground: \"#3DDC97\" }\n  source: { foreground: \"#F4F5F8\" }\n\npunctuation: { foreground: \"#8C96A6\" }\ndate: { foreground: \"#56D4E0\" }\ninode: { foreground: \"#B3B5C0\" }\nblocks: { foreground: \"#B3B5C0\" }\nheader: { foreground: \"#B3B5C0\", is_bold: true, is_underline: true }\nsymlink_path: { foreground: \"#56D4E0\" }\ncontrol_char: { foreground: \"#FF5C6C\" }\nbroken_symlink: { foreground: \"#FF5C6C\", is_bold: true }\nbroken_path_overlay: { foreground: \"#FF5C6C\", is_underline: true }\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/eza/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light `eza` `theme.yml` and `LS_COLORS` exports.",
+      "file": "apps/eza/cyclorama-day/theme.yml",
+      "copyLang": "yaml",
+      "copyLabel": "Copy cyclorama-day/theme.yml",
+      "copySnippet": "# Cyclorama Day (LX 512 · Light) for eza\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n# Copy to ~/.config/eza/theme.yml (unset LS_COLORS / EZA_COLORS so theme.yml takes full effect)\n\ncolourful: true\n\nfilekinds:\n  normal: { foreground: \"#0D1016\" }\n  directory: { foreground: \"#164669\", is_bold: true }\n  symlink: { foreground: \"#0E6674\" }\n  pipe: { foreground: \"#885800\" }\n  block_device: { foreground: \"#885800\", is_bold: true }\n  char_device: { foreground: \"#885800\", is_bold: true }\n  socket: { foreground: \"#6B38B8\", is_bold: true }\n  special: { foreground: \"#6B38B8\" }\n  executable: { foreground: \"#127247\", is_bold: true }\n  mount_point: { foreground: \"#AD3D0A\", is_bold: true, is_underline: true }\n\nperms:\n  user_read: { foreground: \"#127247\" }\n  user_write: { foreground: \"#885800\" }\n  user_execute_file: { foreground: \"#B91C2E\", is_bold: true }\n  user_execute_other: { foreground: \"#B91C2E\" }\n  group_read: { foreground: \"#252A34\" }\n  group_write: { foreground: \"#885800\" }\n  group_execute: { foreground: \"#B91C2E\" }\n  other_read: { foreground: \"#58606E\" }\n  other_write: { foreground: \"#885800\" }\n  other_execute: { foreground: \"#B91C2E\" }\n  special_user_file: { foreground: \"#6B38B8\", is_bold: true }\n  special_other: { foreground: \"#6B38B8\" }\n  attribute: { foreground: \"#474D59\" }\n\nsize:\n  major: { foreground: \"#252A34\" }\n  minor: { foreground: \"#0E6674\" }\n  number_byte: { foreground: \"#58606E\" }\n  number_kilo: { foreground: \"#127247\" }\n  number_mega: { foreground: \"#885800\" }\n  number_giga: { foreground: \"#AD3D0A\", is_bold: true }\n  number_huge: { foreground: \"#B91C2E\", is_bold: true }\n  unit_byte: { foreground: \"#58606E\" }\n  unit_kilo: { foreground: \"#127247\" }\n  unit_mega: { foreground: \"#885800\" }\n  unit_giga: { foreground: \"#AD3D0A\" }\n  unit_huge: { foreground: \"#B91C2E\" }\n\nusers:\n  user_you: { foreground: \"#AD3D0A\", is_bold: true }\n  user_root: { foreground: \"#B91C2E\", is_bold: true }\n  user_other: { foreground: \"#252A34\" }\n  group_yours: { foreground: \"#164669\" }\n  group_other: { foreground: \"#474D59\" }\n  group_root: { foreground: \"#B91C2E\" }\n\nlinks:\n  normal: { foreground: \"#0E6674\" }\n  multi_link_file: { foreground: \"#885800\", is_bold: true }\n\ngit:\n  new: { foreground: \"#127247\", is_bold: true }\n  modified: { foreground: \"#885800\", is_bold: true }\n  deleted: { foreground: \"#B91C2E\", is_bold: true }\n  renamed: { foreground: \"#164669\" }\n  typechange: { foreground: \"#6B38B8\" }\n  ignored: { foreground: \"#58606E\" }\n  conflicted: { foreground: \"#B91C2E\", is_bold: true, is_underline: true }\n\ngit_repo:\n  branch_main: { foreground: \"#AD3D0A\", is_bold: true }\n  branch_other: { foreground: \"#164669\" }\n  git_clean: { foreground: \"#127247\" }\n  git_dirty: { foreground: \"#885800\" }\n\nsecurity_context:\n  colon: { foreground: \"#58606E\" }\n  user: { foreground: \"#252A34\" }\n  role: { foreground: \"#164669\" }\n  typ: { foreground: \"#0E6674\" }\n  range: { foreground: \"#6B38B8\" }\n\nfile_type:\n  image: { foreground: \"#885800\" }\n  video: { foreground: \"#6B38B8\" }\n  music: { foreground: \"#6B38B8\" }\n  lossless: { foreground: \"#6B38B8\" }\n  crypto: { foreground: \"#AD3D0A\", is_bold: true }\n  document: { foreground: \"#252A34\" }\n  compressed: { foreground: \"#B91C2E\" }\n  temp: { foreground: \"#58606E\" }\n  compiled: { foreground: \"#58606E\" }\n  build: { foreground: \"#127247\" }\n  source: { foreground: \"#0D1016\" }\n\npunctuation: { foreground: \"#58606E\" }\ndate: { foreground: \"#0E6674\" }\ninode: { foreground: \"#474D59\" }\nblocks: { foreground: \"#474D59\" }\nheader: { foreground: \"#474D59\", is_bold: true, is_underline: true }\nsymlink_path: { foreground: \"#0E6674\" }\ncontrol_char: { foreground: \"#B91C2E\" }\nbroken_symlink: { foreground: \"#B91C2E\", is_bold: true }\nbroken_path_overlay: { foreground: \"#B91C2E\", is_underline: true }\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        },
+        {
+          "label": "Signal",
+          "hex": "#127247"
+        }
+      ],
+      "preview": "apps/eza/previews/cyclorama-day.svg"
+    }
+  ]
+}

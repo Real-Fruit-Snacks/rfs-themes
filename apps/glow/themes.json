@@ -1,0 +1,151 @@
+{
+  "slug": "glow",
+  "app": "glow (Glamour)",
+  "category": "CLI & TUI",
+  "homepage": "https://github.com/charmbracelet/glow",
+  "format": "Glamour JSON Style",
+  "install": "Run glow -s apps/glow/cyclorama-dawn.json README.md or set style in glow.yml",
+  "installSteps": [
+    "Copy `apps/glow/cyclorama-*.json` into `~/.config/glow/` (or `%LOCALAPPDATA%\\glow\\` on Windows).",
+    "Render any Markdown file with `glow -s ~/.config/glow/cyclorama-dawn.json README.md`.",
+    "Or set `style: \"~/.config/glow/cyclorama-dawn.json\"` in your `glow.yml` config file."
+  ],
+  "primaryFile": "apps/glow/cyclorama-dawn.json",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn.json)",
+      "path": "apps/glow/cyclorama-dawn.json"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel.json)",
+      "path": "apps/glow/cyclorama-steel.json"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day.json)",
+      "path": "apps/glow/cyclorama-day.json"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/glow/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Glamour JSON style for `glow` with Beacon Orange H1 badges and embedded Chroma syntax palette.",
+      "file": "apps/glow/cyclorama-dawn.json",
+      "copyLang": "json",
+      "copyLabel": "Copy cyclorama-dawn.json",
+      "copySnippet": "{\n  \"document\": {\n    \"block_prefix\": \"\\n\",\n    \"block_suffix\": \"\\n\",\n    \"color\": \"#F4F5F8\",\n    \"margin\": 2\n  },\n  \"block_quote\": {\n    \"indent\": 1,\n    \"indent_token\": \"│ \",\n    \"color\": \"#B3B5C0\",\n    \"italic\": true\n  },\n  \"paragraph\": {},\n  \"list\": {\n    \"level_indent\": 2\n  },\n  \"heading\": {\n    \"block_suffix\": \"\\n\",\n    \"color\": \"#FF9254\",\n    \"bold\": true\n  },\n  \"h1\": {\n    \"prefix\": \" \",\n    \"suffix\": \" \",\n    \"color\": \"#FFFFFF\",\n    \"background_color\": \"#BD4811\",\n    \"bold\": true\n  },\n  \"h2\": {\n    \"prefix\": \"## \",\n    \"color\": \"#74B8E8\",\n    \"bold\": true\n  },\n  \"h3\": {\n    \"prefix\": \"### \",\n    \"color\": \"#56D4E0\",\n    \"bold\": true\n  },\n  \"h4\": {\n    \"prefix\": \"#### \",\n    \"color\": \"#FF9254\"\n  },\n  \"h5\": {\n    \"prefix\": \"##### \",\n    \"color\": \"#74B8E8\"\n  },\n  \"h6\": {\n    \"prefix\": \"###### \",\n    \"color\": \"#B3B5C0\",\n    \"bold\": false\n  },\n  \"text\": {},\n  \"strikethrough\": {\n    \"crossed_out\": true,\n    \"color\": \"#B3B5C0\"\n  },\n  \"emph\": {\n    \"italic\": true,\n    \"color\": \"#D6D8E0\"\n  },\n  \"strong\": {\n    \"bold\": true,\n    \"color\": \"#F4F5F8\"\n  },\n  \"hr\": {\n    \"color\": \"#62646D\",\n    \"format\": \"\\n────────────────────────────────────────\\n\"\n  },\n  \"item\": {\n    \"block_prefix\": \"• \"\n  },\n  \"enumeration\": {\n    \"block_prefix\": \". \"\n  },\n  \"task\": {\n    \"ticked\": \"[x] \",\n    \"unticked\": \"[ ] \"\n  },\n  \"link\": {\n    \"color\": \"#74B8E8\",\n    \"underline\": true\n  },\n  \"link_text\": {\n    \"color\": \"#FF9254\",\n    \"bold\": true\n  },\n  \"image\": {\n    \"color\": \"#56D4E0\",\n    \"underline\": true\n  },\n  \"image_text\": {\n    \"color\": \"#B3B5C0\",\n    \"format\": \"Image: {{.text}} ->\"\n  },\n  \"code\": {\n    \"prefix\": \" \",\n    \"suffix\": \" \",\n    \"color\": \"#FFC247\",\n    \"background_color\": \"#08080B\"\n  },\n  \"code_block\": {\n    \"color\": \"#D6D8E0\",\n    \"margin\": 2,\n    \"chroma\": {\n      \"text\": {\n        \"color\": \"#F4F5F8\"\n      },\n      \"error\": {\n        \"color\": \"#FFFFFF\",\n        \"background_color\": \"#C92438\"\n      },\n      \"comment\": {\n        \"color\": \"#8C8F9D\",\n        \"italic\": true\n      },\n      \"comment_preproc\": {\n        \"color\": \"#99CDF2\"\n      },\n      \"keyword\": {\n        \"color\": \"#74B8E8\",\n        \"bold\": true\n      },\n      \"keyword_reserved\": {\n        \"color\": \"#74B8E8\",\n        \"bold\": true\n      },\n      \"keyword_namespace\": {\n        \"color\": \"#74B8E8\"\n      },\n      \"keyword_type\": {\n        \"color\": \"#56D4E0\",\n        \"bold\": true\n      },\n      \"operator\": {\n        \"color\": \"#D6D8E0\"\n      },\n      \"punctuation\": {\n        \"color\": \"#B3B5C0\"\n      },\n      \"name\": {\n        \"color\": \"#F4F5F8\"\n      },\n      \"name_builtin\": {\n        \"color\": \"#99CDF2\"\n      },\n      \"name_tag\": {\n        \"color\": \"#FF5C6C\",\n        \"bold\": true\n      },\n      \"name_attribute\": {\n        \"color\": \"#FFB07A\"\n      },\n      \"name_class\": {\n        \"color\": \"#56D4E0\",\n        \"bold\": true\n      },\n      \"name_constant\": {\n        \"color\": \"#C996F5\"\n      },\n      \"name_decorator\": {\n        \"color\": \"#FFB07A\"\n      },\n      \"name_function\": {\n        \"color\": \"#FF9254\",\n        \"bold\": true\n      },\n      \"literal_number\": {\n        \"color\": \"#3DDC97\"\n      },\n      \"literal_string\": {\n        \"color\": \"#FFC247\"\n      },\n      \"literal_string_escape\": {\n        \"color\": \"#56D4E0\"\n      },\n      \"generic_deleted\": {\n        \"color\": \"#FF5C6C\"\n      },\n      \"generic_emph\": {\n        \"italic\": true\n      },\n      \"generic_inserted\": {\n        \"color\": \"#3DDC97\"\n      },\n      \"generic_strong\": {\n        \"bold\": true\n      },\n      \"generic_subheading\": {\n        \"color\": \"#74B8E8\"\n      },\n      \"background\": {\n        \"background_color\": \"#08080B\"\n      }\n    }\n  },\n  \"table\": {\n    \"center_separator\": \"┼\",\n    \"column_separator\": \"│\",\n    \"row_separator\": \"─\"\n  },\n  \"definition_list\": {},\n  \"definition_term\": {\n    \"color\": \"#FF9254\",\n    \"bold\": true\n  },\n  \"definition_description\": {\n    \"block_prefix\": \"\\n  \"\n  },\n  \"html_block\": {},\n  \"html_span\": {}\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/glow/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue terminal Markdown theme with AA-verified headings and fenced code blocks.",
+      "file": "apps/glow/cyclorama-steel.json",
+      "copyLang": "json",
+      "copyLabel": "Copy cyclorama-steel.json",
+      "copySnippet": "{\n  \"document\": {\n    \"block_prefix\": \"\\n\",\n    \"block_suffix\": \"\\n\",\n    \"color\": \"#F4F5F8\",\n    \"margin\": 2\n  },\n  \"block_quote\": {\n    \"indent\": 1,\n    \"indent_token\": \"│ \",\n    \"color\": \"#B3B5C0\",\n    \"italic\": true\n  },\n  \"paragraph\": {},\n  \"list\": {\n    \"level_indent\": 2\n  },\n  \"heading\": {\n    \"block_suffix\": \"\\n\",\n    \"color\": \"#74B8E8\",\n    \"bold\": true\n  },\n  \"h1\": {\n    \"prefix\": \" \",\n    \"suffix\": \" \",\n    \"color\": \"#FFFFFF\",\n    \"background_color\": \"#18496B\",\n    \"bold\": true\n  },\n  \"h2\": {\n    \"prefix\": \"## \",\n    \"color\": \"#FF9254\",\n    \"bold\": true\n  },\n  \"h3\": {\n    \"prefix\": \"### \",\n    \"color\": \"#56D4E0\",\n    \"bold\": true\n  },\n  \"h4\": {\n    \"prefix\": \"#### \",\n    \"color\": \"#74B8E8\"\n  },\n  \"h5\": {\n    \"prefix\": \"##### \",\n    \"color\": \"#FF9254\"\n  },\n  \"h6\": {\n    \"prefix\": \"###### \",\n    \"color\": \"#B3B5C0\",\n    \"bold\": false\n  },\n  \"text\": {},\n  \"strikethrough\": {\n    \"crossed_out\": true,\n    \"color\": \"#B3B5C0\"\n  },\n  \"emph\": {\n    \"italic\": true,\n    \"color\": \"#D6DCE4\"\n  },\n  \"strong\": {\n    \"bold\": true,\n    \"color\": \"#F4F5F8\"\n  },\n  \"hr\": {\n    \"color\": \"#637284\",\n    \"format\": \"\\n────────────────────────────────────────\\n\"\n  },\n  \"item\": {\n    \"block_prefix\": \"• \"\n  },\n  \"enumeration\": {\n    \"block_prefix\": \". \"\n  },\n  \"task\": {\n    \"ticked\": \"[x] \",\n    \"unticked\": \"[ ] \"\n  },\n  \"link\": {\n    \"color\": \"#FF9254\",\n    \"underline\": true\n  },\n  \"link_text\": {\n    \"color\": \"#74B8E8\",\n    \"bold\": true\n  },\n  \"image\": {\n    \"color\": \"#56D4E0\",\n    \"underline\": true\n  },\n  \"image_text\": {\n    \"color\": \"#B3B5C0\",\n    \"format\": \"Image: {{.text}} ->\"\n  },\n  \"code\": {\n    \"prefix\": \" \",\n    \"suffix\": \" \",\n    \"color\": \"#FFC247\",\n    \"background_color\": \"#080A0E\"\n  },\n  \"code_block\": {\n    \"color\": \"#D6DCE4\",\n    \"margin\": 2,\n    \"chroma\": {\n      \"text\": {\n        \"color\": \"#F4F5F8\"\n      },\n      \"error\": {\n        \"color\": \"#FFFFFF\",\n        \"background_color\": \"#C92438\"\n      },\n      \"comment\": {\n        \"color\": \"#8C96A6\",\n        \"italic\": true\n      },\n      \"comment_preproc\": {\n        \"color\": \"#99CDF2\"\n      },\n      \"keyword\": {\n        \"color\": \"#74B8E8\",\n        \"bold\": true\n      },\n      \"keyword_reserved\": {\n        \"color\": \"#74B8E8\",\n        \"bold\": true\n      },\n      \"keyword_namespace\": {\n        \"color\": \"#74B8E8\"\n      },\n      \"keyword_type\": {\n        \"color\": \"#56D4E0\",\n        \"bold\": true\n      },\n      \"operator\": {\n        \"color\": \"#D6D8E0\"\n      },\n      \"punctuation\": {\n        \"color\": \"#B3B5C0\"\n      },\n      \"name\": {\n        \"color\": \"#F4F5F8\"\n      },\n      \"name_builtin\": {\n        \"color\": \"#99CDF2\"\n      },\n      \"name_tag\": {\n        \"color\": \"#FF5C6C\",\n        \"bold\": true\n      },\n      \"name_attribute\": {\n        \"color\": \"#FFB07A\"\n      },\n      \"name_class\": {\n        \"color\": \"#56D4E0\",\n        \"bold\": true\n      },\n      \"name_constant\": {\n        \"color\": \"#C996F5\"\n      },\n      \"name_decorator\": {\n        \"color\": \"#FFB07A\"\n      },\n      \"name_function\": {\n        \"color\": \"#FF9254\",\n        \"bold\": true\n      },\n      \"literal_number\": {\n        \"color\": \"#3DDC97\"\n      },\n      \"literal_string\": {\n        \"color\": \"#FFC247\"\n      },\n      \"literal_string_escape\": {\n        \"color\": \"#56D4E0\"\n      },\n      \"generic_deleted\": {\n        \"color\": \"#FF5C6C\"\n      },\n      \"generic_emph\": {\n        \"italic\": true\n      },\n      \"generic_inserted\": {\n        \"color\": \"#3DDC97\"\n      },\n      \"generic_strong\": {\n        \"bold\": true\n      },\n      \"generic_subheading\": {\n        \"color\": \"#FF9254\"\n      },\n      \"background\": {\n        \"background_color\": \"#080A0E\"\n      }\n    }\n  },\n  \"table\": {\n    \"center_separator\": \"┼\",\n    \"column_separator\": \"│\",\n    \"row_separator\": \"─\"\n  },\n  \"definition_list\": {},\n  \"definition_term\": {\n    \"color\": \"#74B8E8\",\n    \"bold\": true\n  },\n  \"definition_description\": {\n    \"block_prefix\": \"\\n  \"\n  },\n  \"html_block\": {},\n  \"html_span\": {}\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/glow/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light Glamour JSON stylesheet for daylight CLI docs.",
+      "file": "apps/glow/cyclorama-day.json",
+      "copyLang": "json",
+      "copyLabel": "Copy cyclorama-day.json",
+      "copySnippet": "{\n  \"document\": {\n    \"block_prefix\": \"\\n\",\n    \"block_suffix\": \"\\n\",\n    \"color\": \"#0D1016\",\n    \"margin\": 2\n  },\n  \"block_quote\": {\n    \"indent\": 1,\n    \"indent_token\": \"│ \",\n    \"color\": \"#474D59\",\n    \"italic\": true\n  },\n  \"paragraph\": {},\n  \"list\": {\n    \"level_indent\": 2\n  },\n  \"heading\": {\n    \"block_suffix\": \"\\n\",\n    \"color\": \"#AD3D0A\",\n    \"bold\": true\n  },\n  \"h1\": {\n    \"prefix\": \" \",\n    \"suffix\": \" \",\n    \"color\": \"#FFFFFF\",\n    \"background_color\": \"#18496B\",\n    \"bold\": true\n  },\n  \"h2\": {\n    \"prefix\": \"## \",\n    \"color\": \"#164669\",\n    \"bold\": true\n  },\n  \"h3\": {\n    \"prefix\": \"### \",\n    \"color\": \"#0E6674\",\n    \"bold\": true\n  },\n  \"h4\": {\n    \"prefix\": \"#### \",\n    \"color\": \"#AD3D0A\"\n  },\n  \"h5\": {\n    \"prefix\": \"##### \",\n    \"color\": \"#164669\"\n  },\n  \"h6\": {\n    \"prefix\": \"###### \",\n    \"color\": \"#474D59\",\n    \"bold\": false\n  },\n  \"text\": {},\n  \"strikethrough\": {\n    \"crossed_out\": true,\n    \"color\": \"#474D59\"\n  },\n  \"emph\": {\n    \"italic\": true,\n    \"color\": \"#252A34\"\n  },\n  \"strong\": {\n    \"bold\": true,\n    \"color\": \"#0D1016\"\n  },\n  \"hr\": {\n    \"color\": \"#6E7682\",\n    \"format\": \"\\n────────────────────────────────────────\\n\"\n  },\n  \"item\": {\n    \"block_prefix\": \"• \"\n  },\n  \"enumeration\": {\n    \"block_prefix\": \". \"\n  },\n  \"task\": {\n    \"ticked\": \"[x] \",\n    \"unticked\": \"[ ] \"\n  },\n  \"link\": {\n    \"color\": \"#164669\",\n    \"underline\": true\n  },\n  \"link_text\": {\n    \"color\": \"#AD3D0A\",\n    \"bold\": true\n  },\n  \"image\": {\n    \"color\": \"#0E6674\",\n    \"underline\": true\n  },\n  \"image_text\": {\n    \"color\": \"#474D59\",\n    \"format\": \"Image: {{.text}} ->\"\n  },\n  \"code\": {\n    \"prefix\": \" \",\n    \"suffix\": \" \",\n    \"color\": \"#885800\",\n    \"background_color\": \"#EEF2F5\"\n  },\n  \"code_block\": {\n    \"color\": \"#252A34\",\n    \"margin\": 2,\n    \"chroma\": {\n      \"text\": {\n        \"color\": \"#0D1016\"\n      },\n      \"error\": {\n        \"color\": \"#FFFFFF\",\n        \"background_color\": \"#B91C2E\"\n      },\n      \"comment\": {\n        \"color\": \"#58606E\",\n        \"italic\": true\n      },\n      \"comment_preproc\": {\n        \"color\": \"#1F547A\"\n      },\n      \"keyword\": {\n        \"color\": \"#164669\",\n        \"bold\": true\n      },\n      \"keyword_reserved\": {\n        \"color\": \"#164669\",\n        \"bold\": true\n      },\n      \"keyword_namespace\": {\n        \"color\": \"#164669\"\n      },\n      \"keyword_type\": {\n        \"color\": \"#0E6674\",\n        \"bold\": true\n      },\n      \"operator\": {\n        \"color\": \"#252A34\"\n      },\n      \"punctuation\": {\n        \"color\": \"#474D59\"\n      },\n      \"name\": {\n        \"color\": \"#0D1016\"\n      },\n      \"name_builtin\": {\n        \"color\": \"#1F547A\"\n      },\n      \"name_tag\": {\n        \"color\": \"#B91C2E\",\n        \"bold\": true\n      },\n      \"name_attribute\": {\n        \"color\": \"#943207\"\n      },\n      \"name_class\": {\n        \"color\": \"#0E6674\",\n        \"bold\": true\n      },\n      \"name_constant\": {\n        \"color\": \"#6B38B8\"\n      },\n      \"name_decorator\": {\n        \"color\": \"#943207\"\n      },\n      \"name_function\": {\n        \"color\": \"#AD3D0A\",\n        \"bold\": true\n      },\n      \"literal_number\": {\n        \"color\": \"#127247\"\n      },\n      \"literal_string\": {\n        \"color\": \"#885800\"\n      },\n      \"literal_string_escape\": {\n        \"color\": \"#0E6674\"\n      },\n      \"generic_deleted\": {\n        \"color\": \"#B91C2E\"\n      },\n      \"generic_emph\": {\n        \"italic\": true\n      },\n      \"generic_inserted\": {\n        \"color\": \"#127247\"\n      },\n      \"generic_strong\": {\n        \"bold\": true\n      },\n      \"generic_subheading\": {\n        \"color\": \"#164669\"\n      },\n      \"background\": {\n        \"background_color\": \"#EEF2F5\"\n      }\n    }\n  },\n  \"table\": {\n    \"center_separator\": \"┼\",\n    \"column_separator\": \"│\",\n    \"row_separator\": \"─\"\n  },\n  \"definition_list\": {},\n  \"definition_term\": {\n    \"color\": \"#AD3D0A\",\n    \"bold\": true\n  },\n  \"definition_description\": {\n    \"block_prefix\": \"\\n  \"\n  },\n  \"html_block\": {},\n  \"html_span\": {}\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        },
+        {
+          "label": "Signal",
+          "hex": "#127247"
+        }
+      ],
+      "preview": "apps/glow/previews/cyclorama-day.svg"
+    }
+  ]
+}

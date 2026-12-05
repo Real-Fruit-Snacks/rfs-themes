@@ -1,0 +1,151 @@
+{
+  "slug": "vivaldi",
+  "app": "Vivaldi",
+  "category": "Browsers & Desktop",
+  "homepage": "https://vivaldi.com/",
+  "format": "Vivaldi Theme JSON",
+  "install": "Zip cyclorama-dawn.json as settings.json and import in Settings -> Themes -> Open Theme",
+  "installSteps": [
+    "Download `apps/vivaldi/cyclorama-dawn.json` (or `steel` / `day`), rename it to `settings.json`, and zip it into `cyclorama-dawn.zip`.",
+    "Open Vivaldi -> Settings -> Themes -> click `Open Theme` and select the `.zip` file.",
+    "Or enter the 4 hex colors (`colorBg`, `colorFg`, `colorHighlightBg`, `colorAccentBg`) directly in Vivaldi's Theme Editor."
+  ],
+  "primaryFile": "apps/vivaldi/cyclorama-dawn.json",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn.json)",
+      "path": "apps/vivaldi/cyclorama-dawn.json"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel.json)",
+      "path": "apps/vivaldi/cyclorama-steel.json"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day.json)",
+      "path": "apps/vivaldi/cyclorama-day.json"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/vivaldi/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Official Vivaldi theme JSON schema with matte #050507 window canvas and Beacon Orange highlight.",
+      "file": "apps/vivaldi/cyclorama-dawn.json",
+      "copyLang": "json",
+      "copyLabel": "Copy cyclorama-dawn.json",
+      "copySnippet": "{\n  \"version\": 1,\n  \"engineVersion\": 1,\n  \"id\": \"a7698ffe-a962-523f-96a0-8c727d45a737\",\n  \"name\": \"Cyclorama Dawn\",\n  \"url\": \"https://github.com/Real-Fruit-Snacks/rfs-themes\",\n  \"colorBg\": \"#0C0C10\",\n  \"colorFg\": \"#F4F5F8\",\n  \"colorHighlightBg\": \"#BD4811\",\n  \"colorAccentBg\": \"#070709\",\n  \"colorWindowBg\": \"#050507\",\n  \"accentFromPage\": false,\n  \"accentOnWindow\": false,\n  \"accentSaturationLimit\": 1,\n  \"alpha\": 1,\n  \"blur\": 0,\n  \"contrast\": 5,\n  \"radius\": 6,\n  \"simpleScrollbar\": true,\n  \"transparencyTabBar\": false,\n  \"transparencyTabs\": false,\n  \"backgroundImage\": \"\",\n  \"backgroundPosition\": \"stretch\"\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Border",
+          "hex": "#2A2C35"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        }
+      ],
+      "preview": "apps/vivaldi/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue Vivaldi browser theme with crisp 6px chrome radius and zero page-tint bleed.",
+      "file": "apps/vivaldi/cyclorama-steel.json",
+      "copyLang": "json",
+      "copyLabel": "Copy cyclorama-steel.json",
+      "copySnippet": "{\n  \"version\": 1,\n  \"engineVersion\": 1,\n  \"id\": \"e370bade-a242-53af-9b0a-c7f01926fd83\",\n  \"name\": \"Cyclorama Steel\",\n  \"url\": \"https://github.com/Real-Fruit-Snacks/rfs-themes\",\n  \"colorBg\": \"#0C0C10\",\n  \"colorFg\": \"#F4F5F8\",\n  \"colorHighlightBg\": \"#18496B\",\n  \"colorAccentBg\": \"#07080B\",\n  \"colorWindowBg\": \"#050507\",\n  \"accentFromPage\": false,\n  \"accentOnWindow\": false,\n  \"accentSaturationLimit\": 1,\n  \"alpha\": 1,\n  \"blur\": 0,\n  \"contrast\": 5,\n  \"radius\": 6,\n  \"simpleScrollbar\": true,\n  \"transparencyTabBar\": false,\n  \"transparencyTabs\": false,\n  \"backgroundImage\": \"\",\n  \"backgroundPosition\": \"stretch\"\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Border",
+          "hex": "#27313D"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        }
+      ],
+      "preview": "apps/vivaldi/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light Vivaldi theme with Steel highlight and white panels.",
+      "file": "apps/vivaldi/cyclorama-day.json",
+      "copyLang": "json",
+      "copyLabel": "Copy cyclorama-day.json",
+      "copySnippet": "{\n  \"version\": 1,\n  \"engineVersion\": 1,\n  \"id\": \"fa96d49e-0bc5-5111-9bc0-7ef3f9610db3\",\n  \"name\": \"Cyclorama Day\",\n  \"url\": \"https://github.com/Real-Fruit-Snacks/rfs-themes\",\n  \"colorBg\": \"#FFFFFF\",\n  \"colorFg\": \"#0D1016\",\n  \"colorHighlightBg\": \"#18496B\",\n  \"colorAccentBg\": \"#EAEEF2\",\n  \"colorWindowBg\": \"#F5F7F9\",\n  \"accentFromPage\": false,\n  \"accentOnWindow\": false,\n  \"accentSaturationLimit\": 1,\n  \"alpha\": 1,\n  \"blur\": 0,\n  \"contrast\": 5,\n  \"radius\": 6,\n  \"simpleScrollbar\": true,\n  \"transparencyTabBar\": false,\n  \"transparencyTabs\": false,\n  \"backgroundImage\": \"\",\n  \"backgroundPosition\": \"stretch\"\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Border",
+          "hex": "#C8D0DA"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        }
+      ],
+      "preview": "apps/vivaldi/previews/cyclorama-day.svg"
+    }
+  ]
+}

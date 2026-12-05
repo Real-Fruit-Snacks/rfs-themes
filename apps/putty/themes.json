@@ -1,0 +1,151 @@
+{
+  "slug": "putty",
+  "app": "PuTTY",
+  "category": "Terminals",
+  "homepage": "https://www.putty.org/",
+  "format": "Windows Registry .reg",
+  "install": "Double-click cyclorama-dawn.reg (or reg import) and load the saved session in PuTTY",
+  "installSteps": [
+    "Double-click `apps/putty/cyclorama-dawn.reg` (or run `reg import apps\\putty\\cyclorama-dawn.reg` in PowerShell).",
+    "Open PuTTY -> Saved Sessions -> select `Cyclorama Dawn` -> click Load.",
+    "Optional: edit the key path in the `.reg` file to `Default%20Settings` to make it your global default."
+  ],
+  "primaryFile": "apps/putty/cyclorama-dawn.reg",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn.reg)",
+      "path": "apps/putty/cyclorama-dawn.reg"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel.reg)",
+      "path": "apps/putty/cyclorama-steel.reg"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day.reg)",
+      "path": "apps/putty/cyclorama-day.reg"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/putty/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Non-destructive PuTTY `.reg` session preset with all 22 `Colour0`..`Colour21` RGB slots.",
+      "file": "apps/putty/cyclorama-dawn.reg",
+      "copyLang": "ini",
+      "copyLabel": "Copy cyclorama-dawn.reg",
+      "copySnippet": "Windows Registry Editor Version 5.00\n\n; Cyclorama Dawn (LX 263 · Dark) for PuTTY\n; Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n; Creates a saved session named 'Cyclorama Dawn'. Replace 'Cyclorama%20Dawn' with 'Default%20Settings' to update defaults.\n\n[HKEY_CURRENT_USER\\Software\\SimonTatham\\PuTTY\\Sessions\\Cyclorama%20Dawn]\n\"Colour0\"=\"244,245,248\"\n\"Colour1\"=\"255,146,84\"\n\"Colour2\"=\"5,5,7\"\n\"Colour3\"=\"12,12,16\"\n\"Colour4\"=\"5,5,7\"\n\"Colour5\"=\"240,110,43\"\n\"Colour6\"=\"12,12,16\"\n\"Colour7\"=\"140,143,157\"\n\"Colour8\"=\"255,92,108\"\n\"Colour9\"=\"255,146,84\"\n\"Colour10\"=\"61,220,151\"\n\"Colour11\"=\"108,232,178\"\n\"Colour12\"=\"255,194,71\"\n\"Colour13\"=\"255,212,117\"\n\"Colour14\"=\"116,184,232\"\n\"Colour15\"=\"153,205,242\"\n\"Colour16\"=\"201,150,245\"\n\"Colour17\"=\"220,184,250\"\n\"Colour18\"=\"86,212,224\"\n\"Colour19\"=\"133,227,236\"\n\"Colour20\"=\"214,216,224\"\n\"Colour21\"=\"244,245,248\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Cursor",
+          "hex": "#F06E2B"
+        },
+        {
+          "label": "Blue",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Green",
+          "hex": "#3DDC97"
+        },
+        {
+          "label": "Red",
+          "hex": "#FF5C6C"
+        }
+      ],
+      "preview": "apps/putty/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue PuTTY session registry file for SSH and serial lab workflows.",
+      "file": "apps/putty/cyclorama-steel.reg",
+      "copyLang": "ini",
+      "copyLabel": "Copy cyclorama-steel.reg",
+      "copySnippet": "Windows Registry Editor Version 5.00\n\n; Cyclorama Steel (LX 263 · Dark) for PuTTY\n; Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n; Creates a saved session named 'Cyclorama Steel'. Replace 'Cyclorama%20Steel' with 'Default%20Settings' to update defaults.\n\n[HKEY_CURRENT_USER\\Software\\SimonTatham\\PuTTY\\Sessions\\Cyclorama%20Steel]\n\"Colour0\"=\"244,245,248\"\n\"Colour1\"=\"116,184,232\"\n\"Colour2\"=\"5,5,7\"\n\"Colour3\"=\"12,12,16\"\n\"Colour4\"=\"5,5,7\"\n\"Colour5\"=\"116,184,232\"\n\"Colour6\"=\"12,12,16\"\n\"Colour7\"=\"140,150,166\"\n\"Colour8\"=\"255,92,108\"\n\"Colour9\"=\"255,146,84\"\n\"Colour10\"=\"61,220,151\"\n\"Colour11\"=\"108,232,178\"\n\"Colour12\"=\"255,194,71\"\n\"Colour13\"=\"255,212,117\"\n\"Colour14\"=\"116,184,232\"\n\"Colour15\"=\"153,205,242\"\n\"Colour16\"=\"201,150,245\"\n\"Colour17\"=\"220,184,250\"\n\"Colour18\"=\"86,212,224\"\n\"Colour19\"=\"133,227,236\"\n\"Colour20\"=\"214,216,224\"\n\"Colour21\"=\"244,245,248\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Cursor",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Blue",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Green",
+          "hex": "#3DDC97"
+        },
+        {
+          "label": "Red",
+          "hex": "#FF5C6C"
+        }
+      ],
+      "preview": "apps/putty/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light PuTTY session preset with high-contrast ANSI triples.",
+      "file": "apps/putty/cyclorama-day.reg",
+      "copyLang": "ini",
+      "copyLabel": "Copy cyclorama-day.reg",
+      "copySnippet": "Windows Registry Editor Version 5.00\n\n; Cyclorama Day (LX 512 · Light) for PuTTY\n; Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n; Creates a saved session named 'Cyclorama Day'. Replace 'Cyclorama%20Day' with 'Default%20Settings' to update defaults.\n\n[HKEY_CURRENT_USER\\Software\\SimonTatham\\PuTTY\\Sessions\\Cyclorama%20Day]\n\"Colour0\"=\"13,16,22\"\n\"Colour1\"=\"173,61,10\"\n\"Colour2\"=\"245,247,249\"\n\"Colour3\"=\"255,255,255\"\n\"Colour4\"=\"255,255,255\"\n\"Colour5\"=\"173,61,10\"\n\"Colour6\"=\"13,16,22\"\n\"Colour7\"=\"88,96,110\"\n\"Colour8\"=\"185,28,46\"\n\"Colour9\"=\"173,61,10\"\n\"Colour10\"=\"18,114,71\"\n\"Colour11\"=\"13,90,55\"\n\"Colour12\"=\"136,88,0\"\n\"Colour13\"=\"112,71,0\"\n\"Colour14\"=\"22,70,105\"\n\"Colour15\"=\"31,84,122\"\n\"Colour16\"=\"107,56,184\"\n\"Colour17\"=\"87,42,158\"\n\"Colour18\"=\"14,102,116\"\n\"Colour19\"=\"10,82,94\"\n\"Colour20\"=\"227,232,238\"\n\"Colour21\"=\"255,255,255\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Cursor",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Blue",
+          "hex": "#164669"
+        },
+        {
+          "label": "Green",
+          "hex": "#127247"
+        },
+        {
+          "label": "Red",
+          "hex": "#B91C2E"
+        }
+      ],
+      "preview": "apps/putty/previews/cyclorama-day.svg"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "slug": "vim",
+  "app": "Vim",
+  "category": "Editors & IDEs",
+  "homepage": "https://www.vim.org/",
+  "format": "Vimscript colors/*.vim",
+  "install": "Copy colors/cyclorama-*.vim to ~/.vim/colors/ and run :colorscheme cyclorama-dawn",
+  "installSteps": [
+    "Copy `apps/vim/colors/cyclorama-*.vim` into `~/.vim/colors/` (or `%USERPROFILE%\\vimfiles\\colors\\` on Windows).",
+    "Enable true color in `~/.vimrc` (`set termguicolors` — 256-color `cterm` fallbacks are also included for plain SSH terminals).",
+    "Activate a variant with `:colorscheme cyclorama-dawn`, `:colorscheme cyclorama-steel`, or `:colorscheme cyclorama-day`."
+  ],
+  "primaryFile": "apps/vim/colors/cyclorama-dawn.vim",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (colors/cyclorama-dawn.vim)",
+      "path": "apps/vim/colors/cyclorama-dawn.vim"
+    },
+    {
+      "label": "Cyclorama Steel (colors/cyclorama-steel.vim)",
+      "path": "apps/vim/colors/cyclorama-steel.vim"
+    },
+    {
+      "label": "Cyclorama Day (colors/cyclorama-day.vim)",
+      "path": "apps/vim/colors/cyclorama-day.vim"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/vim/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Pure Vimscript LX 263 dark scheme with Beacon Orange cursor/statusline and 256-color SSH fallback.",
+      "file": "apps/vim/colors/cyclorama-dawn.vim",
+      "copyLang": "vim",
+      "copyLabel": "Copy cyclorama-dawn.vim",
+      "copySnippet": "\" Cyclorama Dawn (LX 263 · Dark) for Classic Vim\n\" Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\nhi clear\nif exists(\"syntax_on\")\n  syntax reset\nendif\n\nset background=dark\nlet g:colors_name = \"cyclorama-dawn\"\n\nif has(\"terminal\")\n  let g:terminal_ansi_colors = [\n        \\ '#0C0C10', '#FF5C6C', '#3DDC97', '#FFC247',\n        \\ '#74B8E8', '#C996F5', '#56D4E0', '#D6D8E0',\n        \\ '#8C8F9D', '#FF9254', '#6CE8B2', '#FFD475',\n        \\ '#99CDF2', '#DCB8FA', '#85E3EC', '#F4F5F8'\n        \\ ]\nendif\n\nhi! Normal guifg=#F4F5F8 ctermfg=255 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! NormalNC guifg=#D6D8E0 ctermfg=253 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! NormalFloat guifg=#F4F5F8 ctermfg=255 guibg=#0C0C10 ctermbg=233 gui=NONE cterm=NONE\nhi! FloatBorder guifg=#62646D ctermfg=241 guibg=#0C0C10 ctermbg=233 gui=NONE cterm=NONE\nhi! EndOfBuffer guifg=#2A2C35 ctermfg=236 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! NonText guifg=#62646D ctermfg=241 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! SpecialKey guifg=#62646D ctermfg=241 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Whitespace guifg=#2A2C35 ctermfg=236 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Cursor guifg=#050507 ctermfg=232 guibg=#F06E2B ctermbg=202 gui=NONE cterm=NONE\nhi! CursorLine guifg=NONE ctermfg=NONE guibg=#14141A ctermbg=233 gui=NONE cterm=NONE\nhi! CursorColumn guifg=NONE ctermfg=NONE guibg=#14141A ctermbg=233 gui=NONE cterm=NONE\nhi! ColorColumn guifg=NONE ctermfg=NONE guibg=#0C0C10 ctermbg=233 gui=NONE cterm=NONE\nhi! LineNr guifg=#8C8F9D ctermfg=246 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! CursorLineNr guifg=#FF9254 ctermfg=209 guibg=#14141A ctermbg=233 gui=bold cterm=bold\nhi! SignColumn guifg=#B3B5C0 ctermfg=250 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! FoldColumn guifg=#8C8F9D ctermfg=246 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! Folded guifg=#B3B5C0 ctermfg=250 guibg=#0C0C10 ctermbg=233 gui=italic cterm=italic\nhi! VertSplit guifg=#2A2C35 ctermfg=236 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! WinSeparator guifg=#2A2C35 ctermfg=236 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! Visual guifg=NONE ctermfg=NONE guibg=#3D2B24 ctermbg=236 gui=NONE cterm=NONE\nhi! VisualNOS guifg=NONE ctermfg=NONE guibg=#2B2220 ctermbg=235 gui=NONE cterm=NONE\nhi! Search guifg=#F4F5F8 ctermfg=255 guibg=#4A3619 ctermbg=236 gui=bold cterm=bold\nhi! IncSearch guifg=#FFFFFF ctermfg=231 guibg=#BD4811 ctermbg=130 gui=bold cterm=bold\nhi! CurSearch guifg=#FFFFFF ctermfg=231 guibg=#BD4811 ctermbg=130 gui=bold cterm=bold\nhi! MatchParen guifg=#FF9254 ctermfg=209 guibg=#1C1D26 ctermbg=234 gui=bold cterm=bold\nhi! StatusLine guifg=#FFFFFF ctermfg=231 guibg=#BD4811 ctermbg=130 gui=bold cterm=bold\nhi! StatusLineNC guifg=#B3B5C0 ctermfg=250 guibg=#0C0C10 ctermbg=233 gui=NONE cterm=NONE\nhi! TabLine guifg=#B3B5C0 ctermfg=250 guibg=#070709 ctermbg=232 gui=NONE cterm=NONE\nhi! TabLineFill guifg=#B3B5C0 ctermfg=250 guibg=#070709 ctermbg=232 gui=NONE cterm=NONE\nhi! TabLineSel guifg=#F4F5F8 ctermfg=255 guibg=#050507 ctermbg=232 gui=bold cterm=bold\nhi! WildMenu guifg=#FFFFFF ctermfg=231 guibg=#BD4811 ctermbg=130 gui=bold cterm=bold\nhi! Pmenu guifg=#F4F5F8 ctermfg=255 guibg=#0C0C10 ctermbg=233 gui=NONE cterm=NONE\nhi! PmenuSel guifg=#FFFFFF ctermfg=231 guibg=#BD4811 ctermbg=130 gui=bold cterm=bold\nhi! PmenuSbar guifg=NONE ctermfg=NONE guibg=#14141A ctermbg=233 gui=NONE cterm=NONE\nhi! PmenuThumb guifg=NONE ctermfg=NONE guibg=#62646D ctermbg=241 gui=NONE cterm=NONE\nhi! QuickFixLine guifg=#F4F5F8 ctermfg=255 guibg=#3D2B24 ctermbg=236 gui=bold cterm=bold\nhi! Title guifg=#FF9254 ctermfg=209 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Directory guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! ErrorMsg guifg=#FF5C6C ctermfg=203 guibg=#050507 ctermbg=232 gui=bold cterm=bold\nhi! WarningMsg guifg=#FFC247 ctermfg=215 guibg=#050507 ctermbg=232 gui=bold cterm=bold\nhi! MoreMsg guifg=#3DDC97 ctermfg=78 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! ModeMsg guifg=#FF9254 ctermfg=209 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Question guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! SpellBad guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#FF5C6C\nhi! SpellCap guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#FFC247\nhi! SpellLocal guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#74B8E8\nhi! SpellRare guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#C996F5\nhi! DiffAdd guifg=#3DDC97 ctermfg=78 guibg=#0D291E ctermbg=234 gui=NONE cterm=NONE\nhi! DiffChange guifg=#74B8E8 ctermfg=110 guibg=#112436 ctermbg=235 gui=NONE cterm=NONE\nhi! DiffDelete guifg=#FF5C6C ctermfg=203 guibg=#301218 ctermbg=234 gui=NONE cterm=NONE\nhi! DiffText guifg=#F4F5F8 ctermfg=255 guibg=#3D2B24 ctermbg=236 gui=bold cterm=bold\nhi! Comment guifg=#8C8F9D ctermfg=246 guibg=NONE ctermbg=NONE gui=italic cterm=italic\nhi! Constant guifg=#C996F5 ctermfg=177 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! String guifg=#FFC247 ctermfg=215 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Character guifg=#FFC247 ctermfg=215 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Number guifg=#3DDC97 ctermfg=78 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Boolean guifg=#C996F5 ctermfg=177 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Float guifg=#3DDC97 ctermfg=78 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Identifier guifg=#F4F5F8 ctermfg=255 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Function guifg=#FF9254 ctermfg=209 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Statement guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Conditional guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Repeat guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Label guifg=#FFB07A ctermfg=216 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Operator guifg=#D6D8E0 ctermfg=253 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Keyword guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Exception guifg=#FF5C6C ctermfg=203 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! PreProc guifg=#99CDF2 ctermfg=117 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Include guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Define guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Macro guifg=#FF9254 ctermfg=209 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! PreCondit guifg=#99CDF2 ctermfg=117 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Type guifg=#56D4E0 ctermfg=80 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! StorageClass guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Structure guifg=#56D4E0 ctermfg=80 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Typedef guifg=#56D4E0 ctermfg=80 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Special guifg=#FFB07A ctermfg=216 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! SpecialChar guifg=#C996F5 ctermfg=177 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Tag guifg=#FF5C6C ctermfg=203 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Delimiter guifg=#B3B5C0 ctermfg=250 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! SpecialComment guifg=#8C8F9D ctermfg=246 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Debug guifg=#FFC247 ctermfg=215 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Underlined guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=underline cterm=underline\nhi! Ignore guifg=#8C8F9D ctermfg=246 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Error guifg=#FFFFFF ctermfg=231 guibg=#C92438 ctermbg=161 gui=bold cterm=bold\nhi! Todo guifg=#050507 ctermfg=232 guibg=#FFC247 ctermbg=215 gui=bold cterm=bold\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Keyword",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "String",
+          "hex": "#FFC247"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/vim/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "Cool Steel Blue LX 263 Vim colorscheme for servers, Kali, and WSL sessions.",
+      "file": "apps/vim/colors/cyclorama-steel.vim",
+      "copyLang": "vim",
+      "copyLabel": "Copy cyclorama-steel.vim",
+      "copySnippet": "\" Cyclorama Steel (LX 263 · Dark) for Classic Vim\n\" Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\nhi clear\nif exists(\"syntax_on\")\n  syntax reset\nendif\n\nset background=dark\nlet g:colors_name = \"cyclorama-steel\"\n\nif has(\"terminal\")\n  let g:terminal_ansi_colors = [\n        \\ '#0C0C10', '#FF5C6C', '#3DDC97', '#FFC247',\n        \\ '#74B8E8', '#C996F5', '#56D4E0', '#D6D8E0',\n        \\ '#8C96A6', '#FF9254', '#6CE8B2', '#FFD475',\n        \\ '#99CDF2', '#DCB8FA', '#85E3EC', '#F4F5F8'\n        \\ ]\nendif\n\nhi! Normal guifg=#F4F5F8 ctermfg=255 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! NormalNC guifg=#D6DCE4 ctermfg=253 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! NormalFloat guifg=#F4F5F8 ctermfg=255 guibg=#0C0C10 ctermbg=233 gui=NONE cterm=NONE\nhi! FloatBorder guifg=#637284 ctermfg=60 guibg=#0C0C10 ctermbg=233 gui=NONE cterm=NONE\nhi! EndOfBuffer guifg=#27313D ctermfg=236 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! NonText guifg=#637284 ctermfg=60 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! SpecialKey guifg=#637284 ctermfg=60 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Whitespace guifg=#27313D ctermfg=236 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Cursor guifg=#050507 ctermfg=232 guibg=#74B8E8 ctermbg=110 gui=NONE cterm=NONE\nhi! CursorLine guifg=NONE ctermfg=NONE guibg=#131820 ctermbg=234 gui=NONE cterm=NONE\nhi! CursorColumn guifg=NONE ctermfg=NONE guibg=#131820 ctermbg=234 gui=NONE cterm=NONE\nhi! ColorColumn guifg=NONE ctermfg=NONE guibg=#0C0C10 ctermbg=233 gui=NONE cterm=NONE\nhi! LineNr guifg=#8C96A6 ctermfg=103 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! CursorLineNr guifg=#74B8E8 ctermfg=110 guibg=#131820 ctermbg=234 gui=bold cterm=bold\nhi! SignColumn guifg=#B3B5C0 ctermfg=250 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! FoldColumn guifg=#8C96A6 ctermfg=103 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! Folded guifg=#B3B5C0 ctermfg=250 guibg=#0C0C10 ctermbg=233 gui=italic cterm=italic\nhi! VertSplit guifg=#27313D ctermfg=236 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! WinSeparator guifg=#27313D ctermfg=236 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE\nhi! Visual guifg=NONE ctermfg=NONE guibg=#1D3B57 ctermbg=237 gui=NONE cterm=NONE\nhi! VisualNOS guifg=NONE ctermfg=NONE guibg=#15293D ctermbg=235 gui=NONE cterm=NONE\nhi! Search guifg=#F4F5F8 ctermfg=255 guibg=#3B3117 ctermbg=236 gui=bold cterm=bold\nhi! IncSearch guifg=#FFFFFF ctermfg=231 guibg=#18496B ctermbg=23 gui=bold cterm=bold\nhi! CurSearch guifg=#FFFFFF ctermfg=231 guibg=#18496B ctermbg=23 gui=bold cterm=bold\nhi! MatchParen guifg=#74B8E8 ctermfg=110 guibg=#1A222E ctermbg=235 gui=bold cterm=bold\nhi! StatusLine guifg=#FFFFFF ctermfg=231 guibg=#18496B ctermbg=23 gui=bold cterm=bold\nhi! StatusLineNC guifg=#B3B5C0 ctermfg=250 guibg=#0C0C10 ctermbg=233 gui=NONE cterm=NONE\nhi! TabLine guifg=#B3B5C0 ctermfg=250 guibg=#07080B ctermbg=232 gui=NONE cterm=NONE\nhi! TabLineFill guifg=#B3B5C0 ctermfg=250 guibg=#07080B ctermbg=232 gui=NONE cterm=NONE\nhi! TabLineSel guifg=#F4F5F8 ctermfg=255 guibg=#050507 ctermbg=232 gui=bold cterm=bold\nhi! WildMenu guifg=#FFFFFF ctermfg=231 guibg=#18496B ctermbg=23 gui=bold cterm=bold\nhi! Pmenu guifg=#F4F5F8 ctermfg=255 guibg=#0C0C10 ctermbg=233 gui=NONE cterm=NONE\nhi! PmenuSel guifg=#FFFFFF ctermfg=231 guibg=#18496B ctermbg=23 gui=bold cterm=bold\nhi! PmenuSbar guifg=NONE ctermfg=NONE guibg=#131820 ctermbg=234 gui=NONE cterm=NONE\nhi! PmenuThumb guifg=NONE ctermfg=NONE guibg=#637284 ctermbg=60 gui=NONE cterm=NONE\nhi! QuickFixLine guifg=#F4F5F8 ctermfg=255 guibg=#1D3B57 ctermbg=237 gui=bold cterm=bold\nhi! Title guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Directory guifg=#FF9254 ctermfg=209 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! ErrorMsg guifg=#FF5C6C ctermfg=203 guibg=#050507 ctermbg=232 gui=bold cterm=bold\nhi! WarningMsg guifg=#FFC247 ctermfg=215 guibg=#050507 ctermbg=232 gui=bold cterm=bold\nhi! MoreMsg guifg=#3DDC97 ctermfg=78 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! ModeMsg guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Question guifg=#FF9254 ctermfg=209 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! SpellBad guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#FF5C6C\nhi! SpellCap guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#FFC247\nhi! SpellLocal guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#FF9254\nhi! SpellRare guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#C996F5\nhi! DiffAdd guifg=#3DDC97 ctermfg=78 guibg=#0D291E ctermbg=234 gui=NONE cterm=NONE\nhi! DiffChange guifg=#FF9254 ctermfg=209 guibg=#13293D ctermbg=235 gui=NONE cterm=NONE\nhi! DiffDelete guifg=#FF5C6C ctermfg=203 guibg=#301218 ctermbg=234 gui=NONE cterm=NONE\nhi! DiffText guifg=#F4F5F8 ctermfg=255 guibg=#1D3B57 ctermbg=237 gui=bold cterm=bold\nhi! Comment guifg=#8C96A6 ctermfg=103 guibg=NONE ctermbg=NONE gui=italic cterm=italic\nhi! Constant guifg=#C996F5 ctermfg=177 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! String guifg=#FFC247 ctermfg=215 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Character guifg=#FFC247 ctermfg=215 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Number guifg=#3DDC97 ctermfg=78 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Boolean guifg=#C996F5 ctermfg=177 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Float guifg=#3DDC97 ctermfg=78 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Identifier guifg=#F4F5F8 ctermfg=255 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Function guifg=#FF9254 ctermfg=209 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Statement guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Conditional guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Repeat guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Label guifg=#FFB07A ctermfg=216 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Operator guifg=#D6D8E0 ctermfg=253 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Keyword guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Exception guifg=#FF5C6C ctermfg=203 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! PreProc guifg=#99CDF2 ctermfg=117 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Include guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Define guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Macro guifg=#FF9254 ctermfg=209 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! PreCondit guifg=#99CDF2 ctermfg=117 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Type guifg=#56D4E0 ctermfg=80 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! StorageClass guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Structure guifg=#56D4E0 ctermfg=80 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Typedef guifg=#56D4E0 ctermfg=80 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Special guifg=#FFB07A ctermfg=216 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! SpecialChar guifg=#C996F5 ctermfg=177 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Tag guifg=#FF5C6C ctermfg=203 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Delimiter guifg=#B3B5C0 ctermfg=250 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! SpecialComment guifg=#8C96A6 ctermfg=103 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Debug guifg=#FFC247 ctermfg=215 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Underlined guifg=#FF9254 ctermfg=209 guibg=NONE ctermbg=NONE gui=underline cterm=underline\nhi! Ignore guifg=#8C96A6 ctermfg=103 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Error guifg=#FFFFFF ctermfg=231 guibg=#C92438 ctermbg=161 gui=bold cterm=bold\nhi! Todo guifg=#050507 ctermfg=232 guibg=#FFC247 ctermbg=215 gui=bold cterm=bold\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Keyword",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "String",
+          "hex": "#FFC247"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/vim/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "Crisp #F5F7F9 Alabaster Day light Vim colorscheme with AA-verified syntax tokens.",
+      "file": "apps/vim/colors/cyclorama-day.vim",
+      "copyLang": "vim",
+      "copyLabel": "Copy cyclorama-day.vim",
+      "copySnippet": "\" Cyclorama Day (LX 512 · Light) for Classic Vim\n\" Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\nhi clear\nif exists(\"syntax_on\")\n  syntax reset\nendif\n\nset background=light\nlet g:colors_name = \"cyclorama-day\"\n\nif has(\"terminal\")\n  let g:terminal_ansi_colors = [\n        \\ '#0D1016', '#B91C2E', '#127247', '#885800',\n        \\ '#164669', '#6B38B8', '#0E6674', '#E3E8EE',\n        \\ '#58606E', '#AD3D0A', '#0D5A37', '#704700',\n        \\ '#1F547A', '#572A9E', '#0A525E', '#FFFFFF'\n        \\ ]\nendif\n\nhi! Normal guifg=#0D1016 ctermfg=233 guibg=#F5F7F9 ctermbg=231 gui=NONE cterm=NONE\nhi! NormalNC guifg=#252A34 ctermfg=236 guibg=#F5F7F9 ctermbg=231 gui=NONE cterm=NONE\nhi! NormalFloat guifg=#0D1016 ctermfg=233 guibg=#FFFFFF ctermbg=231 gui=NONE cterm=NONE\nhi! FloatBorder guifg=#6E7682 ctermfg=243 guibg=#FFFFFF ctermbg=231 gui=NONE cterm=NONE\nhi! EndOfBuffer guifg=#C8D0DA ctermfg=252 guibg=#F5F7F9 ctermbg=231 gui=NONE cterm=NONE\nhi! NonText guifg=#6E7682 ctermfg=243 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! SpecialKey guifg=#6E7682 ctermfg=243 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Whitespace guifg=#C8D0DA ctermfg=252 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Cursor guifg=#FFFFFF ctermfg=231 guibg=#AD3D0A ctermbg=130 gui=NONE cterm=NONE\nhi! CursorLine guifg=NONE ctermfg=NONE guibg=#E3E8EE ctermbg=254 gui=NONE cterm=NONE\nhi! CursorColumn guifg=NONE ctermfg=NONE guibg=#E3E8EE ctermbg=254 gui=NONE cterm=NONE\nhi! ColorColumn guifg=NONE ctermfg=NONE guibg=#FFFFFF ctermbg=231 gui=NONE cterm=NONE\nhi! LineNr guifg=#58606E ctermfg=241 guibg=#F5F7F9 ctermbg=231 gui=NONE cterm=NONE\nhi! CursorLineNr guifg=#AD3D0A ctermfg=130 guibg=#E3E8EE ctermbg=254 gui=bold cterm=bold\nhi! SignColumn guifg=#474D59 ctermfg=239 guibg=#F5F7F9 ctermbg=231 gui=NONE cterm=NONE\nhi! FoldColumn guifg=#58606E ctermfg=241 guibg=#F5F7F9 ctermbg=231 gui=NONE cterm=NONE\nhi! Folded guifg=#474D59 ctermfg=239 guibg=#FFFFFF ctermbg=231 gui=italic cterm=italic\nhi! VertSplit guifg=#C8D0DA ctermfg=252 guibg=#F5F7F9 ctermbg=231 gui=NONE cterm=NONE\nhi! WinSeparator guifg=#C8D0DA ctermfg=252 guibg=#F5F7F9 ctermbg=231 gui=NONE cterm=NONE\nhi! Visual guifg=NONE ctermfg=NONE guibg=#C6DAEB ctermbg=253 gui=NONE cterm=NONE\nhi! VisualNOS guifg=NONE ctermfg=NONE guibg=#DCE7F0 ctermbg=254 gui=NONE cterm=NONE\nhi! Search guifg=#0D1016 ctermfg=233 guibg=#F5DFB0 ctermbg=223 gui=bold cterm=bold\nhi! IncSearch guifg=#FFFFFF ctermfg=231 guibg=#18496B ctermbg=23 gui=bold cterm=bold\nhi! CurSearch guifg=#FFFFFF ctermfg=231 guibg=#18496B ctermbg=23 gui=bold cterm=bold\nhi! MatchParen guifg=#AD3D0A ctermfg=130 guibg=#D7DFE8 ctermbg=254 gui=bold cterm=bold\nhi! StatusLine guifg=#FFFFFF ctermfg=231 guibg=#18496B ctermbg=23 gui=bold cterm=bold\nhi! StatusLineNC guifg=#474D59 ctermfg=239 guibg=#FFFFFF ctermbg=231 gui=NONE cterm=NONE\nhi! TabLine guifg=#474D59 ctermfg=239 guibg=#EAEEF2 ctermbg=255 gui=NONE cterm=NONE\nhi! TabLineFill guifg=#474D59 ctermfg=239 guibg=#EAEEF2 ctermbg=255 gui=NONE cterm=NONE\nhi! TabLineSel guifg=#0D1016 ctermfg=233 guibg=#F5F7F9 ctermbg=231 gui=bold cterm=bold\nhi! WildMenu guifg=#FFFFFF ctermfg=231 guibg=#18496B ctermbg=23 gui=bold cterm=bold\nhi! Pmenu guifg=#0D1016 ctermfg=233 guibg=#FFFFFF ctermbg=231 gui=NONE cterm=NONE\nhi! PmenuSel guifg=#FFFFFF ctermfg=231 guibg=#18496B ctermbg=23 gui=bold cterm=bold\nhi! PmenuSbar guifg=NONE ctermfg=NONE guibg=#E3E8EE ctermbg=254 gui=NONE cterm=NONE\nhi! PmenuThumb guifg=NONE ctermfg=NONE guibg=#6E7682 ctermbg=243 gui=NONE cterm=NONE\nhi! QuickFixLine guifg=#0D1016 ctermfg=233 guibg=#C6DAEB ctermbg=253 gui=bold cterm=bold\nhi! Title guifg=#AD3D0A ctermfg=130 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Directory guifg=#164669 ctermfg=23 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! ErrorMsg guifg=#B91C2E ctermfg=124 guibg=#F5F7F9 ctermbg=231 gui=bold cterm=bold\nhi! WarningMsg guifg=#885800 ctermfg=94 guibg=#F5F7F9 ctermbg=231 gui=bold cterm=bold\nhi! MoreMsg guifg=#127247 ctermfg=23 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! ModeMsg guifg=#AD3D0A ctermfg=130 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Question guifg=#164669 ctermfg=23 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! SpellBad guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#B91C2E\nhi! SpellCap guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#885800\nhi! SpellLocal guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#164669\nhi! SpellRare guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#6B38B8\nhi! DiffAdd guifg=#127247 ctermfg=23 guibg=#D9F0E4 ctermbg=254 gui=NONE cterm=NONE\nhi! DiffChange guifg=#164669 ctermfg=23 guibg=#DCE8F3 ctermbg=254 gui=NONE cterm=NONE\nhi! DiffDelete guifg=#B91C2E ctermfg=124 guibg=#F8DADF ctermbg=224 gui=NONE cterm=NONE\nhi! DiffText guifg=#0D1016 ctermfg=233 guibg=#C6DAEB ctermbg=253 gui=bold cterm=bold\nhi! Comment guifg=#58606E ctermfg=241 guibg=NONE ctermbg=NONE gui=italic cterm=italic\nhi! Constant guifg=#6B38B8 ctermfg=61 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! String guifg=#885800 ctermfg=94 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Character guifg=#885800 ctermfg=94 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Number guifg=#127247 ctermfg=23 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Boolean guifg=#6B38B8 ctermfg=61 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Float guifg=#127247 ctermfg=23 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Identifier guifg=#0D1016 ctermfg=233 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Function guifg=#AD3D0A ctermfg=130 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Statement guifg=#164669 ctermfg=23 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Conditional guifg=#164669 ctermfg=23 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Repeat guifg=#164669 ctermfg=23 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Label guifg=#943207 ctermfg=94 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Operator guifg=#252A34 ctermfg=236 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Keyword guifg=#164669 ctermfg=23 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Exception guifg=#B91C2E ctermfg=124 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! PreProc guifg=#1F547A ctermfg=24 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Include guifg=#164669 ctermfg=23 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Define guifg=#164669 ctermfg=23 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Macro guifg=#AD3D0A ctermfg=130 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! PreCondit guifg=#1F547A ctermfg=24 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Type guifg=#0E6674 ctermfg=24 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! StorageClass guifg=#164669 ctermfg=23 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Structure guifg=#0E6674 ctermfg=24 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Typedef guifg=#0E6674 ctermfg=24 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Special guifg=#943207 ctermfg=94 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! SpecialChar guifg=#6B38B8 ctermfg=61 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Tag guifg=#B91C2E ctermfg=124 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Delimiter guifg=#474D59 ctermfg=239 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! SpecialComment guifg=#58606E ctermfg=241 guibg=NONE ctermbg=NONE gui=bold cterm=bold\nhi! Debug guifg=#885800 ctermfg=94 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Underlined guifg=#164669 ctermfg=23 guibg=NONE ctermbg=NONE gui=underline cterm=underline\nhi! Ignore guifg=#58606E ctermfg=241 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE\nhi! Error guifg=#FFFFFF ctermfg=231 guibg=#B91C2E ctermbg=124 gui=bold cterm=bold\nhi! Todo guifg=#F5F7F9 ctermfg=231 guibg=#885800 ctermbg=94 gui=bold cterm=bold\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Keyword",
+          "hex": "#164669"
+        },
+        {
+          "label": "String",
+          "hex": "#885800"
+        },
+        {
+          "label": "Signal",
+          "hex": "#127247"
+        }
+      ],
+      "preview": "apps/vim/previews/cyclorama-day.svg"
+    }
+  ]
+}

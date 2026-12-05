@@ -1,0 +1,103 @@
+# Cyclorama Steel (LX 263 · Dark) for eza
+# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Copy to ~/.config/eza/theme.yml (unset LS_COLORS / EZA_COLORS so theme.yml takes full effect)
+
+colourful: true
+
+filekinds:
+  normal: { foreground: "#F4F5F8" }
+  directory: { foreground: "#FF9254", is_bold: true }
+  symlink: { foreground: "#56D4E0" }
+  pipe: { foreground: "#FFC247" }
+  block_device: { foreground: "#FFC247", is_bold: true }
+  char_device: { foreground: "#FFC247", is_bold: true }
+  socket: { foreground: "#C996F5", is_bold: true }
+  special: { foreground: "#C996F5" }
+  executable: { foreground: "#3DDC97", is_bold: true }
+  mount_point: { foreground: "#74B8E8", is_bold: true, is_underline: true }
+
+perms:
+  user_read: { foreground: "#3DDC97" }
+  user_write: { foreground: "#FFC247" }
+  user_execute_file: { foreground: "#FF5C6C", is_bold: true }
+  user_execute_other: { foreground: "#FF5C6C" }
+  group_read: { foreground: "#D6DCE4" }
+  group_write: { foreground: "#FFC247" }
+  group_execute: { foreground: "#FF5C6C" }
+  other_read: { foreground: "#8C96A6" }
+  other_write: { foreground: "#FFC247" }
+  other_execute: { foreground: "#FF5C6C" }
+  special_user_file: { foreground: "#C996F5", is_bold: true }
+  special_other: { foreground: "#C996F5" }
+  attribute: { foreground: "#B3B5C0" }
+
+size:
+  major: { foreground: "#D6DCE4" }
+  minor: { foreground: "#56D4E0" }
+  number_byte: { foreground: "#8C96A6" }
+  number_kilo: { foreground: "#3DDC97" }
+  number_mega: { foreground: "#FFC247" }
+  number_giga: { foreground: "#74B8E8", is_bold: true }
+  number_huge: { foreground: "#FF5C6C", is_bold: true }
+  unit_byte: { foreground: "#8C96A6" }
+  unit_kilo: { foreground: "#3DDC97" }
+  unit_mega: { foreground: "#FFC247" }
+  unit_giga: { foreground: "#74B8E8" }
+  unit_huge: { foreground: "#FF5C6C" }
+
+users:
+  user_you: { foreground: "#74B8E8", is_bold: true }
+  user_root: { foreground: "#FF5C6C", is_bold: true }
+  user_other: { foreground: "#D6DCE4" }
+  group_yours: { foreground: "#FF9254" }
+  group_other: { foreground: "#B3B5C0" }
+  group_root: { foreground: "#FF5C6C" }
+
+links:
+  normal: { foreground: "#56D4E0" }
+  multi_link_file: { foreground: "#FFC247", is_bold: true }
+
+git:
+  new: { foreground: "#3DDC97", is_bold: true }
+  modified: { foreground: "#FFC247", is_bold: true }
+  deleted: { foreground: "#FF5C6C", is_bold: true }
+  renamed: { foreground: "#FF9254" }
+  typechange: { foreground: "#C996F5" }
+  ignored: { foreground: "#8C96A6" }
+  conflicted: { foreground: "#FF5C6C", is_bold: true, is_underline: true }
+
+git_repo:
+  branch_main: { foreground: "#74B8E8", is_bold: true }
+  branch_other: { foreground: "#FF9254" }
+  git_clean: { foreground: "#3DDC97" }
+  git_dirty: { foreground: "#FFC247" }
+
+security_context:
+  colon: { foreground: "#8C96A6" }
+  user: { foreground: "#D6DCE4" }
+  role: { foreground: "#FF9254" }
+  typ: { foreground: "#56D4E0" }
+  range: { foreground: "#C996F5" }
+
+file_type:
+  image: { foreground: "#FFC247" }
+  video: { foreground: "#C996F5" }
+  music: { foreground: "#C996F5" }
+  lossless: { foreground: "#C996F5" }
+  crypto: { foreground: "#74B8E8", is_bold: true }
+  document: { foreground: "#D6DCE4" }
+  compressed: { foreground: "#FF5C6C" }
+  temp: { foreground: "#8C96A6" }
+  compiled: { foreground: "#8C96A6" }
+  build: { foreground: "#3DDC97" }
+  source: { foreground: "#F4F5F8" }
+
+punctuation: { foreground: "#8C96A6" }
+date: { foreground: "#56D4E0" }
+inode: { foreground: "#B3B5C0" }
+blocks: { foreground: "#B3B5C0" }
+header: { foreground: "#B3B5C0", is_bold: true, is_underline: true }
+symlink_path: { foreground: "#56D4E0" }
+control_char: { foreground: "#FF5C6C" }
+broken_symlink: { foreground: "#FF5C6C", is_bold: true }
+broken_path_overlay: { foreground: "#FF5C6C", is_underline: true }

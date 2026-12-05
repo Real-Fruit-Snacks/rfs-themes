@@ -1,0 +1,29 @@
+Windows Registry Editor Version 5.00
+
+; Cyclorama Day (LX 512 · Light) for PuTTY
+; Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+; Creates a saved session named 'Cyclorama Day'. Replace 'Cyclorama%20Day' with 'Default%20Settings' to update defaults.
+
+[HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\Cyclorama%20Day]
+"Colour0"="13,16,22"
+"Colour1"="173,61,10"
+"Colour2"="245,247,249"
+"Colour3"="255,255,255"
+"Colour4"="255,255,255"
+"Colour5"="173,61,10"
+"Colour6"="13,16,22"
+"Colour7"="88,96,110"
+"Colour8"="185,28,46"
+"Colour9"="173,61,10"
+"Colour10"="18,114,71"
+"Colour11"="13,90,55"
+"Colour12"="136,88,0"
+"Colour13"="112,71,0"
+"Colour14"="22,70,105"
+"Colour15"="31,84,122"
+"Colour16"="107,56,184"
+"Colour17"="87,42,158"
+"Colour18"="14,102,116"
+"Colour19"="10,82,94"
+"Colour20"="227,232,238"
+"Colour21"="255,255,255"

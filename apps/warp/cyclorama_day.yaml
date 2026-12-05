@@ -1,0 +1,27 @@
+# Cyclorama Day (LX 512 · Light) for Warp Terminal
+# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+name: "Cyclorama Day"
+accent: "#AD3D0A"
+cursor: "#AD3D0A"
+background: "#F5F7F9"
+foreground: "#0D1016"
+details: "lighter"
+terminal_colors:
+  normal:
+    black: "#0D1016"
+    red: "#B91C2E"
+    green: "#127247"
+    yellow: "#885800"
+    blue: "#164669"
+    magenta: "#6B38B8"
+    cyan: "#0E6674"
+    white: "#E3E8EE"
+  bright:
+    black: "#58606E"
+    red: "#AD3D0A"
+    green: "#0D5A37"
+    yellow: "#704700"
+    blue: "#1F547A"
+    magenta: "#572A9E"
+    cyan: "#0A525E"
+    white: "#FFFFFF"

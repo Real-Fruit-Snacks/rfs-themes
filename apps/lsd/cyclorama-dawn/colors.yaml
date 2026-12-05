@@ -1,0 +1,42 @@
+# Cyclorama Dawn (LX 263 · Dark) for lsd (LSDeluxe)
+# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Copy to ~/.config/lsd/colors.yaml and set `color: { theme: custom }` in config.yaml
+
+user: "#FF9254"
+group: "#74B8E8"
+permission:
+  read: "#3DDC97"
+  write: "#FFC247"
+  exec: "#FF5C6C"
+  exec-sticky: "#C996F5"
+  no-access: "#8C8F9D"
+  octal: "#56D4E0"
+  acl: "#56D4E0"
+  context: "#74B8E8"
+date:
+  hour-old: "#3DDC97"
+  day-old: "#56D4E0"
+  older: "#B3B5C0"
+size:
+  none: "#8C8F9D"
+  small: "#3DDC97"
+  medium: "#FFC247"
+  large: "#FF5C6C"
+inode:
+  valid: "#74B8E8"
+  invalid: "#8C8F9D"
+links:
+  valid: "#56D4E0"
+  invalid: "#FF5C6C"
+tree-edge: "#62646D"
+git-status:
+  default: "#8C8F9D"
+  unmodified: "#8C8F9D"
+  ignored: "#8C8F9D"
+  new-in-index: "#3DDC97"
+  new-in-workdir: "#3DDC97"
+  typechange: "#C996F5"
+  deleted: "#FF5C6C"
+  renamed: "#74B8E8"
+  modified: "#FFC247"
+  conflicted: "#FF5C6C"

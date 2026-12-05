@@ -1,0 +1,151 @@
+{
+  "slug": "sublime-text",
+  "app": "Sublime Text",
+  "category": "Editors & IDEs",
+  "homepage": "https://www.sublimetext.com/",
+  "format": ".sublime-color-scheme JSON",
+  "install": "Copy *.sublime-color-scheme to Packages/User/ and pick via UI: Select Color Scheme",
+  "installSteps": [
+    "Open `Preferences -> Browse Packages...` in Sublime Text and enter the `User/` folder.",
+    "Copy `Cyclorama Dawn.sublime-color-scheme`, `Cyclorama Steel.sublime-color-scheme`, and `Cyclorama Day.sublime-color-scheme` into `User/`.",
+    "Press `Ctrl+Shift+P` -> `UI: Select Color Scheme` and choose your Cyclorama variant."
+  ],
+  "primaryFile": "apps/sublime-text/Cyclorama Dawn.sublime-color-scheme",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (.sublime-color-scheme)",
+      "path": "apps/sublime-text/Cyclorama Dawn.sublime-color-scheme"
+    },
+    {
+      "label": "Cyclorama Steel (.sublime-color-scheme)",
+      "path": "apps/sublime-text/Cyclorama Steel.sublime-color-scheme"
+    },
+    {
+      "label": "Cyclorama Day (.sublime-color-scheme)",
+      "path": "apps/sublime-text/Cyclorama Day.sublime-color-scheme"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/sublime-text/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Modern JSON `.sublime-color-scheme` with Beacon Orange caret/accent, git gutter diffs, and AA TextMate scopes.",
+      "file": "apps/sublime-text/Cyclorama Dawn.sublime-color-scheme",
+      "copyLang": "json",
+      "copyLabel": "Copy Cyclorama Dawn.sublime-color-scheme",
+      "copySnippet": "{\n  \"name\": \"Cyclorama Dawn\",\n  \"author\": \"Real-Fruit-Snacks\",\n  \"variables\": {\n    \"bg\": \"#050507\",\n    \"surface\": \"#0C0C10\",\n    \"raised\": \"#14141A\",\n    \"overlay\": \"#1C1D26\",\n    \"border\": \"#2A2C35\",\n    \"border_strong\": \"#62646D\",\n    \"text\": \"#F4F5F8\",\n    \"text_soft\": \"#D6D8E0\",\n    \"mute\": \"#B3B5C0\",\n    \"subtle\": \"#8C8F9D\",\n    \"accent\": \"#FF9254\",\n    \"accent_fill\": \"#BD4811\",\n    \"secondary\": \"#74B8E8\",\n    \"signal\": \"#3DDC97\",\n    \"warning\": \"#FFC247\",\n    \"fault\": \"#FF5C6C\",\n    \"cyan\": \"#56D4E0\",\n    \"magenta\": \"#C996F5\",\n    \"keyword\": \"#74B8E8\",\n    \"function\": \"#FF9254\",\n    \"string\": \"#FFC247\",\n    \"number\": \"#3DDC97\",\n    \"comment\": \"#8C8F9D\",\n    \"type\": \"#56D4E0\",\n    \"constant\": \"#C996F5\",\n    \"operator\": \"#D6D8E0\",\n    \"property\": \"#99CDF2\",\n    \"parameter\": \"#FFB07A\",\n    \"tag\": \"#FF5C6C\",\n    \"punctuation\": \"#B3B5C0\"\n  },\n  \"globals\": {\n    \"background\": \"var(bg)\",\n    \"foreground\": \"var(text)\",\n    \"invisibles\": \"var(border)\",\n    \"caret\": \"#F06E2B\",\n    \"block_caret\": \"#F06E2B66\",\n    \"line_highlight\": \"var(raised)\",\n    \"misspelling\": \"var(fault)\",\n    \"fold_marker\": \"var(accent)\",\n    \"minimap_border\": \"var(border)\",\n    \"accent\": \"var(accent)\",\n    \"gutter\": \"var(bg)\",\n    \"gutter_foreground\": \"var(subtle)\",\n    \"gutter_foreground_highlight\": \"var(accent)\",\n    \"line_diff_width\": \"3\",\n    \"line_diff_added\": \"var(signal)\",\n    \"line_diff_modified\": \"var(secondary)\",\n    \"line_diff_deleted\": \"var(fault)\",\n    \"selection\": \"#3D2B24\",\n    \"selection_foreground\": \"var(text)\",\n    \"selection_border\": \"var(border_strong)\",\n    \"inactive_selection\": \"#2B2220\",\n    \"find_highlight\": \"#4A3619\",\n    \"find_highlight_foreground\": \"var(text)\",\n    \"guide\": \"var(border)\",\n    \"active_guide\": \"var(border_strong)\",\n    \"stack_guide\": \"var(accent)\",\n    \"highlight\": \"var(accent)\",\n    \"brackets_options\": \"underline\",\n    \"brackets_foreground\": \"var(accent)\",\n    \"bracket_contents_options\": \"underline\",\n    \"bracket_contents_foreground\": \"var(secondary)\",\n    \"tags_options\": \"stippled_underline\",\n    \"tags_foreground\": \"var(tag)\",\n    \"shadow\": \"#05050788\"\n  },\n  \"rules\": [\n    {\n      \"name\": \"Comments\",\n      \"scope\": \"comment, punctuation.definition.comment\",\n      \"foreground\": \"var(comment)\",\n      \"font_style\": \"italic\"\n    },\n    {\n      \"name\": \"Keywords & Storage\",\n      \"scope\": \"keyword, storage.type, storage.modifier\",\n      \"foreground\": \"var(keyword)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Operators\",\n      \"scope\": \"keyword.operator\",\n      \"foreground\": \"var(operator)\"\n    },\n    {\n      \"name\": \"Functions & Methods\",\n      \"scope\": \"entity.name.function, support.function, meta.function-call variable.function\",\n      \"foreground\": \"var(function)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Types & Classes\",\n      \"scope\": \"entity.name.type, entity.name.class, entity.name.struct, support.type, support.class\",\n      \"foreground\": \"var(type)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Strings\",\n      \"scope\": \"string, string.quoted\",\n      \"foreground\": \"var(string)\"\n    },\n    {\n      \"name\": \"String Escapes & Regex\",\n      \"scope\": \"constant.character.escape, string.regexp\",\n      \"foreground\": \"var(cyan)\"\n    },\n    {\n      \"name\": \"Numbers\",\n      \"scope\": \"constant.numeric\",\n      \"foreground\": \"var(number)\"\n    },\n    {\n      \"name\": \"Constants & Booleans\",\n      \"scope\": \"constant.language, constant.other, support.constant\",\n      \"foreground\": \"var(constant)\"\n    },\n    {\n      \"name\": \"Parameters\",\n      \"scope\": \"variable.parameter\",\n      \"foreground\": \"var(parameter)\"\n    },\n    {\n      \"name\": \"Properties & Attributes\",\n      \"scope\": \"variable.other.member, entity.other.attribute-name, meta.mapping.key string, support.type.property-name\",\n      \"foreground\": \"var(property)\"\n    },\n    {\n      \"name\": \"HTML/XML Tags\",\n      \"scope\": \"entity.name.tag\",\n      \"foreground\": \"var(tag)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Punctuation\",\n      \"scope\": \"punctuation\",\n      \"foreground\": \"var(punctuation)\"\n    },\n    {\n      \"name\": \"Invalid / Error\",\n      \"scope\": \"invalid, invalid.illegal\",\n      \"foreground\": \"#FFFFFF\",\n      \"background\": \"#C92438\"\n    },\n    {\n      \"name\": \"Markup Heading\",\n      \"scope\": \"markup.heading\",\n      \"foreground\": \"var(accent)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Markup Bold\",\n      \"scope\": \"markup.bold\",\n      \"foreground\": \"var(text)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Markup Italic\",\n      \"scope\": \"markup.italic\",\n      \"foreground\": \"var(text_soft)\",\n      \"font_style\": \"italic\"\n    },\n    {\n      \"name\": \"Markup Link\",\n      \"scope\": \"markup.underline.link\",\n      \"foreground\": \"var(secondary)\"\n    },\n    {\n      \"name\": \"Markup Raw / Code\",\n      \"scope\": \"markup.raw\",\n      \"foreground\": \"var(string)\"\n    },\n    {\n      \"name\": \"Diff Inserted\",\n      \"scope\": \"markup.inserted\",\n      \"foreground\": \"var(signal)\",\n      \"background\": \"#0D291E\"\n    },\n    {\n      \"name\": \"Diff Deleted\",\n      \"scope\": \"markup.deleted\",\n      \"foreground\": \"var(fault)\",\n      \"background\": \"#301218\"\n    },\n    {\n      \"name\": \"Diff Changed\",\n      \"scope\": \"markup.changed\",\n      \"foreground\": \"var(secondary)\",\n      \"background\": \"#112436\"\n    }\n  ]\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Keyword",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "String",
+          "hex": "#FFC247"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/sublime-text/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue Sublime Text color scheme calibrated for long editing sessions.",
+      "file": "apps/sublime-text/Cyclorama Steel.sublime-color-scheme",
+      "copyLang": "json",
+      "copyLabel": "Copy Cyclorama Steel.sublime-color-scheme",
+      "copySnippet": "{\n  \"name\": \"Cyclorama Steel\",\n  \"author\": \"Real-Fruit-Snacks\",\n  \"variables\": {\n    \"bg\": \"#050507\",\n    \"surface\": \"#0C0C10\",\n    \"raised\": \"#131820\",\n    \"overlay\": \"#1A222E\",\n    \"border\": \"#27313D\",\n    \"border_strong\": \"#637284\",\n    \"text\": \"#F4F5F8\",\n    \"text_soft\": \"#D6DCE4\",\n    \"mute\": \"#B3B5C0\",\n    \"subtle\": \"#8C96A6\",\n    \"accent\": \"#74B8E8\",\n    \"accent_fill\": \"#18496B\",\n    \"secondary\": \"#FF9254\",\n    \"signal\": \"#3DDC97\",\n    \"warning\": \"#FFC247\",\n    \"fault\": \"#FF5C6C\",\n    \"cyan\": \"#56D4E0\",\n    \"magenta\": \"#C996F5\",\n    \"keyword\": \"#74B8E8\",\n    \"function\": \"#FF9254\",\n    \"string\": \"#FFC247\",\n    \"number\": \"#3DDC97\",\n    \"comment\": \"#8C96A6\",\n    \"type\": \"#56D4E0\",\n    \"constant\": \"#C996F5\",\n    \"operator\": \"#D6D8E0\",\n    \"property\": \"#99CDF2\",\n    \"parameter\": \"#FFB07A\",\n    \"tag\": \"#FF5C6C\",\n    \"punctuation\": \"#B3B5C0\"\n  },\n  \"globals\": {\n    \"background\": \"var(bg)\",\n    \"foreground\": \"var(text)\",\n    \"invisibles\": \"var(border)\",\n    \"caret\": \"#74B8E8\",\n    \"block_caret\": \"#74B8E866\",\n    \"line_highlight\": \"var(raised)\",\n    \"misspelling\": \"var(fault)\",\n    \"fold_marker\": \"var(accent)\",\n    \"minimap_border\": \"var(border)\",\n    \"accent\": \"var(accent)\",\n    \"gutter\": \"var(bg)\",\n    \"gutter_foreground\": \"var(subtle)\",\n    \"gutter_foreground_highlight\": \"var(accent)\",\n    \"line_diff_width\": \"3\",\n    \"line_diff_added\": \"var(signal)\",\n    \"line_diff_modified\": \"var(secondary)\",\n    \"line_diff_deleted\": \"var(fault)\",\n    \"selection\": \"#1D3B57\",\n    \"selection_foreground\": \"var(text)\",\n    \"selection_border\": \"var(border_strong)\",\n    \"inactive_selection\": \"#15293D\",\n    \"find_highlight\": \"#3B3117\",\n    \"find_highlight_foreground\": \"var(text)\",\n    \"guide\": \"var(border)\",\n    \"active_guide\": \"var(border_strong)\",\n    \"stack_guide\": \"var(accent)\",\n    \"highlight\": \"var(accent)\",\n    \"brackets_options\": \"underline\",\n    \"brackets_foreground\": \"var(accent)\",\n    \"bracket_contents_options\": \"underline\",\n    \"bracket_contents_foreground\": \"var(secondary)\",\n    \"tags_options\": \"stippled_underline\",\n    \"tags_foreground\": \"var(tag)\",\n    \"shadow\": \"#05050788\"\n  },\n  \"rules\": [\n    {\n      \"name\": \"Comments\",\n      \"scope\": \"comment, punctuation.definition.comment\",\n      \"foreground\": \"var(comment)\",\n      \"font_style\": \"italic\"\n    },\n    {\n      \"name\": \"Keywords & Storage\",\n      \"scope\": \"keyword, storage.type, storage.modifier\",\n      \"foreground\": \"var(keyword)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Operators\",\n      \"scope\": \"keyword.operator\",\n      \"foreground\": \"var(operator)\"\n    },\n    {\n      \"name\": \"Functions & Methods\",\n      \"scope\": \"entity.name.function, support.function, meta.function-call variable.function\",\n      \"foreground\": \"var(function)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Types & Classes\",\n      \"scope\": \"entity.name.type, entity.name.class, entity.name.struct, support.type, support.class\",\n      \"foreground\": \"var(type)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Strings\",\n      \"scope\": \"string, string.quoted\",\n      \"foreground\": \"var(string)\"\n    },\n    {\n      \"name\": \"String Escapes & Regex\",\n      \"scope\": \"constant.character.escape, string.regexp\",\n      \"foreground\": \"var(cyan)\"\n    },\n    {\n      \"name\": \"Numbers\",\n      \"scope\": \"constant.numeric\",\n      \"foreground\": \"var(number)\"\n    },\n    {\n      \"name\": \"Constants & Booleans\",\n      \"scope\": \"constant.language, constant.other, support.constant\",\n      \"foreground\": \"var(constant)\"\n    },\n    {\n      \"name\": \"Parameters\",\n      \"scope\": \"variable.parameter\",\n      \"foreground\": \"var(parameter)\"\n    },\n    {\n      \"name\": \"Properties & Attributes\",\n      \"scope\": \"variable.other.member, entity.other.attribute-name, meta.mapping.key string, support.type.property-name\",\n      \"foreground\": \"var(property)\"\n    },\n    {\n      \"name\": \"HTML/XML Tags\",\n      \"scope\": \"entity.name.tag\",\n      \"foreground\": \"var(tag)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Punctuation\",\n      \"scope\": \"punctuation\",\n      \"foreground\": \"var(punctuation)\"\n    },\n    {\n      \"name\": \"Invalid / Error\",\n      \"scope\": \"invalid, invalid.illegal\",\n      \"foreground\": \"#FFFFFF\",\n      \"background\": \"#C92438\"\n    },\n    {\n      \"name\": \"Markup Heading\",\n      \"scope\": \"markup.heading\",\n      \"foreground\": \"var(accent)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Markup Bold\",\n      \"scope\": \"markup.bold\",\n      \"foreground\": \"var(text)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Markup Italic\",\n      \"scope\": \"markup.italic\",\n      \"foreground\": \"var(text_soft)\",\n      \"font_style\": \"italic\"\n    },\n    {\n      \"name\": \"Markup Link\",\n      \"scope\": \"markup.underline.link\",\n      \"foreground\": \"var(secondary)\"\n    },\n    {\n      \"name\": \"Markup Raw / Code\",\n      \"scope\": \"markup.raw\",\n      \"foreground\": \"var(string)\"\n    },\n    {\n      \"name\": \"Diff Inserted\",\n      \"scope\": \"markup.inserted\",\n      \"foreground\": \"var(signal)\",\n      \"background\": \"#0D291E\"\n    },\n    {\n      \"name\": \"Diff Deleted\",\n      \"scope\": \"markup.deleted\",\n      \"foreground\": \"var(fault)\",\n      \"background\": \"#301218\"\n    },\n    {\n      \"name\": \"Diff Changed\",\n      \"scope\": \"markup.changed\",\n      \"foreground\": \"var(secondary)\",\n      \"background\": \"#13293D\"\n    }\n  ]\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Keyword",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "String",
+          "hex": "#FFC247"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/sublime-text/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light Sublime Text color scheme with crisp burnt Beacon & Steel tokens.",
+      "file": "apps/sublime-text/Cyclorama Day.sublime-color-scheme",
+      "copyLang": "json",
+      "copyLabel": "Copy Cyclorama Day.sublime-color-scheme",
+      "copySnippet": "{\n  \"name\": \"Cyclorama Day\",\n  \"author\": \"Real-Fruit-Snacks\",\n  \"variables\": {\n    \"bg\": \"#F5F7F9\",\n    \"surface\": \"#FFFFFF\",\n    \"raised\": \"#E3E8EE\",\n    \"overlay\": \"#D7DFE8\",\n    \"border\": \"#C8D0DA\",\n    \"border_strong\": \"#6E7682\",\n    \"text\": \"#0D1016\",\n    \"text_soft\": \"#252A34\",\n    \"mute\": \"#474D59\",\n    \"subtle\": \"#58606E\",\n    \"accent\": \"#AD3D0A\",\n    \"accent_fill\": \"#18496B\",\n    \"secondary\": \"#164669\",\n    \"signal\": \"#127247\",\n    \"warning\": \"#885800\",\n    \"fault\": \"#B91C2E\",\n    \"cyan\": \"#0E6674\",\n    \"magenta\": \"#6B38B8\",\n    \"keyword\": \"#164669\",\n    \"function\": \"#AD3D0A\",\n    \"string\": \"#885800\",\n    \"number\": \"#127247\",\n    \"comment\": \"#58606E\",\n    \"type\": \"#0E6674\",\n    \"constant\": \"#6B38B8\",\n    \"operator\": \"#252A34\",\n    \"property\": \"#1F547A\",\n    \"parameter\": \"#943207\",\n    \"tag\": \"#B91C2E\",\n    \"punctuation\": \"#474D59\"\n  },\n  \"globals\": {\n    \"background\": \"var(bg)\",\n    \"foreground\": \"var(text)\",\n    \"invisibles\": \"var(border)\",\n    \"caret\": \"#AD3D0A\",\n    \"block_caret\": \"#AD3D0A66\",\n    \"line_highlight\": \"var(raised)\",\n    \"misspelling\": \"var(fault)\",\n    \"fold_marker\": \"var(accent)\",\n    \"minimap_border\": \"var(border)\",\n    \"accent\": \"var(accent)\",\n    \"gutter\": \"var(bg)\",\n    \"gutter_foreground\": \"var(subtle)\",\n    \"gutter_foreground_highlight\": \"var(accent)\",\n    \"line_diff_width\": \"3\",\n    \"line_diff_added\": \"var(signal)\",\n    \"line_diff_modified\": \"var(secondary)\",\n    \"line_diff_deleted\": \"var(fault)\",\n    \"selection\": \"#C6DAEB\",\n    \"selection_foreground\": \"var(text)\",\n    \"selection_border\": \"var(border_strong)\",\n    \"inactive_selection\": \"#DCE7F0\",\n    \"find_highlight\": \"#F5DFB0\",\n    \"find_highlight_foreground\": \"var(text)\",\n    \"guide\": \"var(border)\",\n    \"active_guide\": \"var(border_strong)\",\n    \"stack_guide\": \"var(accent)\",\n    \"highlight\": \"var(accent)\",\n    \"brackets_options\": \"underline\",\n    \"brackets_foreground\": \"var(accent)\",\n    \"bracket_contents_options\": \"underline\",\n    \"bracket_contents_foreground\": \"var(secondary)\",\n    \"tags_options\": \"stippled_underline\",\n    \"tags_foreground\": \"var(tag)\",\n    \"shadow\": \"#F5F7F988\"\n  },\n  \"rules\": [\n    {\n      \"name\": \"Comments\",\n      \"scope\": \"comment, punctuation.definition.comment\",\n      \"foreground\": \"var(comment)\",\n      \"font_style\": \"italic\"\n    },\n    {\n      \"name\": \"Keywords & Storage\",\n      \"scope\": \"keyword, storage.type, storage.modifier\",\n      \"foreground\": \"var(keyword)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Operators\",\n      \"scope\": \"keyword.operator\",\n      \"foreground\": \"var(operator)\"\n    },\n    {\n      \"name\": \"Functions & Methods\",\n      \"scope\": \"entity.name.function, support.function, meta.function-call variable.function\",\n      \"foreground\": \"var(function)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Types & Classes\",\n      \"scope\": \"entity.name.type, entity.name.class, entity.name.struct, support.type, support.class\",\n      \"foreground\": \"var(type)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Strings\",\n      \"scope\": \"string, string.quoted\",\n      \"foreground\": \"var(string)\"\n    },\n    {\n      \"name\": \"String Escapes & Regex\",\n      \"scope\": \"constant.character.escape, string.regexp\",\n      \"foreground\": \"var(cyan)\"\n    },\n    {\n      \"name\": \"Numbers\",\n      \"scope\": \"constant.numeric\",\n      \"foreground\": \"var(number)\"\n    },\n    {\n      \"name\": \"Constants & Booleans\",\n      \"scope\": \"constant.language, constant.other, support.constant\",\n      \"foreground\": \"var(constant)\"\n    },\n    {\n      \"name\": \"Parameters\",\n      \"scope\": \"variable.parameter\",\n      \"foreground\": \"var(parameter)\"\n    },\n    {\n      \"name\": \"Properties & Attributes\",\n      \"scope\": \"variable.other.member, entity.other.attribute-name, meta.mapping.key string, support.type.property-name\",\n      \"foreground\": \"var(property)\"\n    },\n    {\n      \"name\": \"HTML/XML Tags\",\n      \"scope\": \"entity.name.tag\",\n      \"foreground\": \"var(tag)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Punctuation\",\n      \"scope\": \"punctuation\",\n      \"foreground\": \"var(punctuation)\"\n    },\n    {\n      \"name\": \"Invalid / Error\",\n      \"scope\": \"invalid, invalid.illegal\",\n      \"foreground\": \"#FFFFFF\",\n      \"background\": \"#B91C2E\"\n    },\n    {\n      \"name\": \"Markup Heading\",\n      \"scope\": \"markup.heading\",\n      \"foreground\": \"var(accent)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Markup Bold\",\n      \"scope\": \"markup.bold\",\n      \"foreground\": \"var(text)\",\n      \"font_style\": \"bold\"\n    },\n    {\n      \"name\": \"Markup Italic\",\n      \"scope\": \"markup.italic\",\n      \"foreground\": \"var(text_soft)\",\n      \"font_style\": \"italic\"\n    },\n    {\n      \"name\": \"Markup Link\",\n      \"scope\": \"markup.underline.link\",\n      \"foreground\": \"var(secondary)\"\n    },\n    {\n      \"name\": \"Markup Raw / Code\",\n      \"scope\": \"markup.raw\",\n      \"foreground\": \"var(string)\"\n    },\n    {\n      \"name\": \"Diff Inserted\",\n      \"scope\": \"markup.inserted\",\n      \"foreground\": \"var(signal)\",\n      \"background\": \"#D9F0E4\"\n    },\n    {\n      \"name\": \"Diff Deleted\",\n      \"scope\": \"markup.deleted\",\n      \"foreground\": \"var(fault)\",\n      \"background\": \"#F8DADF\"\n    },\n    {\n      \"name\": \"Diff Changed\",\n      \"scope\": \"markup.changed\",\n      \"foreground\": \"var(secondary)\",\n      \"background\": \"#DCE8F3\"\n    }\n  ]\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Keyword",
+          "hex": "#164669"
+        },
+        {
+          "label": "String",
+          "hex": "#885800"
+        },
+        {
+          "label": "Signal",
+          "hex": "#127247"
+        }
+      ],
+      "preview": "apps/sublime-text/previews/cyclorama-day.svg"
+    }
+  ]
+}

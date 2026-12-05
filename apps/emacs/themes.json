@@ -1,0 +1,151 @@
+{
+  "slug": "emacs",
+  "app": "GNU Emacs",
+  "category": "Editors & IDEs",
+  "homepage": "https://www.gnu.org/software/emacs/",
+  "format": "Emacs Lisp deftheme (.el)",
+  "install": "Add apps/emacs/ to custom-theme-load-path and run (load-theme 'cyclorama-dawn t)",
+  "installSteps": [
+    "Copy `apps/emacs/cyclorama-*-theme.el` into `~/.emacs.d/themes/`.",
+    "Add `(add-to-list 'custom-theme-load-path \"~/.emacs.d/themes\")` to your `init.el`.",
+    "Load a variant with `(load-theme 'cyclorama-dawn t)` (or `'cyclorama-steel` / `'cyclorama-day`)."
+  ],
+  "primaryFile": "apps/emacs/cyclorama-dawn-theme.el",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn-theme.el)",
+      "path": "apps/emacs/cyclorama-dawn-theme.el"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel-theme.el)",
+      "path": "apps/emacs/cyclorama-steel-theme.el"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day-theme.el)",
+      "path": "apps/emacs/cyclorama-day-theme.el"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/emacs/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Emacs 27+ `deftheme` dark palette with Beacon Orange modeline, font-lock, diff, and Org faces.",
+      "file": "apps/emacs/cyclorama-dawn-theme.el",
+      "copyLang": "el",
+      "copyLabel": "Copy cyclorama-dawn-theme.el",
+      "copySnippet": ";;; cyclorama-dawn-theme.el --- Cyclorama Dawn (LX 263 Dark) theme -*- lexical-binding: t; -*-\n\n;; Author: Real-Fruit-Snacks\n;; URL: https://github.com/Real-Fruit-Snacks/rfs-themes\n;; Version: 2.3.2\n;; Package-Requires: ((emacs \"27.1\"))\n\n;;; Commentary:\n;; Matte #050507 dark stage with Beacon Orange focus and Steel Blue secondary accents.\n;; Generated deterministically from brand/rfs.tokens.json (rfs-brand v2.3.2).\n\n;;; Code:\n\n(deftheme cyclorama-dawn\n  \"Cyclorama Dawn (LX 263 Dark) — Beacon Orange.\")\n\n(let ((class '((class color) (min-colors 89)))\n      (bg \"#050507\")\n      (rail \"#070709\")\n      (code-bg \"#08080B\")\n      (surface \"#0C0C10\")\n      (raised \"#14141A\")\n      (overlay \"#1C1D26\")\n      (border \"#2A2C35\")\n      (border-strong \"#62646D\")\n      (fg \"#F4F5F8\")\n      (fg-soft \"#D6D8E0\")\n      (mute \"#B3B5C0\")\n      (subtle \"#8C8F9D\")\n      (accent \"#FF9254\")\n      (accent-fill \"#BD4811\")\n      (secondary \"#74B8E8\")\n      (signal \"#3DDC97\")\n      (warning \"#FFC247\")\n      (fault \"#FF5C6C\")\n      (fault-fill \"#C92438\")\n      (cyan \"#56D4E0\")\n      (sel-bg \"#3D2B24\")\n      (find-bg \"#4A3619\")\n      (diff-add \"#0D291E\")\n      (diff-del \"#301218\")\n      (diff-chg \"#112436\")\n      (cursor \"#F06E2B\")\n      (kw \"#74B8E8\")\n      (fn \"#FF9254\")\n      (str \"#FFC247\")\n      (num \"#3DDC97\")\n      (cmt \"#8C8F9D\")\n      (typ \"#56D4E0\")\n      (cst \"#C996F5\")\n      (prop \"#99CDF2\")\n      (param \"#FFB07A\"))\n\n  (custom-theme-set-faces\n   'cyclorama-dawn\n   `(default ((,class (:background ,bg :foreground ,fg))))\n   `(cursor ((,class (:background ,cursor))))\n   `(fringe ((,class (:background ,bg :foreground ,subtle))))\n   `(vertical-border ((,class (:foreground ,border))))\n   `(window-divider ((,class (:foreground ,border))))\n   `(hl-line ((,class (:background ,raised))))\n   `(region ((,class (:background ,sel-bg))))\n   `(secondary-selection ((,class (:background ,overlay))))\n   `(highlight ((,class (:background ,raised :foreground ,accent))))\n   `(isearch ((,class (:background ,accent-fill :foreground \"#FFFFFF\" :weight bold))))\n   `(lazy-highlight ((,class (:background ,find-bg :foreground ,fg))))\n   `(show-paren-match ((,class (:background ,overlay :foreground ,accent :weight bold))))\n   `(show-paren-mismatch ((,class (:background ,fault-fill :foreground \"#FFFFFF\" :weight bold))))\n   `(line-number ((,class (:background ,bg :foreground ,subtle))))\n   `(line-number-current-line ((,class (:background ,raised :foreground ,accent :weight bold))))\n   `(mode-line ((,class (:background ,accent-fill :foreground \"#FFFFFF\" :box (:line-width 1 :color ,accent-fill)))))\n   `(mode-line-inactive ((,class (:background ,surface :foreground ,mute :box (:line-width 1 :color ,border)))))\n   `(minibuffer-prompt ((,class (:foreground ,accent :weight bold))))\n   `(link ((,class (:foreground ,secondary :underline t))))\n   `(error ((,class (:foreground ,fault :weight bold))))\n   `(warning ((,class (:foreground ,warning :weight bold))))\n   `(success ((,class (:foreground ,signal :weight bold))))\n   `(shadow ((,class (:foreground ,subtle))))\n   `(tooltip ((,class (:background ,surface :foreground ,fg))))\n   ;; Font-lock syntax faces\n   `(font-lock-builtin-face ((,class (:foreground ,prop))))\n   `(font-lock-comment-face ((,class (:foreground ,cmt :slant italic))))\n   `(font-lock-comment-delimiter-face ((,class (:foreground ,cmt :slant italic))))\n   `(font-lock-doc-face ((,class (:foreground ,mute :slant italic))))\n   `(font-lock-constant-face ((,class (:foreground ,cst))))\n   `(font-lock-function-name-face ((,class (:foreground ,fn :weight bold))))\n   `(font-lock-keyword-face ((,class (:foreground ,kw :weight bold))))\n   `(font-lock-string-face ((,class (:foreground ,str))))\n   `(font-lock-type-face ((,class (:foreground ,typ :weight bold))))\n   `(font-lock-variable-name-face ((,class (:foreground ,param))))\n   `(font-lock-number-face ((,class (:foreground ,num))))\n   `(font-lock-warning-face ((,class (:foreground ,warning :weight bold))))\n   ;; Diff & Org\n   `(diff-added ((,class (:background ,diff-add :foreground ,signal))))\n   `(diff-removed ((,class (:background ,diff-del :foreground ,fault))))\n   `(diff-changed ((,class (:background ,diff-chg :foreground ,secondary))))\n   `(org-level-1 ((,class (:foreground ,accent :weight bold))))\n   `(org-level-2 ((,class (:foreground ,secondary :weight bold))))\n   `(org-level-3 ((,class (:foreground ,cyan :weight bold))))\n   `(org-code ((,class (:background ,code-bg :foreground ,str))))\n   `(org-block ((,class (:background ,code-bg :foreground ,fg-soft))))\n   `(org-todo ((,class (:foreground ,fault :weight bold))))\n   `(org-done ((,class (:foreground ,signal :weight bold))))\n   `(tab-bar ((,class (:background ,rail :foreground ,mute))))\n   `(tab-bar-tab ((,class (:background ,bg :foreground ,fg :weight bold))))\n   `(tab-bar-tab-inactive ((,class (:background ,rail :foreground ,mute)))))\n\n  (custom-theme-set-variables\n   'cyclorama-dawn\n   `(ansi-color-names-vector [\"#0C0C10\" \"#FF5C6C\" \"#3DDC97\" \"#FFC247\" \"#74B8E8\" \"#C996F5\" \"#56D4E0\" \"#D6D8E0\"])))\n\n;;;###autoload\n(when load-file-name\n  (add-to-list 'custom-theme-load-path\n               (file-name-as-directory (file-name-directory load-file-name))))\n\n(provide-theme 'cyclorama-dawn)\n\n;;; cyclorama-dawn-theme.el ends here\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Keyword",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "String",
+          "hex": "#FFC247"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/emacs/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue GNU Emacs theme with calibrated ANSI vector and mode-line contrast.",
+      "file": "apps/emacs/cyclorama-steel-theme.el",
+      "copyLang": "el",
+      "copyLabel": "Copy cyclorama-steel-theme.el",
+      "copySnippet": ";;; cyclorama-steel-theme.el --- Cyclorama Steel (LX 263 Dark) theme -*- lexical-binding: t; -*-\n\n;; Author: Real-Fruit-Snacks\n;; URL: https://github.com/Real-Fruit-Snacks/rfs-themes\n;; Version: 2.3.2\n;; Package-Requires: ((emacs \"27.1\"))\n\n;;; Commentary:\n;; Cool steel-charcoal dark stage with Steel Blue controls and Beacon Orange highlights.\n;; Generated deterministically from brand/rfs.tokens.json (rfs-brand v2.3.2).\n\n;;; Code:\n\n(deftheme cyclorama-steel\n  \"Cyclorama Steel (LX 263 Dark) — Steel Blue.\")\n\n(let ((class '((class color) (min-colors 89)))\n      (bg \"#050507\")\n      (rail \"#07080B\")\n      (code-bg \"#080A0E\")\n      (surface \"#0C0C10\")\n      (raised \"#131820\")\n      (overlay \"#1A222E\")\n      (border \"#27313D\")\n      (border-strong \"#637284\")\n      (fg \"#F4F5F8\")\n      (fg-soft \"#D6DCE4\")\n      (mute \"#B3B5C0\")\n      (subtle \"#8C96A6\")\n      (accent \"#74B8E8\")\n      (accent-fill \"#18496B\")\n      (secondary \"#FF9254\")\n      (signal \"#3DDC97\")\n      (warning \"#FFC247\")\n      (fault \"#FF5C6C\")\n      (fault-fill \"#C92438\")\n      (cyan \"#56D4E0\")\n      (sel-bg \"#1D3B57\")\n      (find-bg \"#3B3117\")\n      (diff-add \"#0D291E\")\n      (diff-del \"#301218\")\n      (diff-chg \"#13293D\")\n      (cursor \"#74B8E8\")\n      (kw \"#74B8E8\")\n      (fn \"#FF9254\")\n      (str \"#FFC247\")\n      (num \"#3DDC97\")\n      (cmt \"#8C96A6\")\n      (typ \"#56D4E0\")\n      (cst \"#C996F5\")\n      (prop \"#99CDF2\")\n      (param \"#FFB07A\"))\n\n  (custom-theme-set-faces\n   'cyclorama-steel\n   `(default ((,class (:background ,bg :foreground ,fg))))\n   `(cursor ((,class (:background ,cursor))))\n   `(fringe ((,class (:background ,bg :foreground ,subtle))))\n   `(vertical-border ((,class (:foreground ,border))))\n   `(window-divider ((,class (:foreground ,border))))\n   `(hl-line ((,class (:background ,raised))))\n   `(region ((,class (:background ,sel-bg))))\n   `(secondary-selection ((,class (:background ,overlay))))\n   `(highlight ((,class (:background ,raised :foreground ,accent))))\n   `(isearch ((,class (:background ,accent-fill :foreground \"#FFFFFF\" :weight bold))))\n   `(lazy-highlight ((,class (:background ,find-bg :foreground ,fg))))\n   `(show-paren-match ((,class (:background ,overlay :foreground ,accent :weight bold))))\n   `(show-paren-mismatch ((,class (:background ,fault-fill :foreground \"#FFFFFF\" :weight bold))))\n   `(line-number ((,class (:background ,bg :foreground ,subtle))))\n   `(line-number-current-line ((,class (:background ,raised :foreground ,accent :weight bold))))\n   `(mode-line ((,class (:background ,accent-fill :foreground \"#FFFFFF\" :box (:line-width 1 :color ,accent-fill)))))\n   `(mode-line-inactive ((,class (:background ,surface :foreground ,mute :box (:line-width 1 :color ,border)))))\n   `(minibuffer-prompt ((,class (:foreground ,accent :weight bold))))\n   `(link ((,class (:foreground ,secondary :underline t))))\n   `(error ((,class (:foreground ,fault :weight bold))))\n   `(warning ((,class (:foreground ,warning :weight bold))))\n   `(success ((,class (:foreground ,signal :weight bold))))\n   `(shadow ((,class (:foreground ,subtle))))\n   `(tooltip ((,class (:background ,surface :foreground ,fg))))\n   ;; Font-lock syntax faces\n   `(font-lock-builtin-face ((,class (:foreground ,prop))))\n   `(font-lock-comment-face ((,class (:foreground ,cmt :slant italic))))\n   `(font-lock-comment-delimiter-face ((,class (:foreground ,cmt :slant italic))))\n   `(font-lock-doc-face ((,class (:foreground ,mute :slant italic))))\n   `(font-lock-constant-face ((,class (:foreground ,cst))))\n   `(font-lock-function-name-face ((,class (:foreground ,fn :weight bold))))\n   `(font-lock-keyword-face ((,class (:foreground ,kw :weight bold))))\n   `(font-lock-string-face ((,class (:foreground ,str))))\n   `(font-lock-type-face ((,class (:foreground ,typ :weight bold))))\n   `(font-lock-variable-name-face ((,class (:foreground ,param))))\n   `(font-lock-number-face ((,class (:foreground ,num))))\n   `(font-lock-warning-face ((,class (:foreground ,warning :weight bold))))\n   ;; Diff & Org\n   `(diff-added ((,class (:background ,diff-add :foreground ,signal))))\n   `(diff-removed ((,class (:background ,diff-del :foreground ,fault))))\n   `(diff-changed ((,class (:background ,diff-chg :foreground ,secondary))))\n   `(org-level-1 ((,class (:foreground ,accent :weight bold))))\n   `(org-level-2 ((,class (:foreground ,secondary :weight bold))))\n   `(org-level-3 ((,class (:foreground ,cyan :weight bold))))\n   `(org-code ((,class (:background ,code-bg :foreground ,str))))\n   `(org-block ((,class (:background ,code-bg :foreground ,fg-soft))))\n   `(org-todo ((,class (:foreground ,fault :weight bold))))\n   `(org-done ((,class (:foreground ,signal :weight bold))))\n   `(tab-bar ((,class (:background ,rail :foreground ,mute))))\n   `(tab-bar-tab ((,class (:background ,bg :foreground ,fg :weight bold))))\n   `(tab-bar-tab-inactive ((,class (:background ,rail :foreground ,mute)))))\n\n  (custom-theme-set-variables\n   'cyclorama-steel\n   `(ansi-color-names-vector [\"#0C0C10\" \"#FF5C6C\" \"#3DDC97\" \"#FFC247\" \"#74B8E8\" \"#C996F5\" \"#56D4E0\" \"#D6D8E0\"])))\n\n;;;###autoload\n(when load-file-name\n  (add-to-list 'custom-theme-load-path\n               (file-name-as-directory (file-name-directory load-file-name))))\n\n(provide-theme 'cyclorama-steel)\n\n;;; cyclorama-steel-theme.el ends here\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Keyword",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "String",
+          "hex": "#FFC247"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/emacs/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light GNU Emacs theme for daytime writing and Org-mode.",
+      "file": "apps/emacs/cyclorama-day-theme.el",
+      "copyLang": "el",
+      "copyLabel": "Copy cyclorama-day-theme.el",
+      "copySnippet": ";;; cyclorama-day-theme.el --- Cyclorama Day (LX 512 Light) theme -*- lexical-binding: t; -*-\n\n;; Author: Real-Fruit-Snacks\n;; URL: https://github.com/Real-Fruit-Snacks/rfs-themes\n;; Version: 2.3.2\n;; Package-Requires: ((emacs \"27.1\"))\n\n;;; Commentary:\n;; Crisp #F5F7F9 Alabaster Day light workspace with white panels, burnt Beacon links, and Steel buttons.\n;; Generated deterministically from brand/rfs.tokens.json (rfs-brand v2.3.2).\n\n;;; Code:\n\n(deftheme cyclorama-day\n  \"Cyclorama Day (LX 512 Light) — Alabaster Day.\")\n\n(let ((class '((class color) (min-colors 89)))\n      (bg \"#F5F7F9\")\n      (rail \"#EAEEF2\")\n      (code-bg \"#EEF2F5\")\n      (surface \"#FFFFFF\")\n      (raised \"#E3E8EE\")\n      (overlay \"#D7DFE8\")\n      (border \"#C8D0DA\")\n      (border-strong \"#6E7682\")\n      (fg \"#0D1016\")\n      (fg-soft \"#252A34\")\n      (mute \"#474D59\")\n      (subtle \"#58606E\")\n      (accent \"#AD3D0A\")\n      (accent-fill \"#18496B\")\n      (secondary \"#164669\")\n      (signal \"#127247\")\n      (warning \"#885800\")\n      (fault \"#B91C2E\")\n      (fault-fill \"#B91C2E\")\n      (cyan \"#0E6674\")\n      (sel-bg \"#C6DAEB\")\n      (find-bg \"#F5DFB0\")\n      (diff-add \"#D9F0E4\")\n      (diff-del \"#F8DADF\")\n      (diff-chg \"#DCE8F3\")\n      (cursor \"#AD3D0A\")\n      (kw \"#164669\")\n      (fn \"#AD3D0A\")\n      (str \"#885800\")\n      (num \"#127247\")\n      (cmt \"#58606E\")\n      (typ \"#0E6674\")\n      (cst \"#6B38B8\")\n      (prop \"#1F547A\")\n      (param \"#943207\"))\n\n  (custom-theme-set-faces\n   'cyclorama-day\n   `(default ((,class (:background ,bg :foreground ,fg))))\n   `(cursor ((,class (:background ,cursor))))\n   `(fringe ((,class (:background ,bg :foreground ,subtle))))\n   `(vertical-border ((,class (:foreground ,border))))\n   `(window-divider ((,class (:foreground ,border))))\n   `(hl-line ((,class (:background ,raised))))\n   `(region ((,class (:background ,sel-bg))))\n   `(secondary-selection ((,class (:background ,overlay))))\n   `(highlight ((,class (:background ,raised :foreground ,accent))))\n   `(isearch ((,class (:background ,accent-fill :foreground \"#FFFFFF\" :weight bold))))\n   `(lazy-highlight ((,class (:background ,find-bg :foreground ,fg))))\n   `(show-paren-match ((,class (:background ,overlay :foreground ,accent :weight bold))))\n   `(show-paren-mismatch ((,class (:background ,fault-fill :foreground \"#FFFFFF\" :weight bold))))\n   `(line-number ((,class (:background ,bg :foreground ,subtle))))\n   `(line-number-current-line ((,class (:background ,raised :foreground ,accent :weight bold))))\n   `(mode-line ((,class (:background ,accent-fill :foreground \"#FFFFFF\" :box (:line-width 1 :color ,accent-fill)))))\n   `(mode-line-inactive ((,class (:background ,surface :foreground ,mute :box (:line-width 1 :color ,border)))))\n   `(minibuffer-prompt ((,class (:foreground ,accent :weight bold))))\n   `(link ((,class (:foreground ,secondary :underline t))))\n   `(error ((,class (:foreground ,fault :weight bold))))\n   `(warning ((,class (:foreground ,warning :weight bold))))\n   `(success ((,class (:foreground ,signal :weight bold))))\n   `(shadow ((,class (:foreground ,subtle))))\n   `(tooltip ((,class (:background ,surface :foreground ,fg))))\n   ;; Font-lock syntax faces\n   `(font-lock-builtin-face ((,class (:foreground ,prop))))\n   `(font-lock-comment-face ((,class (:foreground ,cmt :slant italic))))\n   `(font-lock-comment-delimiter-face ((,class (:foreground ,cmt :slant italic))))\n   `(font-lock-doc-face ((,class (:foreground ,mute :slant italic))))\n   `(font-lock-constant-face ((,class (:foreground ,cst))))\n   `(font-lock-function-name-face ((,class (:foreground ,fn :weight bold))))\n   `(font-lock-keyword-face ((,class (:foreground ,kw :weight bold))))\n   `(font-lock-string-face ((,class (:foreground ,str))))\n   `(font-lock-type-face ((,class (:foreground ,typ :weight bold))))\n   `(font-lock-variable-name-face ((,class (:foreground ,param))))\n   `(font-lock-number-face ((,class (:foreground ,num))))\n   `(font-lock-warning-face ((,class (:foreground ,warning :weight bold))))\n   ;; Diff & Org\n   `(diff-added ((,class (:background ,diff-add :foreground ,signal))))\n   `(diff-removed ((,class (:background ,diff-del :foreground ,fault))))\n   `(diff-changed ((,class (:background ,diff-chg :foreground ,secondary))))\n   `(org-level-1 ((,class (:foreground ,accent :weight bold))))\n   `(org-level-2 ((,class (:foreground ,secondary :weight bold))))\n   `(org-level-3 ((,class (:foreground ,cyan :weight bold))))\n   `(org-code ((,class (:background ,code-bg :foreground ,str))))\n   `(org-block ((,class (:background ,code-bg :foreground ,fg-soft))))\n   `(org-todo ((,class (:foreground ,fault :weight bold))))\n   `(org-done ((,class (:foreground ,signal :weight bold))))\n   `(tab-bar ((,class (:background ,rail :foreground ,mute))))\n   `(tab-bar-tab ((,class (:background ,bg :foreground ,fg :weight bold))))\n   `(tab-bar-tab-inactive ((,class (:background ,rail :foreground ,mute)))))\n\n  (custom-theme-set-variables\n   'cyclorama-day\n   `(ansi-color-names-vector [\"#0D1016\" \"#B91C2E\" \"#127247\" \"#885800\" \"#164669\" \"#6B38B8\" \"#0E6674\" \"#E3E8EE\"])))\n\n;;;###autoload\n(when load-file-name\n  (add-to-list 'custom-theme-load-path\n               (file-name-as-directory (file-name-directory load-file-name))))\n\n(provide-theme 'cyclorama-day)\n\n;;; cyclorama-day-theme.el ends here\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Keyword",
+          "hex": "#164669"
+        },
+        {
+          "label": "String",
+          "hex": "#885800"
+        },
+        {
+          "label": "Signal",
+          "hex": "#127247"
+        }
+      ],
+      "preview": "apps/emacs/previews/cyclorama-day.svg"
+    }
+  ]
+}

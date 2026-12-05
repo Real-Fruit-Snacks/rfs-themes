@@ -1,0 +1,61 @@
+/* Cyclorama Dawn (LX 263 · Dark) for Logseq
+ * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+ * Copy into <your-graph>/logseq/custom.css
+ */
+
+.dark-theme, html[data-theme="dark"] {
+  --ls-primary-background-color: #050507;
+  --ls-secondary-background-color: #0C0C10;
+  --ls-tertiary-background-color: #14141A;
+  --ls-quaternary-background-color: #1C1D26;
+  --ls-table-tr-even-background-color: #0C0C10;
+  --ls-callout-bg-color: #0C0C10;
+  --ls-block-properties-background-color: #0C0C10;
+  --ls-page-properties-background-color: #0C0C10;
+  --ls-search-background-color: #14141A;
+  --ls-border-color: #2A2C35;
+  --ls-secondary-border-color: #62646D;
+  --ls-guideline-color: #2A2C35;
+  --ls-block-bullet-border-color: #62646D;
+  --ls-block-bullet-color: #FF9254;
+  --ls-primary-text-color: #F4F5F8;
+  --ls-secondary-text-color: #B3B5C0;
+  --ls-title-text-color: #F4F5F8;
+  --ls-link-text-color: #FF9254;
+  --ls-link-text-hover-color: #FFB07A;
+  --ls-link-ref-text-color: #74B8E8;
+  --ls-link-ref-text-hover-color: #99CDF2;
+  --ls-tag-text-color: #74B8E8;
+  --ls-tag-text-hover-color: #FF9254;
+  --ls-active-primary-color: #FF9254;
+  --ls-active-secondary-color: #74B8E8;
+  --ls-external-link-color: #74B8E8;
+  --ls-selection-background-color: #3D2B24;
+  --ls-block-highlight-color: #2B2220;
+  --ls-page-checkbox-color: #BD4811;
+  --ls-page-checkbox-border-color: #62646D;
+  --ls-page-blockquote-color: #D6D8E0;
+  --ls-page-blockquote-bg-color: #0C0C10;
+  --ls-page-blockquote-border-color: #74B8E8;
+  --ls-page-inline-code-color: #FFC247;
+  --ls-page-inline-code-bg-color: #08080B;
+  --ls-scrollbar-foreground-color: #62646D;
+  --ls-scrollbar-background-color: #050507;
+  --ls-icon-color: #B3B5C0;
+  --ls-a-chosen-bg: #14141A;
+}
+
+.CodeMirror {
+  background-color: #08080B;
+  color: #F4F5F8;
+  border: 1px solid #2A2C35;
+  border-radius: 6px;
+}
+
+.cm-s-default .cm-keyword { color: #74B8E8; font-weight: 600; }
+.cm-s-default .cm-def, .cm-s-default .cm-variable-2 { color: #FF9254; }
+.cm-s-default .cm-string { color: #FFC247; }
+.cm-s-default .cm-number { color: #3DDC97; }
+.cm-s-default .cm-comment { color: #8C8F9D; font-style: italic; }
+.cm-s-default .cm-type { color: #56D4E0; }
+.cm-s-default .cm-atom { color: #C996F5; }

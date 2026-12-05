@@ -1,0 +1,114 @@
+# Cyclorama Dawn (LX 263 · Dark) for Yazi (v25+)
+# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+
+[mgr]
+cwd = { fg = "#56D4E0", bold = true }
+hovered = { fg = "#FFFFFF", bg = "#BD4811", bold = true }
+preview_hovered = { bg = "#3D2B24", underline = true }
+find_keyword = { fg = "#FFC247", bold = true, italic = true, underline = true }
+find_position = { fg = "#C996F5", bg = "reset", bold = true, italic = true }
+symlink_target = { fg = "#56D4E0", italic = true }
+marker_copied = { fg = "#3DDC97", bg = "#3DDC97" }
+marker_cut = { fg = "#FF5C6C", bg = "#FF5C6C" }
+marker_marked = { fg = "#56D4E0", bg = "#56D4E0" }
+marker_selected = { fg = "#FFC247", bg = "#FFC247" }
+count_copied = { fg = "#050507", bg = "#3DDC97", bold = true }
+count_cut = { fg = "#FFFFFF", bg = "#C92438", bold = true }
+count_selected = { fg = "#050507", bg = "#FFC247", bold = true }
+border_symbol = "│"
+border_style = { fg = "#62646D" }
+
+[tabs]
+active = { fg = "#FFFFFF", bg = "#BD4811", bold = true }
+inactive = { fg = "#B3B5C0", bg = "#14141A" }
+sep_inner = { open = " ", close = " " }
+sep_outer = { open = "", close = "" }
+
+[mode]
+normal_main = { fg = "#FFFFFF", bg = "#BD4811", bold = true }
+normal_alt = { fg = "#FF9254", bg = "#14141A" }
+select_main = { fg = "#FFFFFF", bg = "#18496B", bold = true }
+select_alt = { fg = "#74B8E8", bg = "#14141A" }
+unset_main = { fg = "#FFFFFF", bg = "#C92438", bold = true }
+unset_alt = { fg = "#FF5C6C", bg = "#14141A" }
+
+[status]
+overall = { fg = "#D6D8E0", bg = "#070709" }
+sep_left = { open = "", close = " " }
+sep_right = { open = " ", close = "" }
+perm_sep = { fg = "#8C8F9D" }
+perm_type = { fg = "#74B8E8" }
+perm_read = { fg = "#3DDC97" }
+perm_write = { fg = "#FFC247" }
+perm_exec = { fg = "#FF5C6C" }
+progress_label = { fg = "#F4F5F8", bold = true }
+progress_normal = { fg = "#74B8E8", bg = "#0C0C10" }
+progress_error = { fg = "#FF5C6C", bg = "#0C0C10" }
+
+[which]
+cols = 3
+mask = { bg = "#070709" }
+cand = { fg = "#FF9254", bold = true }
+rest = { fg = "#B3B5C0" }
+desc = { fg = "#D6D8E0" }
+separator = " · "
+separator_style = { fg = "#62646D" }
+
+[confirm]
+border = { fg = "#FF9254" }
+title = { fg = "#FF9254", bold = true }
+body = { fg = "#F4F5F8" }
+list = { fg = "#D6D8E0" }
+btn_yes = { fg = "#FFFFFF", bg = "#BD4811", bold = true }
+btn_no = { fg = "#F4F5F8", bg = "#14141A" }
+
+[spot]
+border = { fg = "#74B8E8" }
+title = { fg = "#74B8E8", bold = true }
+tbl_col = { fg = "#56D4E0" }
+tbl_cell = { fg = "#F4F5F8", bg = "#3D2B24" }
+
+[notify]
+title_info = { fg = "#74B8E8", bold = true }
+title_warn = { fg = "#FFC247", bold = true }
+title_error = { fg = "#FF5C6C", bold = true }
+
+[pick]
+border = { fg = "#FF9254" }
+active = { fg = "#FF9254", bold = true }
+inactive = { fg = "#D6D8E0" }
+
+[input]
+border = { fg = "#FF9254" }
+title = { fg = "#FF9254", bold = true }
+value = { fg = "#F4F5F8" }
+selected = { bg = "#3D2B24" }
+
+[cmp]
+border = { fg = "#74B8E8" }
+active = { fg = "#FFFFFF", bg = "#BD4811", bold = true }
+inactive = { fg = "#D6D8E0" }
+
+[tasks]
+border = { fg = "#74B8E8" }
+title = { fg = "#74B8E8", bold = true }
+hovered = { fg = "#FF9254", underline = true }
+
+[help]
+on = { fg = "#FF9254", bold = true }
+run = { fg = "#74B8E8" }
+desc = { fg = "#D6D8E0" }
+hovered = { fg = "#FFFFFF", bg = "#BD4811", bold = true }
+footer = { fg = "#B3B5C0", bg = "#070709" }
+
+[filetype]
+rules = [
+  { mime = "image/*", fg = "#FFC247" },
+  { mime = "{audio,video}/*", fg = "#C996F5" },
+  { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#FF5C6C" },
+  { mime = "application/{pdf,doc,rtf}", fg = "#3DDC97" },
+  { name = "*", is = "orphan", fg = "#FF5C6C", bg = "#301218" },
+  { name = "*", is = "exec", fg = "#3DDC97", bold = true },
+  { name = "*", is = "link", fg = "#56D4E0" },
+  { name = "*/", fg = "#74B8E8", bold = true },
+]

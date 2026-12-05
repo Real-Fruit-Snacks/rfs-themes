@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" width="660" height="390" role="img" aria-label="lsd Cyclorama Day (LX 512 LIGHT) theme preview">
+  <defs>
+    <linearGradient id="hbeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#18496B"/>
+      <stop offset="100%" stop-color="#AD3D0A"/>
+    </linearGradient>
+    <clipPath id="frame-clip"><rect x="1" y="1" width="658" height="388" rx="11"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame-clip)">
+    <rect width="660" height="390" fill="#F5F7F9"/>
+    <rect width="660" height="3" fill="url(#hbeam)"/>
+
+    <!-- Top chrome bar -->
+    <rect x="0" y="3" width="660" height="33" fill="#FFFFFF"/>
+    <line x1="0" y1="36" x2="660" y2="36" stroke="#C8D0DA" stroke-width="1"/>
+    <rect x="14" y="10" width="84" height="19" rx="4" fill="#E3E8EE" stroke="#C8D0DA" stroke-width="1"/>
+    <text x="23" y="23" fill="#AD3D0A" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">[lsd]</text>
+    <text x="110" y="23" fill="#0D1016" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">Cyclorama Day</text>
+    <text x="646" y="23" text-anchor="end" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="600">LX 512 · LIGHT · LS THEME</text>
+
+    
+    <rect x="0" y="36" width="660" height="310" fill="#F5F7F9"/>
+    <rect x="16" y="48" width="628" height="284" rx="6" fill="#EEF2F5" stroke="#C8D0DA" stroke-width="1"/>
+    <g font-family="ui-monospace,Consolas,monospace" font-size="9.4">
+      <text x="28" y="74"><tspan fill="#164669" font-weight="700">matt@rfs</tspan><tspan fill="#474D59">:~/rfs-themes </tspan><tspan fill="#AD3D0A" font-weight="700">$</tspan><tspan fill="#0D1016"> lsd -la --blocks permission,user,size,date,name</tspan></text>
+      <text x="28" y="100" fill="#474D59" font-weight="700">Permissions</text>
+      <text x="148" y="100" text-anchor="end" fill="#474D59" font-weight="700">Size</text>
+      <text x="164" y="100" fill="#474D59" font-weight="700">User</text>
+      <text x="212" y="100" fill="#474D59" font-weight="700">Date Modified</text>
+      <text x="312" y="100" fill="#474D59" font-weight="700">Git</text>
+      <text x="348" y="100" fill="#474D59" font-weight="700">Name</text>
+      <line x1="28" y1="108" x2="632" y2="108" stroke="#C8D0DA" stroke-width="1"/>
+      <text x="28" y="130"><tspan fill="#164669">d</tspan><tspan fill="#127247">r</tspan><tspan fill="#885800">w</tspan><tspan fill="#B91C2E">x</tspan><tspan fill="#58606E">r-xr-x</tspan></text><text x="148" y="130" text-anchor="end" fill="#474D59">-</text><text x="164" y="130" fill="#885800">matt</text><text x="212" y="130" fill="#0E6674">04 Dec 21:00</text><text x="312" y="130" fill="#127247" font-weight="700">-M</text><text x="348" y="130" fill="#164669" font-weight="700">apps/</text>
+      <text x="28" y="154"><tspan fill="#164669">d</tspan><tspan fill="#127247">r</tspan><tspan fill="#885800">w</tspan><tspan fill="#B91C2E">x</tspan><tspan fill="#58606E">r-xr-x</tspan></text><text x="148" y="154" text-anchor="end" fill="#474D59">-</text><text x="164" y="154" fill="#885800">matt</text><text x="212" y="154" fill="#0E6674">04 Dec 20:54</text><text x="312" y="154" fill="#58606E">--</text><text x="348" y="154" fill="#164669" font-weight="700">tools/</text>
+      <text x="28" y="178"><tspan fill="#474D59">.</tspan><tspan fill="#127247">r</tspan><tspan fill="#885800">w</tspan><tspan fill="#B91C2E">x</tspan><tspan fill="#58606E">r-xr-x</tspan></text><text x="148" y="178" text-anchor="end" fill="#127247">14k</text><text x="164" y="178" fill="#885800">matt</text><text x="212" y="178" fill="#0E6674">04 Dec 21:01</text><text x="312" y="178" fill="#127247" font-weight="700">-N</text><text x="348" y="178" fill="#127247" font-weight="700">build_all.py*</text>
+      <text x="28" y="202"><tspan fill="#0E6674">l</tspan><tspan fill="#127247">r</tspan><tspan fill="#885800">w</tspan><tspan fill="#B91C2E">x</tspan><tspan fill="#58606E">rwxrwx</tspan></text><text x="148" y="202" text-anchor="end" fill="#474D59">24</text><text x="164" y="202" fill="#885800">matt</text><text x="212" y="202" fill="#58606E">01 Dec 14:12</text><text x="312" y="202" fill="#58606E">--</text><text x="348" y="202" fill="#0E6674">theme.yml -&gt; cyclorama-dawn.yml</text>
+      <text x="28" y="226"><tspan fill="#474D59">.</tspan><tspan fill="#127247">r</tspan><tspan fill="#885800">w</tspan><tspan fill="#58606E">-r--r--</tspan></text><text x="148" y="226" text-anchor="end" fill="#885800">1.2M</text><text x="164" y="226" fill="#885800">matt</text><text x="212" y="226" fill="#58606E">30 Nov 09:40</text><text x="312" y="226" fill="#885800" font-weight="700">-M</text><text x="348" y="226" fill="#0D1016">catalog.json</text>
+      <text x="28" y="250"><tspan fill="#474D59">.</tspan><tspan fill="#127247">r</tspan><tspan fill="#885800">w</tspan><tspan fill="#58606E">-r--r--</tspan></text><text x="148" y="250" text-anchor="end" fill="#6B38B8">8.4M</text><text x="164" y="250" fill="#885800">matt</text><text x="212" y="250" fill="#58606E">28 Nov 18:22</text><text x="312" y="250" fill="#B91C2E" font-weight="700">-D</text><text x="348" y="250" fill="#6B38B8">rfs-themes-v1.1.0.zip</text>
+      <text x="28" y="274"><tspan fill="#474D59">.</tspan><tspan fill="#127247">r</tspan><tspan fill="#885800">w</tspan><tspan fill="#58606E">-r--r--</tspan></text><text x="148" y="274" text-anchor="end" fill="#58606E">620</text><text x="164" y="274" fill="#885800">matt</text><text x="212" y="274" fill="#58606E">25 Nov 11:05</text><text x="312" y="274" fill="#58606E">I-</text><text x="348" y="274" fill="#58606E">.gitignore</text>
+      <text x="28" y="310"><tspan fill="#127247" font-weight="700">[ok]</tspan><tspan fill="#474D59"> Semantic permissions, filekinds, sizes, dates &amp; git status</tspan></text>
+    </g>
+    
+
+    <!-- Bottom palette telemetry ribbon -->
+    <rect x="0" y="346" width="660" height="44" fill="#FFFFFF"/>
+    <line x1="0" y1="346" x2="660" y2="346" stroke="#C8D0DA" stroke-width="1"/>
+    <rect x="18.0" y="357" width="56" height="10" rx="2.5" fill="#F5F7F9" stroke="#C8D0DA" stroke-width="0.8"/><text x="46.0" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">BG</text><rect x="80.4" y="357" width="56" height="10" rx="2.5" fill="#FFFFFF" stroke="#C8D0DA" stroke-width="0.8"/><text x="108.4" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">SURF</text><rect x="142.8" y="357" width="56" height="10" rx="2.5" fill="#E3E8EE" stroke="#C8D0DA" stroke-width="0.8"/><text x="170.8" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">RAISED</text><rect x="205.2" y="357" width="56" height="10" rx="2.5" fill="#AD3D0A" stroke="#C8D0DA" stroke-width="0.8"/><text x="233.2" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ACCENT</text><rect x="267.6" y="357" width="56" height="10" rx="2.5" fill="#164669" stroke="#C8D0DA" stroke-width="0.8"/><text x="295.6" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">STEEL</text><rect x="330.0" y="357" width="56" height="10" rx="2.5" fill="#164669" stroke="#C8D0DA" stroke-width="0.8"/><text x="358.0" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">KW</text><rect x="392.4" y="357" width="56" height="10" rx="2.5" fill="#AD3D0A" stroke="#C8D0DA" stroke-width="0.8"/><text x="420.4" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">FN</text><rect x="454.8" y="357" width="56" height="10" rx="2.5" fill="#885800" stroke="#C8D0DA" stroke-width="0.8"/><text x="482.8" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">STR</text><rect x="517.2" y="357" width="56" height="10" rx="2.5" fill="#127247" stroke="#C8D0DA" stroke-width="0.8"/><text x="545.2" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">OK</text><rect x="579.6" y="357" width="56" height="10" rx="2.5" fill="#B91C2E" stroke="#C8D0DA" stroke-width="0.8"/><text x="607.6" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ERR</text>
+  </g>
+  <rect x="0.5" y="0.5" width="659" height="389" rx="11.5" fill="none" stroke="#C8D0DA" stroke-width="1"/>
+</svg>

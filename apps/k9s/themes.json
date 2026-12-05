@@ -1,0 +1,151 @@
+{
+  "slug": "k9s",
+  "app": "k9s",
+  "category": "CLI & TUI",
+  "homepage": "https://k9scli.io/",
+  "format": "k9s YAML Skin",
+  "install": "Copy cyclorama-*.yaml to ~/.config/k9s/skins/ and set k9s.ui.skin: cyclorama-dawn",
+  "installSteps": [
+    "Copy `apps/k9s/cyclorama-*.yaml` into `$XDG_CONFIG_HOME/k9s/skins/` (or `%LOCALAPPDATA%\\k9s\\skins\\` on Windows).",
+    "In `config.yaml` (or per-context config), set `k9s: { ui: { skin: cyclorama-dawn } }`.",
+    "Restart `k9s` — tables, dialogs, YAML inspection, logs, and status colors update immediately."
+  ],
+  "primaryFile": "apps/k9s/cyclorama-dawn.yaml",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn.yaml)",
+      "path": "apps/k9s/cyclorama-dawn.yaml"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel.yaml)",
+      "path": "apps/k9s/cyclorama-steel.yaml"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day.yaml)",
+      "path": "apps/k9s/cyclorama-day.yaml"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/k9s/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Complete k9s Kubernetes skin with Beacon Orange focus, Signal Running, and Crimson CrashLoop status.",
+      "file": "apps/k9s/cyclorama-dawn.yaml",
+      "copyLang": "yaml",
+      "copyLabel": "Copy cyclorama-dawn.yaml",
+      "copySnippet": "# Cyclorama Dawn (LX 263 · Dark) skin for k9s\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n# Copy to ~/.config/k9s/skins/cyclorama-dawn.yaml and set k9s.ui.skin: cyclorama-dawn in config.yaml\n\nk9s:\n  body:\n    fgColor: \"#F4F5F8\"\n    bgColor: \"#050507\"\n    logoColor: \"#FF9254\"\n  prompt:\n    fgColor: \"#F4F5F8\"\n    bgColor: \"#0C0C10\"\n    suggestColor: \"#FF9254\"\n  info:\n    fgColor: \"#74B8E8\"\n    sectionColor: \"#F4F5F8\"\n  help:\n    fgColor: \"#F4F5F8\"\n    bgColor: \"#0C0C10\"\n    indicatorColor: \"#FF9254\"\n    keyColor: \"#FF9254\"\n    numKeyColor: \"#74B8E8\"\n    sectionColor: \"#56D4E0\"\n  dialog:\n    fgColor: \"#F4F5F8\"\n    bgColor: \"#0C0C10\"\n    buttonFgColor: \"#F4F5F8\"\n    buttonBgColor: \"#14141A\"\n    buttonFocusFgColor: \"#FFFFFF\"\n    buttonFocusBgColor: \"#BD4811\"\n    labelFgColor: \"#FF9254\"\n    fieldFgColor: \"#F4F5F8\"\n  frame:\n    border:\n      fgColor: \"#62646D\"\n      focusColor: \"#FF9254\"\n    menu:\n      fgColor: \"#D6D8E0\"\n      keyColor: \"#FF9254\"\n      numKeyColor: \"#74B8E8\"\n    crumbs:\n      fgColor: \"#D6D8E0\"\n      bgColor: \"#14141A\"\n      activeColor: \"#BD4811\"\n    status:\n      newColor: \"#74B8E8\"\n      modifyColor: \"#3DDC97\"\n      addColor: \"#3DDC97\"\n      pendingColor: \"#FFC247\"\n      errorColor: \"#FF5C6C\"\n      highlightColor: \"#FF9254\"\n      killColor: \"#C996F5\"\n      completedColor: \"#8C8F9D\"\n    title:\n      fgColor: \"#F4F5F8\"\n      bgColor: \"#050507\"\n      highlightColor: \"#FF9254\"\n      counterColor: \"#74B8E8\"\n      filterColor: \"#FFC247\"\n  views:\n    charts:\n      bgColor: \"#050507\"\n      defaultDialColors:\n        - \"#FF9254\"\n        - \"#FF5C6C\"\n      defaultChartColors:\n        - \"#3DDC97\"\n        - \"#74B8E8\"\n    table:\n      fgColor: \"#F4F5F8\"\n      bgColor: \"#050507\"\n      cursorFgColor: \"#FFFFFF\"\n      cursorBgColor: \"#BD4811\"\n      markColor: \"#FFC247\"\n      header:\n        fgColor: \"#B3B5C0\"\n        bgColor: \"#0C0C10\"\n        sorterColor: \"#FF9254\"\n    xray:\n      fgColor: \"#F4F5F8\"\n      bgColor: \"#050507\"\n      cursorColor: \"#BD4811\"\n      cursorTextColor: \"#FFFFFF\"\n      graphicColor: \"#74B8E8\"\n      showIcons: false\n    yaml:\n      keyColor: \"#74B8E8\"\n      colonColor: \"#B3B5C0\"\n      valueColor: \"#FFC247\"\n    logs:\n      fgColor: \"#D6D8E0\"\n      bgColor: \"#08080B\"\n      indicator:\n        fgColor: \"#F4F5F8\"\n        bgColor: \"#0C0C10\"\n        toggleOnColor: \"#3DDC97\"\n        toggleOffColor: \"#8C8F9D\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/k9s/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue k9s skin for dark cluster operations and log inspection.",
+      "file": "apps/k9s/cyclorama-steel.yaml",
+      "copyLang": "yaml",
+      "copyLabel": "Copy cyclorama-steel.yaml",
+      "copySnippet": "# Cyclorama Steel (LX 263 · Dark) skin for k9s\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n# Copy to ~/.config/k9s/skins/cyclorama-steel.yaml and set k9s.ui.skin: cyclorama-steel in config.yaml\n\nk9s:\n  body:\n    fgColor: \"#F4F5F8\"\n    bgColor: \"#050507\"\n    logoColor: \"#74B8E8\"\n  prompt:\n    fgColor: \"#F4F5F8\"\n    bgColor: \"#0C0C10\"\n    suggestColor: \"#74B8E8\"\n  info:\n    fgColor: \"#FF9254\"\n    sectionColor: \"#F4F5F8\"\n  help:\n    fgColor: \"#F4F5F8\"\n    bgColor: \"#0C0C10\"\n    indicatorColor: \"#74B8E8\"\n    keyColor: \"#74B8E8\"\n    numKeyColor: \"#FF9254\"\n    sectionColor: \"#56D4E0\"\n  dialog:\n    fgColor: \"#F4F5F8\"\n    bgColor: \"#0C0C10\"\n    buttonFgColor: \"#F4F5F8\"\n    buttonBgColor: \"#131820\"\n    buttonFocusFgColor: \"#FFFFFF\"\n    buttonFocusBgColor: \"#18496B\"\n    labelFgColor: \"#74B8E8\"\n    fieldFgColor: \"#F4F5F8\"\n  frame:\n    border:\n      fgColor: \"#637284\"\n      focusColor: \"#74B8E8\"\n    menu:\n      fgColor: \"#D6DCE4\"\n      keyColor: \"#74B8E8\"\n      numKeyColor: \"#FF9254\"\n    crumbs:\n      fgColor: \"#D6DCE4\"\n      bgColor: \"#131820\"\n      activeColor: \"#18496B\"\n    status:\n      newColor: \"#FF9254\"\n      modifyColor: \"#3DDC97\"\n      addColor: \"#3DDC97\"\n      pendingColor: \"#FFC247\"\n      errorColor: \"#FF5C6C\"\n      highlightColor: \"#74B8E8\"\n      killColor: \"#C996F5\"\n      completedColor: \"#8C96A6\"\n    title:\n      fgColor: \"#F4F5F8\"\n      bgColor: \"#050507\"\n      highlightColor: \"#74B8E8\"\n      counterColor: \"#FF9254\"\n      filterColor: \"#FFC247\"\n  views:\n    charts:\n      bgColor: \"#050507\"\n      defaultDialColors:\n        - \"#74B8E8\"\n        - \"#FF5C6C\"\n      defaultChartColors:\n        - \"#3DDC97\"\n        - \"#FF9254\"\n    table:\n      fgColor: \"#F4F5F8\"\n      bgColor: \"#050507\"\n      cursorFgColor: \"#FFFFFF\"\n      cursorBgColor: \"#18496B\"\n      markColor: \"#FFC247\"\n      header:\n        fgColor: \"#B3B5C0\"\n        bgColor: \"#0C0C10\"\n        sorterColor: \"#74B8E8\"\n    xray:\n      fgColor: \"#F4F5F8\"\n      bgColor: \"#050507\"\n      cursorColor: \"#18496B\"\n      cursorTextColor: \"#FFFFFF\"\n      graphicColor: \"#FF9254\"\n      showIcons: false\n    yaml:\n      keyColor: \"#74B8E8\"\n      colonColor: \"#B3B5C0\"\n      valueColor: \"#FFC247\"\n    logs:\n      fgColor: \"#D6DCE4\"\n      bgColor: \"#080A0E\"\n      indicator:\n        fgColor: \"#F4F5F8\"\n        bgColor: \"#0C0C10\"\n        toggleOnColor: \"#3DDC97\"\n        toggleOffColor: \"#8C96A6\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/k9s/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light k9s skin calibrated for bright screens.",
+      "file": "apps/k9s/cyclorama-day.yaml",
+      "copyLang": "yaml",
+      "copyLabel": "Copy cyclorama-day.yaml",
+      "copySnippet": "# Cyclorama Day (LX 512 · Light) skin for k9s\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n# Copy to ~/.config/k9s/skins/cyclorama-day.yaml and set k9s.ui.skin: cyclorama-day in config.yaml\n\nk9s:\n  body:\n    fgColor: \"#0D1016\"\n    bgColor: \"#F5F7F9\"\n    logoColor: \"#AD3D0A\"\n  prompt:\n    fgColor: \"#0D1016\"\n    bgColor: \"#FFFFFF\"\n    suggestColor: \"#AD3D0A\"\n  info:\n    fgColor: \"#164669\"\n    sectionColor: \"#0D1016\"\n  help:\n    fgColor: \"#0D1016\"\n    bgColor: \"#FFFFFF\"\n    indicatorColor: \"#AD3D0A\"\n    keyColor: \"#AD3D0A\"\n    numKeyColor: \"#164669\"\n    sectionColor: \"#0E6674\"\n  dialog:\n    fgColor: \"#0D1016\"\n    bgColor: \"#FFFFFF\"\n    buttonFgColor: \"#0D1016\"\n    buttonBgColor: \"#E3E8EE\"\n    buttonFocusFgColor: \"#FFFFFF\"\n    buttonFocusBgColor: \"#18496B\"\n    labelFgColor: \"#AD3D0A\"\n    fieldFgColor: \"#0D1016\"\n  frame:\n    border:\n      fgColor: \"#6E7682\"\n      focusColor: \"#AD3D0A\"\n    menu:\n      fgColor: \"#252A34\"\n      keyColor: \"#AD3D0A\"\n      numKeyColor: \"#164669\"\n    crumbs:\n      fgColor: \"#252A34\"\n      bgColor: \"#E3E8EE\"\n      activeColor: \"#18496B\"\n    status:\n      newColor: \"#164669\"\n      modifyColor: \"#127247\"\n      addColor: \"#127247\"\n      pendingColor: \"#885800\"\n      errorColor: \"#B91C2E\"\n      highlightColor: \"#AD3D0A\"\n      killColor: \"#6B38B8\"\n      completedColor: \"#58606E\"\n    title:\n      fgColor: \"#0D1016\"\n      bgColor: \"#F5F7F9\"\n      highlightColor: \"#AD3D0A\"\n      counterColor: \"#164669\"\n      filterColor: \"#885800\"\n  views:\n    charts:\n      bgColor: \"#F5F7F9\"\n      defaultDialColors:\n        - \"#AD3D0A\"\n        - \"#B91C2E\"\n      defaultChartColors:\n        - \"#127247\"\n        - \"#164669\"\n    table:\n      fgColor: \"#0D1016\"\n      bgColor: \"#F5F7F9\"\n      cursorFgColor: \"#FFFFFF\"\n      cursorBgColor: \"#18496B\"\n      markColor: \"#885800\"\n      header:\n        fgColor: \"#474D59\"\n        bgColor: \"#FFFFFF\"\n        sorterColor: \"#AD3D0A\"\n    xray:\n      fgColor: \"#0D1016\"\n      bgColor: \"#F5F7F9\"\n      cursorColor: \"#18496B\"\n      cursorTextColor: \"#FFFFFF\"\n      graphicColor: \"#164669\"\n      showIcons: false\n    yaml:\n      keyColor: \"#164669\"\n      colonColor: \"#474D59\"\n      valueColor: \"#885800\"\n    logs:\n      fgColor: \"#252A34\"\n      bgColor: \"#EEF2F5\"\n      indicator:\n        fgColor: \"#0D1016\"\n        bgColor: \"#FFFFFF\"\n        toggleOnColor: \"#127247\"\n        toggleOffColor: \"#58606E\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        },
+        {
+          "label": "Signal",
+          "hex": "#127247"
+        }
+      ],
+      "preview": "apps/k9s/previews/cyclorama-day.svg"
+    }
+  ]
+}
