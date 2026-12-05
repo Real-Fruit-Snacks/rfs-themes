@@ -54,8 +54,8 @@ PRIVACYNOTES_META = {
         {"label": "Install & Token Guide (README.md)", "path": "apps/privacynotes/README.md"},
         {"label": "Logo Icons · RFS monogram (icons/monogram/)", "path": "apps/privacynotes/icons/monogram"},
         {"label": "Logo Icons · Page and lock (icons/page-lock/)", "path": "apps/privacynotes/icons/page-lock"},
-        {"label": "Logo Icons · Spotlight (icons/spotlight/)", "path": "apps/privacynotes/icons/spotlight"},
         {"label": "Logo Icons · Stencil lock (icons/stencil-lock/)", "path": "apps/privacynotes/icons/stencil-lock"},
+        {"label": "Logo Icons · Shield note (icons/shield-note/)", "path": "apps/privacynotes/icons/shield-note"},
     ],
 }
 
