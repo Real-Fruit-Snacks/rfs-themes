@@ -10,14 +10,14 @@ Three **Cyclorama Dawn v2.0 (Steel & Beacon Orange)** color themes for **[Privac
 
 ## Logo icon
 
-PrivacyNotes can show an icon of your choice in the sidebar in place of its own logo. There are four options, all built on the RFS mark tile from [`rfs-brand`](https://github.com/Real-Fruit-Snacks/rfs-brand): the same ground, steel-to-beacon floor wash, border and bar, with the letters swapped for a glyph in the brand ink. Dawn and Steel use the dark tile, Day the light one. PrivacyNotes shows the icon at 40 px, so the tile is the brand's small-size variant (`rfs-mark-small-*`, used at 16–48 px).
+PrivacyNotes can show an icon of your choice in the sidebar in place of its own logo. There are four options aligned with [`rfs-brand`](https://github.com/Real-Fruit-Snacks/rfs-brand): the unmodified parent **RFS monogram** (`[dwg] rfs-01`, dark tile for Dawn/Steel and light tile for Day), plus three bar-free **Product Icon** options (`[dwg] rfs-06`) filling the full centered `44×44u` slot with crisp silkscreen geometry and distinct **Dawn** (Beacon-first), **Steel** (Steel-first), and **Day** (Alabaster Light) chromatic accents.
 
 | Option | Cyclorama Dawn | Cyclorama Steel | Cyclorama Day |
 |---|:---:|:---:|:---:|
 | [**RFS monogram**](icons/monogram/) (the brand mark) | <img src="icons/monogram/cyclorama-dawn.svg" width="64" height="64" alt="RFS monogram, Dawn"> | <img src="icons/monogram/cyclorama-steel.svg" width="64" height="64" alt="RFS monogram, Steel"> | <img src="icons/monogram/cyclorama-day.svg" width="64" height="64" alt="RFS monogram, Day"> |
 | [**Page and lock**](icons/page-lock/) | <img src="icons/page-lock/cyclorama-dawn.svg" width="64" height="64" alt="Page and lock, Dawn"> | <img src="icons/page-lock/cyclorama-steel.svg" width="64" height="64" alt="Page and lock, Steel"> | <img src="icons/page-lock/cyclorama-day.svg" width="64" height="64" alt="Page and lock, Day"> |
-| [**Spotlight**](icons/spotlight/) | <img src="icons/spotlight/cyclorama-dawn.svg" width="64" height="64" alt="Spotlight, Dawn"> | <img src="icons/spotlight/cyclorama-steel.svg" width="64" height="64" alt="Spotlight, Steel"> | <img src="icons/spotlight/cyclorama-day.svg" width="64" height="64" alt="Spotlight, Day"> |
 | [**Stencil lock**](icons/stencil-lock/) | <img src="icons/stencil-lock/cyclorama-dawn.svg" width="64" height="64" alt="Stencil lock, Dawn"> | <img src="icons/stencil-lock/cyclorama-steel.svg" width="64" height="64" alt="Stencil lock, Steel"> | <img src="icons/stencil-lock/cyclorama-day.svg" width="64" height="64" alt="Stencil lock, Day"> |
+| [**Shield note**](icons/shield-note/) | <img src="icons/shield-note/cyclorama-dawn.svg" width="64" height="64" alt="Shield note, Dawn"> | <img src="icons/shield-note/cyclorama-steel.svg" width="64" height="64" alt="Shield note, Steel"> | <img src="icons/shield-note/cyclorama-day.svg" width="64" height="64" alt="Shield note, Day"> |
 
 1. Pick an option and download the SVG for your theme from its folder, for example `icons/stencil-lock/cyclorama-dawn.svg`.
 2. In **Settings → Design**, open the Cyclorama theme in the theme editor.

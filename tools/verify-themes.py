@@ -650,7 +650,7 @@ def main() -> int:
             if any(k.endswith("href") for k in el.attrib):
                 fail(f"{rel}: external/href reference on <{tag}>")
     if len(errors) == e0:
-        ok(f"privacynotes: {len(expected)} logo icons ({len(build_pn.ICON_OPTIONS)} options) built on the rfs-brand small mark tiles, self-contained")
+        ok(f"privacynotes: {len(expected)} logo icons ({len(build_pn.ICON_OPTIONS)} options) built on rfs-brand rfs-01/rfs-06 tiles, self-contained")
 
     # 6.2 VS Code
     e0 = len(errors)
