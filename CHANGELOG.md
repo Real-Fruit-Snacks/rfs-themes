@@ -2,6 +2,13 @@
 
 Each release publishes `rfs-themes-vX.Y.Z.zip` (all 28 application ports, canonical tokens, documentation, and builders) alongside `SHA256SUMS.txt`.
 
+## 1.0.1 (2026-12-04)
+
+Upgraded the PrivacyNotes custom logo icons to match the `rfs-brand` `[dwg] rfs-06` Product Icon standard with distinct Dawn, Steel, and Day chromatic hierarchy.
+
+- **PrivacyNotes Logo Icons (`apps/privacynotes/icons/`, `tools/build-privacynotes.py`, `apps/privacynotes/README.md`):** Kept `monogram` as the unmodified parent `RFS` mark (`[dwg] rfs-01`), upgraded `page-lock` and `stencil-lock`, and replaced `spotlight` with `shield-note` on the bar-free `64×64 rx 14` Cyclorama rising-wash tile chassis (`44×44u` centered slot, square/miter silkscreen strokes, distinct Beacon-first Dawn, Steel-first Steel, and Alabaster Day palettes).
+- **Catalog & Verification (`tools/build_all.py`, `tools/verify-themes.py`, `docs/assets/catalog.json`):** Updated the gallery download entry and verifier to cover the `shield-note` icon set across all three variants.
+
 ## 1.0.0 (2026-12-04)
 
 First official release of **rfs-themes**: **28 application ports** and **84 verified Cyclorama Dawn variants** (`Cyclorama Dawn` LX 263 dark with Beacon Orange focus, `Cyclorama Steel` LX 263 dark with Steel Blue focus, and `Cyclorama Day` LX 512 light), built deterministically from [`rfs-brand`](https://github.com/Real-Fruit-Snacks/rfs-brand) (`v2.3.2`, `brand/rfs.tokens.json`) with zero external Python dependencies and automated WCAG AA contrast checks.
