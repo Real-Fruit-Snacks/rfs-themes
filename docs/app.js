@@ -365,18 +365,28 @@
       conf: "conf",
       xml: "xaml",
       pn1: "txt",
+      yaml: "yaml",
+      kdl: "kdl",
+      vim: "vim",
+      el: "el",
+      properties: "theme",
     };
     const allowedExtsByLang = {
-      json: [".json"],
+      json: [".json", ".sublime-color-scheme"],
       toml: [".toml"],
       lua: [".lua"],
-      css: [".css"],
+      css: [".css", ".rasi"],
       sh: [".sh"],
       ps1: [".ps1"],
       ini: [".gitconfig", ".ini", ".theme", ".cfg", ".colorscheme", ".reg"],
-      conf: [".conf", ".minttyrc"],
-      xml: [".xaml", ".xml", ".ps1xml"],
+      conf: [".conf", ".minttyrc", ".tmux", ".theme"],
+      xml: [".xaml", ".xml", ".ps1xml", ".itermcolors"],
       pn1: [".txt"],
+      yaml: [".yaml", ".yml"],
+      kdl: [".kdl"],
+      vim: [".vim"],
+      el: [".el"],
+      properties: [".theme", ".properties"],
     };
     const lang = variant.copyLang || "text";
     const ext = extByLang[lang] || "txt";
@@ -387,11 +397,11 @@
     if (app.slug === "privacynotes") {
       return `privacynotes-${variant.id}.txt`;
     }
-    if (!base || lowerBase === "manifest.json" || lowerBase === "stylesheet.qss") {
+    if (!base || lowerBase === "manifest.json" || lowerBase === "stylesheet.qss" || lowerBase === "theme.toml" || lowerBase === "theme.yml" || lowerBase === "colors.yaml") {
       return `${app.slug}-${variant.id}.${ext}`;
     }
-    if (app.slug === "ghostty" && lang === "conf" && !base.includes(".")) {
-      return `${app.slug}-${lowerBase}`;
+    if ((app.slug === "ghostty" || app.slug === "wireshark") && lang === "conf" && !base.includes(".")) {
+      return `${app.slug}-${variant.id === lowerBase ? lowerBase : `${variant.id}-${lowerBase}`}`;
     }
     const allowed = allowedExtsByLang[lang] || [];
     const extMatches = allowed.some((suffix) => lowerBase.endsWith(suffix));
@@ -512,7 +522,7 @@
   };
 
   // =========================================================================
-  // 5. 28-App Gallery State, Directory Grid, and Dynamic Inspector Hydration
+  // 5. 56-App Gallery State, Directory Grid, and Dynamic Inspector Hydration
   // =========================================================================
   const state = {
     catalog: null,

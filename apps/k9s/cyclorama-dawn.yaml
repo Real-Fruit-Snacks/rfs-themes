@@ -1,0 +1,97 @@
+# Cyclorama Dawn (LX 263 · Dark) skin for k9s
+# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Copy to ~/.config/k9s/skins/cyclorama-dawn.yaml and set k9s.ui.skin: cyclorama-dawn in config.yaml
+
+k9s:
+  body:
+    fgColor: "#F4F5F8"
+    bgColor: "#050507"
+    logoColor: "#FF9254"
+  prompt:
+    fgColor: "#F4F5F8"
+    bgColor: "#0C0C10"
+    suggestColor: "#FF9254"
+  info:
+    fgColor: "#74B8E8"
+    sectionColor: "#F4F5F8"
+  help:
+    fgColor: "#F4F5F8"
+    bgColor: "#0C0C10"
+    indicatorColor: "#FF9254"
+    keyColor: "#FF9254"
+    numKeyColor: "#74B8E8"
+    sectionColor: "#56D4E0"
+  dialog:
+    fgColor: "#F4F5F8"
+    bgColor: "#0C0C10"
+    buttonFgColor: "#F4F5F8"
+    buttonBgColor: "#14141A"
+    buttonFocusFgColor: "#FFFFFF"
+    buttonFocusBgColor: "#BD4811"
+    labelFgColor: "#FF9254"
+    fieldFgColor: "#F4F5F8"
+  frame:
+    border:
+      fgColor: "#62646D"
+      focusColor: "#FF9254"
+    menu:
+      fgColor: "#D6D8E0"
+      keyColor: "#FF9254"
+      numKeyColor: "#74B8E8"
+    crumbs:
+      fgColor: "#D6D8E0"
+      bgColor: "#14141A"
+      activeColor: "#BD4811"
+    status:
+      newColor: "#74B8E8"
+      modifyColor: "#3DDC97"
+      addColor: "#3DDC97"
+      pendingColor: "#FFC247"
+      errorColor: "#FF5C6C"
+      highlightColor: "#FF9254"
+      killColor: "#C996F5"
+      completedColor: "#8C8F9D"
+    title:
+      fgColor: "#F4F5F8"
+      bgColor: "#050507"
+      highlightColor: "#FF9254"
+      counterColor: "#74B8E8"
+      filterColor: "#FFC247"
+  views:
+    charts:
+      bgColor: "#050507"
+      defaultDialColors:
+        - "#FF9254"
+        - "#FF5C6C"
+      defaultChartColors:
+        - "#3DDC97"
+        - "#74B8E8"
+    table:
+      fgColor: "#F4F5F8"
+      bgColor: "#050507"
+      cursorFgColor: "#FFFFFF"
+      cursorBgColor: "#BD4811"
+      markColor: "#FFC247"
+      header:
+        fgColor: "#B3B5C0"
+        bgColor: "#0C0C10"
+        sorterColor: "#FF9254"
+    xray:
+      fgColor: "#F4F5F8"
+      bgColor: "#050507"
+      cursorColor: "#BD4811"
+      cursorTextColor: "#FFFFFF"
+      graphicColor: "#74B8E8"
+      showIcons: false
+    yaml:
+      keyColor: "#74B8E8"
+      colonColor: "#B3B5C0"
+      valueColor: "#FFC247"
+    logs:
+      fgColor: "#D6D8E0"
+      bgColor: "#08080B"
+      indicator:
+        fgColor: "#F4F5F8"
+        bgColor: "#0C0C10"
+        toggleOnColor: "#3DDC97"
+        toggleOffColor: "#8C8F9D"

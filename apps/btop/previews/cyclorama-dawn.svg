@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" width="660" height="390" role="img" aria-label="btop++ Cyclorama Dawn (LX 263 DARK) theme preview">
+  <defs>
+    <linearGradient id="hbeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#74B8E8"/>
+      <stop offset="100%" stop-color="#F06E2B"/>
+    </linearGradient>
+    <clipPath id="frame-clip"><rect x="1" y="1" width="658" height="388" rx="11"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame-clip)">
+    <rect width="660" height="390" fill="#050507"/>
+    <rect width="660" height="3" fill="url(#hbeam)"/>
+
+    <!-- Top chrome bar -->
+    <rect x="0" y="3" width="660" height="33" fill="#0C0C10"/>
+    <line x1="0" y1="36" x2="660" y2="36" stroke="#2A2C35" stroke-width="1"/>
+    <rect x="14" y="10" width="84" height="19" rx="4" fill="#14141A" stroke="#2A2C35" stroke-width="1"/>
+    <text x="23" y="23" fill="#FF9254" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">[btop]</text>
+    <text x="110" y="23" fill="#F4F5F8" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">Cyclorama Dawn</text>
+    <text x="646" y="23" text-anchor="end" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="600">LX 263 · DARK · BTOP THEME</text>
+
+    
+    <rect x="0" y="36" width="660" height="310" fill="#050507"/>
+    <!-- CPU Box (top full width) -->
+    <rect x="14" y="48" width="632" height="104" rx="5" fill="#0C0C10" stroke="#FF9254" stroke-width="1.2"/>
+    <rect x="26" y="42" width="76" height="13" fill="#050507"/>
+    <text x="30" y="51.5" fill="#FF9254" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">cpu · 38%</text>
+    <text x="634" y="66" text-anchor="end" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8.5">54°C · 4.2 GHz · load 1.18</text>
+    <!-- CPU sparkline polyline -->
+    <polyline fill="none" stroke="#3DDC97" stroke-width="1.8" points="26,136 52,124 78,128 104,110 130,118 156,96 182,102 208,86 234,94 260,78 286,92 312,104 338,88 364,74 390,90 416,108 442,96 468,84"/>
+    <polyline fill="none" stroke="#FF9254" stroke-width="1.4" stroke-dasharray="3,2" points="26,142 78,136 130,130 182,120 234,114 286,118 338,106 390,112 442,108 468,98"/>
+    <!-- Core meters on right of CPU box -->
+    <g font-family="ui-monospace,Consolas,monospace" font-size="8.2">
+      <text x="488" y="84" fill="#D6D8E0">C0</text><rect x="506" y="77" width="122" height="8" rx="2" fill="#14141A"/><rect x="506" y="77" width="72" height="8" rx="2" fill="#3DDC97"/>
+      <text x="488" y="102" fill="#D6D8E0">C1</text><rect x="506" y="95" width="122" height="8" rx="2" fill="#14141A"/><rect x="506" y="95" width="92" height="8" rx="2" fill="#FFC247"/>
+      <text x="488" y="120" fill="#D6D8E0">C2</text><rect x="506" y="113" width="122" height="8" rx="2" fill="#14141A"/><rect x="506" y="113" width="54" height="8" rx="2" fill="#74B8E8"/>
+      <text x="488" y="138" fill="#D6D8E0">C3</text><rect x="506" y="131" width="122" height="8" rx="2" fill="#14141A"/><rect x="506" y="131" width="104" height="8" rx="2" fill="#FF5C6C"/>
+    </g>
+
+    <!-- MEM Box (bottom left top) -->
+    <rect x="14" y="162" width="260" height="84" rx="5" fill="#0C0C10" stroke="#3DDC97" stroke-width="1.1"/>
+    <rect x="26" y="156" width="84" height="13" fill="#050507"/>
+    <text x="30" y="165.5" fill="#3DDC97" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">mem · 32 GiB</text>
+    <g font-family="ui-monospace,Consolas,monospace" font-size="8.5">
+      <text x="26" y="185" fill="#D6D8E0">Used   14.2G</text><rect x="114" y="178" width="146" height="8" rx="2" fill="#14141A"/><rect x="114" y="178" width="84" height="8" rx="2" fill="#FF9254"/>
+      <text x="26" y="205" fill="#D6D8E0">Cache   8.6G</text><rect x="114" y="198" width="146" height="8" rx="2" fill="#14141A"/><rect x="114" y="198" width="56" height="8" rx="2" fill="#74B8E8"/>
+      <text x="26" y="225" fill="#D6D8E0">Free    9.2G</text><rect x="114" y="218" width="146" height="8" rx="2" fill="#14141A"/><rect x="114" y="218" width="64" height="8" rx="2" fill="#3DDC97"/>
+    </g>
+
+    <!-- NET Box (bottom left bottom) -->
+    <rect x="14" y="256" width="260" height="80" rx="5" fill="#0C0C10" stroke="#74B8E8" stroke-width="1.1"/>
+    <rect x="26" y="250" width="90" height="13" fill="#050507"/>
+    <text x="30" y="259.5" fill="#74B8E8" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">net · eth0</text>
+    <text x="26" y="280" fill="#74B8E8" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">DN  42.8 MiB/s</text>
+    <polyline fill="none" stroke="#74B8E8" stroke-width="1.5" points="128,284 150,276 172,280 194,268 216,274 238,266 260,272"/>
+    <text x="26" y="314" fill="#C996F5" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">UP   8.4 MiB/s</text>
+    <polyline fill="none" stroke="#C996F5" stroke-width="1.5" points="128,318 150,312 172,315 194,306 216,310 238,308 260,312"/>
+
+    <!-- PROC Box (bottom right) -->
+    <rect x="284" y="162" width="362" height="174" rx="5" fill="#0C0C10" stroke="#56D4E0" stroke-width="1.1"/>
+    <rect x="296" y="156" width="84" height="13" fill="#050507"/>
+    <text x="300" y="165.5" fill="#56D4E0" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">proc · filter</text>
+    <g font-family="ui-monospace,Consolas,monospace">
+      <text x="296" y="185" fill="#B3B5C0" font-size="8.2" font-weight="700">PID</text>
+      <text x="342" y="185" fill="#B3B5C0" font-size="8.2" font-weight="700">PROGRAM</text>
+      <text x="536" y="185" text-anchor="end" fill="#B3B5C0" font-size="8.2" font-weight="700">MEM</text>
+      <text x="634" y="185" text-anchor="end" fill="#B3B5C0" font-size="8.2" font-weight="700">CPU%</text>
+      <rect x="290" y="193" width="350" height="22" rx="3" fill="#38241C"/>
+      <text x="296" y="207.5" fill="#F4F5F8" font-size="9" font-weight="700">4102</text><text x="342" y="207.5" fill="#F4F5F8" font-size="9" font-weight="700">rust-analyzer</text><text x="536" y="207.5" text-anchor="end" fill="#F4F5F8" font-size="9" font-weight="700">1.8G</text><text x="634" y="207.5" text-anchor="end" fill="#FF9254" font-size="9" font-weight="700">18.4%</text>
+      <text x="296" y="232" fill="#D6D8E0" font-size="9">3819</text><text x="342" y="232" fill="#D6D8E0" font-size="9">nvim</text><text x="536" y="232" text-anchor="end" fill="#D6D8E0" font-size="9">142M</text><text x="634" y="232" text-anchor="end" fill="#3DDC97" font-size="9">4.2%</text>
+      <text x="296" y="254" fill="#D6D8E0" font-size="9">2044</text><text x="342" y="254" fill="#D6D8E0" font-size="9">ghostty</text><text x="536" y="254" text-anchor="end" fill="#D6D8E0" font-size="9">210M</text><text x="634" y="254" text-anchor="end" fill="#D6D8E0" font-size="9">2.1%</text>
+      <text x="296" y="276" fill="#B3B5C0" font-size="9">1892</text><text x="342" y="276" fill="#B3B5C0" font-size="9">wireshark</text><text x="536" y="276" text-anchor="end" fill="#B3B5C0" font-size="9">384M</text><text x="634" y="276" text-anchor="end" fill="#B3B5C0" font-size="9">1.6%</text>
+      <text x="296" y="298" fill="#B3B5C0" font-size="9">0914</text><text x="342" y="298" fill="#B3B5C0" font-size="9">tmux: server</text><text x="536" y="298" text-anchor="end" fill="#B3B5C0" font-size="9">24M</text><text x="634" y="298" text-anchor="end" fill="#B3B5C0" font-size="9">0.3%</text>
+      <text x="296" y="324" fill="#FF9254" font-size="8.2">[m]em · [c]pu · [t]ree · [f]ilter · [q]uit</text>
+    </g>
+    
+
+    <!-- Bottom palette telemetry ribbon -->
+    <rect x="0" y="346" width="660" height="44" fill="#0C0C10"/>
+    <line x1="0" y1="346" x2="660" y2="346" stroke="#2A2C35" stroke-width="1"/>
+    <rect x="18.0" y="357" width="56" height="10" rx="2.5" fill="#050507" stroke="#2A2C35" stroke-width="0.8"/><text x="46.0" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">BG</text><rect x="80.4" y="357" width="56" height="10" rx="2.5" fill="#0C0C10" stroke="#2A2C35" stroke-width="0.8"/><text x="108.4" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">SURF</text><rect x="142.8" y="357" width="56" height="10" rx="2.5" fill="#14141A" stroke="#2A2C35" stroke-width="0.8"/><text x="170.8" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">RAISED</text><rect x="205.2" y="357" width="56" height="10" rx="2.5" fill="#FF9254" stroke="#2A2C35" stroke-width="0.8"/><text x="233.2" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ACCENT</text><rect x="267.6" y="357" width="56" height="10" rx="2.5" fill="#74B8E8" stroke="#2A2C35" stroke-width="0.8"/><text x="295.6" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">STEEL</text><rect x="330.0" y="357" width="56" height="10" rx="2.5" fill="#74B8E8" stroke="#2A2C35" stroke-width="0.8"/><text x="358.0" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">KW</text><rect x="392.4" y="357" width="56" height="10" rx="2.5" fill="#FF9254" stroke="#2A2C35" stroke-width="0.8"/><text x="420.4" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">FN</text><rect x="454.8" y="357" width="56" height="10" rx="2.5" fill="#FFC247" stroke="#2A2C35" stroke-width="0.8"/><text x="482.8" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">STR</text><rect x="517.2" y="357" width="56" height="10" rx="2.5" fill="#3DDC97" stroke="#2A2C35" stroke-width="0.8"/><text x="545.2" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">OK</text><rect x="579.6" y="357" width="56" height="10" rx="2.5" fill="#FF5C6C" stroke="#2A2C35" stroke-width="0.8"/><text x="607.6" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ERR</text>
+  </g>
+  <rect x="0.5" y="0.5" width="659" height="389" rx="11.5" fill="none" stroke="#2A2C35" stroke-width="1"/>
+</svg>

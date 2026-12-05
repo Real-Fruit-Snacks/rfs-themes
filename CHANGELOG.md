@@ -1,6 +1,17 @@
 # Changelog
 
-Each release publishes `rfs-themes-vX.Y.Z.zip` (all 28 application ports, canonical tokens, documentation, and builders) alongside `SHA256SUMS.txt`.
+Each release publishes `rfs-themes-vX.Y.Z.zip` (all application ports, canonical tokens, documentation, and builders) alongside `SHA256SUMS.txt`.
+
+## Unreleased
+
+Doubled the application catalog from 28 to **56 application ports (168 verified Cyclorama Dawn variants)** across **6 categories**, adding bespoke `660×390` SVG preview renderers and full schema/contrast verification for every new format.
+
+- **Editors & IDEs (+4 -> 12):** Added Classic Vim (`colors/cyclorama-*.vim` with `termguicolors` + 256-color fallback), Helix Editor (`.toml`), Sublime Text (`.sublime-color-scheme`), and GNU Emacs (`deftheme` `.el`).
+- **Terminals (+5 -> 13):** Added iTerm2 (sRGB `.itermcolors` plist), KDE Konsole (`.colorscheme` INI with Normal/Faint/Intense bands), Warp (`.yaml`), PuTTY (`.reg` `Colour0`..`Colour21`), and MobaXterm (`MobaXterm.ini` `[Colors]`).
+- **CLI & TUI (+9 -> 14):** Added `tmux` (`.tmux`), Zellij (`v0.41+` 14-component `.kdl`), `btop++` (42-key `.theme`), `lazygit` (`gui.theme` `.yml`), Yazi (`v25+` `theme.toml`), `eza` (`theme.yml` + `LS_COLORS` `.sh`/`.ps1`), `lsd` (`colors.yaml`), `k9s` (YAML skins), and `glow`/Glamour (JSON styles with embedded Chroma syntax).
+- **Notes & Writing (+1 -> 3):** Added Logseq (`custom.css` `--ls-*` + CodeMirror rules) and updated `docs/PORTS.md` to reflect all 10 PrivacyNotes logo icon options.
+- **Browsers & Desktop (+7 -> 12):** Added Firefox (Gecko WebExtension `manifest.json`), Vivaldi (Theme JSON export), Thunderbird (WebExtension `manifest.json`), Spicetify/Spotify (`color.ini`), Rofi (`.rasi`), Waybar (GTK `@define-color` CSS), and YASB Reborn (Windows 11 `styles.css`).
+- **Security & Analysis (+2 -> 2):** Added Ghidra 10.3+/11+ (`.theme` FlatLaf + Listing/Decompiler properties) and Wireshark (20-rule 16-bit RGB `colorfilters` profiles with AA contrast verified on all 60 rules).
 
 ## 1.0.2 (2026-12-04)
 

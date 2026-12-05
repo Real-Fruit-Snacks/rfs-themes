@@ -1,0 +1,151 @@
+{
+  "slug": "helix",
+  "app": "Helix",
+  "category": "Editors & IDEs",
+  "homepage": "https://helix-editor.com/",
+  "format": "Helix TOML Theme",
+  "install": "Copy cyclorama-*.toml to ~/.config/helix/themes/ and set theme = \"cyclorama-dawn\"",
+  "installSteps": [
+    "Copy `apps/helix/cyclorama-*.toml` into `~/.config/helix/themes/` (Linux/macOS) or `%APPDATA%\\helix\\themes\\` (Windows).",
+    "Set `theme = \"cyclorama-dawn\"` (or `cyclorama-steel` / `cyclorama-day`) in `config.toml`.",
+    "Switch live anytime inside Helix with `:theme cyclorama-dawn`."
+  ],
+  "primaryFile": "apps/helix/cyclorama-dawn.toml",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn.toml)",
+      "path": "apps/helix/cyclorama-dawn.toml"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel.toml)",
+      "path": "apps/helix/cyclorama-steel.toml"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day.toml)",
+      "path": "apps/helix/cyclorama-day.toml"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/helix/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "LX 263 matte dark Helix TOML theme with Beacon Orange mode statusline and curly LSP diagnostics.",
+      "file": "apps/helix/cyclorama-dawn.toml",
+      "copyLang": "toml",
+      "copyLabel": "Copy cyclorama-dawn.toml",
+      "copySnippet": "# Cyclorama Dawn (LX 263 · Dark) for Helix Editor\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n# Syntax highlighting (Tree-sitter scopes)\n\"attribute\" = { fg = \"parameter\" }\n\"comment\" = { fg = \"comment\", modifiers = [\"italic\"] }\n\"comment.block.documentation\" = { fg = \"mute\", modifiers = [\"italic\"] }\n\"constant\" = { fg = \"constant\" }\n\"constant.builtin\" = { fg = \"constant\", modifiers = [\"bold\"] }\n\"constant.character\" = { fg = \"string\" }\n\"constant.character.escape\" = { fg = \"parameter\", modifiers = [\"bold\"] }\n\"constant.numeric\" = { fg = \"number\" }\n\"constructor\" = { fg = \"type\", modifiers = [\"bold\"] }\n\"function\" = { fg = \"function\", modifiers = [\"bold\"] }\n\"function.builtin\" = { fg = \"function\" }\n\"function.macro\" = { fg = \"accent\", modifiers = [\"bold\"] }\n\"function.method\" = { fg = \"function\" }\n\"keyword\" = { fg = \"keyword\", modifiers = [\"bold\"] }\n\"keyword.control\" = { fg = \"keyword\", modifiers = [\"bold\"] }\n\"keyword.directive\" = { fg = \"property\" }\n\"keyword.operator\" = { fg = \"keyword\" }\n\"label\" = { fg = \"parameter\" }\n\"module\" = { fg = \"type\" }\n\"namespace\" = { fg = \"type\" }\n\"number\" = { fg = \"number\" }\n\"operator\" = { fg = \"operator\" }\n\"property\" = { fg = \"property\" }\n\"punctuation\" = { fg = \"punctuation\" }\n\"punctuation.bracket\" = { fg = \"punctuation\" }\n\"punctuation.delimiter\" = { fg = \"punctuation\" }\n\"punctuation.special\" = { fg = \"accent\" }\n\"special\" = { fg = \"parameter\" }\n\"string\" = { fg = \"string\" }\n\"string.regexp\" = { fg = \"cyan\" }\n\"string.special\" = { fg = \"secondary\" }\n\"tag\" = { fg = \"tag\" }\n\"type\" = { fg = \"type\", modifiers = [\"bold\"] }\n\"type.builtin\" = { fg = \"type\" }\n\"variable\" = { fg = \"text\" }\n\"variable.builtin\" = { fg = \"constant\" }\n\"variable.other.member\" = { fg = \"property\" }\n\"variable.parameter\" = { fg = \"parameter\" }\n\n# Markup (Markdown, RST, Docs)\n\"markup.heading\" = { fg = \"accent\", modifiers = [\"bold\"] }\n\"markup.heading.1\" = { fg = \"accent\", modifiers = [\"bold\"] }\n\"markup.heading.2\" = { fg = \"secondary\", modifiers = [\"bold\"] }\n\"markup.heading.3\" = { fg = \"cyan\", modifiers = [\"bold\"] }\n\"markup.list\" = { fg = \"accent\" }\n\"markup.bold\" = { fg = \"text\", modifiers = [\"bold\"] }\n\"markup.italic\" = { fg = \"text_soft\", modifiers = [\"italic\"] }\n\"markup.strikethrough\" = { fg = \"mute\", modifiers = [\"crossed_out\"] }\n\"markup.link.url\" = { fg = \"secondary\", underline = { style = \"line\" } }\n\"markup.link.text\" = { fg = \"accent\" }\n\"markup.quote\" = { fg = \"mute\", modifiers = [\"italic\"] }\n\"markup.raw\" = { fg = \"string\", bg = \"code_bg\" }\n\n# Git diff gutter\n\"diff.plus\" = { fg = \"signal\" }\n\"diff.delta\" = { fg = \"secondary\" }\n\"diff.minus\" = { fg = \"fault\" }\n\n# Diagnostics\n\"diagnostic.error\" = { underline = { color = \"fault\", style = \"curl\" } }\n\"diagnostic.warning\" = { underline = { color = \"warning\", style = \"curl\" } }\n\"diagnostic.info\" = { underline = { color = \"secondary\", style = \"curl\" } }\n\"diagnostic.hint\" = { underline = { color = \"cyan\", style = \"curl\" } }\n\"diagnostic.unnecessary\" = { modifiers = [\"dim\"] }\n\"diagnostic.deprecated\" = { modifiers = [\"crossed_out\"] }\n\"error\" = { fg = \"fault\", modifiers = [\"bold\"] }\n\"warning\" = { fg = \"warning\", modifiers = [\"bold\"] }\n\"info\" = { fg = \"secondary\" }\n\"hint\" = { fg = \"cyan\" }\n\n# Editor UI\n\"ui.background\" = { bg = \"bg\" }\n\"ui.background.separator\" = { fg = \"border\" }\n\"ui.bufferline\" = { fg = \"mute\", bg = \"rail\" }\n\"ui.bufferline.active\" = { fg = \"text\", bg = \"bg\", modifiers = [\"bold\"] }\n\"ui.bufferline.background\" = { bg = \"rail\" }\n\"ui.cursor\" = { fg = \"cursor_text\", bg = \"cursor\" }\n\"ui.cursor.insert\" = { fg = \"cursor_text\", bg = \"signal\" }\n\"ui.cursor.match\" = { fg = \"accent\", bg = \"overlay\", modifiers = [\"bold\"] }\n\"ui.cursor.primary\" = { fg = \"cursor_text\", bg = \"cursor\" }\n\"ui.cursor.select\" = { fg = \"cursor_text\", bg = \"secondary\" }\n\"ui.cursorcolumn.primary\" = { bg = \"surface\" }\n\"ui.cursorline.primary\" = { bg = \"raised\" }\n\"ui.cursorline.secondary\" = { bg = \"surface\" }\n\"ui.gutter\" = { bg = \"bg\" }\n\"ui.gutter.selected\" = { bg = \"raised\" }\n\"ui.help\" = { fg = \"text\", bg = \"surface\" }\n\"ui.linenr\" = { fg = \"subtle\" }\n\"ui.linenr.selected\" = { fg = \"accent\", modifiers = [\"bold\"] }\n\"ui.menu\" = { fg = \"text\", bg = \"surface\" }\n\"ui.menu.scroll\" = { fg = \"accent\", bg = \"raised\" }\n\"ui.menu.selected\" = { fg = \"on_accent\", bg = \"accent_fill\", modifiers = [\"bold\"] }\n\"ui.popup\" = { fg = \"text\", bg = \"surface\" }\n\"ui.popup.info\" = { fg = \"text\", bg = \"surface\" }\n\"ui.selection\" = { bg = \"selection_bg\" }\n\"ui.selection.primary\" = { bg = \"selection_active\" }\n\"ui.statusline\" = { fg = \"text\", bg = \"surface\" }\n\"ui.statusline.inactive\" = { fg = \"mute\", bg = \"rail\" }\n\"ui.statusline.insert\" = { fg = \"on_accent\", bg = \"secondary_fill\", modifiers = [\"bold\"] }\n\"ui.statusline.normal\" = { fg = \"on_accent\", bg = \"accent_fill\", modifiers = [\"bold\"] }\n\"ui.statusline.select\" = { fg = \"on_accent\", bg = \"fault_fill\", modifiers = [\"bold\"] }\n\"ui.statusline.separator\" = { fg = \"border_strong\" }\n\"ui.text\" = { fg = \"text\" }\n\"ui.text.focus\" = { fg = \"accent\", modifiers = [\"bold\"] }\n\"ui.text.inactive\" = { fg = \"mute\" }\n\"ui.text.info\" = { fg = \"secondary\" }\n\"ui.virtual.inlay-hint\" = { fg = \"subtle\", bg = \"surface\", modifiers = [\"italic\"] }\n\"ui.virtual.indent-guide\" = { fg = \"border\" }\n\"ui.virtual.ruler\" = { bg = \"surface\" }\n\"ui.virtual.whitespace\" = { fg = \"border\" }\n\"ui.window\" = { fg = \"border\" }\n\n[palette]\nbg = \"#050507\"\nrail = \"#070709\"\ncode_bg = \"#08080B\"\nsurface = \"#0C0C10\"\nraised = \"#14141A\"\noverlay = \"#1C1D26\"\nborder = \"#2A2C35\"\nborder_strong = \"#62646D\"\ntext = \"#F4F5F8\"\ntext_soft = \"#D6D8E0\"\nmute = \"#B3B5C0\"\nsubtle = \"#8C8F9D\"\naccent = \"#FF9254\"\naccent_fill = \"#BD4811\"\non_accent = \"#FFFFFF\"\nsecondary = \"#74B8E8\"\nsecondary_fill = \"#18496B\"\nsignal = \"#3DDC97\"\nwarning = \"#FFC247\"\nfault = \"#FF5C6C\"\nfault_fill = \"#C92438\"\ncyan = \"#56D4E0\"\nselection_bg = \"#2B2220\"\nselection_active = \"#3D2B24\"\ncursor = \"#F06E2B\"\ncursor_text = \"#050507\"\nkeyword = \"#74B8E8\"\nfunction = \"#FF9254\"\nstring = \"#FFC247\"\nnumber = \"#3DDC97\"\ncomment = \"#8C8F9D\"\ntype = \"#56D4E0\"\nconstant = \"#C996F5\"\noperator = \"#D6D8E0\"\nproperty = \"#99CDF2\"\nparameter = \"#FFB07A\"\ntag = \"#FF5C6C\"\npunctuation = \"#B3B5C0\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Keyword",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "String",
+          "hex": "#FFC247"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/helix/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue Helix theme with full Tree-sitter scopes and inlay hint styling.",
+      "file": "apps/helix/cyclorama-steel.toml",
+      "copyLang": "toml",
+      "copyLabel": "Copy cyclorama-steel.toml",
+      "copySnippet": "# Cyclorama Steel (LX 263 · Dark) for Helix Editor\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n# Syntax highlighting (Tree-sitter scopes)\n\"attribute\" = { fg = \"parameter\" }\n\"comment\" = { fg = \"comment\", modifiers = [\"italic\"] }\n\"comment.block.documentation\" = { fg = \"mute\", modifiers = [\"italic\"] }\n\"constant\" = { fg = \"constant\" }\n\"constant.builtin\" = { fg = \"constant\", modifiers = [\"bold\"] }\n\"constant.character\" = { fg = \"string\" }\n\"constant.character.escape\" = { fg = \"parameter\", modifiers = [\"bold\"] }\n\"constant.numeric\" = { fg = \"number\" }\n\"constructor\" = { fg = \"type\", modifiers = [\"bold\"] }\n\"function\" = { fg = \"function\", modifiers = [\"bold\"] }\n\"function.builtin\" = { fg = \"function\" }\n\"function.macro\" = { fg = \"accent\", modifiers = [\"bold\"] }\n\"function.method\" = { fg = \"function\" }\n\"keyword\" = { fg = \"keyword\", modifiers = [\"bold\"] }\n\"keyword.control\" = { fg = \"keyword\", modifiers = [\"bold\"] }\n\"keyword.directive\" = { fg = \"property\" }\n\"keyword.operator\" = { fg = \"keyword\" }\n\"label\" = { fg = \"parameter\" }\n\"module\" = { fg = \"type\" }\n\"namespace\" = { fg = \"type\" }\n\"number\" = { fg = \"number\" }\n\"operator\" = { fg = \"operator\" }\n\"property\" = { fg = \"property\" }\n\"punctuation\" = { fg = \"punctuation\" }\n\"punctuation.bracket\" = { fg = \"punctuation\" }\n\"punctuation.delimiter\" = { fg = \"punctuation\" }\n\"punctuation.special\" = { fg = \"accent\" }\n\"special\" = { fg = \"parameter\" }\n\"string\" = { fg = \"string\" }\n\"string.regexp\" = { fg = \"cyan\" }\n\"string.special\" = { fg = \"secondary\" }\n\"tag\" = { fg = \"tag\" }\n\"type\" = { fg = \"type\", modifiers = [\"bold\"] }\n\"type.builtin\" = { fg = \"type\" }\n\"variable\" = { fg = \"text\" }\n\"variable.builtin\" = { fg = \"constant\" }\n\"variable.other.member\" = { fg = \"property\" }\n\"variable.parameter\" = { fg = \"parameter\" }\n\n# Markup (Markdown, RST, Docs)\n\"markup.heading\" = { fg = \"accent\", modifiers = [\"bold\"] }\n\"markup.heading.1\" = { fg = \"accent\", modifiers = [\"bold\"] }\n\"markup.heading.2\" = { fg = \"secondary\", modifiers = [\"bold\"] }\n\"markup.heading.3\" = { fg = \"cyan\", modifiers = [\"bold\"] }\n\"markup.list\" = { fg = \"accent\" }\n\"markup.bold\" = { fg = \"text\", modifiers = [\"bold\"] }\n\"markup.italic\" = { fg = \"text_soft\", modifiers = [\"italic\"] }\n\"markup.strikethrough\" = { fg = \"mute\", modifiers = [\"crossed_out\"] }\n\"markup.link.url\" = { fg = \"secondary\", underline = { style = \"line\" } }\n\"markup.link.text\" = { fg = \"accent\" }\n\"markup.quote\" = { fg = \"mute\", modifiers = [\"italic\"] }\n\"markup.raw\" = { fg = \"string\", bg = \"code_bg\" }\n\n# Git diff gutter\n\"diff.plus\" = { fg = \"signal\" }\n\"diff.delta\" = { fg = \"secondary\" }\n\"diff.minus\" = { fg = \"fault\" }\n\n# Diagnostics\n\"diagnostic.error\" = { underline = { color = \"fault\", style = \"curl\" } }\n\"diagnostic.warning\" = { underline = { color = \"warning\", style = \"curl\" } }\n\"diagnostic.info\" = { underline = { color = \"secondary\", style = \"curl\" } }\n\"diagnostic.hint\" = { underline = { color = \"cyan\", style = \"curl\" } }\n\"diagnostic.unnecessary\" = { modifiers = [\"dim\"] }\n\"diagnostic.deprecated\" = { modifiers = [\"crossed_out\"] }\n\"error\" = { fg = \"fault\", modifiers = [\"bold\"] }\n\"warning\" = { fg = \"warning\", modifiers = [\"bold\"] }\n\"info\" = { fg = \"secondary\" }\n\"hint\" = { fg = \"cyan\" }\n\n# Editor UI\n\"ui.background\" = { bg = \"bg\" }\n\"ui.background.separator\" = { fg = \"border\" }\n\"ui.bufferline\" = { fg = \"mute\", bg = \"rail\" }\n\"ui.bufferline.active\" = { fg = \"text\", bg = \"bg\", modifiers = [\"bold\"] }\n\"ui.bufferline.background\" = { bg = \"rail\" }\n\"ui.cursor\" = { fg = \"cursor_text\", bg = \"cursor\" }\n\"ui.cursor.insert\" = { fg = \"cursor_text\", bg = \"signal\" }\n\"ui.cursor.match\" = { fg = \"accent\", bg = \"overlay\", modifiers = [\"bold\"] }\n\"ui.cursor.primary\" = { fg = \"cursor_text\", bg = \"cursor\" }\n\"ui.cursor.select\" = { fg = \"cursor_text\", bg = \"secondary\" }\n\"ui.cursorcolumn.primary\" = { bg = \"surface\" }\n\"ui.cursorline.primary\" = { bg = \"raised\" }\n\"ui.cursorline.secondary\" = { bg = \"surface\" }\n\"ui.gutter\" = { bg = \"bg\" }\n\"ui.gutter.selected\" = { bg = \"raised\" }\n\"ui.help\" = { fg = \"text\", bg = \"surface\" }\n\"ui.linenr\" = { fg = \"subtle\" }\n\"ui.linenr.selected\" = { fg = \"accent\", modifiers = [\"bold\"] }\n\"ui.menu\" = { fg = \"text\", bg = \"surface\" }\n\"ui.menu.scroll\" = { fg = \"accent\", bg = \"raised\" }\n\"ui.menu.selected\" = { fg = \"on_accent\", bg = \"accent_fill\", modifiers = [\"bold\"] }\n\"ui.popup\" = { fg = \"text\", bg = \"surface\" }\n\"ui.popup.info\" = { fg = \"text\", bg = \"surface\" }\n\"ui.selection\" = { bg = \"selection_bg\" }\n\"ui.selection.primary\" = { bg = \"selection_active\" }\n\"ui.statusline\" = { fg = \"text\", bg = \"surface\" }\n\"ui.statusline.inactive\" = { fg = \"mute\", bg = \"rail\" }\n\"ui.statusline.insert\" = { fg = \"on_accent\", bg = \"secondary_fill\", modifiers = [\"bold\"] }\n\"ui.statusline.normal\" = { fg = \"on_accent\", bg = \"accent_fill\", modifiers = [\"bold\"] }\n\"ui.statusline.select\" = { fg = \"on_accent\", bg = \"fault_fill\", modifiers = [\"bold\"] }\n\"ui.statusline.separator\" = { fg = \"border_strong\" }\n\"ui.text\" = { fg = \"text\" }\n\"ui.text.focus\" = { fg = \"accent\", modifiers = [\"bold\"] }\n\"ui.text.inactive\" = { fg = \"mute\" }\n\"ui.text.info\" = { fg = \"secondary\" }\n\"ui.virtual.inlay-hint\" = { fg = \"subtle\", bg = \"surface\", modifiers = [\"italic\"] }\n\"ui.virtual.indent-guide\" = { fg = \"border\" }\n\"ui.virtual.ruler\" = { bg = \"surface\" }\n\"ui.virtual.whitespace\" = { fg = \"border\" }\n\"ui.window\" = { fg = \"border\" }\n\n[palette]\nbg = \"#050507\"\nrail = \"#07080B\"\ncode_bg = \"#080A0E\"\nsurface = \"#0C0C10\"\nraised = \"#131820\"\noverlay = \"#1A222E\"\nborder = \"#27313D\"\nborder_strong = \"#637284\"\ntext = \"#F4F5F8\"\ntext_soft = \"#D6DCE4\"\nmute = \"#B3B5C0\"\nsubtle = \"#8C96A6\"\naccent = \"#74B8E8\"\naccent_fill = \"#18496B\"\non_accent = \"#FFFFFF\"\nsecondary = \"#FF9254\"\nsecondary_fill = \"#BD4811\"\nsignal = \"#3DDC97\"\nwarning = \"#FFC247\"\nfault = \"#FF5C6C\"\nfault_fill = \"#C92438\"\ncyan = \"#56D4E0\"\nselection_bg = \"#15293D\"\nselection_active = \"#1D3B57\"\ncursor = \"#74B8E8\"\ncursor_text = \"#050507\"\nkeyword = \"#74B8E8\"\nfunction = \"#FF9254\"\nstring = \"#FFC247\"\nnumber = \"#3DDC97\"\ncomment = \"#8C96A6\"\ntype = \"#56D4E0\"\nconstant = \"#C996F5\"\noperator = \"#D6D8E0\"\nproperty = \"#99CDF2\"\nparameter = \"#FFB07A\"\ntag = \"#FF5C6C\"\npunctuation = \"#B3B5C0\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Keyword",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "String",
+          "hex": "#FFC247"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/helix/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light Helix theme with crisp high-contrast Tree-sitter palette.",
+      "file": "apps/helix/cyclorama-day.toml",
+      "copyLang": "toml",
+      "copyLabel": "Copy cyclorama-day.toml",
+      "copySnippet": "# Cyclorama Day (LX 512 · Light) for Helix Editor\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n# Syntax highlighting (Tree-sitter scopes)\n\"attribute\" = { fg = \"parameter\" }\n\"comment\" = { fg = \"comment\", modifiers = [\"italic\"] }\n\"comment.block.documentation\" = { fg = \"mute\", modifiers = [\"italic\"] }\n\"constant\" = { fg = \"constant\" }\n\"constant.builtin\" = { fg = \"constant\", modifiers = [\"bold\"] }\n\"constant.character\" = { fg = \"string\" }\n\"constant.character.escape\" = { fg = \"parameter\", modifiers = [\"bold\"] }\n\"constant.numeric\" = { fg = \"number\" }\n\"constructor\" = { fg = \"type\", modifiers = [\"bold\"] }\n\"function\" = { fg = \"function\", modifiers = [\"bold\"] }\n\"function.builtin\" = { fg = \"function\" }\n\"function.macro\" = { fg = \"accent\", modifiers = [\"bold\"] }\n\"function.method\" = { fg = \"function\" }\n\"keyword\" = { fg = \"keyword\", modifiers = [\"bold\"] }\n\"keyword.control\" = { fg = \"keyword\", modifiers = [\"bold\"] }\n\"keyword.directive\" = { fg = \"property\" }\n\"keyword.operator\" = { fg = \"keyword\" }\n\"label\" = { fg = \"parameter\" }\n\"module\" = { fg = \"type\" }\n\"namespace\" = { fg = \"type\" }\n\"number\" = { fg = \"number\" }\n\"operator\" = { fg = \"operator\" }\n\"property\" = { fg = \"property\" }\n\"punctuation\" = { fg = \"punctuation\" }\n\"punctuation.bracket\" = { fg = \"punctuation\" }\n\"punctuation.delimiter\" = { fg = \"punctuation\" }\n\"punctuation.special\" = { fg = \"accent\" }\n\"special\" = { fg = \"parameter\" }\n\"string\" = { fg = \"string\" }\n\"string.regexp\" = { fg = \"cyan\" }\n\"string.special\" = { fg = \"secondary\" }\n\"tag\" = { fg = \"tag\" }\n\"type\" = { fg = \"type\", modifiers = [\"bold\"] }\n\"type.builtin\" = { fg = \"type\" }\n\"variable\" = { fg = \"text\" }\n\"variable.builtin\" = { fg = \"constant\" }\n\"variable.other.member\" = { fg = \"property\" }\n\"variable.parameter\" = { fg = \"parameter\" }\n\n# Markup (Markdown, RST, Docs)\n\"markup.heading\" = { fg = \"accent\", modifiers = [\"bold\"] }\n\"markup.heading.1\" = { fg = \"accent\", modifiers = [\"bold\"] }\n\"markup.heading.2\" = { fg = \"secondary\", modifiers = [\"bold\"] }\n\"markup.heading.3\" = { fg = \"cyan\", modifiers = [\"bold\"] }\n\"markup.list\" = { fg = \"accent\" }\n\"markup.bold\" = { fg = \"text\", modifiers = [\"bold\"] }\n\"markup.italic\" = { fg = \"text_soft\", modifiers = [\"italic\"] }\n\"markup.strikethrough\" = { fg = \"mute\", modifiers = [\"crossed_out\"] }\n\"markup.link.url\" = { fg = \"secondary\", underline = { style = \"line\" } }\n\"markup.link.text\" = { fg = \"accent\" }\n\"markup.quote\" = { fg = \"mute\", modifiers = [\"italic\"] }\n\"markup.raw\" = { fg = \"string\", bg = \"code_bg\" }\n\n# Git diff gutter\n\"diff.plus\" = { fg = \"signal\" }\n\"diff.delta\" = { fg = \"secondary\" }\n\"diff.minus\" = { fg = \"fault\" }\n\n# Diagnostics\n\"diagnostic.error\" = { underline = { color = \"fault\", style = \"curl\" } }\n\"diagnostic.warning\" = { underline = { color = \"warning\", style = \"curl\" } }\n\"diagnostic.info\" = { underline = { color = \"secondary\", style = \"curl\" } }\n\"diagnostic.hint\" = { underline = { color = \"cyan\", style = \"curl\" } }\n\"diagnostic.unnecessary\" = { modifiers = [\"dim\"] }\n\"diagnostic.deprecated\" = { modifiers = [\"crossed_out\"] }\n\"error\" = { fg = \"fault\", modifiers = [\"bold\"] }\n\"warning\" = { fg = \"warning\", modifiers = [\"bold\"] }\n\"info\" = { fg = \"secondary\" }\n\"hint\" = { fg = \"cyan\" }\n\n# Editor UI\n\"ui.background\" = { bg = \"bg\" }\n\"ui.background.separator\" = { fg = \"border\" }\n\"ui.bufferline\" = { fg = \"mute\", bg = \"rail\" }\n\"ui.bufferline.active\" = { fg = \"text\", bg = \"bg\", modifiers = [\"bold\"] }\n\"ui.bufferline.background\" = { bg = \"rail\" }\n\"ui.cursor\" = { fg = \"cursor_text\", bg = \"cursor\" }\n\"ui.cursor.insert\" = { fg = \"cursor_text\", bg = \"signal\" }\n\"ui.cursor.match\" = { fg = \"accent\", bg = \"overlay\", modifiers = [\"bold\"] }\n\"ui.cursor.primary\" = { fg = \"cursor_text\", bg = \"cursor\" }\n\"ui.cursor.select\" = { fg = \"cursor_text\", bg = \"secondary\" }\n\"ui.cursorcolumn.primary\" = { bg = \"surface\" }\n\"ui.cursorline.primary\" = { bg = \"raised\" }\n\"ui.cursorline.secondary\" = { bg = \"surface\" }\n\"ui.gutter\" = { bg = \"bg\" }\n\"ui.gutter.selected\" = { bg = \"raised\" }\n\"ui.help\" = { fg = \"text\", bg = \"surface\" }\n\"ui.linenr\" = { fg = \"subtle\" }\n\"ui.linenr.selected\" = { fg = \"accent\", modifiers = [\"bold\"] }\n\"ui.menu\" = { fg = \"text\", bg = \"surface\" }\n\"ui.menu.scroll\" = { fg = \"accent\", bg = \"raised\" }\n\"ui.menu.selected\" = { fg = \"on_accent\", bg = \"accent_fill\", modifiers = [\"bold\"] }\n\"ui.popup\" = { fg = \"text\", bg = \"surface\" }\n\"ui.popup.info\" = { fg = \"text\", bg = \"surface\" }\n\"ui.selection\" = { bg = \"selection_bg\" }\n\"ui.selection.primary\" = { bg = \"selection_active\" }\n\"ui.statusline\" = { fg = \"text\", bg = \"surface\" }\n\"ui.statusline.inactive\" = { fg = \"mute\", bg = \"rail\" }\n\"ui.statusline.insert\" = { fg = \"on_accent\", bg = \"secondary_fill\", modifiers = [\"bold\"] }\n\"ui.statusline.normal\" = { fg = \"on_accent\", bg = \"accent_fill\", modifiers = [\"bold\"] }\n\"ui.statusline.select\" = { fg = \"on_accent\", bg = \"fault_fill\", modifiers = [\"bold\"] }\n\"ui.statusline.separator\" = { fg = \"border_strong\" }\n\"ui.text\" = { fg = \"text\" }\n\"ui.text.focus\" = { fg = \"accent\", modifiers = [\"bold\"] }\n\"ui.text.inactive\" = { fg = \"mute\" }\n\"ui.text.info\" = { fg = \"secondary\" }\n\"ui.virtual.inlay-hint\" = { fg = \"subtle\", bg = \"surface\", modifiers = [\"italic\"] }\n\"ui.virtual.indent-guide\" = { fg = \"border\" }\n\"ui.virtual.ruler\" = { bg = \"surface\" }\n\"ui.virtual.whitespace\" = { fg = \"border\" }\n\"ui.window\" = { fg = \"border\" }\n\n[palette]\nbg = \"#F5F7F9\"\nrail = \"#EAEEF2\"\ncode_bg = \"#EEF2F5\"\nsurface = \"#FFFFFF\"\nraised = \"#E3E8EE\"\noverlay = \"#D7DFE8\"\nborder = \"#C8D0DA\"\nborder_strong = \"#6E7682\"\ntext = \"#0D1016\"\ntext_soft = \"#252A34\"\nmute = \"#474D59\"\nsubtle = \"#58606E\"\naccent = \"#AD3D0A\"\naccent_fill = \"#18496B\"\non_accent = \"#FFFFFF\"\nsecondary = \"#164669\"\nsecondary_fill = \"#AD3D0A\"\nsignal = \"#127247\"\nwarning = \"#885800\"\nfault = \"#B91C2E\"\nfault_fill = \"#B91C2E\"\ncyan = \"#0E6674\"\nselection_bg = \"#DCE7F0\"\nselection_active = \"#C6DAEB\"\ncursor = \"#AD3D0A\"\ncursor_text = \"#FFFFFF\"\nkeyword = \"#164669\"\nfunction = \"#AD3D0A\"\nstring = \"#885800\"\nnumber = \"#127247\"\ncomment = \"#58606E\"\ntype = \"#0E6674\"\nconstant = \"#6B38B8\"\noperator = \"#252A34\"\nproperty = \"#1F547A\"\nparameter = \"#943207\"\ntag = \"#B91C2E\"\npunctuation = \"#474D59\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Keyword",
+          "hex": "#164669"
+        },
+        {
+          "label": "String",
+          "hex": "#885800"
+        },
+        {
+          "label": "Signal",
+          "hex": "#127247"
+        }
+      ],
+      "preview": "apps/helix/previews/cyclorama-day.svg"
+    }
+  ]
+}

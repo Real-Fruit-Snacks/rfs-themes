@@ -1,0 +1,151 @@
+{
+  "slug": "konsole",
+  "app": "KDE Konsole",
+  "category": "Terminals",
+  "homepage": "https://konsole.kde.org/",
+  "format": "Konsole .colorscheme INI",
+  "install": "Copy *.colorscheme to ~/.local/share/konsole/ and select under Edit Profile -> Appearance",
+  "installSteps": [
+    "Copy `apps/konsole/Cyclorama*.colorscheme` into `~/.local/share/konsole/`.",
+    "Open Konsole -> Settings -> Edit Current Profile -> Appearance.",
+    "Select `Cyclorama Dawn`, `Cyclorama Steel`, or `Cyclorama Day` and click Apply."
+  ],
+  "primaryFile": "apps/konsole/CycloramaDawn.colorscheme",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (CycloramaDawn.colorscheme)",
+      "path": "apps/konsole/CycloramaDawn.colorscheme"
+    },
+    {
+      "label": "Cyclorama Steel (CycloramaSteel.colorscheme)",
+      "path": "apps/konsole/CycloramaSteel.colorscheme"
+    },
+    {
+      "label": "Cyclorama Day (CycloramaDay.colorscheme)",
+      "path": "apps/konsole/CycloramaDay.colorscheme"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/konsole/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "KDE Plasma & Kali Konsole `.colorscheme` with Normal, Faint, and Intense ANSI bands.",
+      "file": "apps/konsole/CycloramaDawn.colorscheme",
+      "copyLang": "ini",
+      "copyLabel": "Copy CycloramaDawn.colorscheme",
+      "copySnippet": "[General]\nDescription=Cyclorama Dawn\nOpacity=1\nWallpaper=\n\n[Background]\nColor=5,5,7\n\n[BackgroundFaint]\nColor=12,12,16\n\n[BackgroundIntense]\nColor=20,20,26\n\n[Foreground]\nColor=244,245,248\n\n[ForegroundFaint]\nColor=179,181,192\n\n[ForegroundIntense]\nBold=true\nColor=255,146,84\n\n[Color0]\nColor=12,12,16\n\n[Color0Faint]\nColor=10,10,14\n\n[Color0Intense]\nColor=140,143,157\n\n[Color1]\nColor=255,92,108\n\n[Color1Faint]\nColor=200,73,86\n\n[Color1Intense]\nColor=255,146,84\n\n[Color2]\nColor=61,220,151\n\n[Color2Faint]\nColor=49,173,119\n\n[Color2Intense]\nColor=108,232,178\n\n[Color3]\nColor=255,194,71\n\n[Color3Faint]\nColor=200,152,57\n\n[Color3Intense]\nColor=255,212,117\n\n[Color4]\nColor=116,184,232\n\n[Color4Faint]\nColor=92,145,183\n\n[Color4Intense]\nColor=153,205,242\n\n[Color5]\nColor=201,150,245\n\n[Color5Faint]\nColor=158,118,193\n\n[Color5Intense]\nColor=220,184,250\n\n[Color6]\nColor=86,212,224\n\n[Color6Faint]\nColor=68,166,176\n\n[Color6Intense]\nColor=133,227,236\n\n[Color7]\nColor=214,216,224\n\n[Color7Faint]\nColor=168,170,176\n\n[Color7Intense]\nColor=244,245,248\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Cursor",
+          "hex": "#F06E2B"
+        },
+        {
+          "label": "Blue",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Green",
+          "hex": "#3DDC97"
+        },
+        {
+          "label": "Red",
+          "hex": "#FF5C6C"
+        }
+      ],
+      "preview": "apps/konsole/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue Konsole color scheme with AA-calibrated foreground/intense tones.",
+      "file": "apps/konsole/CycloramaSteel.colorscheme",
+      "copyLang": "ini",
+      "copyLabel": "Copy CycloramaSteel.colorscheme",
+      "copySnippet": "[General]\nDescription=Cyclorama Steel\nOpacity=1\nWallpaper=\n\n[Background]\nColor=5,5,7\n\n[BackgroundFaint]\nColor=12,12,16\n\n[BackgroundIntense]\nColor=19,24,32\n\n[Foreground]\nColor=244,245,248\n\n[ForegroundFaint]\nColor=179,181,192\n\n[ForegroundIntense]\nBold=true\nColor=116,184,232\n\n[Color0]\nColor=12,12,16\n\n[Color0Faint]\nColor=10,10,14\n\n[Color0Intense]\nColor=140,150,166\n\n[Color1]\nColor=255,92,108\n\n[Color1Faint]\nColor=200,73,86\n\n[Color1Intense]\nColor=255,146,84\n\n[Color2]\nColor=61,220,151\n\n[Color2Faint]\nColor=49,173,119\n\n[Color2Intense]\nColor=108,232,178\n\n[Color3]\nColor=255,194,71\n\n[Color3Faint]\nColor=200,152,57\n\n[Color3Intense]\nColor=255,212,117\n\n[Color4]\nColor=116,184,232\n\n[Color4Faint]\nColor=92,145,183\n\n[Color4Intense]\nColor=153,205,242\n\n[Color5]\nColor=201,150,245\n\n[Color5Faint]\nColor=158,118,193\n\n[Color5Intense]\nColor=220,184,250\n\n[Color6]\nColor=86,212,224\n\n[Color6Faint]\nColor=68,166,176\n\n[Color6Intense]\nColor=133,227,236\n\n[Color7]\nColor=214,216,224\n\n[Color7Faint]\nColor=168,170,176\n\n[Color7Intense]\nColor=244,245,248\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Cursor",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Blue",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Green",
+          "hex": "#3DDC97"
+        },
+        {
+          "label": "Red",
+          "hex": "#FF5C6C"
+        }
+      ],
+      "preview": "apps/konsole/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light Konsole scheme for bright KDE workspaces.",
+      "file": "apps/konsole/CycloramaDay.colorscheme",
+      "copyLang": "ini",
+      "copyLabel": "Copy CycloramaDay.colorscheme",
+      "copySnippet": "[General]\nDescription=Cyclorama Day\nOpacity=1\nWallpaper=\n\n[Background]\nColor=245,247,249\n\n[BackgroundFaint]\nColor=255,255,255\n\n[BackgroundIntense]\nColor=227,232,238\n\n[Foreground]\nColor=13,16,22\n\n[ForegroundFaint]\nColor=71,77,89\n\n[ForegroundIntense]\nBold=true\nColor=173,61,10\n\n[Color0]\nColor=13,16,22\n\n[Color0Faint]\nColor=64,67,72\n\n[Color0Intense]\nColor=88,96,110\n\n[Color1]\nColor=185,28,46\n\n[Color1Faint]\nColor=198,76,91\n\n[Color1Intense]\nColor=173,61,10\n\n[Color2]\nColor=18,114,71\n\n[Color2Faint]\nColor=68,143,110\n\n[Color2Intense]\nColor=13,90,55\n\n[Color3]\nColor=136,88,0\n\n[Color3Faint]\nColor=160,123,55\n\n[Color3Intense]\nColor=112,71,0\n\n[Color4]\nColor=22,70,105\n\n[Color4Faint]\nColor=71,109,137\n\n[Color4Intense]\nColor=31,84,122\n\n[Color5]\nColor=107,56,184\n\n[Color5Faint]\nColor=137,98,198\n\n[Color5Intense]\nColor=87,42,158\n\n[Color6]\nColor=14,102,116\n\n[Color6Faint]\nColor=65,134,145\n\n[Color6Intense]\nColor=10,82,94\n\n[Color7]\nColor=227,232,238\n\n[Color7Faint]\nColor=231,235,240\n\n[Color7Intense]\nColor=255,255,255\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Cursor",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Blue",
+          "hex": "#164669"
+        },
+        {
+          "label": "Green",
+          "hex": "#127247"
+        },
+        {
+          "label": "Red",
+          "hex": "#B91C2E"
+        }
+      ],
+      "preview": "apps/konsole/previews/cyclorama-day.svg"
+    }
+  ]
+}

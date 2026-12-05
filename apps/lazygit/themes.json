@@ -1,0 +1,151 @@
+{
+  "slug": "lazygit",
+  "app": "lazygit",
+  "category": "CLI & TUI",
+  "homepage": "https://github.com/jesseduffield/lazygit",
+  "format": "lazygit config.yml",
+  "install": "Merge gui.theme into ~/.config/lazygit/config.yml (or %LOCALAPPDATA%\\lazygit\\config.yml)",
+  "installSteps": [
+    "Open your lazygit `config.yml` (press `e` on the Status panel inside lazygit, or open `%LOCALAPPDATA%\\lazygit\\config.yml` / `~/.config/lazygit/config.yml`).",
+    "Paste the `gui.theme` block from `cyclorama-dawn.yml`, `cyclorama-steel.yml`, or `cyclorama-day.yml`.",
+    "Pair with `apps/delta/` as lazygit's `git.pagers` for matching diff syntax colors."
+  ],
+  "primaryFile": "apps/lazygit/cyclorama-dawn.yml",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn.yml)",
+      "path": "apps/lazygit/cyclorama-dawn.yml"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel.yml)",
+      "path": "apps/lazygit/cyclorama-steel.yml"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day.yml)",
+      "path": "apps/lazygit/cyclorama-day.yml"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/lazygit/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "True-color lazygit `gui.theme` with Beacon Orange active panel borders and Signal Crimson unstaged markers.",
+      "file": "apps/lazygit/cyclorama-dawn.yml",
+      "copyLang": "yaml",
+      "copyLabel": "Copy cyclorama-dawn.yml",
+      "copySnippet": "# Cyclorama Dawn (LX 263 · Dark) for lazygit\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n# Merge into ~/.config/lazygit/config.yml (Linux/macOS) or %LOCALAPPDATA%\\lazygit\\config.yml (Windows)\n\ngui:\n  theme:\n    activeBorderColor:\n      - \"#FF9254\"\n      - bold\n    inactiveBorderColor:\n      - \"#62646D\"\n    searchingActiveBorderColor:\n      - \"#FFC247\"\n      - bold\n    optionsTextColor:\n      - \"#74B8E8\"\n    selectedLineBgColor:\n      - \"#3D2B24\"\n    inactiveViewSelectedLineBgColor:\n      - \"#14141A\"\n    cherryPickedCommitFgColor:\n      - \"#FF9254\"\n    cherryPickedCommitBgColor:\n      - \"#14141A\"\n    markedBaseCommitFgColor:\n      - \"#74B8E8\"\n    markedBaseCommitBgColor:\n      - \"#FFC247\"\n    unstagedChangesColor:\n      - \"#FF5C6C\"\n    defaultFgColor:\n      - \"#F4F5F8\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/lazygit/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue lazygit TUI theme paired for `delta` and `fzf` workflows.",
+      "file": "apps/lazygit/cyclorama-steel.yml",
+      "copyLang": "yaml",
+      "copyLabel": "Copy cyclorama-steel.yml",
+      "copySnippet": "# Cyclorama Steel (LX 263 · Dark) for lazygit\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n# Merge into ~/.config/lazygit/config.yml (Linux/macOS) or %LOCALAPPDATA%\\lazygit\\config.yml (Windows)\n\ngui:\n  theme:\n    activeBorderColor:\n      - \"#74B8E8\"\n      - bold\n    inactiveBorderColor:\n      - \"#637284\"\n    searchingActiveBorderColor:\n      - \"#FFC247\"\n      - bold\n    optionsTextColor:\n      - \"#FF9254\"\n    selectedLineBgColor:\n      - \"#1D3B57\"\n    inactiveViewSelectedLineBgColor:\n      - \"#131820\"\n    cherryPickedCommitFgColor:\n      - \"#74B8E8\"\n    cherryPickedCommitBgColor:\n      - \"#131820\"\n    markedBaseCommitFgColor:\n      - \"#FF9254\"\n    markedBaseCommitBgColor:\n      - \"#FFC247\"\n    unstagedChangesColor:\n      - \"#FF5C6C\"\n    defaultFgColor:\n      - \"#F4F5F8\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/lazygit/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light lazygit `gui.theme` with crisp burnt Beacon panel focus.",
+      "file": "apps/lazygit/cyclorama-day.yml",
+      "copyLang": "yaml",
+      "copyLabel": "Copy cyclorama-day.yml",
+      "copySnippet": "# Cyclorama Day (LX 512 · Light) for lazygit\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n# Merge into ~/.config/lazygit/config.yml (Linux/macOS) or %LOCALAPPDATA%\\lazygit\\config.yml (Windows)\n\ngui:\n  theme:\n    activeBorderColor:\n      - \"#AD3D0A\"\n      - bold\n    inactiveBorderColor:\n      - \"#6E7682\"\n    searchingActiveBorderColor:\n      - \"#885800\"\n      - bold\n    optionsTextColor:\n      - \"#164669\"\n    selectedLineBgColor:\n      - \"#C6DAEB\"\n    inactiveViewSelectedLineBgColor:\n      - \"#E3E8EE\"\n    cherryPickedCommitFgColor:\n      - \"#AD3D0A\"\n    cherryPickedCommitBgColor:\n      - \"#E3E8EE\"\n    markedBaseCommitFgColor:\n      - \"#164669\"\n    markedBaseCommitBgColor:\n      - \"#885800\"\n    unstagedChangesColor:\n      - \"#B91C2E\"\n    defaultFgColor:\n      - \"#0D1016\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        },
+        {
+          "label": "Signal",
+          "hex": "#127247"
+        }
+      ],
+      "preview": "apps/lazygit/previews/cyclorama-day.svg"
+    }
+  ]
+}

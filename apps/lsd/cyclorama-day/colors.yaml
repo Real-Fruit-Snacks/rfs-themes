@@ -1,0 +1,42 @@
+# Cyclorama Day (LX 512 · Light) for lsd (LSDeluxe)
+# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Copy to ~/.config/lsd/colors.yaml and set `color: { theme: custom }` in config.yaml
+
+user: "#AD3D0A"
+group: "#164669"
+permission:
+  read: "#127247"
+  write: "#885800"
+  exec: "#B91C2E"
+  exec-sticky: "#6B38B8"
+  no-access: "#58606E"
+  octal: "#0E6674"
+  acl: "#0E6674"
+  context: "#164669"
+date:
+  hour-old: "#127247"
+  day-old: "#0E6674"
+  older: "#474D59"
+size:
+  none: "#58606E"
+  small: "#127247"
+  medium: "#885800"
+  large: "#B91C2E"
+inode:
+  valid: "#164669"
+  invalid: "#58606E"
+links:
+  valid: "#0E6674"
+  invalid: "#B91C2E"
+tree-edge: "#6E7682"
+git-status:
+  default: "#58606E"
+  unmodified: "#58606E"
+  ignored: "#58606E"
+  new-in-index: "#127247"
+  new-in-workdir: "#127247"
+  typechange: "#6B38B8"
+  deleted: "#B91C2E"
+  renamed: "#164669"
+  modified: "#885800"
+  conflicted: "#B91C2E"

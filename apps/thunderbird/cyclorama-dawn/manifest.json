@@ -1,0 +1,51 @@
+{
+  "manifest_version": 2,
+  "name": "Cyclorama Dawn (LX 263)",
+  "version": "2.3.2",
+  "author": "Real-Fruit-Snacks",
+  "description": "Matte #050507 dark stage with Beacon Orange focus and Steel Blue secondary accents. (Real-Fruit-Snacks/rfs-themes)",
+  "homepage_url": "https://github.com/Real-Fruit-Snacks/rfs-themes",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cyclorama-dawn-tb@rfs-themes.real-fruit-snacks.dev",
+      "strict_min_version": "115.0"
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "#070709",
+      "frame_inactive": "#050507",
+      "tab_background_text": "#B3B5C0",
+      "tab_selected": "#0C0C10",
+      "tab_text": "#F4F5F8",
+      "tab_line": "#FF9254",
+      "toolbar": "#0C0C10",
+      "toolbar_text": "#F4F5F8",
+      "toolbar_top_separator": "#2A2C35",
+      "toolbar_bottom_separator": "#2A2C35",
+      "toolbar_vertical_separator": "#2A2C35",
+      "toolbar_field": "#14141A",
+      "toolbar_field_text": "#F4F5F8",
+      "toolbar_field_border": "#2A2C35",
+      "toolbar_field_focus": "#050507",
+      "toolbar_field_text_focus": "#F4F5F8",
+      "toolbar_field_border_focus": "#FF9254",
+      "toolbar_field_highlight": "#BD4811",
+      "toolbar_field_highlight_text": "#FFFFFF",
+      "icons": "#D6D8E0",
+      "icons_attention": "#FF9254",
+      "button_background_hover": "#14141A",
+      "button_background_active": "#1C1D26",
+      "popup": "#0C0C10",
+      "popup_text": "#F4F5F8",
+      "popup_border": "#62646D",
+      "popup_highlight": "#BD4811",
+      "popup_highlight_text": "#FFFFFF",
+      "sidebar": "#0C0C10",
+      "sidebar_text": "#F4F5F8",
+      "sidebar_border": "#2A2C35",
+      "sidebar_highlight": "#BD4811",
+      "sidebar_highlight_text": "#FFFFFF"
+    }
+  }
+}

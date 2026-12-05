@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" width="660" height="390" role="img" aria-label="lazygit Cyclorama Day (LX 512 LIGHT) theme preview">
+  <defs>
+    <linearGradient id="hbeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#18496B"/>
+      <stop offset="100%" stop-color="#AD3D0A"/>
+    </linearGradient>
+    <clipPath id="frame-clip"><rect x="1" y="1" width="658" height="388" rx="11"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame-clip)">
+    <rect width="660" height="390" fill="#F5F7F9"/>
+    <rect width="660" height="3" fill="url(#hbeam)"/>
+
+    <!-- Top chrome bar -->
+    <rect x="0" y="3" width="660" height="33" fill="#FFFFFF"/>
+    <line x1="0" y1="36" x2="660" y2="36" stroke="#C8D0DA" stroke-width="1"/>
+    <rect x="14" y="10" width="84" height="19" rx="4" fill="#E3E8EE" stroke="#C8D0DA" stroke-width="1"/>
+    <text x="23" y="23" fill="#AD3D0A" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">[lazygit]</text>
+    <text x="110" y="23" fill="#0D1016" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">Cyclorama Day</text>
+    <text x="646" y="23" text-anchor="end" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="600">LX 512 · LIGHT · GIT TUI</text>
+
+    
+    <rect x="0" y="36" width="660" height="310" fill="#F5F7F9"/>
+    <!-- Left column panels (x=14..232) -->
+    <!-- Files panel (ACTIVE) -->
+    <rect x="14" y="48" width="218" height="128" rx="5" fill="#FFFFFF" stroke="#AD3D0A" stroke-width="1.6"/>
+    <rect x="24" y="41" width="66" height="13" fill="#F5F7F9"/>
+    <text x="28" y="51" fill="#AD3D0A" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">[2]-Files</text>
+    <rect x="20" y="60" width="206" height="22" rx="3" fill="#F5E8E2"/>
+    <text x="28" y="74.5" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="700"><tspan fill="#127247">M </tspan><tspan fill="#0D1016">tools/build_all.py</tspan></text>
+    <text x="28" y="98" font-family="ui-monospace,Consolas,monospace" font-size="9.2"><tspan fill="#B91C2E"> M</tspan><tspan fill="#252A34"> docs/PORTS.md</tspan></text>
+    <text x="28" y="120" font-family="ui-monospace,Consolas,monospace" font-size="9.2"><tspan fill="#127247">A </tspan><tspan fill="#252A34">apps/lazygit/config.yml</tspan></text>
+    <text x="28" y="142" font-family="ui-monospace,Consolas,monospace" font-size="9.2"><tspan fill="#885800">??</tspan><tspan fill="#474D59"> CHANGELOG.md</tspan></text>
+
+    <!-- Local branches -->
+    <rect x="14" y="186" width="218" height="66" rx="5" fill="#FFFFFF" stroke="#C8D0DA" stroke-width="1"/>
+    <rect x="24" y="179" width="84" height="13" fill="#F5F7F9"/>
+    <text x="28" y="189" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">[3]-Branches</text>
+    <text x="26" y="210" font-family="ui-monospace,Consolas,monospace" font-size="9.2"><tspan fill="#127247" font-weight="700">* </tspan><tspan fill="#0D1016">main</tspan> <tspan fill="#164669">↑2</tspan></text>
+    <text x="26" y="232" font-family="ui-monospace,Consolas,monospace" font-size="9.2" fill="#474D59">  feat/v1.1-ports</text>
+
+    <!-- Commits -->
+    <rect x="14" y="262" width="218" height="62" rx="5" fill="#FFFFFF" stroke="#C8D0DA" stroke-width="1"/>
+    <rect x="24" y="255" width="76" height="13" fill="#F5F7F9"/>
+    <text x="28" y="265" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">[4]-Commits</text>
+    <text x="26" y="286" font-family="ui-monospace,Consolas,monospace" font-size="8.8"><tspan fill="#AD3D0A">ba233c0</tspan> <tspan fill="#252A34">Add 28 new ports</tspan></text>
+    <text x="26" y="306" font-family="ui-monospace,Consolas,monospace" font-size="8.8"><tspan fill="#164669">79c227e</tspan> <tspan fill="#474D59">Sync brand v2.3.2</tspan></text>
+
+    <!-- Right diff pane (x=242..646) -->
+    <rect x="242" y="48" width="404" height="276" rx="5" fill="#EEF2F5" stroke="#C8D0DA" stroke-width="1"/>
+    <rect x="254" y="41" width="136" height="13" fill="#F5F7F9"/>
+    <text x="258" y="51" fill="#164669" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">Unstaged · diff</text>
+    <rect x="244" y="106" width="400" height="22" fill="#F8DADF"/>
+    <rect x="244" y="130" width="400" height="22" fill="#D9F0E4"/>
+    <rect x="244" y="154" width="400" height="22" fill="#D9F0E4"/>
+    <g font-family="ui-monospace,Consolas,monospace" font-size="9.4">
+      <text x="254" y="78" fill="#164669">@@ -32,4 +32,6 @@ CATEGORY_SPEC = [</text>
+      <text x="254" y="98" fill="#58606E">   ("CLI &amp; TUI", "cli-tui", [</text>
+      <text x="254" y="121"><tspan fill="#B91C2E" font-weight="700">-    "starship", "bat", "delta", "fzf"</tspan></text>
+      <text x="254" y="145"><tspan fill="#127247" font-weight="700">+    "starship", "bat", "delta", "fzf",</tspan></text>
+      <text x="254" y="169"><tspan fill="#127247" font-weight="700">+    "tmux", "btop", "lazygit", "yazi"</tspan></text>
+      <text x="254" y="196" fill="#58606E">   ]),</text>
+      <text x="254" y="226" fill="#58606E"># activeBorderColor: ["#AD3D0A", "bold"]</text>
+      <text x="254" y="248" fill="#58606E"># selectedLineBgColor: ["#C6DAEB"]</text>
+      <text x="254" y="270" fill="#58606E"># unstagedChangesColor: ["#B91C2E"]</text>
+    </g>
+
+    <!-- Bottom keybind hints bar -->
+    <text x="16" y="339" fill="#164669" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">space: stage  ·  c: commit  ·  P: push  ·  /: search  ·  ?: help</text>
+    
+
+    <!-- Bottom palette telemetry ribbon -->
+    <rect x="0" y="346" width="660" height="44" fill="#FFFFFF"/>
+    <line x1="0" y1="346" x2="660" y2="346" stroke="#C8D0DA" stroke-width="1"/>
+    <rect x="18.0" y="357" width="56" height="10" rx="2.5" fill="#F5F7F9" stroke="#C8D0DA" stroke-width="0.8"/><text x="46.0" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">BG</text><rect x="80.4" y="357" width="56" height="10" rx="2.5" fill="#FFFFFF" stroke="#C8D0DA" stroke-width="0.8"/><text x="108.4" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">SURF</text><rect x="142.8" y="357" width="56" height="10" rx="2.5" fill="#E3E8EE" stroke="#C8D0DA" stroke-width="0.8"/><text x="170.8" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">RAISED</text><rect x="205.2" y="357" width="56" height="10" rx="2.5" fill="#AD3D0A" stroke="#C8D0DA" stroke-width="0.8"/><text x="233.2" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ACCENT</text><rect x="267.6" y="357" width="56" height="10" rx="2.5" fill="#164669" stroke="#C8D0DA" stroke-width="0.8"/><text x="295.6" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">STEEL</text><rect x="330.0" y="357" width="56" height="10" rx="2.5" fill="#164669" stroke="#C8D0DA" stroke-width="0.8"/><text x="358.0" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">KW</text><rect x="392.4" y="357" width="56" height="10" rx="2.5" fill="#AD3D0A" stroke="#C8D0DA" stroke-width="0.8"/><text x="420.4" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">FN</text><rect x="454.8" y="357" width="56" height="10" rx="2.5" fill="#885800" stroke="#C8D0DA" stroke-width="0.8"/><text x="482.8" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">STR</text><rect x="517.2" y="357" width="56" height="10" rx="2.5" fill="#127247" stroke="#C8D0DA" stroke-width="0.8"/><text x="545.2" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">OK</text><rect x="579.6" y="357" width="56" height="10" rx="2.5" fill="#B91C2E" stroke="#C8D0DA" stroke-width="0.8"/><text x="607.6" y="378" text-anchor="middle" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ERR</text>
+  </g>
+  <rect x="0.5" y="0.5" width="659" height="389" rx="11.5" fill="none" stroke="#C8D0DA" stroke-width="1"/>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" width="660" height="390" role="img" aria-label="tmux Cyclorama Dawn (LX 263 DARK) theme preview">
+  <defs>
+    <linearGradient id="hbeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#74B8E8"/>
+      <stop offset="100%" stop-color="#F06E2B"/>
+    </linearGradient>
+    <clipPath id="frame-clip"><rect x="1" y="1" width="658" height="388" rx="11"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame-clip)">
+    <rect width="660" height="390" fill="#050507"/>
+    <rect width="660" height="3" fill="url(#hbeam)"/>
+
+    <!-- Top chrome bar -->
+    <rect x="0" y="3" width="660" height="33" fill="#0C0C10"/>
+    <line x1="0" y1="36" x2="660" y2="36" stroke="#2A2C35" stroke-width="1"/>
+    <rect x="14" y="10" width="84" height="19" rx="4" fill="#14141A" stroke="#2A2C35" stroke-width="1"/>
+    <text x="23" y="23" fill="#FF9254" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">[tmux]</text>
+    <text x="110" y="23" fill="#F4F5F8" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">Cyclorama Dawn</text>
+    <text x="646" y="23" text-anchor="end" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="600">LX 263 · DARK · MUX AA</text>
+
+    
+    <rect x="0" y="36" width="660" height="310" fill="#050507"/>
+    <!-- Left active pane (x=14..382, y=46..314) -->
+    <rect x="14" y="46" width="368" height="268" rx="6" fill="#08080B" stroke="#FF9254" stroke-width="1.6"/>
+    <rect x="24" y="39" width="122" height="14" rx="3" fill="#BD4811"/>
+    <text x="85" y="49" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">pane 0 · active</text>
+    <g font-family="ui-monospace,Consolas,monospace" font-size="9.5">
+      <text x="26" y="74"><tspan fill="#74B8E8" font-weight="700">kali@lab</tspan><tspan fill="#B3B5C0">:</tspan><tspan fill="#56D4E0">~/rfs-themes</tspan><tspan fill="#FF9254" font-weight="700"> $</tspan><tspan fill="#F4F5F8"> cargo test</tspan></text>
+      <text x="26" y="96"><tspan fill="#8C8F9D">   Compiling cyclorama-core v2.3.2</tspan></text>
+      <text x="26" y="118"><tspan fill="#3DDC97" font-weight="700">[ok]</tspan><tspan fill="#F4F5F8"> test contrast::wcag_aa ... </tspan><tspan fill="#3DDC97">ok</tspan></text>
+      <text x="26" y="140"><tspan fill="#3DDC97" font-weight="700">[ok]</tspan><tspan fill="#F4F5F8"> test tokens::oklab_sync ... </tspan><tspan fill="#3DDC97">ok</tspan></text>
+      <text x="26" y="162"><tspan fill="#FFC247" font-weight="700">[i] </tspan><tspan fill="#D6D8E0"> 168 variants · 0 warnings</tspan></text>
+      <rect x="24" y="182" width="348" height="22" rx="3" fill="#3D2B24"/>
+      <text x="30" y="196.5" fill="#F4F5F8" font-weight="700">COPY MODE  [42/128]  selection active</text>
+      <text x="26" y="228"><tspan fill="#74B8E8" font-weight="700">kali@lab</tspan><tspan fill="#B3B5C0">:</tspan><tspan fill="#56D4E0">~/rfs-themes</tspan><tspan fill="#FF9254" font-weight="700"> $</tspan></text>
+      <rect x="172" y="217" width="7" height="14" fill="#F06E2B"/>
+    </g>
+
+    <!-- Right top inactive pane (x=392..646, y=46..176) -->
+    <rect x="392" y="46" width="254" height="130" rx="6" fill="#0C0C10" stroke="#2A2C35" stroke-width="1"/>
+    <text x="404" y="64" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">pane 1 · git status</text>
+    <line x1="392" y1="72" x2="646" y2="72" stroke="#2A2C35" stroke-width="1"/>
+    <g font-family="ui-monospace,Consolas,monospace" font-size="9.2">
+      <text x="404" y="92" fill="#74B8E8">On branch main</text>
+      <text x="404" y="112"><tspan fill="#3DDC97" font-weight="700">M </tspan><tspan fill="#D6D8E0">tools/build_all.py</tspan></text>
+      <text x="404" y="132"><tspan fill="#3DDC97" font-weight="700">A </tspan><tspan fill="#D6D8E0">apps/tmux/themes.json</tspan></text>
+      <text x="404" y="152"><tspan fill="#FFC247" font-weight="700">?? </tspan><tspan fill="#B3B5C0">CHANGELOG.md</tspan></text>
+    </g>
+
+    <!-- Right bottom inactive pane (x=392..646, y=184..314) -->
+    <rect x="392" y="184" width="254" height="130" rx="6" fill="#0C0C10" stroke="#2A2C35" stroke-width="1"/>
+    <text x="404" y="202" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">pane 2 · system log</text>
+    <line x1="392" y1="210" x2="646" y2="210" stroke="#2A2C35" stroke-width="1"/>
+    <g font-family="ui-monospace,Consolas,monospace" font-size="9">
+      <text x="404" y="230"><tspan fill="#8C8F9D">21:02</tspan> <tspan fill="#3DDC97">OK</tspan> <tspan fill="#D6D8E0">ssh tunnel ready</tspan></text>
+      <text x="404" y="250"><tspan fill="#8C8F9D">21:03</tspan> <tspan fill="#56D4E0">RX</tspan> <tspan fill="#D6D8E0">12.4 MB/s · 0 drop</tspan></text>
+      <text x="404" y="270"><tspan fill="#8C8F9D">21:04</tspan> <tspan fill="#FFC247">WARN</tspan> <tspan fill="#D6D8E0">cert expires 14d</tspan></text>
+      <text x="404" y="290"><tspan fill="#8C8F9D">21:05</tspan> <tspan fill="#FF5C6C">ERR</tspan> <tspan fill="#B3B5C0">retry queued</tspan></text>
+    </g>
+
+    <!-- Bottom multiplexer status bar (y=322..346) -->
+    <rect x="0" y="322" width="660" height="24" fill="#070709"/>
+    <line x1="0" y1="322" x2="660" y2="322" stroke="#2A2C35" stroke-width="1"/>
+    <rect x="0" y="322" width="84" height="24" fill="#BD4811"/>
+    <text x="42" y="337.5" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">TMUX</text>
+    <rect x="90" y="325" width="96" height="18" rx="3" fill="#18496B"/>
+    <text x="138" y="337" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="700">1:workspace*</text>
+    <text x="200" y="337" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8.8">2:build</text>
+    <text x="256" y="337" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8.8">3:ssh</text>
+    <text x="646" y="337" text-anchor="end" fill="#D6D8E0" font-family="ui-monospace,Consolas,monospace" font-size="8.8"><tspan fill="#3DDC97">rfs-lab</tspan> · LX 263</text>
+    
+
+    <!-- Bottom palette telemetry ribbon -->
+    <rect x="0" y="346" width="660" height="44" fill="#0C0C10"/>
+    <line x1="0" y1="346" x2="660" y2="346" stroke="#2A2C35" stroke-width="1"/>
+    <rect x="18.0" y="357" width="56" height="10" rx="2.5" fill="#050507" stroke="#2A2C35" stroke-width="0.8"/><text x="46.0" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">BG</text><rect x="80.4" y="357" width="56" height="10" rx="2.5" fill="#0C0C10" stroke="#2A2C35" stroke-width="0.8"/><text x="108.4" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">SURF</text><rect x="142.8" y="357" width="56" height="10" rx="2.5" fill="#14141A" stroke="#2A2C35" stroke-width="0.8"/><text x="170.8" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">RAISED</text><rect x="205.2" y="357" width="56" height="10" rx="2.5" fill="#FF9254" stroke="#2A2C35" stroke-width="0.8"/><text x="233.2" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ACCENT</text><rect x="267.6" y="357" width="56" height="10" rx="2.5" fill="#74B8E8" stroke="#2A2C35" stroke-width="0.8"/><text x="295.6" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">STEEL</text><rect x="330.0" y="357" width="56" height="10" rx="2.5" fill="#74B8E8" stroke="#2A2C35" stroke-width="0.8"/><text x="358.0" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">KW</text><rect x="392.4" y="357" width="56" height="10" rx="2.5" fill="#FF9254" stroke="#2A2C35" stroke-width="0.8"/><text x="420.4" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">FN</text><rect x="454.8" y="357" width="56" height="10" rx="2.5" fill="#FFC247" stroke="#2A2C35" stroke-width="0.8"/><text x="482.8" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">STR</text><rect x="517.2" y="357" width="56" height="10" rx="2.5" fill="#3DDC97" stroke="#2A2C35" stroke-width="0.8"/><text x="545.2" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">OK</text><rect x="579.6" y="357" width="56" height="10" rx="2.5" fill="#FF5C6C" stroke="#2A2C35" stroke-width="0.8"/><text x="607.6" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ERR</text>
+  </g>
+  <rect x="0.5" y="0.5" width="659" height="389" rx="11.5" fill="none" stroke="#2A2C35" stroke-width="1"/>
+</svg>

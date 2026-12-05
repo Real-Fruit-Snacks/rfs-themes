@@ -1,0 +1,155 @@
+{
+  "slug": "zellij",
+  "app": "Zellij",
+  "category": "CLI & TUI",
+  "homepage": "https://zellij.dev/",
+  "format": "Zellij KDL Theme",
+  "install": "Copy cyclorama.kdl to ~/.config/zellij/themes/ and set theme \"cyclorama-dawn\" in config.kdl",
+  "installSteps": [
+    "Copy `apps/zellij/cyclorama.kdl` (all 3 variants) or an individual `cyclorama-*.kdl` into `~/.config/zellij/themes/`.",
+    "Set `theme \"cyclorama-dawn\"` (or `cyclorama-steel` / `cyclorama-day`) in `~/.config/zellij/config.kdl`.",
+    "Restart Zellij or reload config to apply all 14 UI component blocks."
+  ],
+  "primaryFile": "apps/zellij/cyclorama.kdl",
+  "files": [
+    {
+      "label": "All 3 Variants Pack (cyclorama.kdl)",
+      "path": "apps/zellij/cyclorama.kdl"
+    },
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn.kdl)",
+      "path": "apps/zellij/cyclorama-dawn.kdl"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel.kdl)",
+      "path": "apps/zellij/cyclorama-steel.kdl"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day.kdl)",
+      "path": "apps/zellij/cyclorama-day.kdl"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/zellij/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Modern Zellij KDL theme defining all 14 official UI component blocks + multiplayer colors.",
+      "file": "apps/zellij/cyclorama-dawn.kdl",
+      "copyLang": "kdl",
+      "copyLabel": "Copy cyclorama-dawn.kdl",
+      "copySnippet": "// Cyclorama Dawn (LX 263 · Dark) for Zellij (v0.41+ component KDL schema)\n// Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\nthemes {\n    cyclorama-dawn {\n        text_unselected {\n            base 244 245 248\n            background 5 5 7\n            emphasis_0 255 146 84\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        text_selected {\n            base 244 245 248\n            background 20 20 26\n            emphasis_0 255 146 84\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        ribbon_unselected {\n            base 214 216 224\n            background 12 12 16\n            emphasis_0 255 92 108\n            emphasis_1 244 245 248\n            emphasis_2 116 184 232\n            emphasis_3 201 150 245\n        }\n        ribbon_selected {\n            base 255 255 255\n            background 189 72 17\n            emphasis_0 255 194 71\n            emphasis_1 255 255 255\n            emphasis_2 61 220 151\n            emphasis_3 86 212 224\n        }\n        table_title {\n            base 255 146 84\n            background 5 5 7\n            emphasis_0 255 146 84\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        table_cell_unselected {\n            base 244 245 248\n            background 5 5 7\n            emphasis_0 255 146 84\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        table_cell_selected {\n            base 244 245 248\n            background 61 43 36\n            emphasis_0 255 146 84\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        list_unselected {\n            base 244 245 248\n            background 5 5 7\n            emphasis_0 255 146 84\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        list_selected {\n            base 255 255 255\n            background 189 72 17\n            emphasis_0 255 194 71\n            emphasis_1 255 255 255\n            emphasis_2 61 220 151\n            emphasis_3 86 212 224\n        }\n        frame_unselected {\n            base 98 100 109\n            background 5 5 7\n            emphasis_0 255 146 84\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        frame_selected {\n            base 255 146 84\n            background 5 5 7\n            emphasis_0 255 146 84\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        frame_highlight {\n            base 116 184 232\n            background 5 5 7\n            emphasis_0 255 146 84\n            emphasis_1 116 184 232\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        exit_code_success {\n            base 61 220 151\n            background 5 5 7\n            emphasis_0 86 212 224\n            emphasis_1 5 5 7\n            emphasis_2 61 220 151\n            emphasis_3 116 184 232\n        }\n        exit_code_error {\n            base 255 92 108\n            background 5 5 7\n            emphasis_0 255 194 71\n            emphasis_1 5 5 7\n            emphasis_2 255 92 108\n            emphasis_3 201 150 245\n        }\n        multiplayer_user_colors {\n            player_1 255 146 84\n            player_2 116 184 232\n            player_3 61 220 151\n            player_4 255 194 71\n            player_5 86 212 224\n            player_6 201 150 245\n            player_7 255 92 108\n            player_8 255 176 122\n            player_9 153 205 242\n            player_10 214 216 224\n        }\n    }\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/zellij/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue Zellij workspace theme with high-contrast ribbons and active frames.",
+      "file": "apps/zellij/cyclorama-steel.kdl",
+      "copyLang": "kdl",
+      "copyLabel": "Copy cyclorama-steel.kdl",
+      "copySnippet": "// Cyclorama Steel (LX 263 · Dark) for Zellij (v0.41+ component KDL schema)\n// Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\nthemes {\n    cyclorama-steel {\n        text_unselected {\n            base 244 245 248\n            background 5 5 7\n            emphasis_0 116 184 232\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        text_selected {\n            base 244 245 248\n            background 19 24 32\n            emphasis_0 116 184 232\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        ribbon_unselected {\n            base 214 220 228\n            background 12 12 16\n            emphasis_0 255 92 108\n            emphasis_1 244 245 248\n            emphasis_2 255 146 84\n            emphasis_3 201 150 245\n        }\n        ribbon_selected {\n            base 255 255 255\n            background 24 73 107\n            emphasis_0 255 194 71\n            emphasis_1 255 255 255\n            emphasis_2 61 220 151\n            emphasis_3 86 212 224\n        }\n        table_title {\n            base 116 184 232\n            background 5 5 7\n            emphasis_0 116 184 232\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        table_cell_unselected {\n            base 244 245 248\n            background 5 5 7\n            emphasis_0 116 184 232\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        table_cell_selected {\n            base 244 245 248\n            background 29 59 87\n            emphasis_0 116 184 232\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        list_unselected {\n            base 244 245 248\n            background 5 5 7\n            emphasis_0 116 184 232\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        list_selected {\n            base 255 255 255\n            background 24 73 107\n            emphasis_0 255 194 71\n            emphasis_1 255 255 255\n            emphasis_2 61 220 151\n            emphasis_3 86 212 224\n        }\n        frame_unselected {\n            base 99 114 132\n            background 5 5 7\n            emphasis_0 116 184 232\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        frame_selected {\n            base 116 184 232\n            background 5 5 7\n            emphasis_0 116 184 232\n            emphasis_1 86 212 224\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        frame_highlight {\n            base 255 146 84\n            background 5 5 7\n            emphasis_0 116 184 232\n            emphasis_1 255 146 84\n            emphasis_2 61 220 151\n            emphasis_3 201 150 245\n        }\n        exit_code_success {\n            base 61 220 151\n            background 5 5 7\n            emphasis_0 86 212 224\n            emphasis_1 5 5 7\n            emphasis_2 61 220 151\n            emphasis_3 255 146 84\n        }\n        exit_code_error {\n            base 255 92 108\n            background 5 5 7\n            emphasis_0 255 194 71\n            emphasis_1 5 5 7\n            emphasis_2 255 92 108\n            emphasis_3 201 150 245\n        }\n        multiplayer_user_colors {\n            player_1 116 184 232\n            player_2 255 146 84\n            player_3 61 220 151\n            player_4 255 194 71\n            player_5 86 212 224\n            player_6 201 150 245\n            player_7 255 92 108\n            player_8 153 205 242\n            player_9 255 176 122\n            player_10 214 220 228\n        }\n    }\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/zellij/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light Zellij KDL theme for bright terminal panes.",
+      "file": "apps/zellij/cyclorama-day.kdl",
+      "copyLang": "kdl",
+      "copyLabel": "Copy cyclorama-day.kdl",
+      "copySnippet": "// Cyclorama Day (LX 512 · Light) for Zellij (v0.41+ component KDL schema)\n// Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\nthemes {\n    cyclorama-day {\n        text_unselected {\n            base 13 16 22\n            background 245 247 249\n            emphasis_0 173 61 10\n            emphasis_1 14 102 116\n            emphasis_2 18 114 71\n            emphasis_3 107 56 184\n        }\n        text_selected {\n            base 13 16 22\n            background 227 232 238\n            emphasis_0 173 61 10\n            emphasis_1 14 102 116\n            emphasis_2 18 114 71\n            emphasis_3 107 56 184\n        }\n        ribbon_unselected {\n            base 37 42 52\n            background 255 255 255\n            emphasis_0 185 28 46\n            emphasis_1 13 16 22\n            emphasis_2 22 70 105\n            emphasis_3 107 56 184\n        }\n        ribbon_selected {\n            base 255 255 255\n            background 24 73 107\n            emphasis_0 136 88 0\n            emphasis_1 255 255 255\n            emphasis_2 18 114 71\n            emphasis_3 14 102 116\n        }\n        table_title {\n            base 173 61 10\n            background 245 247 249\n            emphasis_0 173 61 10\n            emphasis_1 14 102 116\n            emphasis_2 18 114 71\n            emphasis_3 107 56 184\n        }\n        table_cell_unselected {\n            base 13 16 22\n            background 245 247 249\n            emphasis_0 173 61 10\n            emphasis_1 14 102 116\n            emphasis_2 18 114 71\n            emphasis_3 107 56 184\n        }\n        table_cell_selected {\n            base 13 16 22\n            background 198 218 235\n            emphasis_0 173 61 10\n            emphasis_1 14 102 116\n            emphasis_2 18 114 71\n            emphasis_3 107 56 184\n        }\n        list_unselected {\n            base 13 16 22\n            background 245 247 249\n            emphasis_0 173 61 10\n            emphasis_1 14 102 116\n            emphasis_2 18 114 71\n            emphasis_3 107 56 184\n        }\n        list_selected {\n            base 255 255 255\n            background 24 73 107\n            emphasis_0 136 88 0\n            emphasis_1 255 255 255\n            emphasis_2 18 114 71\n            emphasis_3 14 102 116\n        }\n        frame_unselected {\n            base 110 118 130\n            background 245 247 249\n            emphasis_0 173 61 10\n            emphasis_1 14 102 116\n            emphasis_2 18 114 71\n            emphasis_3 107 56 184\n        }\n        frame_selected {\n            base 173 61 10\n            background 245 247 249\n            emphasis_0 173 61 10\n            emphasis_1 14 102 116\n            emphasis_2 18 114 71\n            emphasis_3 107 56 184\n        }\n        frame_highlight {\n            base 22 70 105\n            background 245 247 249\n            emphasis_0 173 61 10\n            emphasis_1 22 70 105\n            emphasis_2 18 114 71\n            emphasis_3 107 56 184\n        }\n        exit_code_success {\n            base 18 114 71\n            background 245 247 249\n            emphasis_0 14 102 116\n            emphasis_1 245 247 249\n            emphasis_2 18 114 71\n            emphasis_3 22 70 105\n        }\n        exit_code_error {\n            base 185 28 46\n            background 245 247 249\n            emphasis_0 136 88 0\n            emphasis_1 245 247 249\n            emphasis_2 185 28 46\n            emphasis_3 107 56 184\n        }\n        multiplayer_user_colors {\n            player_1 173 61 10\n            player_2 22 70 105\n            player_3 18 114 71\n            player_4 136 88 0\n            player_5 14 102 116\n            player_6 107 56 184\n            player_7 185 28 46\n            player_8 139 47 6\n            player_9 15 51 78\n            player_10 37 42 52\n        }\n    }\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        },
+        {
+          "label": "Signal",
+          "hex": "#127247"
+        }
+      ],
+      "preview": "apps/zellij/previews/cyclorama-day.svg"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify rfs-themes integrity across all 28 apps (84 variants), WCAG AA contrast,
+"""Verify rfs-themes integrity across all 56 apps (168 variants), WCAG AA contrast,
 native format schemas, relative links, SVG previews, Oklab PNG wallpapers, and
 Cyclorama Dawn invariants.
 
@@ -55,10 +55,15 @@ LUA_RESERVED = {
 EXPECTED_VARIANTS = ("cyclorama-dawn", "cyclorama-steel", "cyclorama-day")
 EXPECTED_APP_ORDER = (
     "vscode", "neovim", "zed", "jetbrains", "notepad-plus-plus", "python-idle", "powershell-ise", "t3code",
+    "vim", "helix", "sublime-text", "emacs",
     "windows-terminal", "wezterm", "alacritty", "ghostty", "kitty", "git-bash", "qterminal", "windows-console",
+    "iterm2", "konsole", "warp", "putty", "mobaxterm",
     "starship", "oh-my-posh", "bat", "delta", "fzf",
-    "privacynotes", "obsidian",
-    "windows", "chromium", "discord", "qbittorrent", "flow-launcher",
+    "tmux", "zellij", "btop", "lazygit", "yazi", "eza", "lsd", "k9s", "glow",
+    "privacynotes", "obsidian", "logseq",
+    "windows", "chromium", "firefox", "vivaldi", "thunderbird", "discord", "spicetify", "qbittorrent", "flow-launcher",
+    "rofi", "waybar", "yasb",
+    "ghidra", "wireshark",
 )
 EXPECTED_APPS = set(EXPECTED_APP_ORDER)
 
@@ -415,15 +420,15 @@ def main() -> int:
         ok(f"rfs_palette WCAG AA contrast verified ({len(pal_checks)}/{len(pal_checks)} checks >= 4.5:1)")
 
     # ------------------------------------------------------------------
-    # 3. apps/manifest.json validation (28 apps x 3 variants = 84)
+    # 3. apps/manifest.json validation (56 apps x 3 variants = 168)
     # ------------------------------------------------------------------
     e0 = len(errors)
     manifest_path = os.path.join(ROOT, "apps", "manifest.json")
     manifest = json.loads(read_utf8(manifest_path))
     m_apps = manifest.get("apps", [])
     m_slugs = [a.get("slug") for a in m_apps]
-    if len(m_apps) != 28 or tuple(m_slugs) != EXPECTED_APP_ORDER:
-        fail(f"apps/manifest.json expected 28 canonical apps in category order, got {len(m_apps)} ({set(m_slugs) ^ EXPECTED_APPS})")
+    if len(m_apps) != 56 or tuple(m_slugs) != EXPECTED_APP_ORDER:
+        fail(f"apps/manifest.json expected 56 canonical apps in category order, got {len(m_apps)} ({set(m_slugs) ^ EXPECTED_APPS})")
     for app in m_apps:
         slug = app["slug"]
         for rel in (app["path"], app["data"]):
@@ -439,7 +444,7 @@ def main() -> int:
         ok(f"apps/manifest.json valid ({len(m_apps)} apps, {sum(len(a['variants']) for a in m_apps)} variants)")
 
     # ------------------------------------------------------------------
-    # 4. docs/assets/catalog.json validation (28 apps x 3 variants = 84)
+    # 4. docs/assets/catalog.json validation (56 apps x 3 variants = 168)
     # ------------------------------------------------------------------
     e0 = len(errors)
     catalog_path = os.path.join(ROOT, "docs", "assets", "catalog.json")
@@ -451,15 +456,16 @@ def main() -> int:
         c_apps = catalog.get("apps", [])
         if [a.get("slug") for a in c_apps] != m_slugs:
             fail("docs/assets/catalog.json app order/slugs do not match apps/manifest.json")
-        if catalog.get("stats", {}).get("apps") != 28 or catalog.get("stats", {}).get("variants") != 84 or catalog.get("stats", {}).get("categories") != 5:
-            fail(f"catalog.json stats invalid (expected 28 apps, 84 variants, 5 categories): {catalog.get('stats')}")
+        if catalog.get("stats", {}).get("apps") != 56 or catalog.get("stats", {}).get("variants") != 168 or catalog.get("stats", {}).get("categories") != 6:
+            fail(f"catalog.json stats invalid (expected 56 apps, 168 variants, 6 categories): {catalog.get('stats')}")
         cat_counts = {c.get("name"): c.get("count") for c in catalog.get("categories", [])}
         expected_cat_counts = {
-            "Editors & IDEs": 8,
-            "Terminals": 8,
-            "CLI & TUI": 5,
-            "Notes & Writing": 2,
-            "Browsers & Desktop": 5,
+            "Editors & IDEs": 12,
+            "Terminals": 13,
+            "CLI & TUI": 14,
+            "Notes & Writing": 3,
+            "Browsers & Desktop": 12,
+            "Security & Analysis": 2,
         }
         if cat_counts != expected_cat_counts:
             fail(f"catalog.json category counts mismatch (expected {expected_cat_counts}, got {cat_counts})")
@@ -502,7 +508,10 @@ def main() -> int:
                         fail(f"catalog {slug}/{vid}: invalid TOML copySnippet ({exc})")
                 elif lang == "ini":
                     try:
-                        parse_ini_strict(snip)
+                        ini_body = snip
+                        if ini_body.startswith("Windows Registry Editor Version 5.00"):
+                            ini_body = ini_body.split("\n", 1)[1]
+                        parse_ini_strict(ini_body)
                     except Exception as exc:
                         fail(f"catalog {slug}/{vid}: invalid INI copySnippet ({exc})")
                 elif lang == "css" and not check_balanced_braces_css(snip):
@@ -519,10 +528,10 @@ def main() -> int:
                     if not sw.get("label") or not HEX6_RE.match(sw.get("hex", "")):
                         fail(f"catalog {slug}/{vid}: invalid swatch {sw}")
         if len(errors) == e0:
-            ok("docs/assets/catalog.json valid (28 apps, 84 variants, snippets & swatches verified)")
+            ok("docs/assets/catalog.json valid (56 apps, 168 variants, snippets & swatches verified)")
 
     # ------------------------------------------------------------------
-    # 5. All 84 SVG preview pairs (SHA-256 sync + XML parse + swatch check)
+    # 5. All 168 SVG preview pairs (SHA-256 sync + XML parse + swatch check)
     # ------------------------------------------------------------------
     e0 = len(errors)
     svg_count = 0
@@ -578,11 +587,11 @@ def main() -> int:
                                 if ry_pos < cy + crx - 0.5 or (ry_pos + rh_val) > (cy + ch - crx + 0.5):
                                     fail(f"t3code/{vid}.svg left stripe at ({rx_pos},{ry_pos},h={rh_val}) bleeds over rx={crx} card corners")
             svg_count += 1
-    if len(errors) == e0 and svg_count == 84:
-        ok("all 84 SVG preview pairs synced, XML-valid, and swatch-accurate")
+    if len(errors) == e0 and svg_count == 168:
+        ok("all 168 SVG preview pairs synced, XML-valid, and swatch-accurate")
 
     # ------------------------------------------------------------------
-    # 6. Native format schema & syntax verification for ALL 28 apps
+    # 6. Native format schema & syntax verification for ALL 56 apps
     # ------------------------------------------------------------------
 
     # 6.1 PrivacyNotes
@@ -1685,6 +1694,462 @@ def main() -> int:
             f"{len(T3CODE_CONTRAST_PAIRS) * 3}/{len(T3CODE_CONTRAST_PAIRS) * 3} AA checks) verified"
         )
 
+    # 6.26 Classic Vim (colors/cyclorama-*.vim)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        v = pal.VARIANTS[vid]
+        vtxt = read_utf8(os.path.join(ROOT, "apps", "vim", "colors", f"{vid}.vim"))
+        exp_bg = f"set background={'light' if v['mode'] == 'light' else 'dark'}"
+        if exp_bg not in vtxt or f'let g:colors_name = "{vid}"' not in vtxt or "g:terminal_ansi_colors" not in vtxt:
+            fail(f"vim/{vid}.vim missing background, colors_name, or terminal_ansi_colors")
+        if vtxt.count("hi! ") < 50:
+            fail(f"vim/{vid}.vim expected >= 50 hi! highlight rules")
+        for hx in re.findall(r"#[0-9A-Za-z]+", vtxt):
+            if not HEX6_RE.match(hx):
+                fail(f"vim/{vid}.vim invalid hex {hx!r}")
+    if len(errors) == e0:
+        ok("vim: 3 pure Vimscript colorschemes (termguicolors + 256-color cterm) verified")
+
+    # 6.27 Helix Editor (.toml)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        htoml = tomllib.loads(read_utf8(os.path.join(ROOT, "apps", "helix", f"{vid}.toml")))
+        hpal = htoml.get("palette", {})
+        if not isinstance(hpal, dict) or len(hpal) < 25:
+            fail(f"helix/{vid}.toml missing or incomplete [palette]")
+        for pk, pv in hpal.items():
+            if not isinstance(pv, str) or not HEX6_RE.match(pv):
+                fail(f"helix/{vid}.toml invalid palette.{pk}={pv!r}")
+        for req_k in ("ui.background", "ui.text", "ui.cursor", "ui.statusline", "keyword", "function", "string", "comment"):
+            if req_k not in htoml:
+                fail(f"helix/{vid}.toml missing key {req_k!r}")
+    if len(errors) == e0:
+        ok("helix: 3 TOML themes (Tree-sitter scopes, UI, diagnostics, [palette]) verified")
+
+    # 6.28 Sublime Text (.sublime-color-scheme JSON)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        v = pal.VARIANTS[vid]
+        st = json.loads(read_utf8(os.path.join(ROOT, "apps", "sublime-text", f"{v['name']}.sublime-color-scheme")))
+        svars = st.get("variables", {})
+        if not svars or not st.get("globals") or len(st.get("rules", [])) < 15:
+            fail(f"sublime-text/{v['name']}: missing variables, globals, or rules")
+        for vk, vv in svars.items():
+            if not HEX6_8_RE.match(vv):
+                fail(f"sublime-text/{v['name']} invalid variables[{vk}]={vv!r}")
+    if len(errors) == e0:
+        ok("sublime-text: 3 .sublime-color-scheme JSON files verified")
+
+    # 6.29 GNU Emacs (cyclorama-*-theme.el)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        etxt = read_utf8(os.path.join(ROOT, "apps", "emacs", f"{vid}-theme.el"))
+        no_cmt = re.sub(r";[^\n]*", "", etxt)
+        no_str = re.sub(r'"(?:[^"\\]|\\.)*"', '""', no_cmt)
+        if not check_balanced_delimiters(no_str):
+            fail(f"emacs/{vid}-theme.el unbalanced Lisp delimiters")
+        for req_tok in (f"(deftheme {vid}", "(custom-theme-set-faces", f"(provide-theme '{vid})"):
+            if req_tok not in etxt:
+                fail(f"emacs/{vid}-theme.el missing {req_tok!r}")
+        for hx in re.findall(r"#[0-9A-Fa-f]{6}\b", etxt):
+            if not HEX6_RE.match(hx):
+                fail(f"emacs/{vid}-theme.el invalid hex {hx!r}")
+    if len(errors) == e0:
+        ok("emacs: 3 deftheme .el files verified")
+
+    # 6.30 iTerm2 (.itermcolors sRGB XML plist)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        v = pal.VARIANTS[vid]
+        pl = plistlib.loads(open(os.path.join(ROOT, "apps", "iterm2", f"{v['name']}.itermcolors"), "rb").read())
+        req_keys = {*(f"Ansi {i} Color" for i in range(16)), "Background Color", "Foreground Color", "Cursor Color", "Cursor Text Color", "Selection Color"}
+        if not req_keys.issubset(pl.keys()):
+            fail(f"iterm2/{v['name']}.itermcolors missing keys: {sorted(req_keys - set(pl.keys()))}")
+        for ck, cd in pl.items():
+            if cd.get("Color Space") != "sRGB":
+                fail(f"iterm2/{v['name']}.itermcolors {ck} Color Space != 'sRGB'")
+            for ch in ("Red Component", "Green Component", "Blue Component", "Alpha Component"):
+                val = cd.get(ch)
+                if not isinstance(val, (int, float)) or not (0.0 <= float(val) <= 1.0):
+                    fail(f"iterm2/{v['name']}.itermcolors {ck} invalid {ch}={val!r}")
+    if len(errors) == e0:
+        ok("iterm2: 3 sRGB .itermcolors XML plist presets verified")
+
+    # 6.31 KDE Konsole (.colorscheme INI)
+    e0 = len(errors)
+    konsole_expected_sections = {
+        "General", "Background", "BackgroundFaint", "BackgroundIntense",
+        "Foreground", "ForegroundFaint", "ForegroundIntense",
+        *(f"Color{i}" for i in range(8)),
+        *(f"Color{i}Faint" for i in range(8)),
+        *(f"Color{i}Intense" for i in range(8)),
+    }
+    konsole_files = {
+        "cyclorama-dawn": "CycloramaDawn.colorscheme",
+        "cyclorama-steel": "CycloramaSteel.colorscheme",
+        "cyclorama-day": "CycloramaDay.colorscheme",
+    }
+    for vid, kfn in konsole_files.items():
+        kcp = parse_ini_strict(read_utf8(os.path.join(ROOT, "apps", "konsole", kfn)))
+        if set(kcp.sections()) != konsole_expected_sections:
+            fail(f"konsole/{kfn} section mismatch: {set(kcp.sections()) ^ konsole_expected_sections}")
+            continue
+        for sec in konsole_expected_sections - {"General"}:
+            c_str = kcp.get(sec, "Color", fallback="")
+            m_rgb = rgb_csv_rx.match(c_str)
+            if not m_rgb or not all(0 <= int(x) <= 255 for x in m_rgb.groups()):
+                fail(f"konsole/{kfn} invalid Color={c_str!r} in [{sec}]")
+    if len(errors) == e0:
+        ok("konsole: 3 KDE .colorscheme INI files (31 sections each) verified")
+
+    # 6.32 Warp Terminal (.yaml)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        v = pal.VARIANTS[vid]
+        wfn = f"{vid.replace('-', '_')}.yaml"
+        wtxt = read_utf8(os.path.join(ROOT, "apps", "warp", wfn))
+        exp_details = 'details: "darker"' if v["mode"] == "dark" else 'details: "lighter"'
+        for req_tok in (f'name: "{v["name"]}"', exp_details, "terminal_colors:", "normal:", "bright:"):
+            if req_tok not in wtxt:
+                fail(f"warp/{wfn} missing {req_tok!r}")
+        hexes = re.findall(r'"(#[0-9A-Fa-f]{6})"', wtxt)
+        if len(hexes) != 20:
+            fail(f"warp/{wfn} expected 20 hex colors (4 UI + 16 ANSI), got {len(hexes)}")
+    if len(errors) == e0:
+        ok("warp: 3 Warp YAML themes (4 UI + 16 ANSI colors) verified")
+
+    # 6.33 PuTTY (.reg HKCU\Software\SimonTatham\PuTTY\Sessions\...)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        v = pal.VARIANTS[vid]
+        rlines = read_utf8(os.path.join(ROOT, "apps", "putty", f"{vid}.reg")).splitlines()
+        if not rlines or rlines[0] != "Windows Registry Editor Version 5.00":
+            fail(f"putty/{vid}.reg missing Windows Registry Editor Version 5.00 header")
+            continue
+        rcp = parse_ini_strict("\n".join(rlines[1:]))
+        if len(rcp.sections()) != 1 or not rcp.sections()[0].startswith(r"HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\\".rstrip("\\")):
+            fail(f"putty/{vid}.reg unexpected section {rcp.sections()}")
+            continue
+        psec = rcp.sections()[0]
+        for idx in range(22):
+            raw_v = rcp.get(psec, f'"Colour{idx}"', fallback="").strip('"')
+            m_rgb = rgb_csv_rx.match(raw_v)
+            if not m_rgb or not all(0 <= int(x) <= 255 for x in m_rgb.groups()):
+                fail(f"putty/{vid}.reg invalid Colour{idx}={raw_v!r}")
+    if len(errors) == e0:
+        ok("putty: 3 Windows Registry .reg files (Colour0..Colour21) verified")
+
+    # 6.34 MobaXterm (.ini [Colors])
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        mcp = parse_ini_strict(read_utf8(os.path.join(ROOT, "apps", "mobaxterm", f"{vid}.ini")))
+        if not mcp.has_section("Colors"):
+            fail(f"mobaxterm/{vid}.ini missing [Colors]")
+            continue
+        for k in MINTTY_EXPECTED_KEYS:
+            val = mcp.get("Colors", k, fallback="")
+            m_rgb = rgb_csv_rx.match(val)
+            if not m_rgb or not all(0 <= int(x) <= 255 for x in m_rgb.groups()):
+                fail(f"mobaxterm/{vid}.ini invalid {k}={val!r}")
+    if len(errors) == e0:
+        ok("mobaxterm: 3 MobaXterm [Colors] INI packs verified")
+
+    # 6.35 tmux (.tmux)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        ttxt = read_utf8(os.path.join(ROOT, "apps", "tmux", f"{vid}.tmux"))
+        for req_tok in ("status-style", "status-left", "status-right", "pane-active-border-style", "mode-style"):
+            if req_tok not in ttxt:
+                fail(f"tmux/{vid}.tmux missing {req_tok!r}")
+    if len(errors) == e0:
+        ok("tmux: 3 .tmux true-color config files verified")
+
+    # 6.36 Zellij (.kdl v0.41+ 14 component blocks)
+    e0 = len(errors)
+    zellij_blocks = (
+        "text_unselected", "text_selected", "ribbon_unselected", "ribbon_selected",
+        "table_title", "table_cell_unselected", "table_cell_selected",
+        "list_unselected", "list_selected", "frame_unselected", "frame_selected",
+        "frame_highlight", "exit_code_success", "exit_code_error", "multiplayer_user_colors",
+    )
+    for zfn in ("cyclorama.kdl", *(f"{vid}.kdl" for vid in EXPECTED_VARIANTS)):
+        ztxt = read_utf8(os.path.join(ROOT, "apps", "zellij", zfn))
+        no_cmt = re.sub(r"//[^\n]*", "", ztxt)
+        if not check_balanced_delimiters(no_cmt):
+            fail(f"zellij/{zfn} unbalanced KDL braces")
+        for blk in zellij_blocks:
+            if f"{blk} {{" not in ztxt:
+                fail(f"zellij/{zfn} missing component block {blk!r}")
+    if len(errors) == e0:
+        ok("zellij: unified + 3 standalone v0.41+ KDL themes (14 components + multiplayer) verified")
+
+    # 6.37 btop++ (.theme)
+    e0 = len(errors)
+    btop_req = {
+        "main_bg", "main_fg", "title", "hi_fg", "selected_bg", "selected_fg", "inactive_fg",
+        "graph_text", "meter_bg", "proc_misc", "cpu_box", "mem_box", "net_box", "proc_box", "div_line",
+        "temp_start", "temp_mid", "temp_end", "cpu_start", "cpu_mid", "cpu_end",
+        "free_start", "free_mid", "free_end", "cached_start", "cached_mid", "cached_end",
+        "available_start", "available_mid", "available_end", "used_start", "used_mid", "used_end",
+        "download_start", "download_mid", "download_end", "upload_start", "upload_mid", "upload_end",
+        "process_start", "process_mid", "process_end",
+    }
+    for vid in EXPECTED_VARIANTS:
+        bfn = f"{vid.replace('-', '_')}.theme"
+        btxt = read_utf8(os.path.join(ROOT, "apps", "btop", bfn))
+        found: dict[str, str] = {}
+        for m in re.finditer(r'^theme\[([a-z_]+)\]="(#[0-9A-Fa-f]{6})"$', btxt, re.M):
+            found[m.group(1)] = m.group(2)
+        if set(found.keys()) != btop_req:
+            fail(f"btop/{bfn} key mismatch: {set(found.keys()) ^ btop_req}")
+    if len(errors) == e0:
+        ok("btop: 3 .theme packs (42/42 official keys) verified")
+
+    # 6.38 lazygit (.yml)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        ltxt = read_utf8(os.path.join(ROOT, "apps", "lazygit", f"{vid}.yml"))
+        for req_k in (
+            "activeBorderColor:", "inactiveBorderColor:", "searchingActiveBorderColor:",
+            "optionsTextColor:", "selectedLineBgColor:", "unstagedChangesColor:", "defaultFgColor:",
+        ):
+            if req_k not in ltxt:
+                fail(f"lazygit/{vid}.yml missing {req_k}")
+    if len(errors) == e0:
+        ok("lazygit: 3 gui.theme YAML files verified")
+
+    # 6.39 Yazi (theme.toml v25+)
+    e0 = len(errors)
+    yazi_sections = {"mgr", "tabs", "mode", "status", "which", "confirm", "spot", "notify", "pick", "input", "cmp", "tasks", "help", "filetype"}
+    for vid in EXPECTED_VARIANTS:
+        yt = tomllib.loads(read_utf8(os.path.join(ROOT, "apps", "yazi", vid, "theme.toml")))
+        if not yazi_sections.issubset(yt.keys()):
+            fail(f"yazi/{vid}/theme.toml missing sections: {sorted(yazi_sections - set(yt.keys()))}")
+    if len(errors) == e0:
+        ok("yazi: 3 v25+ theme.toml packs (14 sections each) verified")
+
+    # 6.40 eza + LS_COLORS (theme.yml + .sh + .ps1)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        etxt = read_utf8(os.path.join(ROOT, "apps", "eza", vid, "theme.yml"))
+        for req_s in ("colourful: true", "filekinds:", "perms:", "size:", "users:", "git:", "git_repo:"):
+            if req_s not in etxt:
+                fail(f"eza/{vid}/theme.yml missing {req_s!r}")
+        sh_p = os.path.join(ROOT, "apps", "eza", f"ls-colors-{vid}.sh")
+        ps_p = os.path.join(ROOT, "apps", "eza", f"ls-colors-{vid}.ps1")
+        if "export LS_COLORS=" not in read_utf8(sh_p):
+            fail(f"eza/ls-colors-{vid}.sh missing export LS_COLORS=")
+        if "$env:LS_COLORS =" not in read_utf8(ps_p):
+            fail(f"eza/ls-colors-{vid}.ps1 missing $env:LS_COLORS =")
+        ps1_files_to_parse.append(ps_p)
+    if len(errors) == e0:
+        ok("eza: 3 theme.yml + 6 LS_COLORS (.sh/.ps1) packs verified")
+
+    # 6.41 lsd (colors.yaml)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        ltxt = read_utf8(os.path.join(ROOT, "apps", "lsd", vid, "colors.yaml"))
+        for req_s in ("user:", "group:", "permission:", "date:", "size:", "git-status:"):
+            if req_s not in ltxt:
+                fail(f"lsd/{vid}/colors.yaml missing {req_s!r}")
+    if len(errors) == e0:
+        ok("lsd: 3 colors.yaml packs verified")
+
+    # 6.42 k9s (skins/*.yaml)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        ktxt = read_utf8(os.path.join(ROOT, "apps", "k9s", f"{vid}.yaml"))
+        for req_s in ("k9s:", "body:", "prompt:", "info:", "help:", "dialog:", "frame:", "views:"):
+            if req_s not in ktxt:
+                fail(f"k9s/{vid}.yaml missing {req_s!r}")
+    if len(errors) == e0:
+        ok("k9s: 3 Kubernetes YAML skins verified")
+
+    # 6.43 glow / Glamour (.json)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        gj = json.loads(read_utf8(os.path.join(ROOT, "apps", "glow", f"{vid}.json")))
+        for req_k in ("document", "heading", "h1", "h2", "code", "code_block", "link"):
+            if req_k not in gj:
+                fail(f"glow/{vid}.json missing {req_k!r}")
+        if not gj.get("code_block", {}).get("chroma"):
+            fail(f"glow/{vid}.json missing code_block.chroma")
+    if len(errors) == e0:
+        ok("glow: 3 Glamour JSON styles with embedded Chroma palettes verified")
+
+    # 6.44 Logseq (custom.css)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        v = pal.VARIANTS[vid]
+        lcss = read_utf8(os.path.join(ROOT, "apps", "logseq", f"{vid}.css"))
+        if not check_balanced_braces_css(lcss):
+            fail(f"logseq/{vid}.css unbalanced CSS braces")
+        exp_sel = ".light-theme" if v["mode"] == "light" else ".dark-theme"
+        if exp_sel not in lcss or "--ls-primary-background-color:" not in lcss or "--ls-link-text-color:" not in lcss:
+            fail(f"logseq/{vid}.css missing mode selector or core --ls-* variables")
+    if len(errors) == e0:
+        ok("logseq: 3 custom.css stylesheets verified")
+
+    # 6.45 Firefox (WebExtension manifest.json)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        fm = json.loads(read_utf8(os.path.join(ROOT, "apps", "firefox", vid, "manifest.json")))
+        if fm.get("manifest_version") != 2 or not fm.get("browser_specific_settings", {}).get("gecko", {}).get("id"):
+            fail(f"firefox/{vid}/manifest.json invalid manifest_version or gecko id")
+        fcols = fm.get("theme", {}).get("colors", {})
+        for req_k in ("frame", "toolbar", "tab_selected", "tab_text", "toolbar_field", "ntp_background"):
+            if req_k not in fcols or not HEX6_RE.match(fcols[req_k]):
+                fail(f"firefox/{vid}/manifest.json missing or invalid theme.colors.{req_k}")
+    if len(errors) == e0:
+        ok("firefox: 3 Gecko WebExtension static theme manifests verified")
+
+    # 6.46 Vivaldi (Theme JSON)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        vj = json.loads(read_utf8(os.path.join(ROOT, "apps", "vivaldi", f"{vid}.json")))
+        if vj.get("version") != 1 or vj.get("engineVersion") != 1:
+            fail(f"vivaldi/{vid}.json invalid version/engineVersion")
+        for ck in ("colorBg", "colorFg", "colorHighlightBg", "colorAccentBg", "colorWindowBg"):
+            if not HEX6_RE.match(str(vj.get(ck, ""))):
+                fail(f"vivaldi/{vid}.json invalid {ck}={vj.get(ck)!r}")
+    if len(errors) == e0:
+        ok("vivaldi: 3 Vivaldi Theme JSON exports verified")
+
+    # 6.47 Thunderbird (WebExtension manifest.json)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        tm = json.loads(read_utf8(os.path.join(ROOT, "apps", "thunderbird", vid, "manifest.json")))
+        gecko = tm.get("browser_specific_settings", {}).get("gecko", {})
+        if tm.get("manifest_version") != 2 or not gecko.get("id") or not gecko.get("strict_min_version"):
+            fail(f"thunderbird/{vid}/manifest.json invalid manifest_version or gecko metadata")
+        tcols = tm.get("theme", {}).get("colors", {})
+        for req_k in ("frame", "toolbar", "tab_selected", "sidebar", "popup"):
+            if req_k not in tcols or not HEX6_RE.match(tcols[req_k]):
+                fail(f"thunderbird/{vid}/manifest.json missing or invalid theme.colors.{req_k}")
+    if len(errors) == e0:
+        ok("thunderbird: 3 Thunderbird WebExtension manifests verified")
+
+    # 6.48 Spicetify (Cyclorama/color.ini + 3 standalone .ini)
+    e0 = len(errors)
+    sp_hex_re = re.compile(r"^[0-9A-F]{6}$")
+    sp_req_keys = {
+        "text", "subtext", "main", "main-elevated", "highlight", "highlight-elevated",
+        "sidebar", "player", "card", "shadow", "selected-row", "button", "button-active",
+        "button-disabled", "tab-active", "notification", "notification-error", "misc",
+    }
+    sp_comb = parse_ini_strict(read_utf8(os.path.join(ROOT, "apps", "spicetify", "Cyclorama", "color.ini")))
+    if set(sp_comb.sections()) != {"Dawn", "Steel", "Day"}:
+        fail(f"spicetify/Cyclorama/color.ini expected [Dawn]/[Steel]/[Day], got {sp_comb.sections()}")
+    for sec in sp_comb.sections():
+        keys_in_sec = set(sp_comb.options(sec))
+        if keys_in_sec != sp_req_keys:
+            fail(f"spicetify/Cyclorama/color.ini [{sec}] key mismatch: {keys_in_sec ^ sp_req_keys}")
+        for k in keys_in_sec:
+            val = sp_comb.get(sec, k).strip()
+            if not sp_hex_re.match(val):
+                fail(f"spicetify/Cyclorama/color.ini [{sec}] {k}={val!r} must be 6 uppercase hex without #")
+    for vid in EXPECTED_VARIANTS:
+        sp_one = parse_ini_strict(read_utf8(os.path.join(ROOT, "apps", "spicetify", f"{vid}.ini")))
+        if len(sp_one.sections()) != 1:
+            fail(f"spicetify/{vid}.ini expected 1 section")
+    if len(errors) == e0:
+        ok("spicetify: combined Cyclorama/color.ini + 3 standalone schemes (18 keys each) verified")
+
+    # 6.49 Rofi (.rasi)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        rtxt = read_utf8(os.path.join(ROOT, "apps", "rofi", f"{vid}.rasi"))
+        if not check_balanced_braces_css(rtxt):
+            fail(f"rofi/{vid}.rasi unbalanced braces")
+        for req_blk in ("window {", "inputbar {", "listview {", "element {"):
+            if req_blk not in rtxt:
+                fail(f"rofi/{vid}.rasi missing {req_blk!r}")
+    if len(errors) == e0:
+        ok("rofi: 3 .rasi launcher themes verified")
+
+    # 6.50 Waybar (GTK CSS with @define-color)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        wtxt = read_utf8(os.path.join(ROOT, "apps", "waybar", f"{vid}.css"))
+        if not check_balanced_braces_css(wtxt):
+            fail(f"waybar/{vid}.css unbalanced GTK CSS braces")
+        if "@define-color " not in wtxt or "window#waybar" not in wtxt or "#workspaces" not in wtxt:
+            fail(f"waybar/{vid}.css missing @define-color, window#waybar, or #workspaces")
+        if "var(--" in wtxt or ":root" in wtxt:
+            fail(f"waybar/{vid}.css uses web CSS variables instead of GTK @define-color")
+    if len(errors) == e0:
+        ok("waybar: 3 GTK CSS themes (@define-color) verified")
+
+    # 6.51 YASB Reborn (Windows 11 styles.css)
+    e0 = len(errors)
+    for vid in EXPECTED_VARIANTS:
+        ytxt = read_utf8(os.path.join(ROOT, "apps", "yasb", f"{vid}.css"))
+        if not check_balanced_braces_css(ytxt):
+            fail(f"yasb/{vid}.css unbalanced CSS braces")
+        for req_sel in (":root {", ".yasb-bar {", ".widget {", ".komorebi-workspaces"):
+            if req_sel not in ytxt:
+                fail(f"yasb/{vid}.css missing {req_sel!r}")
+    if len(errors) == e0:
+        ok("yasb: 3 Windows 11 YASB Reborn styles.css themes verified")
+
+    # 6.52 Ghidra (.theme properties)
+    e0 = len(errors)
+    ghidra_files = {
+        "cyclorama-dawn": "Cyclorama_Dawn.theme",
+        "cyclorama-steel": "Cyclorama_Steel.theme",
+        "cyclorama-day": "Cyclorama_Day.theme",
+    }
+    for vid, gfn in ghidra_files.items():
+        v = pal.VARIANTS[vid]
+        gtxt = read_utf8(os.path.join(ROOT, "apps", "ghidra", gfn))
+        exp_laf = "lookAndFeel = Flat Light" if v["mode"] == "light" else "lookAndFeel = Flat Dark"
+        exp_dark = "useDarkDefaults = false" if v["mode"] == "light" else "useDarkDefaults = true"
+        for req_tok in (
+            f"name = {v['name']}", exp_laf, exp_dark,
+            "color.bg.decompiler =", "color.fg.decompiler.keyword =",
+            "color.fg.listing.mnemonic =", "system.color.background =",
+        ):
+            if req_tok not in gtxt:
+                fail(f"ghidra/{gfn} missing {req_tok!r}")
+        for hx in re.findall(r"#[0-9A-Za-z]+", gtxt):
+            if not HEX6_RE.match(hx):
+                fail(f"ghidra/{gfn} invalid hex {hx!r}")
+    if len(errors) == e0:
+        ok("ghidra: 3 Ghidra 10.3+/11+ .theme property files verified")
+
+    # 6.53 Wireshark (colorfilters 16-bit RGB + WCAG AA on every rule)
+    e0 = len(errors)
+    ws_rule_rx = re.compile(r"^@([^@]+)@([^@]+)@\[(\d+),(\d+),(\d+)\]\[(\d+),(\d+),(\d+)\]$")
+    for vid in EXPECTED_VARIANTS:
+        v = pal.VARIANTS[vid]
+        ws_lines = read_utf8(os.path.join(ROOT, "apps", "wireshark", v["name"], "colorfilters")).splitlines()
+        if not ws_lines or ws_lines[0] != "# DO NOT EDIT THIS FILE! It was created by Wireshark.":
+            fail(f"wireshark/{v['name']}/colorfilters missing Wireshark header comment")
+            continue
+        rule_count = 0
+        for ln in ws_lines[1:]:
+            if not ln.strip() or ln.startswith("#"):
+                continue
+            m = ws_rule_rx.match(ln)
+            if not m:
+                fail(f"wireshark/{v['name']}/colorfilters malformed rule: {ln!r}")
+                continue
+            rname = m.group(1)
+            vals = [int(m.group(i)) for i in range(3, 9)]
+            if not all(0 <= x <= 65535 for x in vals):
+                fail(f"wireshark/{v['name']}/colorfilters {rname!r} 16-bit RGB out of range: {vals}")
+                continue
+            bg_hex = pal.rgb_to_hex((vals[0] / 257.0, vals[1] / 257.0, vals[2] / 257.0))
+            fg_hex = pal.rgb_to_hex((vals[3] / 257.0, vals[4] / 257.0, vals[5] / 257.0))
+            cr = pal.contrast(fg_hex, bg_hex)
+            if cr < 4.5:
+                fail(f"wireshark/{v['name']}/colorfilters {rname!r} WCAG AA fail: {cr:.2f}:1 (< 4.5:1)")
+            rule_count += 1
+        if rule_count != 20:
+            fail(f"wireshark/{v['name']}/colorfilters expected 20 rules, got {rule_count}")
+    if len(errors) == e0:
+        ok("wireshark: 3 profile colorfilters (60/60 16-bit RGB rules >= 4.5:1 AA) verified")
+
     # Optional native PowerShell AST Parser check across ALL .ps1 scripts when running on Windows
     ps_exe = shutil.which("powershell.exe") or shutil.which("pwsh")
     if ps_exe and ps1_files_to_parse:
@@ -1703,7 +2168,7 @@ def main() -> int:
             ok(f"powershell AST: all {len(ps1_files_to_parse)} .ps1 scripts parsed with 0 syntax errors")
 
     # ------------------------------------------------------------------
-    # 7. Relative Markdown & HTML link integrity + 28-app/84-variant telemetry
+    # 7. Relative Markdown & HTML link integrity + 56-app/168-variant telemetry
     # ------------------------------------------------------------------
     e0 = len(errors)
     md_files = [
@@ -1712,8 +2177,8 @@ def main() -> int:
         os.path.join(ROOT, "docs", "PORTS.md"),
         *(os.path.join(ROOT, "apps", slug, "README.md") for slug in sorted(EXPECTED_APPS)),
     ]
-    if len(md_files) != 31:
-        fail(f"expected 31 Markdown files (README.md, AGENTS.md, docs/PORTS.md, + 28 app READMEs), got {len(md_files)}")
+    if len(md_files) != 59:
+        fail(f"expected 59 Markdown files (README.md, AGENTS.md, docs/PORTS.md, + 56 app READMEs), got {len(md_files)}")
     md_link_rx = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
     bad_space_link_rx = re.compile(r"!?\[[^\]]*\]\((?!<)[^)\n]+\s+[^)\n]*\)")
     html_attr_rx = re.compile(r'(?:href|src|srcset)="([^"]+)"')
@@ -1749,23 +2214,28 @@ def main() -> int:
     docs_html_path = os.path.join(ROOT, "docs", "index.html")
     docs_html = read_utf8(docs_html_path)
     for req_html_copy in (
-        "28 · Across 5 categories",
-        "84 · Dawn, Steel, Day",
-        "Showing 28 of 28 apps",
-        '<span>All</span> <span class="chip-count">(28)</span>',
-        '<span>Editors &amp; IDEs</span> <span class="chip-count">(8)</span>',
-        '<span>Browsers &amp; Desktop</span> <span class="chip-count">(5)</span>',
+        "56 · Across 6 categories",
+        "168 · Dawn, Steel, Day",
+        "Showing 56 of 56 apps",
+        '<span>All</span> <span class="chip-count">(56)</span>',
+        '<span>Editors &amp; IDEs</span> <span class="chip-count">(12)</span>',
+        '<span>Terminals</span> <span class="chip-count">(13)</span>',
+        '<span>CLI &amp; TUI</span> <span class="chip-count">(14)</span>',
+        '<span>Notes &amp; Writing</span> <span class="chip-count">(3)</span>',
+        '<span>Browsers &amp; Desktop</span> <span class="chip-count">(12)</span>',
+        '<span>Security &amp; Analysis</span> <span class="chip-count">(2)</span>',
     ):
         if req_html_copy not in docs_html:
-            fail(f"docs/index.html missing updated 28-app/84-variant copy: {req_html_copy!r}")
+            fail(f"docs/index.html missing updated 56-app/168-variant copy: {req_html_copy!r}")
     if re.search(
         r"\b(?:20\s+everyday|60\s+verified|20\s+ports|Showing\s+20|"
         r"21\s+everyday|63\s+verified|21\s+ports|Showing\s+21|21\s*·\s*Across|63\s*·\s*Dawn|"
+        r"28\s+everyday|84\s+verified|28\s+ports|Showing\s+28|28\s*·\s*Across|84\s*·\s*Dawn|"
         r"29\s+everyday|87\s+verified|29\s+ports|Showing\s+29|29\s*·\s*Across|87\s*·\s*Dawn)\b",
         docs_html,
         re.I,
     ):
-        fail("docs/index.html contains stale 20/21/29-app or 60/63/87-variant telemetry copy")
+        fail("docs/index.html contains stale 20/21/28/29-app or 60/63/84/87-variant telemetry copy")
 
     doc_ids = set(re.findall(r'\bid="([^"]+)"', docs_html))
     for m in html_attr_rx.finditer(docs_html):
@@ -1786,7 +2256,7 @@ def main() -> int:
                     fail(f"missing SVG symbol #{parts[1]} referenced in docs/index.html")
 
     if len(errors) == e0:
-        ok(f"all relative links & 28-app telemetry verified across {len(md_files)} Markdown files and docs/index.html")
+        ok(f"all relative links & 56-app telemetry verified across {len(md_files)} Markdown files and docs/index.html")
 
     # ------------------------------------------------------------------
     # 8. Brand & hygiene invariants (oklch, modals, innerHTML, URLs, CRLF)
@@ -1810,11 +2280,11 @@ def main() -> int:
                 f"{m_fn.group(0)}\n"
                 f"const cat = JSON.parse(require('fs').readFileSync({json.dumps(catalog_path)}, 'utf8'));\n"
                 "const allowed = {"
-                "json:['.json'],toml:['.toml'],lua:['.lua'],css:['.css'],sh:['.sh'],ps1:['.ps1'],"
+                "json:['.json','.sublime-color-scheme'],toml:['.toml'],lua:['.lua'],css:['.css','.rasi'],sh:['.sh'],ps1:['.ps1'],"
                 "ini:['.gitconfig','.ini','.theme','.cfg','.colorscheme','.reg'],"
-                "conf:['.conf','.minttyrc',''],"
-                "xml:['.xaml','.xml','.ps1xml'],"
-                "pn1:['.txt']};\n"
+                "conf:['.conf','.minttyrc','.tmux','.theme',''],"
+                "xml:['.xaml','.xml','.ps1xml','.itermcolors'],"
+                "pn1:['.txt'],yaml:['.yaml','.yml'],kdl:['.kdl'],vim:['.vim'],el:['.el'],properties:['.theme','.properties']};\n"
                 "for (const a of cat.apps) { for (const v of a.variants) {\n"
                 "  const fn = deriveDownloadFilename(a, v);\n"
                 "  if (/\\s/.test(fn)) { console.error(`${a.slug}/${v.id}: whitespace in download filename ${fn}`); process.exit(2); }\n"
@@ -1858,6 +2328,7 @@ def main() -> int:
                 ".html", ".js", ".json", ".toml", ".md", ".py", ".txt", ".css", ".qss",
                 ".lua", ".ps1", ".sh", ".gitconfig", ".conf", ".xaml", ".icls", ".tmTheme", ".theme", ".svg",
                 ".xml", ".ps1xml", ".cfg", ".minttyrc", ".colorscheme", ".reg",
+                ".vim", ".el", ".itermcolors", ".yaml", ".yml", ".ini", ".tmux", ".kdl", ".rasi", ".sublime-color-scheme",
             )):
                 txt = open(fp, encoding="utf-8", errors="ignore").read()
                 if rx_private.search(txt):
@@ -1865,7 +2336,7 @@ def main() -> int:
 
     if not errors:
         ok("zero `in oklch`, native modals, `innerHTML`, private-repo leaks, or CRLF drift")
-        ok("all rfs-themes checks passed (28 apps · 84 variants)")
+        ok("all rfs-themes checks passed (56 apps · 168 variants)")
         return 0
 
     print(f"[x]  verification failed with {len(errors)} error(s)")

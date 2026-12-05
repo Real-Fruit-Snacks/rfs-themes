@@ -1,0 +1,51 @@
+{
+  "manifest_version": 2,
+  "name": "Cyclorama Day (LX 512)",
+  "version": "2.3.2",
+  "author": "Real-Fruit-Snacks",
+  "description": "Crisp #F5F7F9 Alabaster Day light workspace with white panels, burnt Beacon links, and Steel buttons. (Real-Fruit-Snacks/rfs-themes)",
+  "homepage_url": "https://github.com/Real-Fruit-Snacks/rfs-themes",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cyclorama-day-tb@rfs-themes.real-fruit-snacks.dev",
+      "strict_min_version": "115.0"
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "#EAEEF2",
+      "frame_inactive": "#F5F7F9",
+      "tab_background_text": "#474D59",
+      "tab_selected": "#FFFFFF",
+      "tab_text": "#0D1016",
+      "tab_line": "#AD3D0A",
+      "toolbar": "#FFFFFF",
+      "toolbar_text": "#0D1016",
+      "toolbar_top_separator": "#C8D0DA",
+      "toolbar_bottom_separator": "#C8D0DA",
+      "toolbar_vertical_separator": "#C8D0DA",
+      "toolbar_field": "#E3E8EE",
+      "toolbar_field_text": "#0D1016",
+      "toolbar_field_border": "#C8D0DA",
+      "toolbar_field_focus": "#F5F7F9",
+      "toolbar_field_text_focus": "#0D1016",
+      "toolbar_field_border_focus": "#AD3D0A",
+      "toolbar_field_highlight": "#18496B",
+      "toolbar_field_highlight_text": "#FFFFFF",
+      "icons": "#252A34",
+      "icons_attention": "#AD3D0A",
+      "button_background_hover": "#E3E8EE",
+      "button_background_active": "#D7DFE8",
+      "popup": "#FFFFFF",
+      "popup_text": "#0D1016",
+      "popup_border": "#6E7682",
+      "popup_highlight": "#18496B",
+      "popup_highlight_text": "#FFFFFF",
+      "sidebar": "#FFFFFF",
+      "sidebar_text": "#0D1016",
+      "sidebar_border": "#C8D0DA",
+      "sidebar_highlight": "#18496B",
+      "sidebar_highlight_text": "#FFFFFF"
+    }
+  }
+}

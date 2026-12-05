@@ -1,0 +1,151 @@
+{
+  "slug": "waybar",
+  "app": "Waybar",
+  "category": "Browsers & Desktop",
+  "homepage": "https://github.com/Alexays/Waybar",
+  "format": "Waybar GTK CSS",
+  "install": "Copy cyclorama-dawn.css to ~/.config/waybar/style.css and reload Waybar",
+  "installSteps": [
+    "Copy `apps/waybar/cyclorama-dawn.css` (or `steel` / `day`) to `~/.config/waybar/style.css` (or `@import` it from your existing stylesheet).",
+    "Uses native GTK `@define-color` variables so every module color stays cleanly customizable.",
+    "Reload Waybar with `pkill -SIGUSR2 waybar`."
+  ],
+  "primaryFile": "apps/waybar/cyclorama-dawn.css",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn.css)",
+      "path": "apps/waybar/cyclorama-dawn.css"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel.css)",
+      "path": "apps/waybar/cyclorama-steel.css"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day.css)",
+      "path": "apps/waybar/cyclorama-day.css"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/waybar/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Native Waybar GTK CSS (`@define-color`) with Beacon active workspace pills and semantic telemetry.",
+      "file": "apps/waybar/cyclorama-dawn.css",
+      "copyLang": "css",
+      "copyLabel": "Copy cyclorama-dawn.css",
+      "copySnippet": "/* Cyclorama Dawn (LX 263 · Dark) for Waybar (GTK CSS)\n * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n */\n\n@define-color bg          #050507;\n@define-color surface     #0C0C10;\n@define-color raised      #14141A;\n@define-color overlay     #1C1D26;\n@define-color border      #2A2C35;\n@define-color border-hi   #62646D;\n@define-color text        #F4F5F8;\n@define-color text-soft   #D6D8E0;\n@define-color mute        #B3B5C0;\n@define-color accent      #FF9254;\n@define-color accent-fill #BD4811;\n@define-color secondary   #74B8E8;\n@define-color signal      #3DDC97;\n@define-color warning     #FFC247;\n@define-color fault       #FF5C6C;\n@define-color fault-fill  #C92438;\n\n* {\n    font-family: \"JetBrains Mono\", \"Inter\", sans-serif;\n    font-size: 12px;\n    font-weight: 600;\n    min-height: 0;\n}\n\nwindow#waybar {\n    background-color: @surface;\n    color: @text;\n    border-bottom: 1px solid @border;\n}\n\ntooltip {\n    background-color: @bg;\n    color: @text;\n    border: 1px solid @border-hi;\n    border-radius: 6px;\n}\n\n#workspaces {\n    background-color: @raised;\n    margin: 4px 6px;\n    padding: 2px;\n    border-radius: 6px;\n    border: 1px solid @border;\n}\n\n#workspaces button {\n    padding: 2px 8px;\n    color: @mute;\n    background: transparent;\n    border-radius: 4px;\n}\n\n#workspaces button:hover {\n    background-color: @overlay;\n    color: @text;\n}\n\n#workspaces button.focused,\n#workspaces button.active {\n    background-color: @accent-fill;\n    color: #FFFFFF;\n}\n\n#workspaces button.urgent {\n    background-color: @fault-fill;\n    color: #FFFFFF;\n}\n\n#clock,\n#cpu,\n#memory,\n#network,\n#pulseaudio,\n#battery,\n#tray {\n    background-color: @raised;\n    color: @text-soft;\n    padding: 2px 10px;\n    margin: 4px 3px;\n    border-radius: 6px;\n    border: 1px solid @border;\n}\n\n#clock {\n    color: @text;\n    font-weight: 700;\n}\n\n#cpu { color: @signal; }\n#memory { color: @secondary; }\n#network { color: @secondary; }\n#network.disconnected { background-color: @fault-fill; color: #FFFFFF; }\n#pulseaudio { color: @warning; }\n#pulseaudio.muted { color: @mute; }\n#battery.warning { color: @warning; }\n#battery.critical { background-color: @fault-fill; color: #FFFFFF; }\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Border",
+          "hex": "#2A2C35"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        }
+      ],
+      "preview": "apps/waybar/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue Waybar stylesheet for Sway, Hyprland, and River compositors.",
+      "file": "apps/waybar/cyclorama-steel.css",
+      "copyLang": "css",
+      "copyLabel": "Copy cyclorama-steel.css",
+      "copySnippet": "/* Cyclorama Steel (LX 263 · Dark) for Waybar (GTK CSS)\n * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n */\n\n@define-color bg          #050507;\n@define-color surface     #0C0C10;\n@define-color raised      #131820;\n@define-color overlay     #1A222E;\n@define-color border      #27313D;\n@define-color border-hi   #637284;\n@define-color text        #F4F5F8;\n@define-color text-soft   #D6DCE4;\n@define-color mute        #B3B5C0;\n@define-color accent      #74B8E8;\n@define-color accent-fill #18496B;\n@define-color secondary   #FF9254;\n@define-color signal      #3DDC97;\n@define-color warning     #FFC247;\n@define-color fault       #FF5C6C;\n@define-color fault-fill  #C92438;\n\n* {\n    font-family: \"JetBrains Mono\", \"Inter\", sans-serif;\n    font-size: 12px;\n    font-weight: 600;\n    min-height: 0;\n}\n\nwindow#waybar {\n    background-color: @surface;\n    color: @text;\n    border-bottom: 1px solid @border;\n}\n\ntooltip {\n    background-color: @bg;\n    color: @text;\n    border: 1px solid @border-hi;\n    border-radius: 6px;\n}\n\n#workspaces {\n    background-color: @raised;\n    margin: 4px 6px;\n    padding: 2px;\n    border-radius: 6px;\n    border: 1px solid @border;\n}\n\n#workspaces button {\n    padding: 2px 8px;\n    color: @mute;\n    background: transparent;\n    border-radius: 4px;\n}\n\n#workspaces button:hover {\n    background-color: @overlay;\n    color: @text;\n}\n\n#workspaces button.focused,\n#workspaces button.active {\n    background-color: @accent-fill;\n    color: #FFFFFF;\n}\n\n#workspaces button.urgent {\n    background-color: @fault-fill;\n    color: #FFFFFF;\n}\n\n#clock,\n#cpu,\n#memory,\n#network,\n#pulseaudio,\n#battery,\n#tray {\n    background-color: @raised;\n    color: @text-soft;\n    padding: 2px 10px;\n    margin: 4px 3px;\n    border-radius: 6px;\n    border: 1px solid @border;\n}\n\n#clock {\n    color: @text;\n    font-weight: 700;\n}\n\n#cpu { color: @signal; }\n#memory { color: @secondary; }\n#network { color: @secondary; }\n#network.disconnected { background-color: @fault-fill; color: #FFFFFF; }\n#pulseaudio { color: @warning; }\n#pulseaudio.muted { color: @mute; }\n#battery.warning { color: @warning; }\n#battery.critical { background-color: @fault-fill; color: #FFFFFF; }\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Border",
+          "hex": "#27313D"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        }
+      ],
+      "preview": "apps/waybar/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light Waybar GTK CSS theme.",
+      "file": "apps/waybar/cyclorama-day.css",
+      "copyLang": "css",
+      "copyLabel": "Copy cyclorama-day.css",
+      "copySnippet": "/* Cyclorama Day (LX 512 · Light) for Waybar (GTK CSS)\n * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n */\n\n@define-color bg          #F5F7F9;\n@define-color surface     #FFFFFF;\n@define-color raised      #E3E8EE;\n@define-color overlay     #D7DFE8;\n@define-color border      #C8D0DA;\n@define-color border-hi   #6E7682;\n@define-color text        #0D1016;\n@define-color text-soft   #252A34;\n@define-color mute        #474D59;\n@define-color accent      #AD3D0A;\n@define-color accent-fill #18496B;\n@define-color secondary   #164669;\n@define-color signal      #127247;\n@define-color warning     #885800;\n@define-color fault       #B91C2E;\n@define-color fault-fill  #B91C2E;\n\n* {\n    font-family: \"JetBrains Mono\", \"Inter\", sans-serif;\n    font-size: 12px;\n    font-weight: 600;\n    min-height: 0;\n}\n\nwindow#waybar {\n    background-color: @surface;\n    color: @text;\n    border-bottom: 1px solid @border;\n}\n\ntooltip {\n    background-color: @bg;\n    color: @text;\n    border: 1px solid @border-hi;\n    border-radius: 6px;\n}\n\n#workspaces {\n    background-color: @raised;\n    margin: 4px 6px;\n    padding: 2px;\n    border-radius: 6px;\n    border: 1px solid @border;\n}\n\n#workspaces button {\n    padding: 2px 8px;\n    color: @mute;\n    background: transparent;\n    border-radius: 4px;\n}\n\n#workspaces button:hover {\n    background-color: @overlay;\n    color: @text;\n}\n\n#workspaces button.focused,\n#workspaces button.active {\n    background-color: @accent-fill;\n    color: #FFFFFF;\n}\n\n#workspaces button.urgent {\n    background-color: @fault-fill;\n    color: #FFFFFF;\n}\n\n#clock,\n#cpu,\n#memory,\n#network,\n#pulseaudio,\n#battery,\n#tray {\n    background-color: @raised;\n    color: @text-soft;\n    padding: 2px 10px;\n    margin: 4px 3px;\n    border-radius: 6px;\n    border: 1px solid @border;\n}\n\n#clock {\n    color: @text;\n    font-weight: 700;\n}\n\n#cpu { color: @signal; }\n#memory { color: @secondary; }\n#network { color: @secondary; }\n#network.disconnected { background-color: @fault-fill; color: #FFFFFF; }\n#pulseaudio { color: @warning; }\n#pulseaudio.muted { color: @mute; }\n#battery.warning { color: @warning; }\n#battery.critical { background-color: @fault-fill; color: #FFFFFF; }\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Border",
+          "hex": "#C8D0DA"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        }
+      ],
+      "preview": "apps/waybar/previews/cyclorama-day.svg"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "slug": "yazi",
+  "app": "Yazi",
+  "category": "CLI & TUI",
+  "homepage": "https://yazi-rs.github.io/",
+  "format": "Yazi theme.toml (v25+)",
+  "install": "Copy cyclorama-dawn/theme.toml to ~/.config/yazi/theme.toml (or %APPDATA%\\yazi\\config\\theme.toml)",
+  "installSteps": [
+    "Copy `apps/yazi/cyclorama-dawn/theme.toml` (or `steel` / `day`) into `~/.config/yazi/theme.toml` (Linux/macOS) or `%APPDATA%\\yazi\\config\\theme.toml` (Windows).",
+    "Pair with `apps/bat/` (TextMate `.tmTheme`) via `syntect_theme` in `[mgr]` for matching code previews.",
+    "Launch `yazi` — all 14 UI tables and filetype rules apply immediately."
+  ],
+  "primaryFile": "apps/yazi/cyclorama-dawn/theme.toml",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn/theme.toml)",
+      "path": "apps/yazi/cyclorama-dawn/theme.toml"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel/theme.toml)",
+      "path": "apps/yazi/cyclorama-steel/theme.toml"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day/theme.toml)",
+      "path": "apps/yazi/cyclorama-day/theme.toml"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/yazi/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Complete Yazi v25+ `theme.toml` with Beacon Orange hover/mode pills, markers, and filetype rules.",
+      "file": "apps/yazi/cyclorama-dawn/theme.toml",
+      "copyLang": "toml",
+      "copyLabel": "Copy cyclorama-dawn/theme.toml",
+      "copySnippet": "# Cyclorama Dawn (LX 263 · Dark) for Yazi (v25+)\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[mgr]\ncwd = { fg = \"#56D4E0\", bold = true }\nhovered = { fg = \"#FFFFFF\", bg = \"#BD4811\", bold = true }\npreview_hovered = { bg = \"#3D2B24\", underline = true }\nfind_keyword = { fg = \"#FFC247\", bold = true, italic = true, underline = true }\nfind_position = { fg = \"#C996F5\", bg = \"reset\", bold = true, italic = true }\nsymlink_target = { fg = \"#56D4E0\", italic = true }\nmarker_copied = { fg = \"#3DDC97\", bg = \"#3DDC97\" }\nmarker_cut = { fg = \"#FF5C6C\", bg = \"#FF5C6C\" }\nmarker_marked = { fg = \"#56D4E0\", bg = \"#56D4E0\" }\nmarker_selected = { fg = \"#FFC247\", bg = \"#FFC247\" }\ncount_copied = { fg = \"#050507\", bg = \"#3DDC97\", bold = true }\ncount_cut = { fg = \"#FFFFFF\", bg = \"#C92438\", bold = true }\ncount_selected = { fg = \"#050507\", bg = \"#FFC247\", bold = true }\nborder_symbol = \"│\"\nborder_style = { fg = \"#62646D\" }\n\n[tabs]\nactive = { fg = \"#FFFFFF\", bg = \"#BD4811\", bold = true }\ninactive = { fg = \"#B3B5C0\", bg = \"#14141A\" }\nsep_inner = { open = \" \", close = \" \" }\nsep_outer = { open = \"\", close = \"\" }\n\n[mode]\nnormal_main = { fg = \"#FFFFFF\", bg = \"#BD4811\", bold = true }\nnormal_alt = { fg = \"#FF9254\", bg = \"#14141A\" }\nselect_main = { fg = \"#FFFFFF\", bg = \"#18496B\", bold = true }\nselect_alt = { fg = \"#74B8E8\", bg = \"#14141A\" }\nunset_main = { fg = \"#FFFFFF\", bg = \"#C92438\", bold = true }\nunset_alt = { fg = \"#FF5C6C\", bg = \"#14141A\" }\n\n[status]\noverall = { fg = \"#D6D8E0\", bg = \"#070709\" }\nsep_left = { open = \"\", close = \" \" }\nsep_right = { open = \" \", close = \"\" }\nperm_sep = { fg = \"#8C8F9D\" }\nperm_type = { fg = \"#74B8E8\" }\nperm_read = { fg = \"#3DDC97\" }\nperm_write = { fg = \"#FFC247\" }\nperm_exec = { fg = \"#FF5C6C\" }\nprogress_label = { fg = \"#F4F5F8\", bold = true }\nprogress_normal = { fg = \"#74B8E8\", bg = \"#0C0C10\" }\nprogress_error = { fg = \"#FF5C6C\", bg = \"#0C0C10\" }\n\n[which]\ncols = 3\nmask = { bg = \"#070709\" }\ncand = { fg = \"#FF9254\", bold = true }\nrest = { fg = \"#B3B5C0\" }\ndesc = { fg = \"#D6D8E0\" }\nseparator = \" · \"\nseparator_style = { fg = \"#62646D\" }\n\n[confirm]\nborder = { fg = \"#FF9254\" }\ntitle = { fg = \"#FF9254\", bold = true }\nbody = { fg = \"#F4F5F8\" }\nlist = { fg = \"#D6D8E0\" }\nbtn_yes = { fg = \"#FFFFFF\", bg = \"#BD4811\", bold = true }\nbtn_no = { fg = \"#F4F5F8\", bg = \"#14141A\" }\n\n[spot]\nborder = { fg = \"#74B8E8\" }\ntitle = { fg = \"#74B8E8\", bold = true }\ntbl_col = { fg = \"#56D4E0\" }\ntbl_cell = { fg = \"#F4F5F8\", bg = \"#3D2B24\" }\n\n[notify]\ntitle_info = { fg = \"#74B8E8\", bold = true }\ntitle_warn = { fg = \"#FFC247\", bold = true }\ntitle_error = { fg = \"#FF5C6C\", bold = true }\n\n[pick]\nborder = { fg = \"#FF9254\" }\nactive = { fg = \"#FF9254\", bold = true }\ninactive = { fg = \"#D6D8E0\" }\n\n[input]\nborder = { fg = \"#FF9254\" }\ntitle = { fg = \"#FF9254\", bold = true }\nvalue = { fg = \"#F4F5F8\" }\nselected = { bg = \"#3D2B24\" }\n\n[cmp]\nborder = { fg = \"#74B8E8\" }\nactive = { fg = \"#FFFFFF\", bg = \"#BD4811\", bold = true }\ninactive = { fg = \"#D6D8E0\" }\n\n[tasks]\nborder = { fg = \"#74B8E8\" }\ntitle = { fg = \"#74B8E8\", bold = true }\nhovered = { fg = \"#FF9254\", underline = true }\n\n[help]\non = { fg = \"#FF9254\", bold = true }\nrun = { fg = \"#74B8E8\" }\ndesc = { fg = \"#D6D8E0\" }\nhovered = { fg = \"#FFFFFF\", bg = \"#BD4811\", bold = true }\nfooter = { fg = \"#B3B5C0\", bg = \"#070709\" }\n\n[filetype]\nrules = [\n  { mime = \"image/*\", fg = \"#FFC247\" },\n  { mime = \"{audio,video}/*\", fg = \"#C996F5\" },\n  { mime = \"application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}\", fg = \"#FF5C6C\" },\n  { mime = \"application/{pdf,doc,rtf}\", fg = \"#3DDC97\" },\n  { name = \"*\", is = \"orphan\", fg = \"#FF5C6C\", bg = \"#301218\" },\n  { name = \"*\", is = \"exec\", fg = \"#3DDC97\", bold = true },\n  { name = \"*\", is = \"link\", fg = \"#56D4E0\" },\n  { name = \"*/\", fg = \"#74B8E8\", bold = true },\n]\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/yazi/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue Yazi file manager theme with calibrated status, pick, and confirm dialogs.",
+      "file": "apps/yazi/cyclorama-steel/theme.toml",
+      "copyLang": "toml",
+      "copyLabel": "Copy cyclorama-steel/theme.toml",
+      "copySnippet": "# Cyclorama Steel (LX 263 · Dark) for Yazi (v25+)\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[mgr]\ncwd = { fg = \"#56D4E0\", bold = true }\nhovered = { fg = \"#FFFFFF\", bg = \"#18496B\", bold = true }\npreview_hovered = { bg = \"#1D3B57\", underline = true }\nfind_keyword = { fg = \"#FFC247\", bold = true, italic = true, underline = true }\nfind_position = { fg = \"#C996F5\", bg = \"reset\", bold = true, italic = true }\nsymlink_target = { fg = \"#56D4E0\", italic = true }\nmarker_copied = { fg = \"#3DDC97\", bg = \"#3DDC97\" }\nmarker_cut = { fg = \"#FF5C6C\", bg = \"#FF5C6C\" }\nmarker_marked = { fg = \"#56D4E0\", bg = \"#56D4E0\" }\nmarker_selected = { fg = \"#FFC247\", bg = \"#FFC247\" }\ncount_copied = { fg = \"#050507\", bg = \"#3DDC97\", bold = true }\ncount_cut = { fg = \"#FFFFFF\", bg = \"#C92438\", bold = true }\ncount_selected = { fg = \"#050507\", bg = \"#FFC247\", bold = true }\nborder_symbol = \"│\"\nborder_style = { fg = \"#637284\" }\n\n[tabs]\nactive = { fg = \"#FFFFFF\", bg = \"#18496B\", bold = true }\ninactive = { fg = \"#B3B5C0\", bg = \"#131820\" }\nsep_inner = { open = \" \", close = \" \" }\nsep_outer = { open = \"\", close = \"\" }\n\n[mode]\nnormal_main = { fg = \"#FFFFFF\", bg = \"#18496B\", bold = true }\nnormal_alt = { fg = \"#74B8E8\", bg = \"#131820\" }\nselect_main = { fg = \"#FFFFFF\", bg = \"#BD4811\", bold = true }\nselect_alt = { fg = \"#FF9254\", bg = \"#131820\" }\nunset_main = { fg = \"#FFFFFF\", bg = \"#C92438\", bold = true }\nunset_alt = { fg = \"#FF5C6C\", bg = \"#131820\" }\n\n[status]\noverall = { fg = \"#D6DCE4\", bg = \"#07080B\" }\nsep_left = { open = \"\", close = \" \" }\nsep_right = { open = \" \", close = \"\" }\nperm_sep = { fg = \"#8C96A6\" }\nperm_type = { fg = \"#FF9254\" }\nperm_read = { fg = \"#3DDC97\" }\nperm_write = { fg = \"#FFC247\" }\nperm_exec = { fg = \"#FF5C6C\" }\nprogress_label = { fg = \"#F4F5F8\", bold = true }\nprogress_normal = { fg = \"#FF9254\", bg = \"#0C0C10\" }\nprogress_error = { fg = \"#FF5C6C\", bg = \"#0C0C10\" }\n\n[which]\ncols = 3\nmask = { bg = \"#07080B\" }\ncand = { fg = \"#74B8E8\", bold = true }\nrest = { fg = \"#B3B5C0\" }\ndesc = { fg = \"#D6DCE4\" }\nseparator = \" · \"\nseparator_style = { fg = \"#637284\" }\n\n[confirm]\nborder = { fg = \"#74B8E8\" }\ntitle = { fg = \"#74B8E8\", bold = true }\nbody = { fg = \"#F4F5F8\" }\nlist = { fg = \"#D6DCE4\" }\nbtn_yes = { fg = \"#FFFFFF\", bg = \"#18496B\", bold = true }\nbtn_no = { fg = \"#F4F5F8\", bg = \"#131820\" }\n\n[spot]\nborder = { fg = \"#FF9254\" }\ntitle = { fg = \"#FF9254\", bold = true }\ntbl_col = { fg = \"#56D4E0\" }\ntbl_cell = { fg = \"#F4F5F8\", bg = \"#1D3B57\" }\n\n[notify]\ntitle_info = { fg = \"#FF9254\", bold = true }\ntitle_warn = { fg = \"#FFC247\", bold = true }\ntitle_error = { fg = \"#FF5C6C\", bold = true }\n\n[pick]\nborder = { fg = \"#74B8E8\" }\nactive = { fg = \"#74B8E8\", bold = true }\ninactive = { fg = \"#D6DCE4\" }\n\n[input]\nborder = { fg = \"#74B8E8\" }\ntitle = { fg = \"#74B8E8\", bold = true }\nvalue = { fg = \"#F4F5F8\" }\nselected = { bg = \"#1D3B57\" }\n\n[cmp]\nborder = { fg = \"#FF9254\" }\nactive = { fg = \"#FFFFFF\", bg = \"#18496B\", bold = true }\ninactive = { fg = \"#D6DCE4\" }\n\n[tasks]\nborder = { fg = \"#FF9254\" }\ntitle = { fg = \"#FF9254\", bold = true }\nhovered = { fg = \"#74B8E8\", underline = true }\n\n[help]\non = { fg = \"#74B8E8\", bold = true }\nrun = { fg = \"#FF9254\" }\ndesc = { fg = \"#D6DCE4\" }\nhovered = { fg = \"#FFFFFF\", bg = \"#18496B\", bold = true }\nfooter = { fg = \"#B3B5C0\", bg = \"#07080B\" }\n\n[filetype]\nrules = [\n  { mime = \"image/*\", fg = \"#FFC247\" },\n  { mime = \"{audio,video}/*\", fg = \"#C996F5\" },\n  { mime = \"application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}\", fg = \"#FF5C6C\" },\n  { mime = \"application/{pdf,doc,rtf}\", fg = \"#3DDC97\" },\n  { name = \"*\", is = \"orphan\", fg = \"#FF5C6C\", bg = \"#301218\" },\n  { name = \"*\", is = \"exec\", fg = \"#3DDC97\", bold = true },\n  { name = \"*\", is = \"link\", fg = \"#56D4E0\" },\n  { name = \"*/\", fg = \"#FF9254\", bold = true },\n]\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/yazi/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light Yazi `theme.toml` with crisp AA-verified contrast.",
+      "file": "apps/yazi/cyclorama-day/theme.toml",
+      "copyLang": "toml",
+      "copyLabel": "Copy cyclorama-day/theme.toml",
+      "copySnippet": "# Cyclorama Day (LX 512 · Light) for Yazi (v25+)\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[mgr]\ncwd = { fg = \"#0E6674\", bold = true }\nhovered = { fg = \"#FFFFFF\", bg = \"#18496B\", bold = true }\npreview_hovered = { bg = \"#C6DAEB\", underline = true }\nfind_keyword = { fg = \"#885800\", bold = true, italic = true, underline = true }\nfind_position = { fg = \"#6B38B8\", bg = \"reset\", bold = true, italic = true }\nsymlink_target = { fg = \"#0E6674\", italic = true }\nmarker_copied = { fg = \"#127247\", bg = \"#127247\" }\nmarker_cut = { fg = \"#B91C2E\", bg = \"#B91C2E\" }\nmarker_marked = { fg = \"#0E6674\", bg = \"#0E6674\" }\nmarker_selected = { fg = \"#885800\", bg = \"#885800\" }\ncount_copied = { fg = \"#F5F7F9\", bg = \"#127247\", bold = true }\ncount_cut = { fg = \"#FFFFFF\", bg = \"#B91C2E\", bold = true }\ncount_selected = { fg = \"#F5F7F9\", bg = \"#885800\", bold = true }\nborder_symbol = \"│\"\nborder_style = { fg = \"#6E7682\" }\n\n[tabs]\nactive = { fg = \"#FFFFFF\", bg = \"#18496B\", bold = true }\ninactive = { fg = \"#474D59\", bg = \"#E3E8EE\" }\nsep_inner = { open = \" \", close = \" \" }\nsep_outer = { open = \"\", close = \"\" }\n\n[mode]\nnormal_main = { fg = \"#FFFFFF\", bg = \"#18496B\", bold = true }\nnormal_alt = { fg = \"#AD3D0A\", bg = \"#E3E8EE\" }\nselect_main = { fg = \"#FFFFFF\", bg = \"#AD3D0A\", bold = true }\nselect_alt = { fg = \"#164669\", bg = \"#E3E8EE\" }\nunset_main = { fg = \"#FFFFFF\", bg = \"#B91C2E\", bold = true }\nunset_alt = { fg = \"#B91C2E\", bg = \"#E3E8EE\" }\n\n[status]\noverall = { fg = \"#252A34\", bg = \"#EAEEF2\" }\nsep_left = { open = \"\", close = \" \" }\nsep_right = { open = \" \", close = \"\" }\nperm_sep = { fg = \"#58606E\" }\nperm_type = { fg = \"#164669\" }\nperm_read = { fg = \"#127247\" }\nperm_write = { fg = \"#885800\" }\nperm_exec = { fg = \"#B91C2E\" }\nprogress_label = { fg = \"#0D1016\", bold = true }\nprogress_normal = { fg = \"#164669\", bg = \"#FFFFFF\" }\nprogress_error = { fg = \"#B91C2E\", bg = \"#FFFFFF\" }\n\n[which]\ncols = 3\nmask = { bg = \"#EAEEF2\" }\ncand = { fg = \"#AD3D0A\", bold = true }\nrest = { fg = \"#474D59\" }\ndesc = { fg = \"#252A34\" }\nseparator = \" · \"\nseparator_style = { fg = \"#6E7682\" }\n\n[confirm]\nborder = { fg = \"#AD3D0A\" }\ntitle = { fg = \"#AD3D0A\", bold = true }\nbody = { fg = \"#0D1016\" }\nlist = { fg = \"#252A34\" }\nbtn_yes = { fg = \"#FFFFFF\", bg = \"#18496B\", bold = true }\nbtn_no = { fg = \"#0D1016\", bg = \"#E3E8EE\" }\n\n[spot]\nborder = { fg = \"#164669\" }\ntitle = { fg = \"#164669\", bold = true }\ntbl_col = { fg = \"#0E6674\" }\ntbl_cell = { fg = \"#0D1016\", bg = \"#C6DAEB\" }\n\n[notify]\ntitle_info = { fg = \"#164669\", bold = true }\ntitle_warn = { fg = \"#885800\", bold = true }\ntitle_error = { fg = \"#B91C2E\", bold = true }\n\n[pick]\nborder = { fg = \"#AD3D0A\" }\nactive = { fg = \"#AD3D0A\", bold = true }\ninactive = { fg = \"#252A34\" }\n\n[input]\nborder = { fg = \"#AD3D0A\" }\ntitle = { fg = \"#AD3D0A\", bold = true }\nvalue = { fg = \"#0D1016\" }\nselected = { bg = \"#C6DAEB\" }\n\n[cmp]\nborder = { fg = \"#164669\" }\nactive = { fg = \"#FFFFFF\", bg = \"#18496B\", bold = true }\ninactive = { fg = \"#252A34\" }\n\n[tasks]\nborder = { fg = \"#164669\" }\ntitle = { fg = \"#164669\", bold = true }\nhovered = { fg = \"#AD3D0A\", underline = true }\n\n[help]\non = { fg = \"#AD3D0A\", bold = true }\nrun = { fg = \"#164669\" }\ndesc = { fg = \"#252A34\" }\nhovered = { fg = \"#FFFFFF\", bg = \"#18496B\", bold = true }\nfooter = { fg = \"#474D59\", bg = \"#EAEEF2\" }\n\n[filetype]\nrules = [\n  { mime = \"image/*\", fg = \"#885800\" },\n  { mime = \"{audio,video}/*\", fg = \"#6B38B8\" },\n  { mime = \"application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}\", fg = \"#B91C2E\" },\n  { mime = \"application/{pdf,doc,rtf}\", fg = \"#127247\" },\n  { name = \"*\", is = \"orphan\", fg = \"#B91C2E\", bg = \"#F8DADF\" },\n  { name = \"*\", is = \"exec\", fg = \"#127247\", bold = true },\n  { name = \"*\", is = \"link\", fg = \"#0E6674\" },\n  { name = \"*/\", fg = \"#164669\", bold = true },\n]\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        },
+        {
+          "label": "Signal",
+          "hex": "#127247"
+        }
+      ],
+      "preview": "apps/yazi/previews/cyclorama-day.svg"
+    }
+  ]
+}

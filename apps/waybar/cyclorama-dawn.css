@@ -1,0 +1,100 @@
+/* Cyclorama Dawn (LX 263 · Dark) for Waybar (GTK CSS)
+ * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+ */
+
+@define-color bg          #050507;
+@define-color surface     #0C0C10;
+@define-color raised      #14141A;
+@define-color overlay     #1C1D26;
+@define-color border      #2A2C35;
+@define-color border-hi   #62646D;
+@define-color text        #F4F5F8;
+@define-color text-soft   #D6D8E0;
+@define-color mute        #B3B5C0;
+@define-color accent      #FF9254;
+@define-color accent-fill #BD4811;
+@define-color secondary   #74B8E8;
+@define-color signal      #3DDC97;
+@define-color warning     #FFC247;
+@define-color fault       #FF5C6C;
+@define-color fault-fill  #C92438;
+
+* {
+    font-family: "JetBrains Mono", "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: @surface;
+    color: @text;
+    border-bottom: 1px solid @border;
+}
+
+tooltip {
+    background-color: @bg;
+    color: @text;
+    border: 1px solid @border-hi;
+    border-radius: 6px;
+}
+
+#workspaces {
+    background-color: @raised;
+    margin: 4px 6px;
+    padding: 2px;
+    border-radius: 6px;
+    border: 1px solid @border;
+}
+
+#workspaces button {
+    padding: 2px 8px;
+    color: @mute;
+    background: transparent;
+    border-radius: 4px;
+}
+
+#workspaces button:hover {
+    background-color: @overlay;
+    color: @text;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    background-color: @accent-fill;
+    color: #FFFFFF;
+}
+
+#workspaces button.urgent {
+    background-color: @fault-fill;
+    color: #FFFFFF;
+}
+
+#clock,
+#cpu,
+#memory,
+#network,
+#pulseaudio,
+#battery,
+#tray {
+    background-color: @raised;
+    color: @text-soft;
+    padding: 2px 10px;
+    margin: 4px 3px;
+    border-radius: 6px;
+    border: 1px solid @border;
+}
+
+#clock {
+    color: @text;
+    font-weight: 700;
+}
+
+#cpu { color: @signal; }
+#memory { color: @secondary; }
+#network { color: @secondary; }
+#network.disconnected { background-color: @fault-fill; color: #FFFFFF; }
+#pulseaudio { color: @warning; }
+#pulseaudio.muted { color: @mute; }
+#battery.warning { color: @warning; }
+#battery.critical { background-color: @fault-fill; color: #FFFFFF; }

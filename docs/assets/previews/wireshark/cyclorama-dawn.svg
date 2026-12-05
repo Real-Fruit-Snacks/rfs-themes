@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" width="660" height="390" role="img" aria-label="Wireshark Cyclorama Dawn (LX 263 DARK) theme preview">
+  <defs>
+    <linearGradient id="hbeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#74B8E8"/>
+      <stop offset="100%" stop-color="#F06E2B"/>
+    </linearGradient>
+    <clipPath id="frame-clip"><rect x="1" y="1" width="658" height="388" rx="11"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame-clip)">
+    <rect width="660" height="390" fill="#050507"/>
+    <rect width="660" height="3" fill="url(#hbeam)"/>
+
+    <!-- Top chrome bar -->
+    <rect x="0" y="3" width="660" height="33" fill="#0C0C10"/>
+    <line x1="0" y1="36" x2="660" y2="36" stroke="#2A2C35" stroke-width="1"/>
+    <rect x="14" y="10" width="92" height="19" rx="4" fill="#14141A" stroke="#2A2C35" stroke-width="1"/>
+    <text x="23" y="23" fill="#FF9254" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">[wireshark]</text>
+    <text x="118" y="23" fill="#F4F5F8" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">Cyclorama Dawn</text>
+    <text x="646" y="23" text-anchor="end" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="600">LX 263 · DARK · COLORFILTERS</text>
+
+    
+    <rect x="0" y="36" width="660" height="310" fill="#050507"/>
+    <!-- Display filter bar -->
+    <rect x="12" y="44" width="636" height="24" rx="4" fill="#14141A" stroke="#3DDC97" stroke-width="1"/>
+    <text x="22" y="59.5" font-family="ui-monospace,Consolas,monospace" font-size="9"><tspan fill="#3DDC97" font-weight="700">Filter: </tspan><tspan fill="#F4F5F8">tcp || tls || dns || http || arp</tspan></text>
+
+    <!-- Packet list table -->
+    <rect x="12" y="74" width="636" height="168" rx="4" fill="#0C0C10" stroke="#2A2C35" stroke-width="1"/>
+    <rect x="12" y="74" width="636" height="20" rx="4" fill="#070709"/>
+    <g font-family="ui-monospace,Consolas,monospace">
+      <text x="20" y="87" fill="#B3B5C0" font-size="8.2" font-weight="700">NO.</text>
+      <text x="52" y="87" fill="#B3B5C0" font-size="8.2" font-weight="700">TIME</text>
+      <text x="116" y="87" fill="#B3B5C0" font-size="8.2" font-weight="700">SOURCE</text>
+      <text x="224" y="87" fill="#B3B5C0" font-size="8.2" font-weight="700">DESTINATION</text>
+      <text x="330" y="87" fill="#B3B5C0" font-size="8.2" font-weight="700">PROTO</text>
+      <text x="394" y="87" fill="#B3B5C0" font-size="8.2" font-weight="700">INFO</text>
+
+      <rect x="13" y="95" width="634" height="23" fill="#0C0C10"/>
+      <text x="20" y="110" fill="#F4F5F8" font-size="8.6">101</text><text x="52" y="110" fill="#B3B5C0" font-size="8.6">0.00012</text><text x="116" y="110" fill="#F4F5F8" font-size="8.6">10.0.4.12</text><text x="224" y="110" fill="#F4F5F8" font-size="8.6">10.0.4.1</text><text x="330" y="110" fill="#D6D8E0" font-size="8.6">TCP</text><text x="394" y="110" fill="#F4F5F8" font-size="8.6">54218 -&gt; 443 [SYN]</text>
+
+      <rect x="13" y="118" width="634" height="23" fill="#17222B"/>
+      <text x="20" y="133" fill="#F4F5F8" font-size="8.6">102</text><text x="52" y="133" fill="#B3B5C0" font-size="8.6">0.00418</text><text x="116" y="133" fill="#F4F5F8" font-size="8.6">10.0.4.12</text><text x="224" y="133" fill="#F4F5F8" font-size="8.6">10.0.4.1</text><text x="330" y="133" fill="#74B8E8" font-size="8.6" font-weight="700">TLSv1.3</text><text x="394" y="133" fill="#F4F5F8" font-size="8.6">Client Hello (SNI)</text>
+
+      <rect x="13" y="141" width="634" height="23" fill="#0D231B"/>
+      <text x="20" y="156" fill="#F4F5F8" font-size="8.6">103</text><text x="52" y="156" fill="#B3B5C0" font-size="8.6">0.01102</text><text x="116" y="156" fill="#F4F5F8" font-size="8.6">10.0.4.12</text><text x="224" y="156" fill="#F4F5F8" font-size="8.6">10.0.4.20</text><text x="330" y="156" fill="#3DDC97" font-size="8.6" font-weight="700">HTTP</text><text x="394" y="156" fill="#F4F5F8" font-size="8.6">GET /api/v1/status 200</text>
+
+      <rect x="13" y="164" width="634" height="23" fill="#102225"/>
+      <text x="20" y="179" fill="#F4F5F8" font-size="8.6">104</text><text x="52" y="179" fill="#B3B5C0" font-size="8.6">0.01894</text><text x="116" y="179" fill="#F4F5F8" font-size="8.6">10.0.4.12</text><text x="224" y="179" fill="#F4F5F8" font-size="8.6">1.1.1.1</text><text x="330" y="179" fill="#56D4E0" font-size="8.6" font-weight="700">DNS</text><text x="394" y="179" fill="#F4F5F8" font-size="8.6">Standard query A rfs.tools</text>
+
+      <rect x="13" y="187" width="634" height="23" fill="#3C181D"/>
+      <text x="20" y="202" fill="#FF5C6C" font-size="8.6" font-weight="700">105</text><text x="52" y="202" fill="#FF5C6C" font-size="8.6">0.02411</text><text x="116" y="202" fill="#FF5C6C" font-size="8.6">10.0.4.88</text><text x="224" y="202" fill="#FF5C6C" font-size="8.6">10.0.4.12</text><text x="330" y="202" fill="#FF5C6C" font-size="8.6" font-weight="700">TCP</text><text x="394" y="202" fill="#FF5C6C" font-size="8.6" font-weight="700">[TCP Retransmission] RST</text>
+
+      <rect x="13" y="210" width="634" height="23" fill="#2D2311"/>
+      <text x="20" y="225" fill="#F4F5F8" font-size="8.6">106</text><text x="52" y="225" fill="#B3B5C0" font-size="8.6">0.03105</text><text x="116" y="225" fill="#F4F5F8" font-size="8.6">Real-Fru_01</text><text x="224" y="225" fill="#F4F5F8" font-size="8.6">Broadcast</text><text x="330" y="225" fill="#FFC247" font-size="8.6" font-weight="700">ARP</text><text x="394" y="225" fill="#F4F5F8" font-size="8.6">Who has 10.0.4.1?</text>
+    </g>
+
+    <!-- Bottom Packet Details + Hex pane -->
+    <rect x="12" y="250" width="316" height="86" rx="4" fill="#08080B" stroke="#2A2C35" stroke-width="1"/>
+    <g font-family="ui-monospace,Consolas,monospace" font-size="8.5">
+      <text x="22" y="268" fill="#74B8E8" font-weight="700">&gt; Frame 105: 60 bytes on wire</text>
+      <text x="22" y="286" fill="#D6D8E0">&gt; Internet Protocol v4, Src: 10.0.4.88</text>
+      <text x="22" y="304" fill="#FF5C6C">&gt; [SEQ/ACK analysis: Retransmission]</text>
+      <text x="22" y="322" fill="#B3B5C0">  16-bit RGB colorfilters · AA contrast</text>
+    </g>
+
+    <rect x="336" y="250" width="312" height="86" rx="4" fill="#08080B" stroke="#2A2C35" stroke-width="1"/>
+    <g font-family="ui-monospace,Consolas,monospace" font-size="8.5">
+      <text x="346" y="268"><tspan fill="#8C8F9D">0000</tspan>  <tspan fill="#D6D8E0">ff ff ff ff ff ff 00 1b</tspan>  <tspan fill="#FF9254">21 a4 08 00</tspan></text>
+      <text x="346" y="286"><tspan fill="#8C8F9D">0010</tspan>  <tspan fill="#D6D8E0">45 00 00 3c 1c 46 40 00</tspan>  <tspan fill="#74B8E8">40 06 b1 e6</tspan></text>
+      <text x="346" y="304"><tspan fill="#8C8F9D">0020</tspan>  <tspan fill="#D6D8E0">0a 00 04 58 0a 00 04 0c</tspan>  <tspan fill="#3DDC97">d3 ca 01 bb</tspan></text>
+      <text x="346" y="322"><tspan fill="#8C8F9D">0030</tspan>  <tspan fill="#B3B5C0">..E..&lt;.F@.@.....X......</tspan></text>
+    </g>
+    
+
+    <!-- Bottom palette telemetry ribbon -->
+    <rect x="0" y="346" width="660" height="44" fill="#0C0C10"/>
+    <line x1="0" y1="346" x2="660" y2="346" stroke="#2A2C35" stroke-width="1"/>
+    <rect x="18.0" y="357" width="56" height="10" rx="2.5" fill="#050507" stroke="#2A2C35" stroke-width="0.8"/><text x="46.0" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">BG</text><rect x="80.4" y="357" width="56" height="10" rx="2.5" fill="#0C0C10" stroke="#2A2C35" stroke-width="0.8"/><text x="108.4" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">SURF</text><rect x="142.8" y="357" width="56" height="10" rx="2.5" fill="#14141A" stroke="#2A2C35" stroke-width="0.8"/><text x="170.8" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">RAISED</text><rect x="205.2" y="357" width="56" height="10" rx="2.5" fill="#FF9254" stroke="#2A2C35" stroke-width="0.8"/><text x="233.2" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ACCENT</text><rect x="267.6" y="357" width="56" height="10" rx="2.5" fill="#74B8E8" stroke="#2A2C35" stroke-width="0.8"/><text x="295.6" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">STEEL</text><rect x="330.0" y="357" width="56" height="10" rx="2.5" fill="#74B8E8" stroke="#2A2C35" stroke-width="0.8"/><text x="358.0" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">KW</text><rect x="392.4" y="357" width="56" height="10" rx="2.5" fill="#FF9254" stroke="#2A2C35" stroke-width="0.8"/><text x="420.4" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">FN</text><rect x="454.8" y="357" width="56" height="10" rx="2.5" fill="#FFC247" stroke="#2A2C35" stroke-width="0.8"/><text x="482.8" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">STR</text><rect x="517.2" y="357" width="56" height="10" rx="2.5" fill="#3DDC97" stroke="#2A2C35" stroke-width="0.8"/><text x="545.2" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">OK</text><rect x="579.6" y="357" width="56" height="10" rx="2.5" fill="#FF5C6C" stroke="#2A2C35" stroke-width="0.8"/><text x="607.6" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ERR</text>
+  </g>
+  <rect x="0.5" y="0.5" width="659" height="389" rx="11.5" fill="none" stroke="#2A2C35" stroke-width="1"/>
+</svg>

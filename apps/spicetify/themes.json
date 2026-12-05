@@ -1,0 +1,155 @@
+{
+  "slug": "spicetify",
+  "app": "Spicetify (Spotify)",
+  "category": "Browsers & Desktop",
+  "homepage": "https://spicetify.app/",
+  "format": "Spicetify color.ini",
+  "install": "Copy Cyclorama/color.ini to Spicetify Themes/ and run spicetify config color_scheme Dawn",
+  "installSteps": [
+    "Copy `apps/spicetify/Cyclorama/color.ini` into your Spicetify theme folder (e.g. `%APPDATA%\\spicetify\\Themes\\Sleek\\color.ini` or `~/.config/spicetify/Themes/Sleek/color.ini`).",
+    "Run `spicetify config color_scheme Dawn` (or `Steel` / `Day`).",
+    "Run `spicetify apply` to patch Spotify with calibrated Cyclorama Dawn colors."
+  ],
+  "primaryFile": "apps/spicetify/Cyclorama/color.ini",
+  "files": [
+    {
+      "label": "Combined 3-Scheme Pack (Cyclorama/color.ini)",
+      "path": "apps/spicetify/Cyclorama/color.ini"
+    },
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn.ini)",
+      "path": "apps/spicetify/cyclorama-dawn.ini"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel.ini)",
+      "path": "apps/spicetify/cyclorama-steel.ini"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day.ini)",
+      "path": "apps/spicetify/cyclorama-day.ini"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/spicetify/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Official Spicetify `color.ini` scheme (`[Dawn]`) with matte #050507 canvas and Beacon Orange play/seek controls.",
+      "file": "apps/spicetify/cyclorama-dawn.ini",
+      "copyLang": "ini",
+      "copyLabel": "Copy cyclorama-dawn.ini",
+      "copySnippet": "; Cyclorama Dawn (LX 263 · Dark) for Spicetify\n; Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[Dawn]\ntext               = F4F5F8\nsubtext            = B3B5C0\nmain               = 050507\nmain-elevated      = 0C0C10\nhighlight          = 14141A\nhighlight-elevated = 1C1D26\nsidebar            = 070709\nplayer             = 0C0C10\ncard               = 14141A\nshadow             = 050507\nselected-row       = 3D2B24\nbutton             = BD4811\nbutton-active      = FF9254\nbutton-disabled    = 62646D\ntab-active         = 14141A\nnotification       = 18496B\nnotification-error = C92438\nmisc               = 74B8E8\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Border",
+          "hex": "#2A2C35"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        }
+      ],
+      "preview": "apps/spicetify/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue Spicetify scheme (`[Steel]`) with cool charcoal sidebar and Steel controls.",
+      "file": "apps/spicetify/cyclorama-steel.ini",
+      "copyLang": "ini",
+      "copyLabel": "Copy cyclorama-steel.ini",
+      "copySnippet": "; Cyclorama Steel (LX 263 · Dark) for Spicetify\n; Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[Steel]\ntext               = F4F5F8\nsubtext            = B3B5C0\nmain               = 050507\nmain-elevated      = 0C0C10\nhighlight          = 131820\nhighlight-elevated = 1A222E\nsidebar            = 07080B\nplayer             = 0C0C10\ncard               = 131820\nshadow             = 050507\nselected-row       = 1D3B57\nbutton             = 18496B\nbutton-active      = 74B8E8\nbutton-disabled    = 637284\ntab-active         = 131820\nnotification       = BD4811\nnotification-error = C92438\nmisc               = FF9254\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Border",
+          "hex": "#27313D"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        }
+      ],
+      "preview": "apps/spicetify/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light Spicetify scheme (`[Day]`) with high-contrast player chrome.",
+      "file": "apps/spicetify/cyclorama-day.ini",
+      "copyLang": "ini",
+      "copyLabel": "Copy cyclorama-day.ini",
+      "copySnippet": "; Cyclorama Day (LX 512 · Light) for Spicetify\n; Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[Day]\ntext               = 0D1016\nsubtext            = 474D59\nmain               = F5F7F9\nmain-elevated      = FFFFFF\nhighlight          = E3E8EE\nhighlight-elevated = D7DFE8\nsidebar            = EAEEF2\nplayer             = FFFFFF\ncard               = E3E8EE\nshadow             = F5F7F9\nselected-row       = C6DAEB\nbutton             = 18496B\nbutton-active      = AD3D0A\nbutton-disabled    = 6E7682\ntab-active         = E3E8EE\nnotification       = AD3D0A\nnotification-error = B91C2E\nmisc               = 164669\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Border",
+          "hex": "#C8D0DA"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        }
+      ],
+      "preview": "apps/spicetify/previews/cyclorama-day.svg"
+    }
+  ]
+}

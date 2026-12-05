@@ -1,0 +1,103 @@
+# Cyclorama Steel (LX 263 · Dark) for Ghidra 10.3+ / 11+
+# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Import via Edit -> Theme -> Import, or copy to ~/.ghidra/.ghidra_<version>/themes/
+
+name = Cyclorama Steel
+lookAndFeel = Flat Dark
+useDarkDefaults = true
+
+# Canonical Cyclorama Dawn Palette
+color.palette.rfs.bg = #050507
+color.palette.rfs.rail = #07080B
+color.palette.rfs.code = #080A0E
+color.palette.rfs.surface = #0C0C10
+color.palette.rfs.raised = #131820
+color.palette.rfs.overlay = #1A222E
+color.palette.rfs.border = #27313D
+color.palette.rfs.border.strong = #637284
+color.palette.rfs.text = #F4F5F8
+color.palette.rfs.mute = #B3B5C0
+color.palette.rfs.subtle = #8C96A6
+color.palette.rfs.accent = #74B8E8
+color.palette.rfs.accent.fill = #18496B
+color.palette.rfs.secondary = #FF9254
+color.palette.rfs.signal = #3DDC97
+color.palette.rfs.warning = #FFC247
+color.palette.rfs.fault = #FF5C6C
+color.palette.rfs.cyan = #56D4E0
+color.palette.rfs.magenta = #C996F5
+
+# Core Swing / Application Surfaces
+color.bg = color.palette.rfs.bg
+color.bg.control = color.palette.rfs.surface
+color.bg.table = color.palette.rfs.bg
+color.bg.table.row = color.palette.rfs.bg
+color.bg.table.row.alt = color.palette.rfs.surface
+color.bg.table.selected = #1D3B57
+color.bg.tree = color.palette.rfs.surface
+color.bg.tree.selected = color.palette.rfs.accent.fill
+color.bg.currentline = color.palette.rfs.raised
+color.bg.selection = #1D3B57
+color.bg.find = #3B3117
+color.bg.tooltip = color.palette.rfs.surface
+color.border = color.palette.rfs.border
+color.fg = color.palette.rfs.text
+color.fg.disabled = color.palette.rfs.subtle
+color.fg.error = color.palette.rfs.fault
+color.fg.warning = color.palette.rfs.warning
+color.fg.selected = #FFFFFF
+
+# Decompiler View
+color.bg.decompiler = color.palette.rfs.code
+color.bg.decompiler.current.variable = #1D3B57
+color.bg.decompiler.highlights.default = #15293D
+color.bg.decompiler.highlights.find = #3B3117
+color.fg.decompiler = color.palette.rfs.text
+color.fg.decompiler.comment = #8C96A6
+color.fg.decompiler.constant = #3DDC97
+color.fg.decompiler.error = #FF5C6C
+color.fg.decompiler.function.name = #FF9254
+color.fg.decompiler.global = #C996F5
+color.fg.decompiler.keyword = #74B8E8
+color.fg.decompiler.parameter = #FFB07A
+color.fg.decompiler.special = #D6D8E0
+color.fg.decompiler.type = #56D4E0
+color.fg.decompiler.variable = #F4F5F8
+
+# Disassembly Listing View
+color.bg.listing = color.palette.rfs.code
+color.fg.listing = color.palette.rfs.text
+color.fg.listing.address = #8C96A6
+color.fg.listing.array.values = #3DDC97
+color.fg.listing.block.start = #74B8E8
+color.fg.listing.bytes = #B3B5C0
+color.fg.listing.comment.auto = #8C96A6
+color.fg.listing.comment.eol = #8C96A6
+color.fg.listing.comment.plate = #FF9254
+color.fg.listing.comment.post = #8C96A6
+color.fg.listing.comment.pre = #8C96A6
+color.fg.listing.comment.repeatable = #8C96A6
+color.fg.listing.constant = #3DDC97
+color.fg.listing.error = #FF5C6C
+color.fg.listing.function.name = #FF9254
+color.fg.listing.function.parameters = #FFB07A
+color.fg.listing.function.return.type = #56D4E0
+color.fg.listing.label.local = #56D4E0
+color.fg.listing.label.non.primary = #B3B5C0
+color.fg.listing.label.primary = #74B8E8
+color.fg.listing.mnemonic = #74B8E8
+color.fg.listing.mnemonic.override = #FFC247
+color.fg.listing.register = #FFB07A
+color.fg.listing.separator = #637284
+color.fg.listing.xref = #FF9254
+color.fg.listing.xref.read = #3DDC97
+color.fg.listing.xref.write = #FF5C6C
+
+# FlatLaf System Overrides
+system.color.background = #050507
+system.color.foreground = #F4F5F8
+system.color.panel.background = #0C0C10
+system.color.control = #131820
+system.color.text.background = #080A0E
+system.color.text.foreground = #F4F5F8
+system.color.focus = #74B8E8

@@ -1,0 +1,151 @@
+{
+  "slug": "logseq",
+  "app": "Logseq",
+  "category": "Notes & Writing",
+  "homepage": "https://logseq.com/",
+  "format": "Logseq custom.css",
+  "install": "Copy cyclorama-dawn.css into <your-graph>/logseq/custom.css (Settings -> General -> Edit custom.css)",
+  "installSteps": [
+    "Open Logseq -> Settings -> General -> Edit `custom.css` (or open `<graph>/logseq/custom.css`).",
+    "Paste the contents of `apps/logseq/cyclorama-dawn.css`, `cyclorama-steel.css`, or `cyclorama-day.css`.",
+    "Ensure Logseq's appearance mode matches your chosen variant (Dark for Dawn/Steel, Light for Day)."
+  ],
+  "primaryFile": "apps/logseq/cyclorama-dawn.css",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn.css)",
+      "path": "apps/logseq/cyclorama-dawn.css"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel.css)",
+      "path": "apps/logseq/cyclorama-steel.css"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day.css)",
+      "path": "apps/logseq/cyclorama-day.css"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/logseq/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "LX 263 dark Logseq `custom.css` with Beacon Orange bullets/links, Steel page refs, and CodeMirror syntax.",
+      "file": "apps/logseq/cyclorama-dawn.css",
+      "copyLang": "css",
+      "copyLabel": "Copy cyclorama-dawn.css",
+      "copySnippet": "/* Cyclorama Dawn (LX 263 · Dark) for Logseq\n * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n * Copy into <your-graph>/logseq/custom.css\n */\n\n.dark-theme, html[data-theme=\"dark\"] {\n  --ls-primary-background-color: #050507;\n  --ls-secondary-background-color: #0C0C10;\n  --ls-tertiary-background-color: #14141A;\n  --ls-quaternary-background-color: #1C1D26;\n  --ls-table-tr-even-background-color: #0C0C10;\n  --ls-callout-bg-color: #0C0C10;\n  --ls-block-properties-background-color: #0C0C10;\n  --ls-page-properties-background-color: #0C0C10;\n  --ls-search-background-color: #14141A;\n  --ls-border-color: #2A2C35;\n  --ls-secondary-border-color: #62646D;\n  --ls-guideline-color: #2A2C35;\n  --ls-block-bullet-border-color: #62646D;\n  --ls-block-bullet-color: #FF9254;\n  --ls-primary-text-color: #F4F5F8;\n  --ls-secondary-text-color: #B3B5C0;\n  --ls-title-text-color: #F4F5F8;\n  --ls-link-text-color: #FF9254;\n  --ls-link-text-hover-color: #FFB07A;\n  --ls-link-ref-text-color: #74B8E8;\n  --ls-link-ref-text-hover-color: #99CDF2;\n  --ls-tag-text-color: #74B8E8;\n  --ls-tag-text-hover-color: #FF9254;\n  --ls-active-primary-color: #FF9254;\n  --ls-active-secondary-color: #74B8E8;\n  --ls-external-link-color: #74B8E8;\n  --ls-selection-background-color: #3D2B24;\n  --ls-block-highlight-color: #2B2220;\n  --ls-page-checkbox-color: #BD4811;\n  --ls-page-checkbox-border-color: #62646D;\n  --ls-page-blockquote-color: #D6D8E0;\n  --ls-page-blockquote-bg-color: #0C0C10;\n  --ls-page-blockquote-border-color: #74B8E8;\n  --ls-page-inline-code-color: #FFC247;\n  --ls-page-inline-code-bg-color: #08080B;\n  --ls-scrollbar-foreground-color: #62646D;\n  --ls-scrollbar-background-color: #050507;\n  --ls-icon-color: #B3B5C0;\n  --ls-a-chosen-bg: #14141A;\n}\n\n.CodeMirror {\n  background-color: #08080B;\n  color: #F4F5F8;\n  border: 1px solid #2A2C35;\n  border-radius: 6px;\n}\n\n.cm-s-default .cm-keyword { color: #74B8E8; font-weight: 600; }\n.cm-s-default .cm-def, .cm-s-default .cm-variable-2 { color: #FF9254; }\n.cm-s-default .cm-string { color: #FFC247; }\n.cm-s-default .cm-number { color: #3DDC97; }\n.cm-s-default .cm-comment { color: #8C8F9D; font-style: italic; }\n.cm-s-default .cm-type { color: #56D4E0; }\n.cm-s-default .cm-atom { color: #C996F5; }\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Border",
+          "hex": "#2A2C35"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        }
+      ],
+      "preview": "apps/logseq/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue Logseq outliner theme with crisp guidelines and AA block contrast.",
+      "file": "apps/logseq/cyclorama-steel.css",
+      "copyLang": "css",
+      "copyLabel": "Copy cyclorama-steel.css",
+      "copySnippet": "/* Cyclorama Steel (LX 263 · Dark) for Logseq\n * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n * Copy into <your-graph>/logseq/custom.css\n */\n\n.dark-theme, html[data-theme=\"dark\"] {\n  --ls-primary-background-color: #050507;\n  --ls-secondary-background-color: #0C0C10;\n  --ls-tertiary-background-color: #131820;\n  --ls-quaternary-background-color: #1A222E;\n  --ls-table-tr-even-background-color: #0C0C10;\n  --ls-callout-bg-color: #0C0C10;\n  --ls-block-properties-background-color: #0C0C10;\n  --ls-page-properties-background-color: #0C0C10;\n  --ls-search-background-color: #131820;\n  --ls-border-color: #27313D;\n  --ls-secondary-border-color: #637284;\n  --ls-guideline-color: #27313D;\n  --ls-block-bullet-border-color: #637284;\n  --ls-block-bullet-color: #74B8E8;\n  --ls-primary-text-color: #F4F5F8;\n  --ls-secondary-text-color: #B3B5C0;\n  --ls-title-text-color: #F4F5F8;\n  --ls-link-text-color: #74B8E8;\n  --ls-link-text-hover-color: #99CDF2;\n  --ls-link-ref-text-color: #FF9254;\n  --ls-link-ref-text-hover-color: #FFB07A;\n  --ls-tag-text-color: #FF9254;\n  --ls-tag-text-hover-color: #74B8E8;\n  --ls-active-primary-color: #74B8E8;\n  --ls-active-secondary-color: #FF9254;\n  --ls-external-link-color: #FF9254;\n  --ls-selection-background-color: #1D3B57;\n  --ls-block-highlight-color: #15293D;\n  --ls-page-checkbox-color: #18496B;\n  --ls-page-checkbox-border-color: #637284;\n  --ls-page-blockquote-color: #D6DCE4;\n  --ls-page-blockquote-bg-color: #0C0C10;\n  --ls-page-blockquote-border-color: #FF9254;\n  --ls-page-inline-code-color: #FFC247;\n  --ls-page-inline-code-bg-color: #080A0E;\n  --ls-scrollbar-foreground-color: #637284;\n  --ls-scrollbar-background-color: #050507;\n  --ls-icon-color: #B3B5C0;\n  --ls-a-chosen-bg: #131820;\n}\n\n.CodeMirror {\n  background-color: #080A0E;\n  color: #F4F5F8;\n  border: 1px solid #27313D;\n  border-radius: 6px;\n}\n\n.cm-s-default .cm-keyword { color: #74B8E8; font-weight: 600; }\n.cm-s-default .cm-def, .cm-s-default .cm-variable-2 { color: #FF9254; }\n.cm-s-default .cm-string { color: #FFC247; }\n.cm-s-default .cm-number { color: #3DDC97; }\n.cm-s-default .cm-comment { color: #8C96A6; font-style: italic; }\n.cm-s-default .cm-type { color: #56D4E0; }\n.cm-s-default .cm-atom { color: #C996F5; }\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Border",
+          "hex": "#27313D"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        }
+      ],
+      "preview": "apps/logseq/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light Logseq `custom.css` for daytime graph writing.",
+      "file": "apps/logseq/cyclorama-day.css",
+      "copyLang": "css",
+      "copyLabel": "Copy cyclorama-day.css",
+      "copySnippet": "/* Cyclorama Day (LX 512 · Light) for Logseq\n * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n * Copy into <your-graph>/logseq/custom.css\n */\n\n.light-theme, html[data-theme=\"light\"] {\n  --ls-primary-background-color: #F5F7F9;\n  --ls-secondary-background-color: #FFFFFF;\n  --ls-tertiary-background-color: #E3E8EE;\n  --ls-quaternary-background-color: #D7DFE8;\n  --ls-table-tr-even-background-color: #FFFFFF;\n  --ls-callout-bg-color: #FFFFFF;\n  --ls-block-properties-background-color: #FFFFFF;\n  --ls-page-properties-background-color: #FFFFFF;\n  --ls-search-background-color: #E3E8EE;\n  --ls-border-color: #C8D0DA;\n  --ls-secondary-border-color: #6E7682;\n  --ls-guideline-color: #C8D0DA;\n  --ls-block-bullet-border-color: #6E7682;\n  --ls-block-bullet-color: #AD3D0A;\n  --ls-primary-text-color: #0D1016;\n  --ls-secondary-text-color: #474D59;\n  --ls-title-text-color: #0D1016;\n  --ls-link-text-color: #AD3D0A;\n  --ls-link-text-hover-color: #8B2F06;\n  --ls-link-ref-text-color: #164669;\n  --ls-link-ref-text-hover-color: #0F334E;\n  --ls-tag-text-color: #164669;\n  --ls-tag-text-hover-color: #AD3D0A;\n  --ls-active-primary-color: #AD3D0A;\n  --ls-active-secondary-color: #164669;\n  --ls-external-link-color: #164669;\n  --ls-selection-background-color: #C6DAEB;\n  --ls-block-highlight-color: #DCE7F0;\n  --ls-page-checkbox-color: #18496B;\n  --ls-page-checkbox-border-color: #6E7682;\n  --ls-page-blockquote-color: #252A34;\n  --ls-page-blockquote-bg-color: #FFFFFF;\n  --ls-page-blockquote-border-color: #164669;\n  --ls-page-inline-code-color: #885800;\n  --ls-page-inline-code-bg-color: #EEF2F5;\n  --ls-scrollbar-foreground-color: #6E7682;\n  --ls-scrollbar-background-color: #F5F7F9;\n  --ls-icon-color: #474D59;\n  --ls-a-chosen-bg: #E3E8EE;\n}\n\n.CodeMirror {\n  background-color: #EEF2F5;\n  color: #0D1016;\n  border: 1px solid #C8D0DA;\n  border-radius: 6px;\n}\n\n.cm-s-default .cm-keyword { color: #164669; font-weight: 600; }\n.cm-s-default .cm-def, .cm-s-default .cm-variable-2 { color: #AD3D0A; }\n.cm-s-default .cm-string { color: #885800; }\n.cm-s-default .cm-number { color: #127247; }\n.cm-s-default .cm-comment { color: #58606E; font-style: italic; }\n.cm-s-default .cm-type { color: #0E6674; }\n.cm-s-default .cm-atom { color: #6B38B8; }\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Border",
+          "hex": "#C8D0DA"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        }
+      ],
+      "preview": "apps/logseq/previews/cyclorama-day.svg"
+    }
+  ]
+}

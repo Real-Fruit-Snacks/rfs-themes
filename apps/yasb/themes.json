@@ -1,0 +1,151 @@
+{
+  "slug": "yasb",
+  "app": "YASB Reborn",
+  "category": "Browsers & Desktop",
+  "homepage": "https://github.com/amnweb/yasb",
+  "format": "YASB styles.css (Windows 11)",
+  "install": "Copy cyclorama-dawn.css to %USERPROFILE%\\.config\\yasb\\styles.css (auto-reloads live)",
+  "installSteps": [
+    "Copy `apps/yasb/cyclorama-dawn.css` (or `steel` / `day`) to `%USERPROFILE%\\.config\\yasb\\styles.css`.",
+    "YASB watches the config directory and hot-reloads `styles.css` immediately without restarting.",
+    "Pairs cleanly with `apps/windows/` and `apps/flow-launcher/` for a unified Windows 11 desktop."
+  ],
+  "primaryFile": "apps/yasb/cyclorama-dawn.css",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn.css)",
+      "path": "apps/yasb/cyclorama-dawn.css"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel.css)",
+      "path": "apps/yasb/cyclorama-steel.css"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day.css)",
+      "path": "apps/yasb/cyclorama-day.css"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/yasb/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Windows 11 YASB Reborn `styles.css` with CSS variables, Beacon workspace pills, and live telemetry colors.",
+      "file": "apps/yasb/cyclorama-dawn.css",
+      "copyLang": "css",
+      "copyLabel": "Copy cyclorama-dawn.css",
+      "copySnippet": "/* Cyclorama Dawn (LX 263 · Dark) for YASB Reborn (Windows 11)\n * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n * Copy to %USERPROFILE%\\.config\\yasb\\styles.css\n */\n\n:root {\n    --rfs-bg: #050507;\n    --rfs-surface: #0C0C10;\n    --rfs-raised: #14141A;\n    --rfs-overlay: #1C1D26;\n    --rfs-border: #2A2C35;\n    --rfs-border-strong: #62646D;\n    --rfs-text: #F4F5F8;\n    --rfs-text-soft: #D6D8E0;\n    --rfs-mute: #B3B5C0;\n    --rfs-accent: #FF9254;\n    --rfs-accent-fill: #BD4811;\n    --rfs-secondary: #74B8E8;\n    --rfs-signal: #3DDC97;\n    --rfs-warning: #FFC247;\n    --rfs-fault: #FF5C6C;\n    --rfs-fault-fill: #C92438;\n}\n\n* {\n    font-size: 12px;\n    color: var(--rfs-text);\n    font-weight: 600;\n    font-family: \"JetBrainsMono NFP\", \"Segoe UI\", sans-serif;\n    margin: 0;\n    padding: 0;\n}\n\n.yasb-bar {\n    padding: 0 8px;\n    background-color: var(--rfs-surface);\n    border-bottom: 1px solid var(--rfs-border);\n}\n\n.widget {\n    padding: 0 6px;\n    margin: 3px 2px;\n    background-color: var(--rfs-raised);\n    border: 1px solid var(--rfs-border);\n    border-radius: 6px;\n}\n\n.widget .label {\n    padding: 0 4px;\n    color: var(--rfs-text-soft);\n}\n\n.widget .icon {\n    margin-right: 4px;\n    color: var(--rfs-accent);\n}\n\n.komorebi-workspaces .ws-btn {\n    padding: 2px 8px;\n    margin: 2px;\n    border-radius: 4px;\n    color: var(--rfs-mute);\n    background-color: transparent;\n}\n\n.komorebi-workspaces .ws-btn:hover {\n    background-color: var(--rfs-overlay);\n    color: var(--rfs-text);\n}\n\n.komorebi-workspaces .ws-btn.active {\n    background-color: var(--rfs-accent-fill);\n    color: #FFFFFF;\n}\n\n.clock-widget .label { color: var(--rfs-text); font-weight: 700; }\n.cpu-widget .icon, .cpu-widget .label { color: var(--rfs-signal); }\n.memory-widget .icon, .memory-widget .label { color: var(--rfs-secondary); }\n.wifi-widget .icon { color: var(--rfs-secondary); }\n.volume-widget .icon { color: var(--rfs-warning); }\n.power-menu-widget .label { color: var(--rfs-fault); }\n\n.context-menu {\n    background-color: var(--rfs-bg);\n    color: var(--rfs-text);\n    border: 1px solid var(--rfs-border-strong);\n    border-radius: 6px;\n    padding: 4px;\n}\n\n.context-menu::item:selected {\n    background-color: var(--rfs-accent-fill);\n    color: #FFFFFF;\n    border-radius: 4px;\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Border",
+          "hex": "#2A2C35"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        }
+      ],
+      "preview": "apps/yasb/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue YASB top bar stylesheet matching Cyclorama Steel Windows 11.",
+      "file": "apps/yasb/cyclorama-steel.css",
+      "copyLang": "css",
+      "copyLabel": "Copy cyclorama-steel.css",
+      "copySnippet": "/* Cyclorama Steel (LX 263 · Dark) for YASB Reborn (Windows 11)\n * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n * Copy to %USERPROFILE%\\.config\\yasb\\styles.css\n */\n\n:root {\n    --rfs-bg: #050507;\n    --rfs-surface: #0C0C10;\n    --rfs-raised: #131820;\n    --rfs-overlay: #1A222E;\n    --rfs-border: #27313D;\n    --rfs-border-strong: #637284;\n    --rfs-text: #F4F5F8;\n    --rfs-text-soft: #D6DCE4;\n    --rfs-mute: #B3B5C0;\n    --rfs-accent: #74B8E8;\n    --rfs-accent-fill: #18496B;\n    --rfs-secondary: #FF9254;\n    --rfs-signal: #3DDC97;\n    --rfs-warning: #FFC247;\n    --rfs-fault: #FF5C6C;\n    --rfs-fault-fill: #C92438;\n}\n\n* {\n    font-size: 12px;\n    color: var(--rfs-text);\n    font-weight: 600;\n    font-family: \"JetBrainsMono NFP\", \"Segoe UI\", sans-serif;\n    margin: 0;\n    padding: 0;\n}\n\n.yasb-bar {\n    padding: 0 8px;\n    background-color: var(--rfs-surface);\n    border-bottom: 1px solid var(--rfs-border);\n}\n\n.widget {\n    padding: 0 6px;\n    margin: 3px 2px;\n    background-color: var(--rfs-raised);\n    border: 1px solid var(--rfs-border);\n    border-radius: 6px;\n}\n\n.widget .label {\n    padding: 0 4px;\n    color: var(--rfs-text-soft);\n}\n\n.widget .icon {\n    margin-right: 4px;\n    color: var(--rfs-accent);\n}\n\n.komorebi-workspaces .ws-btn {\n    padding: 2px 8px;\n    margin: 2px;\n    border-radius: 4px;\n    color: var(--rfs-mute);\n    background-color: transparent;\n}\n\n.komorebi-workspaces .ws-btn:hover {\n    background-color: var(--rfs-overlay);\n    color: var(--rfs-text);\n}\n\n.komorebi-workspaces .ws-btn.active {\n    background-color: var(--rfs-accent-fill);\n    color: #FFFFFF;\n}\n\n.clock-widget .label { color: var(--rfs-text); font-weight: 700; }\n.cpu-widget .icon, .cpu-widget .label { color: var(--rfs-signal); }\n.memory-widget .icon, .memory-widget .label { color: var(--rfs-secondary); }\n.wifi-widget .icon { color: var(--rfs-secondary); }\n.volume-widget .icon { color: var(--rfs-warning); }\n.power-menu-widget .label { color: var(--rfs-fault); }\n\n.context-menu {\n    background-color: var(--rfs-bg);\n    color: var(--rfs-text);\n    border: 1px solid var(--rfs-border-strong);\n    border-radius: 6px;\n    padding: 4px;\n}\n\n.context-menu::item:selected {\n    background-color: var(--rfs-accent-fill);\n    color: #FFFFFF;\n    border-radius: 4px;\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Border",
+          "hex": "#27313D"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        }
+      ],
+      "preview": "apps/yasb/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light YASB Reborn `styles.css`.",
+      "file": "apps/yasb/cyclorama-day.css",
+      "copyLang": "css",
+      "copyLabel": "Copy cyclorama-day.css",
+      "copySnippet": "/* Cyclorama Day (LX 512 · Light) for YASB Reborn (Windows 11)\n * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n * Copy to %USERPROFILE%\\.config\\yasb\\styles.css\n */\n\n:root {\n    --rfs-bg: #F5F7F9;\n    --rfs-surface: #FFFFFF;\n    --rfs-raised: #E3E8EE;\n    --rfs-overlay: #D7DFE8;\n    --rfs-border: #C8D0DA;\n    --rfs-border-strong: #6E7682;\n    --rfs-text: #0D1016;\n    --rfs-text-soft: #252A34;\n    --rfs-mute: #474D59;\n    --rfs-accent: #AD3D0A;\n    --rfs-accent-fill: #18496B;\n    --rfs-secondary: #164669;\n    --rfs-signal: #127247;\n    --rfs-warning: #885800;\n    --rfs-fault: #B91C2E;\n    --rfs-fault-fill: #B91C2E;\n}\n\n* {\n    font-size: 12px;\n    color: var(--rfs-text);\n    font-weight: 600;\n    font-family: \"JetBrainsMono NFP\", \"Segoe UI\", sans-serif;\n    margin: 0;\n    padding: 0;\n}\n\n.yasb-bar {\n    padding: 0 8px;\n    background-color: var(--rfs-surface);\n    border-bottom: 1px solid var(--rfs-border);\n}\n\n.widget {\n    padding: 0 6px;\n    margin: 3px 2px;\n    background-color: var(--rfs-raised);\n    border: 1px solid var(--rfs-border);\n    border-radius: 6px;\n}\n\n.widget .label {\n    padding: 0 4px;\n    color: var(--rfs-text-soft);\n}\n\n.widget .icon {\n    margin-right: 4px;\n    color: var(--rfs-accent);\n}\n\n.komorebi-workspaces .ws-btn {\n    padding: 2px 8px;\n    margin: 2px;\n    border-radius: 4px;\n    color: var(--rfs-mute);\n    background-color: transparent;\n}\n\n.komorebi-workspaces .ws-btn:hover {\n    background-color: var(--rfs-overlay);\n    color: var(--rfs-text);\n}\n\n.komorebi-workspaces .ws-btn.active {\n    background-color: var(--rfs-accent-fill);\n    color: #FFFFFF;\n}\n\n.clock-widget .label { color: var(--rfs-text); font-weight: 700; }\n.cpu-widget .icon, .cpu-widget .label { color: var(--rfs-signal); }\n.memory-widget .icon, .memory-widget .label { color: var(--rfs-secondary); }\n.wifi-widget .icon { color: var(--rfs-secondary); }\n.volume-widget .icon { color: var(--rfs-warning); }\n.power-menu-widget .label { color: var(--rfs-fault); }\n\n.context-menu {\n    background-color: var(--rfs-bg);\n    color: var(--rfs-text);\n    border: 1px solid var(--rfs-border-strong);\n    border-radius: 6px;\n    padding: 4px;\n}\n\n.context-menu::item:selected {\n    background-color: var(--rfs-accent-fill);\n    color: #FFFFFF;\n    border-radius: 4px;\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Border",
+          "hex": "#C8D0DA"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        }
+      ],
+      "preview": "apps/yasb/previews/cyclorama-day.svg"
+    }
+  ]
+}

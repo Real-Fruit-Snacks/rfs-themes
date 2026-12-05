@@ -1,0 +1,151 @@
+{
+  "slug": "tmux",
+  "app": "tmux",
+  "category": "CLI & TUI",
+  "homepage": "https://github.com/tmux/tmux",
+  "format": "tmux .conf Theme",
+  "install": "Source apps/tmux/cyclorama-dawn.tmux from ~/.tmux.conf and reload with tmux source-file",
+  "installSteps": [
+    "Copy `apps/tmux/cyclorama-dawn.tmux` (or `steel` / `day`) to `~/.config/tmux/themes/`.",
+    "Add `source-file ~/.config/tmux/themes/cyclorama-dawn.tmux` to `~/.tmux.conf` (or `~/.config/tmux/tmux.conf`).",
+    "Reload inside tmux with `tmux source-file ~/.tmux.conf`."
+  ],
+  "primaryFile": "apps/tmux/cyclorama-dawn.tmux",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn.tmux)",
+      "path": "apps/tmux/cyclorama-dawn.tmux"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel.tmux)",
+      "path": "apps/tmux/cyclorama-steel.tmux"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day.tmux)",
+      "path": "apps/tmux/cyclorama-day.tmux"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/tmux/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "True-color tmux status bar, Beacon Orange session pill, active pane borders, and AA copy-mode highlights.",
+      "file": "apps/tmux/cyclorama-dawn.tmux",
+      "copyLang": "conf",
+      "copyLabel": "Copy cyclorama-dawn.tmux",
+      "copySnippet": "# Cyclorama Dawn (LX 263 · Dark) for tmux\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\nset -g status on\nset -g status-interval 5\nset -g status-justify left\nset -g status-style \"bg=#070709,fg=#D6D8E0\"\n\n# Session pill (left) and host/clock telemetry (right)\nset -g status-left-length 40\nset -g status-right-length 80\nset -g status-left \"#[bg=#BD4811,fg=#FFFFFF,bold] #S #[bg=#070709,fg=#62646D] \"\nset -g status-right \"#[fg=#B3B5C0]%Y-%m-%d #[fg=#74B8E8,bold]%H:%M #[bg=#18496B,fg=#FFFFFF,bold] #h \"\n\n# Window tabs\nsetw -g window-status-separator \" \"\nsetw -g window-status-style \"bg=#070709,fg=#B3B5C0\"\nsetw -g window-status-format \" #I:#W \"\nsetw -g window-status-current-style \"bg=#18496B,fg=#FFFFFF,bold\"\nsetw -g window-status-current-format \" #I:#W#F \"\nsetw -g window-status-activity-style \"bg=#14141A,fg=#FFC247,bold\"\nsetw -g window-status-bell-style \"bg=#C92438,fg=#FFFFFF,bold\"\n\n# Pane borders & active indicator\nset -g pane-border-style \"fg=#2A2C35\"\nset -g pane-active-border-style \"fg=#FF9254\"\nset -g display-panes-colour \"#B3B5C0\"\nset -g display-panes-active-colour \"#FF9254\"\n\n# Messages, command prompt, and copy-mode selection\nset -g message-style \"bg=#0C0C10,fg=#FF9254,bold\"\nset -g message-command-style \"bg=#0C0C10,fg=#74B8E8,bold\"\nsetw -g mode-style \"bg=#3D2B24,fg=#F4F5F8,bold\"\nsetw -g clock-mode-colour \"#FF9254\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/tmux/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue tmux theme for WSL, Kali, and remote SSH multiplexers.",
+      "file": "apps/tmux/cyclorama-steel.tmux",
+      "copyLang": "conf",
+      "copyLabel": "Copy cyclorama-steel.tmux",
+      "copySnippet": "# Cyclorama Steel (LX 263 · Dark) for tmux\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\nset -g status on\nset -g status-interval 5\nset -g status-justify left\nset -g status-style \"bg=#07080B,fg=#D6DCE4\"\n\n# Session pill (left) and host/clock telemetry (right)\nset -g status-left-length 40\nset -g status-right-length 80\nset -g status-left \"#[bg=#18496B,fg=#FFFFFF,bold] #S #[bg=#07080B,fg=#637284] \"\nset -g status-right \"#[fg=#B3B5C0]%Y-%m-%d #[fg=#FF9254,bold]%H:%M #[bg=#BD4811,fg=#FFFFFF,bold] #h \"\n\n# Window tabs\nsetw -g window-status-separator \" \"\nsetw -g window-status-style \"bg=#07080B,fg=#B3B5C0\"\nsetw -g window-status-format \" #I:#W \"\nsetw -g window-status-current-style \"bg=#BD4811,fg=#FFFFFF,bold\"\nsetw -g window-status-current-format \" #I:#W#F \"\nsetw -g window-status-activity-style \"bg=#131820,fg=#FFC247,bold\"\nsetw -g window-status-bell-style \"bg=#C92438,fg=#FFFFFF,bold\"\n\n# Pane borders & active indicator\nset -g pane-border-style \"fg=#27313D\"\nset -g pane-active-border-style \"fg=#74B8E8\"\nset -g display-panes-colour \"#B3B5C0\"\nset -g display-panes-active-colour \"#74B8E8\"\n\n# Messages, command prompt, and copy-mode selection\nset -g message-style \"bg=#0C0C10,fg=#74B8E8,bold\"\nset -g message-command-style \"bg=#0C0C10,fg=#FF9254,bold\"\nsetw -g mode-style \"bg=#1D3B57,fg=#F4F5F8,bold\"\nsetw -g clock-mode-colour \"#74B8E8\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/tmux/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light tmux theme with crisp Steel & burnt Beacon indicators.",
+      "file": "apps/tmux/cyclorama-day.tmux",
+      "copyLang": "conf",
+      "copyLabel": "Copy cyclorama-day.tmux",
+      "copySnippet": "# Cyclorama Day (LX 512 · Light) for tmux\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\nset -g status on\nset -g status-interval 5\nset -g status-justify left\nset -g status-style \"bg=#EAEEF2,fg=#252A34\"\n\n# Session pill (left) and host/clock telemetry (right)\nset -g status-left-length 40\nset -g status-right-length 80\nset -g status-left \"#[bg=#18496B,fg=#FFFFFF,bold] #S #[bg=#EAEEF2,fg=#6E7682] \"\nset -g status-right \"#[fg=#474D59]%Y-%m-%d #[fg=#164669,bold]%H:%M #[bg=#AD3D0A,fg=#FFFFFF,bold] #h \"\n\n# Window tabs\nsetw -g window-status-separator \" \"\nsetw -g window-status-style \"bg=#EAEEF2,fg=#474D59\"\nsetw -g window-status-format \" #I:#W \"\nsetw -g window-status-current-style \"bg=#AD3D0A,fg=#FFFFFF,bold\"\nsetw -g window-status-current-format \" #I:#W#F \"\nsetw -g window-status-activity-style \"bg=#E3E8EE,fg=#885800,bold\"\nsetw -g window-status-bell-style \"bg=#B91C2E,fg=#FFFFFF,bold\"\n\n# Pane borders & active indicator\nset -g pane-border-style \"fg=#C8D0DA\"\nset -g pane-active-border-style \"fg=#AD3D0A\"\nset -g display-panes-colour \"#474D59\"\nset -g display-panes-active-colour \"#AD3D0A\"\n\n# Messages, command prompt, and copy-mode selection\nset -g message-style \"bg=#FFFFFF,fg=#AD3D0A,bold\"\nset -g message-command-style \"bg=#FFFFFF,fg=#164669,bold\"\nsetw -g mode-style \"bg=#C6DAEB,fg=#0D1016,bold\"\nsetw -g clock-mode-colour \"#AD3D0A\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        },
+        {
+          "label": "Signal",
+          "hex": "#127247"
+        }
+      ],
+      "preview": "apps/tmux/previews/cyclorama-day.svg"
+    }
+  ]
+}

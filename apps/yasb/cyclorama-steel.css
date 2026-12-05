@@ -1,0 +1,95 @@
+/* Cyclorama Steel (LX 263 · Dark) for YASB Reborn (Windows 11)
+ * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+ * Copy to %USERPROFILE%\.config\yasb\styles.css
+ */
+
+:root {
+    --rfs-bg: #050507;
+    --rfs-surface: #0C0C10;
+    --rfs-raised: #131820;
+    --rfs-overlay: #1A222E;
+    --rfs-border: #27313D;
+    --rfs-border-strong: #637284;
+    --rfs-text: #F4F5F8;
+    --rfs-text-soft: #D6DCE4;
+    --rfs-mute: #B3B5C0;
+    --rfs-accent: #74B8E8;
+    --rfs-accent-fill: #18496B;
+    --rfs-secondary: #FF9254;
+    --rfs-signal: #3DDC97;
+    --rfs-warning: #FFC247;
+    --rfs-fault: #FF5C6C;
+    --rfs-fault-fill: #C92438;
+}
+
+* {
+    font-size: 12px;
+    color: var(--rfs-text);
+    font-weight: 600;
+    font-family: "JetBrainsMono NFP", "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.yasb-bar {
+    padding: 0 8px;
+    background-color: var(--rfs-surface);
+    border-bottom: 1px solid var(--rfs-border);
+}
+
+.widget {
+    padding: 0 6px;
+    margin: 3px 2px;
+    background-color: var(--rfs-raised);
+    border: 1px solid var(--rfs-border);
+    border-radius: 6px;
+}
+
+.widget .label {
+    padding: 0 4px;
+    color: var(--rfs-text-soft);
+}
+
+.widget .icon {
+    margin-right: 4px;
+    color: var(--rfs-accent);
+}
+
+.komorebi-workspaces .ws-btn {
+    padding: 2px 8px;
+    margin: 2px;
+    border-radius: 4px;
+    color: var(--rfs-mute);
+    background-color: transparent;
+}
+
+.komorebi-workspaces .ws-btn:hover {
+    background-color: var(--rfs-overlay);
+    color: var(--rfs-text);
+}
+
+.komorebi-workspaces .ws-btn.active {
+    background-color: var(--rfs-accent-fill);
+    color: #FFFFFF;
+}
+
+.clock-widget .label { color: var(--rfs-text); font-weight: 700; }
+.cpu-widget .icon, .cpu-widget .label { color: var(--rfs-signal); }
+.memory-widget .icon, .memory-widget .label { color: var(--rfs-secondary); }
+.wifi-widget .icon { color: var(--rfs-secondary); }
+.volume-widget .icon { color: var(--rfs-warning); }
+.power-menu-widget .label { color: var(--rfs-fault); }
+
+.context-menu {
+    background-color: var(--rfs-bg);
+    color: var(--rfs-text);
+    border: 1px solid var(--rfs-border-strong);
+    border-radius: 6px;
+    padding: 4px;
+}
+
+.context-menu::item:selected {
+    background-color: var(--rfs-accent-fill);
+    color: #FFFFFF;
+    border-radius: 4px;
+}

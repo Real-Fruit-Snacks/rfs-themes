@@ -1,0 +1,29 @@
+Windows Registry Editor Version 5.00
+
+; Cyclorama Steel (LX 263 · Dark) for PuTTY
+; Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+; Creates a saved session named 'Cyclorama Steel'. Replace 'Cyclorama%20Steel' with 'Default%20Settings' to update defaults.
+
+[HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\Cyclorama%20Steel]
+"Colour0"="244,245,248"
+"Colour1"="116,184,232"
+"Colour2"="5,5,7"
+"Colour3"="12,12,16"
+"Colour4"="5,5,7"
+"Colour5"="116,184,232"
+"Colour6"="12,12,16"
+"Colour7"="140,150,166"
+"Colour8"="255,92,108"
+"Colour9"="255,146,84"
+"Colour10"="61,220,151"
+"Colour11"="108,232,178"
+"Colour12"="255,194,71"
+"Colour13"="255,212,117"
+"Colour14"="116,184,232"
+"Colour15"="153,205,242"
+"Colour16"="201,150,245"
+"Colour17"="220,184,250"
+"Colour18"="86,212,224"
+"Colour19"="133,227,236"
+"Colour20"="214,216,224"
+"Colour21"="244,245,248"

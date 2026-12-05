@@ -1,0 +1,151 @@
+{
+  "slug": "lsd",
+  "app": "lsd",
+  "category": "CLI & TUI",
+  "homepage": "https://github.com/lsd-rs/lsd",
+  "format": "lsd colors.yaml",
+  "install": "Copy colors.yaml to ~/.config/lsd/colors.yaml and set color.theme: custom in config.yaml",
+  "installSteps": [
+    "Copy `apps/lsd/cyclorama-dawn/colors.yaml` (or `steel` / `day`) into `~/.config/lsd/colors.yaml` (or `%APPDATA%\\lsd\\colors.yaml` on Windows).",
+    "In `~/.config/lsd/config.yaml`, enable `color: { theme: custom }`.",
+    "Run `lsd -la --git` to verify calibrated user, permission, size, date, and git-status tokens."
+  ],
+  "primaryFile": "apps/lsd/cyclorama-dawn/colors.yaml",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn/colors.yaml)",
+      "path": "apps/lsd/cyclorama-dawn/colors.yaml"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel/colors.yaml)",
+      "path": "apps/lsd/cyclorama-steel/colors.yaml"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day/colors.yaml)",
+      "path": "apps/lsd/cyclorama-day/colors.yaml"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/lsd/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "True-color `lsd` `colors.yaml` mapping permissions, sizes, recency dates, tree edges, and git status.",
+      "file": "apps/lsd/cyclorama-dawn/colors.yaml",
+      "copyLang": "yaml",
+      "copyLabel": "Copy cyclorama-dawn/colors.yaml",
+      "copySnippet": "# Cyclorama Dawn (LX 263 · Dark) for lsd (LSDeluxe)\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n# Copy to ~/.config/lsd/colors.yaml and set `color: { theme: custom }` in config.yaml\n\nuser: \"#FF9254\"\ngroup: \"#74B8E8\"\npermission:\n  read: \"#3DDC97\"\n  write: \"#FFC247\"\n  exec: \"#FF5C6C\"\n  exec-sticky: \"#C996F5\"\n  no-access: \"#8C8F9D\"\n  octal: \"#56D4E0\"\n  acl: \"#56D4E0\"\n  context: \"#74B8E8\"\ndate:\n  hour-old: \"#3DDC97\"\n  day-old: \"#56D4E0\"\n  older: \"#B3B5C0\"\nsize:\n  none: \"#8C8F9D\"\n  small: \"#3DDC97\"\n  medium: \"#FFC247\"\n  large: \"#FF5C6C\"\ninode:\n  valid: \"#74B8E8\"\n  invalid: \"#8C8F9D\"\nlinks:\n  valid: \"#56D4E0\"\n  invalid: \"#FF5C6C\"\ntree-edge: \"#62646D\"\ngit-status:\n  default: \"#8C8F9D\"\n  unmodified: \"#8C8F9D\"\n  ignored: \"#8C8F9D\"\n  new-in-index: \"#3DDC97\"\n  new-in-workdir: \"#3DDC97\"\n  typechange: \"#C996F5\"\n  deleted: \"#FF5C6C\"\n  renamed: \"#74B8E8\"\n  modified: \"#FFC247\"\n  conflicted: \"#FF5C6C\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/lsd/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue `lsd` custom color palette with AA-verified contrast.",
+      "file": "apps/lsd/cyclorama-steel/colors.yaml",
+      "copyLang": "yaml",
+      "copyLabel": "Copy cyclorama-steel/colors.yaml",
+      "copySnippet": "# Cyclorama Steel (LX 263 · Dark) for lsd (LSDeluxe)\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n# Copy to ~/.config/lsd/colors.yaml and set `color: { theme: custom }` in config.yaml\n\nuser: \"#74B8E8\"\ngroup: \"#FF9254\"\npermission:\n  read: \"#3DDC97\"\n  write: \"#FFC247\"\n  exec: \"#FF5C6C\"\n  exec-sticky: \"#C996F5\"\n  no-access: \"#8C96A6\"\n  octal: \"#56D4E0\"\n  acl: \"#56D4E0\"\n  context: \"#FF9254\"\ndate:\n  hour-old: \"#3DDC97\"\n  day-old: \"#56D4E0\"\n  older: \"#B3B5C0\"\nsize:\n  none: \"#8C96A6\"\n  small: \"#3DDC97\"\n  medium: \"#FFC247\"\n  large: \"#FF5C6C\"\ninode:\n  valid: \"#FF9254\"\n  invalid: \"#8C96A6\"\nlinks:\n  valid: \"#56D4E0\"\n  invalid: \"#FF5C6C\"\ntree-edge: \"#637284\"\ngit-status:\n  default: \"#8C96A6\"\n  unmodified: \"#8C96A6\"\n  ignored: \"#8C96A6\"\n  new-in-index: \"#3DDC97\"\n  new-in-workdir: \"#3DDC97\"\n  typechange: \"#C996F5\"\n  deleted: \"#FF5C6C\"\n  renamed: \"#FF9254\"\n  modified: \"#FFC247\"\n  conflicted: \"#FF5C6C\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Signal",
+          "hex": "#3DDC97"
+        }
+      ],
+      "preview": "apps/lsd/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light `lsd` `colors.yaml` for bright terminals.",
+      "file": "apps/lsd/cyclorama-day/colors.yaml",
+      "copyLang": "yaml",
+      "copyLabel": "Copy cyclorama-day/colors.yaml",
+      "copySnippet": "# Cyclorama Day (LX 512 · Light) for lsd (LSDeluxe)\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n# Copy to ~/.config/lsd/colors.yaml and set `color: { theme: custom }` in config.yaml\n\nuser: \"#AD3D0A\"\ngroup: \"#164669\"\npermission:\n  read: \"#127247\"\n  write: \"#885800\"\n  exec: \"#B91C2E\"\n  exec-sticky: \"#6B38B8\"\n  no-access: \"#58606E\"\n  octal: \"#0E6674\"\n  acl: \"#0E6674\"\n  context: \"#164669\"\ndate:\n  hour-old: \"#127247\"\n  day-old: \"#0E6674\"\n  older: \"#474D59\"\nsize:\n  none: \"#58606E\"\n  small: \"#127247\"\n  medium: \"#885800\"\n  large: \"#B91C2E\"\ninode:\n  valid: \"#164669\"\n  invalid: \"#58606E\"\nlinks:\n  valid: \"#0E6674\"\n  invalid: \"#B91C2E\"\ntree-edge: \"#6E7682\"\ngit-status:\n  default: \"#58606E\"\n  unmodified: \"#58606E\"\n  ignored: \"#58606E\"\n  new-in-index: \"#127247\"\n  new-in-workdir: \"#127247\"\n  typechange: \"#6B38B8\"\n  deleted: \"#B91C2E\"\n  renamed: \"#164669\"\n  modified: \"#885800\"\n  conflicted: \"#B91C2E\"\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        },
+        {
+          "label": "Signal",
+          "hex": "#127247"
+        }
+      ],
+      "preview": "apps/lsd/previews/cyclorama-day.svg"
+    }
+  ]
+}

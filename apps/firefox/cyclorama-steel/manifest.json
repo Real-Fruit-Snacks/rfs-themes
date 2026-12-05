@@ -1,0 +1,55 @@
+{
+  "manifest_version": 2,
+  "name": "Cyclorama Steel (LX 263)",
+  "version": "2.3.2",
+  "author": "Real-Fruit-Snacks",
+  "description": "Cool steel-charcoal dark stage with Steel Blue controls and Beacon Orange highlights. (Real-Fruit-Snacks/rfs-themes)",
+  "homepage_url": "https://github.com/Real-Fruit-Snacks/rfs-themes",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cyclorama-steel@rfs-themes.real-fruit-snacks.dev",
+      "strict_min_version": "115.0"
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "#07080B",
+      "frame_inactive": "#050507",
+      "tab_background_text": "#B3B5C0",
+      "tab_selected": "#0C0C10",
+      "tab_text": "#F4F5F8",
+      "tab_line": "#74B8E8",
+      "tab_loading": "#74B8E8",
+      "toolbar": "#0C0C10",
+      "toolbar_text": "#F4F5F8",
+      "toolbar_top_separator": "#27313D",
+      "toolbar_bottom_separator": "#27313D",
+      "toolbar_vertical_separator": "#27313D",
+      "toolbar_field": "#131820",
+      "toolbar_field_text": "#F4F5F8",
+      "toolbar_field_border": "#27313D",
+      "toolbar_field_focus": "#050507",
+      "toolbar_field_text_focus": "#F4F5F8",
+      "toolbar_field_border_focus": "#74B8E8",
+      "toolbar_field_highlight": "#18496B",
+      "toolbar_field_highlight_text": "#FFFFFF",
+      "icons": "#D6DCE4",
+      "icons_attention": "#74B8E8",
+      "button_background_hover": "#131820",
+      "button_background_active": "#1A222E",
+      "popup": "#0C0C10",
+      "popup_text": "#F4F5F8",
+      "popup_border": "#637284",
+      "popup_highlight": "#18496B",
+      "popup_highlight_text": "#FFFFFF",
+      "sidebar": "#0C0C10",
+      "sidebar_text": "#F4F5F8",
+      "sidebar_border": "#27313D",
+      "sidebar_highlight": "#18496B",
+      "sidebar_highlight_text": "#FFFFFF",
+      "ntp_background": "#050507",
+      "ntp_card_background": "#0C0C10",
+      "ntp_text": "#F4F5F8"
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "slug": "thunderbird",
+  "app": "Thunderbird",
+  "category": "Browsers & Desktop",
+  "homepage": "https://www.thunderbird.net/",
+  "format": "Thunderbird WebExtension Theme",
+  "install": "Zip cyclorama-dawn/ as .xpi and install via Add-ons and Themes -> Install Add-on From File",
+  "installSteps": [
+    "Zip the contents of `apps/thunderbird/cyclorama-dawn/` (so `manifest.json` is at the archive root) into `cyclorama-dawn.xpi`.",
+    "Open Thunderbird -> Tools -> Add-ons and Themes -> gear icon -> `Install Add-on From File...`.",
+    "Select your `.xpi` file — Thunderbird applies the theme immediately (supports Supernova 115+ and Nebula 128+)."
+  ],
+  "primaryFile": "apps/thunderbird/cyclorama-dawn/manifest.json",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn/manifest.json)",
+      "path": "apps/thunderbird/cyclorama-dawn/manifest.json"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel/manifest.json)",
+      "path": "apps/thunderbird/cyclorama-steel/manifest.json"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day/manifest.json)",
+      "path": "apps/thunderbird/cyclorama-day/manifest.json"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/thunderbird/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Thunderbird 115+/128+ WebExtension theme with matte folder rail, Beacon tab line, and AA contrast.",
+      "file": "apps/thunderbird/cyclorama-dawn/manifest.json",
+      "copyLang": "json",
+      "copyLabel": "Copy cyclorama-dawn/manifest.json",
+      "copySnippet": "{\n  \"manifest_version\": 2,\n  \"name\": \"Cyclorama Dawn (LX 263)\",\n  \"version\": \"2.3.2\",\n  \"author\": \"Real-Fruit-Snacks\",\n  \"description\": \"Matte #050507 dark stage with Beacon Orange focus and Steel Blue secondary accents. (Real-Fruit-Snacks/rfs-themes)\",\n  \"homepage_url\": \"https://github.com/Real-Fruit-Snacks/rfs-themes\",\n  \"browser_specific_settings\": {\n    \"gecko\": {\n      \"id\": \"cyclorama-dawn-tb@rfs-themes.real-fruit-snacks.dev\",\n      \"strict_min_version\": \"115.0\"\n    }\n  },\n  \"theme\": {\n    \"colors\": {\n      \"frame\": \"#070709\",\n      \"frame_inactive\": \"#050507\",\n      \"tab_background_text\": \"#B3B5C0\",\n      \"tab_selected\": \"#0C0C10\",\n      \"tab_text\": \"#F4F5F8\",\n      \"tab_line\": \"#FF9254\",\n      \"toolbar\": \"#0C0C10\",\n      \"toolbar_text\": \"#F4F5F8\",\n      \"toolbar_top_separator\": \"#2A2C35\",\n      \"toolbar_bottom_separator\": \"#2A2C35\",\n      \"toolbar_vertical_separator\": \"#2A2C35\",\n      \"toolbar_field\": \"#14141A\",\n      \"toolbar_field_text\": \"#F4F5F8\",\n      \"toolbar_field_border\": \"#2A2C35\",\n      \"toolbar_field_focus\": \"#050507\",\n      \"toolbar_field_text_focus\": \"#F4F5F8\",\n      \"toolbar_field_border_focus\": \"#FF9254\",\n      \"toolbar_field_highlight\": \"#BD4811\",\n      \"toolbar_field_highlight_text\": \"#FFFFFF\",\n      \"icons\": \"#D6D8E0\",\n      \"icons_attention\": \"#FF9254\",\n      \"button_background_hover\": \"#14141A\",\n      \"button_background_active\": \"#1C1D26\",\n      \"popup\": \"#0C0C10\",\n      \"popup_text\": \"#F4F5F8\",\n      \"popup_border\": \"#62646D\",\n      \"popup_highlight\": \"#BD4811\",\n      \"popup_highlight_text\": \"#FFFFFF\",\n      \"sidebar\": \"#0C0C10\",\n      \"sidebar_text\": \"#F4F5F8\",\n      \"sidebar_border\": \"#2A2C35\",\n      \"sidebar_highlight\": \"#BD4811\",\n      \"sidebar_highlight_text\": \"#FFFFFF\"\n    }\n  }\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Border",
+          "hex": "#2A2C35"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        }
+      ],
+      "preview": "apps/thunderbird/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue Thunderbird mail theme with crisp sidebar highlight and dark toolbars.",
+      "file": "apps/thunderbird/cyclorama-steel/manifest.json",
+      "copyLang": "json",
+      "copyLabel": "Copy cyclorama-steel/manifest.json",
+      "copySnippet": "{\n  \"manifest_version\": 2,\n  \"name\": \"Cyclorama Steel (LX 263)\",\n  \"version\": \"2.3.2\",\n  \"author\": \"Real-Fruit-Snacks\",\n  \"description\": \"Cool steel-charcoal dark stage with Steel Blue controls and Beacon Orange highlights. (Real-Fruit-Snacks/rfs-themes)\",\n  \"homepage_url\": \"https://github.com/Real-Fruit-Snacks/rfs-themes\",\n  \"browser_specific_settings\": {\n    \"gecko\": {\n      \"id\": \"cyclorama-steel-tb@rfs-themes.real-fruit-snacks.dev\",\n      \"strict_min_version\": \"115.0\"\n    }\n  },\n  \"theme\": {\n    \"colors\": {\n      \"frame\": \"#07080B\",\n      \"frame_inactive\": \"#050507\",\n      \"tab_background_text\": \"#B3B5C0\",\n      \"tab_selected\": \"#0C0C10\",\n      \"tab_text\": \"#F4F5F8\",\n      \"tab_line\": \"#74B8E8\",\n      \"toolbar\": \"#0C0C10\",\n      \"toolbar_text\": \"#F4F5F8\",\n      \"toolbar_top_separator\": \"#27313D\",\n      \"toolbar_bottom_separator\": \"#27313D\",\n      \"toolbar_vertical_separator\": \"#27313D\",\n      \"toolbar_field\": \"#131820\",\n      \"toolbar_field_text\": \"#F4F5F8\",\n      \"toolbar_field_border\": \"#27313D\",\n      \"toolbar_field_focus\": \"#050507\",\n      \"toolbar_field_text_focus\": \"#F4F5F8\",\n      \"toolbar_field_border_focus\": \"#74B8E8\",\n      \"toolbar_field_highlight\": \"#18496B\",\n      \"toolbar_field_highlight_text\": \"#FFFFFF\",\n      \"icons\": \"#D6DCE4\",\n      \"icons_attention\": \"#74B8E8\",\n      \"button_background_hover\": \"#131820\",\n      \"button_background_active\": \"#1A222E\",\n      \"popup\": \"#0C0C10\",\n      \"popup_text\": \"#F4F5F8\",\n      \"popup_border\": \"#637284\",\n      \"popup_highlight\": \"#18496B\",\n      \"popup_highlight_text\": \"#FFFFFF\",\n      \"sidebar\": \"#0C0C10\",\n      \"sidebar_text\": \"#F4F5F8\",\n      \"sidebar_border\": \"#27313D\",\n      \"sidebar_highlight\": \"#18496B\",\n      \"sidebar_highlight_text\": \"#FFFFFF\"\n    }\n  }\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Border",
+          "hex": "#27313D"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        }
+      ],
+      "preview": "apps/thunderbird/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light Thunderbird theme for bright desktop email sessions.",
+      "file": "apps/thunderbird/cyclorama-day/manifest.json",
+      "copyLang": "json",
+      "copyLabel": "Copy cyclorama-day/manifest.json",
+      "copySnippet": "{\n  \"manifest_version\": 2,\n  \"name\": \"Cyclorama Day (LX 512)\",\n  \"version\": \"2.3.2\",\n  \"author\": \"Real-Fruit-Snacks\",\n  \"description\": \"Crisp #F5F7F9 Alabaster Day light workspace with white panels, burnt Beacon links, and Steel buttons. (Real-Fruit-Snacks/rfs-themes)\",\n  \"homepage_url\": \"https://github.com/Real-Fruit-Snacks/rfs-themes\",\n  \"browser_specific_settings\": {\n    \"gecko\": {\n      \"id\": \"cyclorama-day-tb@rfs-themes.real-fruit-snacks.dev\",\n      \"strict_min_version\": \"115.0\"\n    }\n  },\n  \"theme\": {\n    \"colors\": {\n      \"frame\": \"#EAEEF2\",\n      \"frame_inactive\": \"#F5F7F9\",\n      \"tab_background_text\": \"#474D59\",\n      \"tab_selected\": \"#FFFFFF\",\n      \"tab_text\": \"#0D1016\",\n      \"tab_line\": \"#AD3D0A\",\n      \"toolbar\": \"#FFFFFF\",\n      \"toolbar_text\": \"#0D1016\",\n      \"toolbar_top_separator\": \"#C8D0DA\",\n      \"toolbar_bottom_separator\": \"#C8D0DA\",\n      \"toolbar_vertical_separator\": \"#C8D0DA\",\n      \"toolbar_field\": \"#E3E8EE\",\n      \"toolbar_field_text\": \"#0D1016\",\n      \"toolbar_field_border\": \"#C8D0DA\",\n      \"toolbar_field_focus\": \"#F5F7F9\",\n      \"toolbar_field_text_focus\": \"#0D1016\",\n      \"toolbar_field_border_focus\": \"#AD3D0A\",\n      \"toolbar_field_highlight\": \"#18496B\",\n      \"toolbar_field_highlight_text\": \"#FFFFFF\",\n      \"icons\": \"#252A34\",\n      \"icons_attention\": \"#AD3D0A\",\n      \"button_background_hover\": \"#E3E8EE\",\n      \"button_background_active\": \"#D7DFE8\",\n      \"popup\": \"#FFFFFF\",\n      \"popup_text\": \"#0D1016\",\n      \"popup_border\": \"#6E7682\",\n      \"popup_highlight\": \"#18496B\",\n      \"popup_highlight_text\": \"#FFFFFF\",\n      \"sidebar\": \"#FFFFFF\",\n      \"sidebar_text\": \"#0D1016\",\n      \"sidebar_border\": \"#C8D0DA\",\n      \"sidebar_highlight\": \"#18496B\",\n      \"sidebar_highlight_text\": \"#FFFFFF\"\n    }\n  }\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Border",
+          "hex": "#C8D0DA"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        }
+      ],
+      "preview": "apps/thunderbird/previews/cyclorama-day.svg"
+    }
+  ]
+}

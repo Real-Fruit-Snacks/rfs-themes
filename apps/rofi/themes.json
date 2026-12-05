@@ -1,0 +1,151 @@
+{
+  "slug": "rofi",
+  "app": "Rofi",
+  "category": "Browsers & Desktop",
+  "homepage": "https://github.com/davatorium/rofi",
+  "format": "Rofi .rasi Theme",
+  "install": "Copy cyclorama-*.rasi to ~/.config/rofi/themes/ and import via @theme in config.rasi",
+  "installSteps": [
+    "Copy `apps/rofi/cyclorama-*.rasi` into `~/.config/rofi/themes/` (or `~/.local/share/rofi/themes/`).",
+    "Add `@theme \"~/.config/rofi/themes/cyclorama-dawn.rasi\"` to `~/.config/rofi/config.rasi`.",
+    "Test immediately with `rofi -show drun -theme apps/rofi/cyclorama-dawn.rasi`."
+  ],
+  "primaryFile": "apps/rofi/cyclorama-dawn.rasi",
+  "files": [
+    {
+      "label": "Cyclorama Dawn (cyclorama-dawn.rasi)",
+      "path": "apps/rofi/cyclorama-dawn.rasi"
+    },
+    {
+      "label": "Cyclorama Steel (cyclorama-steel.rasi)",
+      "path": "apps/rofi/cyclorama-steel.rasi"
+    },
+    {
+      "label": "Cyclorama Day (cyclorama-day.rasi)",
+      "path": "apps/rofi/cyclorama-day.rasi"
+    },
+    {
+      "label": "Install & Token Guide (README.md)",
+      "path": "apps/rofi/README.md"
+    }
+  ],
+  "themes": [
+    {
+      "id": "cyclorama-dawn",
+      "name": "Cyclorama Dawn",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Beacon Orange",
+      "tagline": "Centered Linux/Kali Rofi `.rasi` launcher theme with Beacon Orange border and AA-verified selected rows.",
+      "file": "apps/rofi/cyclorama-dawn.rasi",
+      "copyLang": "css",
+      "copyLabel": "Copy cyclorama-dawn.rasi",
+      "copySnippet": "/* Cyclorama Dawn (LX 263 · Dark) for Rofi\n * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n */\n\n* {\n    bg:          #050507;\n    surface:     #0C0C10;\n    raised:      #14141A;\n    border-col:  #62646D;\n    fg:          #F4F5F8;\n    fg-soft:     #D6D8E0;\n    mute:        #B3B5C0;\n    accent:      #FF9254;\n    accent-fill: #BD4811;\n    secondary:   #74B8E8;\n    urgent:      #C92438;\n\n    background-color: transparent;\n    text-color:       @fg;\n    margin:           0px;\n    padding:          0px;\n    spacing:          0px;\n}\n\nwindow {\n    location:         center;\n    width:            560px;\n    background-color: @bg;\n    border:           2px;\n    border-color:     @accent;\n    border-radius:    8px;\n    padding:          12px;\n}\n\nmainbox {\n    spacing:          10px;\n    children:         [ inputbar, message, listview ];\n}\n\ninputbar {\n    background-color: @raised;\n    border:           1px;\n    border-color:     @border-col;\n    border-radius:    6px;\n    padding:          10px 12px;\n    spacing:          10px;\n    children:         [ prompt, entry ];\n}\n\nprompt {\n    text-color:       @accent;\n    font:             \"JetBrains Mono Bold 11\";\n}\n\nentry {\n    placeholder:       \"Search applications...\";\n    placeholder-color: @mute;\n    text-color:        @fg;\n    cursor:            text;\n}\n\nmessage {\n    background-color: @surface;\n    border:           1px;\n    border-color:     @border-col;\n    border-radius:    6px;\n    padding:          8px 10px;\n}\n\ntextbox {\n    text-color:       @fg-soft;\n}\n\nlistview {\n    lines:            8;\n    columns:          1;\n    fixed-height:     false;\n    scrollbar:        false;\n    spacing:          4px;\n}\n\nelement {\n    padding:          8px 10px;\n    spacing:          10px;\n    border-radius:    6px;\n    background-color: transparent;\n    text-color:       @fg-soft;\n    cursor:           pointer;\n}\n\nelement normal.active,\nelement alternate.active {\n    text-color:       @secondary;\n}\n\nelement normal.urgent,\nelement alternate.urgent {\n    background-color: @urgent;\n    text-color:       #FFFFFF;\n}\n\nelement selected.normal,\nelement selected.active {\n    background-color: @accent-fill;\n    text-color:       #FFFFFF;\n}\n\nelement selected.urgent {\n    background-color: @urgent;\n    text-color:       #FFFFFF;\n}\n\nelement-icon {\n    size:             1.2em;\n    background-color: inherit;\n}\n\nelement-text {\n    background-color: inherit;\n    text-color:       inherit;\n    vertical-align:   0.5;\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Border",
+          "hex": "#2A2C35"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#FF9254"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#74B8E8"
+        }
+      ],
+      "preview": "apps/rofi/previews/cyclorama-dawn.svg"
+    },
+    {
+      "id": "cyclorama-steel",
+      "name": "Cyclorama Steel",
+      "lx": "LX 263",
+      "mode": "dark",
+      "accentRole": "Steel Blue",
+      "tagline": "LX 263 Steel Blue Rofi theme matching i3, Sway, and Hyprland setups.",
+      "file": "apps/rofi/cyclorama-steel.rasi",
+      "copyLang": "css",
+      "copyLabel": "Copy cyclorama-steel.rasi",
+      "copySnippet": "/* Cyclorama Steel (LX 263 · Dark) for Rofi\n * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n */\n\n* {\n    bg:          #050507;\n    surface:     #0C0C10;\n    raised:      #131820;\n    border-col:  #637284;\n    fg:          #F4F5F8;\n    fg-soft:     #D6DCE4;\n    mute:        #B3B5C0;\n    accent:      #74B8E8;\n    accent-fill: #18496B;\n    secondary:   #FF9254;\n    urgent:      #C92438;\n\n    background-color: transparent;\n    text-color:       @fg;\n    margin:           0px;\n    padding:          0px;\n    spacing:          0px;\n}\n\nwindow {\n    location:         center;\n    width:            560px;\n    background-color: @bg;\n    border:           2px;\n    border-color:     @accent;\n    border-radius:    8px;\n    padding:          12px;\n}\n\nmainbox {\n    spacing:          10px;\n    children:         [ inputbar, message, listview ];\n}\n\ninputbar {\n    background-color: @raised;\n    border:           1px;\n    border-color:     @border-col;\n    border-radius:    6px;\n    padding:          10px 12px;\n    spacing:          10px;\n    children:         [ prompt, entry ];\n}\n\nprompt {\n    text-color:       @accent;\n    font:             \"JetBrains Mono Bold 11\";\n}\n\nentry {\n    placeholder:       \"Search applications...\";\n    placeholder-color: @mute;\n    text-color:        @fg;\n    cursor:            text;\n}\n\nmessage {\n    background-color: @surface;\n    border:           1px;\n    border-color:     @border-col;\n    border-radius:    6px;\n    padding:          8px 10px;\n}\n\ntextbox {\n    text-color:       @fg-soft;\n}\n\nlistview {\n    lines:            8;\n    columns:          1;\n    fixed-height:     false;\n    scrollbar:        false;\n    spacing:          4px;\n}\n\nelement {\n    padding:          8px 10px;\n    spacing:          10px;\n    border-radius:    6px;\n    background-color: transparent;\n    text-color:       @fg-soft;\n    cursor:           pointer;\n}\n\nelement normal.active,\nelement alternate.active {\n    text-color:       @secondary;\n}\n\nelement normal.urgent,\nelement alternate.urgent {\n    background-color: @urgent;\n    text-color:       #FFFFFF;\n}\n\nelement selected.normal,\nelement selected.active {\n    background-color: @accent-fill;\n    text-color:       #FFFFFF;\n}\n\nelement selected.urgent {\n    background-color: @urgent;\n    text-color:       #FFFFFF;\n}\n\nelement-icon {\n    size:             1.2em;\n    background-color: inherit;\n}\n\nelement-text {\n    background-color: inherit;\n    text-color:       inherit;\n    vertical-align:   0.5;\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#050507"
+        },
+        {
+          "label": "Surface",
+          "hex": "#0C0C10"
+        },
+        {
+          "label": "Border",
+          "hex": "#27313D"
+        },
+        {
+          "label": "Text",
+          "hex": "#F4F5F8"
+        },
+        {
+          "label": "Accent",
+          "hex": "#74B8E8"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#FF9254"
+        }
+      ],
+      "preview": "apps/rofi/previews/cyclorama-steel.svg"
+    },
+    {
+      "id": "cyclorama-day",
+      "name": "Cyclorama Day",
+      "lx": "LX 512",
+      "mode": "light",
+      "accentRole": "Alabaster Day",
+      "tagline": "LX 512 Alabaster Day light Rofi `.rasi` launcher theme.",
+      "file": "apps/rofi/cyclorama-day.rasi",
+      "copyLang": "css",
+      "copyLabel": "Copy cyclorama-day.rasi",
+      "copySnippet": "/* Cyclorama Day (LX 512 · Light) for Rofi\n * Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n */\n\n* {\n    bg:          #F5F7F9;\n    surface:     #FFFFFF;\n    raised:      #E3E8EE;\n    border-col:  #6E7682;\n    fg:          #0D1016;\n    fg-soft:     #252A34;\n    mute:        #474D59;\n    accent:      #AD3D0A;\n    accent-fill: #18496B;\n    secondary:   #164669;\n    urgent:      #B91C2E;\n\n    background-color: transparent;\n    text-color:       @fg;\n    margin:           0px;\n    padding:          0px;\n    spacing:          0px;\n}\n\nwindow {\n    location:         center;\n    width:            560px;\n    background-color: @bg;\n    border:           2px;\n    border-color:     @accent;\n    border-radius:    8px;\n    padding:          12px;\n}\n\nmainbox {\n    spacing:          10px;\n    children:         [ inputbar, message, listview ];\n}\n\ninputbar {\n    background-color: @raised;\n    border:           1px;\n    border-color:     @border-col;\n    border-radius:    6px;\n    padding:          10px 12px;\n    spacing:          10px;\n    children:         [ prompt, entry ];\n}\n\nprompt {\n    text-color:       @accent;\n    font:             \"JetBrains Mono Bold 11\";\n}\n\nentry {\n    placeholder:       \"Search applications...\";\n    placeholder-color: @mute;\n    text-color:        @fg;\n    cursor:            text;\n}\n\nmessage {\n    background-color: @surface;\n    border:           1px;\n    border-color:     @border-col;\n    border-radius:    6px;\n    padding:          8px 10px;\n}\n\ntextbox {\n    text-color:       @fg-soft;\n}\n\nlistview {\n    lines:            8;\n    columns:          1;\n    fixed-height:     false;\n    scrollbar:        false;\n    spacing:          4px;\n}\n\nelement {\n    padding:          8px 10px;\n    spacing:          10px;\n    border-radius:    6px;\n    background-color: transparent;\n    text-color:       @fg-soft;\n    cursor:           pointer;\n}\n\nelement normal.active,\nelement alternate.active {\n    text-color:       @secondary;\n}\n\nelement normal.urgent,\nelement alternate.urgent {\n    background-color: @urgent;\n    text-color:       #FFFFFF;\n}\n\nelement selected.normal,\nelement selected.active {\n    background-color: @accent-fill;\n    text-color:       #FFFFFF;\n}\n\nelement selected.urgent {\n    background-color: @urgent;\n    text-color:       #FFFFFF;\n}\n\nelement-icon {\n    size:             1.2em;\n    background-color: inherit;\n}\n\nelement-text {\n    background-color: inherit;\n    text-color:       inherit;\n    vertical-align:   0.5;\n}\n",
+      "swatches": [
+        {
+          "label": "BG",
+          "hex": "#F5F7F9"
+        },
+        {
+          "label": "Surface",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Border",
+          "hex": "#C8D0DA"
+        },
+        {
+          "label": "Text",
+          "hex": "#0D1016"
+        },
+        {
+          "label": "Accent",
+          "hex": "#AD3D0A"
+        },
+        {
+          "label": "Secondary",
+          "hex": "#164669"
+        }
+      ],
+      "preview": "apps/rofi/previews/cyclorama-day.svg"
+    }
+  ]
+}
