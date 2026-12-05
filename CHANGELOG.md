@@ -2,7 +2,7 @@
 
 Each release publishes `rfs-themes-vX.Y.Z.zip` (all application ports, canonical tokens, documentation, and builders) alongside `SHA256SUMS.txt`.
 
-## Unreleased
+## 1.1.0 (2026-12-05)
 
 Doubled the application catalog from 28 to **56 application ports (168 verified Cyclorama Dawn variants)** across **6 categories**, adding bespoke `660×390` SVG preview renderers and full schema/contrast verification for every new format.
 
