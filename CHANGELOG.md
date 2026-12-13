@@ -2,7 +2,7 @@
 
 Each release publishes `rfs-themes-vX.Y.Z.zip` (all application ports, canonical tokens, documentation, and builders) alongside `SHA256SUMS.txt`.
 
-## Unreleased
+## 1.2.0 (2026-12-13)
 
 - Download an individual app ZIP from the gallery. Each ZIP includes all three themes, the install guide and any companion files.
 - Search and compare the 168 previews on a phone or desktop. Copy a color, share a preview link or save a settings snippet separately.
