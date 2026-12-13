@@ -1,6 +1,12 @@
 {
-  "name": "rfs-themes — Real-Fruit-Snacks",
-  "short_name": "rfs-themes",
+  "name": "RFS Themes",
+  "short_name": "RFS Themes",
+  "description": "Dark and light themes for 56 editors, terminals and apps",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#050507",
+  "theme_color": "#050507",
   "icons": [
     {
       "src": "icon-192.png",
@@ -18,7 +24,5 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ],
-  "theme_color": "#050507",
-  "background_color": "#050507"
+  ]
 }

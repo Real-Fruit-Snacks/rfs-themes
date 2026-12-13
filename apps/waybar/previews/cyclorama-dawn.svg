@@ -1,22 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" width="660" height="390" role="img" aria-label="Waybar Cyclorama Dawn (LX 263 DARK) theme preview">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" width="660" height="390" role="img" aria-label="Waybar in Cyclorama Dawn">
   <defs>
-    <linearGradient id="hbeam" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#74B8E8"/>
-      <stop offset="100%" stop-color="#F06E2B"/>
+    <linearGradient id="hbeam">
+      <stop stop-color="#74B8E8"/><stop offset="1" stop-color="#F06E2B"/>
     </linearGradient>
     <clipPath id="frame-clip"><rect x="1" y="1" width="658" height="388" rx="11"/></clipPath>
   </defs>
   <g clip-path="url(#frame-clip)">
     <rect width="660" height="390" fill="#050507"/>
-    <rect width="660" height="3" fill="url(#hbeam)"/>
-
-    <!-- Top chrome bar -->
-    <rect x="0" y="3" width="660" height="33" fill="#0C0C10"/>
-    <line x1="0" y1="36" x2="660" y2="36" stroke="#2A2C35" stroke-width="1"/>
-    <rect x="14" y="10" width="84" height="19" rx="4" fill="#14141A" stroke="#2A2C35" stroke-width="1"/>
-    <text x="23" y="23" fill="#FF9254" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">[waybar]</text>
-    <text x="110" y="23" fill="#F4F5F8" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">Cyclorama Dawn</text>
-    <text x="646" y="23" text-anchor="end" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="600">LX 263 · DARK · WAYLAND</text>
+    <rect width="660" height="36" fill="#0C0C10"/>
+    <path d="M0 35.5H660" stroke="#2A2C35"/>
+    <path d="M14 24L20 12H25L19 24ZM22 24L28 12H33L27 24ZM30 24L36 12H41L35 24Z" fill="#FF9254"/>
+    <g font-family="system-ui,sans-serif" font-weight="650" font-size="13">
+      <text x="52" y="23" fill="#F4F5F8">Waybar</text>
+      <text x="646" y="23" text-anchor="end" fill="#FF9254">Cyclorama Dawn</text>
+    </g>
 
     
     <!-- Desktop wallpaper stage -->
@@ -62,10 +59,10 @@
     <text x="68" y="286" fill="#3DDC97" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">[ok] WCAG AA text, pill, and icon contrast verified</text>
     
 
-    <!-- Bottom palette telemetry ribbon -->
+    <!-- Reference colors -->
     <rect x="0" y="346" width="660" height="44" fill="#0C0C10"/>
     <line x1="0" y1="346" x2="660" y2="346" stroke="#2A2C35" stroke-width="1"/>
-    <rect x="18.0" y="357" width="56" height="10" rx="2.5" fill="#050507" stroke="#2A2C35" stroke-width="0.8"/><text x="46.0" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">BG</text><rect x="80.4" y="357" width="56" height="10" rx="2.5" fill="#0C0C10" stroke="#2A2C35" stroke-width="0.8"/><text x="108.4" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">SURF</text><rect x="142.8" y="357" width="56" height="10" rx="2.5" fill="#14141A" stroke="#2A2C35" stroke-width="0.8"/><text x="170.8" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">RAISED</text><rect x="205.2" y="357" width="56" height="10" rx="2.5" fill="#FF9254" stroke="#2A2C35" stroke-width="0.8"/><text x="233.2" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ACCENT</text><rect x="267.6" y="357" width="56" height="10" rx="2.5" fill="#74B8E8" stroke="#2A2C35" stroke-width="0.8"/><text x="295.6" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">STEEL</text><rect x="330.0" y="357" width="56" height="10" rx="2.5" fill="#74B8E8" stroke="#2A2C35" stroke-width="0.8"/><text x="358.0" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">KW</text><rect x="392.4" y="357" width="56" height="10" rx="2.5" fill="#FF9254" stroke="#2A2C35" stroke-width="0.8"/><text x="420.4" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">FN</text><rect x="454.8" y="357" width="56" height="10" rx="2.5" fill="#FFC247" stroke="#2A2C35" stroke-width="0.8"/><text x="482.8" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">STR</text><rect x="517.2" y="357" width="56" height="10" rx="2.5" fill="#3DDC97" stroke="#2A2C35" stroke-width="0.8"/><text x="545.2" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">OK</text><rect x="579.6" y="357" width="56" height="10" rx="2.5" fill="#FF5C6C" stroke="#2A2C35" stroke-width="0.8"/><text x="607.6" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ERR</text>
+    <rect x="14.0" y="357" width="58" height="10" rx="2.5" fill="#050507" stroke="#2A2C35" stroke-width="0.8"/><text x="43.0" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="600">BG</text><rect x="77.8" y="357" width="58" height="10" rx="2.5" fill="#0C0C10" stroke="#2A2C35" stroke-width="0.8"/><text x="106.8" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="600">SURF</text><rect x="141.5" y="357" width="58" height="10" rx="2.5" fill="#14141A" stroke="#2A2C35" stroke-width="0.8"/><text x="170.5" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="600">RAISED</text><rect x="205.2" y="357" width="58" height="10" rx="2.5" fill="#FF9254" stroke="#2A2C35" stroke-width="0.8"/><text x="234.2" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="600">ACCENT</text><rect x="269.0" y="357" width="58" height="10" rx="2.5" fill="#74B8E8" stroke="#2A2C35" stroke-width="0.8"/><text x="298.0" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="600">STEEL</text><rect x="332.8" y="357" width="58" height="10" rx="2.5" fill="#74B8E8" stroke="#2A2C35" stroke-width="0.8"/><text x="361.8" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="600">KW</text><rect x="396.5" y="357" width="58" height="10" rx="2.5" fill="#FF9254" stroke="#2A2C35" stroke-width="0.8"/><text x="425.5" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="600">FN</text><rect x="460.2" y="357" width="58" height="10" rx="2.5" fill="#FFC247" stroke="#2A2C35" stroke-width="0.8"/><text x="489.2" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="600">STR</text><rect x="524.0" y="357" width="58" height="10" rx="2.5" fill="#3DDC97" stroke="#2A2C35" stroke-width="0.8"/><text x="553.0" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="600">OK</text><rect x="587.8" y="357" width="58" height="10" rx="2.5" fill="#FF5C6C" stroke="#2A2C35" stroke-width="0.8"/><text x="616.8" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="600">ERR</text>
   </g>
   <rect x="0.5" y="0.5" width="659" height="389" rx="11.5" fill="none" stroke="#2A2C35" stroke-width="1"/>
 </svg>

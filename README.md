@@ -1,29 +1,46 @@
 # rfs-themes
 
-Cyclorama Dawn themes and ports for everyday apps
+Dark and light themes for 56 editors, terminals and apps
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover-dark.svg">
-  <img alt="rfs-themes: Cyclorama Dawn themes and ports for everyday apps" src="docs/assets/cover-light.svg" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/cover-light.svg">
+  <img src="docs/assets/cover-dark.svg" width="100%" alt="Dawn, Steel and Day color palettes over an alpine sunrise">
 </picture>
 
+[Browse the gallery](https://real-fruit-snacks.github.io/rfs-themes/) · [Install guides](docs/PORTS.md) · [Release notes](CHANGELOG.md)
+
+## Install a theme
+
+1. Find your app in the gallery and compare **Dawn**, **Steel** and **Day**.
+2. Download the app ZIP, extract it and open the README inside `apps/<app>/`.
+3. Back up any settings you intend to change. Follow the steps for your app.
+
+If you already have this repository, open the relevant folder in [apps](apps/).
+Each folder contains all three themes and its own instructions.
+
+## Choose a palette
+
+| Theme | Background | Highlights |
+| --- | --- | --- |
+| Dawn | Dark | Beacon Orange |
+| Steel | Dark | Steel Blue |
+| Day | Light | Deep orange and steel |
+
+- Preview the same colors in [VS Code](apps/vscode/), [Neovim](apps/neovim/) and [Windows Terminal](apps/windows-terminal/).
+- Copy settings snippets or individual color values directly from the gallery.
+- Use the [source colors](brand/rfs.tokens.json) to match your own tools.
+
+## Build locally
+
+The theme generators use Python 3.11 or newer and its standard library.
+
 ```sh
-git clone https://github.com/Real-Fruit-Snacks/rfs-themes.git
-cd rfs-themes && python tools/build_all.py && python tools/verify-themes.py
+python tools/build_all.py
+python tools/verify-themes.py
 ```
 
-- **56 apps · 168 verified variants:** Editors & IDEs (12), Terminals (13), CLI & TUI (14), Notes & Writing (3), Browsers & Desktop (12), and Security & Analysis (2) — including Windows 11, VS Code, Neovim, Zed, JetBrains, Firefox, tmux, btop++, Yazi, Ghidra, Wireshark, and PrivacyNotes.
-- **Three standard variants:** **Cyclorama Dawn** (`LX 263` dark, Beacon Orange `#FF9254` focus), **Cyclorama Steel** (`LX 263` dark, Steel Blue `#74B8E8` focus), and **Cyclorama Day** (`LX 512` light, `#F5F7F9`).
-- **Calibrated & verified:** Built deterministically from [`rfs-brand`](https://github.com/Real-Fruit-Snacks/rfs-brand) (`v2.3.2`) with zero external Python dependencies and automated WCAG AA contrast checks.
-- **Interactive gallery:** Preview, filter, copy snippets, or download native configs directly in your browser.
-
-## Documentation
-
-- [Interactive Theme Gallery](https://real-fruit-snacks.github.io/rfs-themes/)
-- [All 56 Application Ports & Install Matrix](docs/PORTS.md)
-- [Changelog](CHANGELOG.md)
-- [Contributor & Automation Contract](AGENTS.md)
+See [Contributing](CONTRIBUTING.md) for local previews and checks.
 
 ## License
 
-MIT
+[MIT](LICENSE)

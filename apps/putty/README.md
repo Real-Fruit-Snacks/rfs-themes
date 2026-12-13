@@ -1,6 +1,6 @@
 # Cyclorama Dawn for PuTTY
 
-Non-destructive PuTTY Windows Registry `.reg` files mapping all 22 official `Colour0`..`Colour21` RGB slots into dedicated saved sessions. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v2.3.2**) for **[PuTTY](https://www.putty.org/)** (`Windows Registry .reg`).
+Non-destructive PuTTY Windows Registry `.reg` files mapping all 22 official `Colour0`..`Colour21` RGB slots into dedicated saved sessions. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[PuTTY](https://www.putty.org/)** (`Windows Registry .reg`).
 
 ## Install
 

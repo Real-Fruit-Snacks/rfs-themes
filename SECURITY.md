@@ -1,14 +1,7 @@
-# Security Policy
+# Reporting a security issue
 
-## Scope
+Keep the details private. Use **Report a vulnerability** on GitHub’s Security tab when available. Otherwise, [request a private contact](https://github.com/Real-Fruit-Snacks/.github/issues/new?title=Private%20contact%20request). That request is public. Leave out the details and any attachments.
 
-Real-Fruit-Snacks tools run locally on your machine with no hosted backend, no user accounts, and no telemetry. Security reports apply to local privilege handling, credential or certificate storage, command execution, file parsing, and release integrity.
+In the private report, include the affected app, theme, operating system, release or revision, and the observed behavior. Use a small sample configuration with personal information removed.
 
-## Reporting a Vulnerability
-
-Please do **not** open a public GitHub issue for an undisclosed vulnerability.
-
-1. Use **GitHub Private Vulnerability Reporting** under this repository's **Security** tab (`Security -> Advisories -> Report a vulnerability`).
-2. Include the affected version (`<tool> --version`), OS/platform, reproduction steps, and expected vs. actual behavior.
-
-You will receive an acknowledgement within 7 days and a plain-language fix or mitigation plan once reproduced.
+The maintainer will acknowledge reports within seven days and share a fix or mitigation plan once the problem is reproduced.

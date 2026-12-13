@@ -3,7 +3,7 @@
 .SYNOPSIS
     Installs Cyclorama Steel (LX 263 Dark · Steel Blue) on Windows 11.
 .DESCRIPTION
-    Backup-first installer for Cyclorama Dawn v2.3.2 (Real-Fruit-Snacks).
+    Backup-first installer for Cyclorama Dawn v3.1.0 (Real-Fruit-Snacks).
     Copies Oklab-calibrated 1080p & 4K wallpapers and native .theme files into
     %LOCALAPPDATA%\rfs-themes\windows and %LOCALAPPDATA%\Microsoft\Windows\Themes,
     exports a one-time registry backup (backup-pre-rfs.reg), configures Personalize,
@@ -15,11 +15,13 @@
     When specified, enables accent tinting on Start and Taskbar (ColorPrevalence = 1).
     Defaults to off so the taskbar stays matte dark.
 .EXAMPLE
+    .\install-cyclorama-steel.ps1 -WhatIf
+.EXAMPLE
     .\install-cyclorama-steel.ps1
 .EXAMPLE
     .\install-cyclorama-steel.ps1 -Resolution 4k -TintTaskbar
 #>
-[CmdletBinding()]
+[CmdletBinding(SupportsShouldProcess)]
 param(
     [ValidateSet('auto', '1080p', '4k')]
     [string]$Resolution = 'auto',
@@ -37,6 +39,17 @@ $InstallRoot    = Join-Path $env:LOCALAPPDATA 'rfs-themes\windows'
 $WallpaperDest  = Join-Path $InstallRoot 'wallpapers'
 $WinThemesDir   = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Themes'
 $BackupRegPath  = Join-Path $InstallRoot 'backup-pre-rfs.reg'
+
+$sourceImage = if ($Resolution -eq 'auto') { '1080p', '4k' } else { $Resolution }
+foreach ($size in $sourceImage) {
+    $image = Join-Path $ScriptDir "wallpapers\$VariantId-$size.png"
+    if (-not (Test-Path -LiteralPath $image -PathType Leaf)) {
+        throw "[x] Missing $image. Extract the full Windows ZIP and run this script in apps/windows."
+    }
+}
+if (-not $PSCmdlet.ShouldProcess($env:USERNAME, "Install $ThemeName ($Resolution), save a color backup and change the desktop wallpaper and accents")) {
+    return
+}
 
 if (-not ([System.Management.Automation.PSTypeName]'RfsThemes.NativeWin32').Type) {
     Add-Type -Namespace 'RfsThemes' -Name 'NativeWin32' -MemberDefinition @'
@@ -138,10 +151,15 @@ if (-not (Test-Path -LiteralPath $BackupRegPath)) {
             & reg.exe export $regKey $tmpFile /y 2>&1 | Out-Null
             if ($LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $tmpFile)) {
                 $exported = Get-Content -LiteralPath $tmpFile -Encoding Unicode
+                if (-not ($exported -match '^\[HKEY_CURRENT_USER\\')) {
+                    throw "[x] Windows returned an empty backup for $regKey. Colors were not changed."
+                }
                 foreach ($line in ($exported | Select-Object -Skip 1)) {
                     $mergedLines.Add($line)
                 }
                 $mergedLines.Add('')
+            } else {
+                throw "[x] Windows could not back up $regKey. Check folder permissions and try again."
             }
         } finally {
             $ErrorActionPreference = $prevEap
@@ -150,8 +168,13 @@ if (-not (Test-Path -LiteralPath $BackupRegPath)) {
             }
         }
     }
+    if ($mergedLines.Count -le 2) {
+        throw "[x] No Windows personalization settings could be backed up. Colors were not changed."
+    }
     Set-Content -LiteralPath $BackupRegPath -Value $mergedLines -Encoding Unicode
-    Write-Host "[ok] Saved one-time pre-RFS registry backup to $BackupRegPath"
+    Write-Host "[ok] Saved your original colors to $BackupRegPath"
+} elseif (-not (Select-String -LiteralPath $BackupRegPath -SimpleMatch '[HKEY_CURRENT_USER' -Quiet)) {
+    throw "[x] The existing backup at $BackupRegPath is incomplete. Preserve it elsewhere before retrying."
 }
 
 function Set-RegistryValue {
@@ -199,7 +222,9 @@ Set-RegistryValue -Path $DesktopKey -Name 'WallpaperStyle' -Value '10' -Type Str
 Set-RegistryValue -Path $DesktopKey -Name 'TileWallpaper'  -Value '0'  -Type String
 
 # 8. Apply wallpaper live and broadcast WM_SETTINGCHANGE ("ImmersiveColorSet")
-$null = [RfsThemes.NativeWin32]::SystemParametersInfoW(0x0014, 0, $wpPath, 3)
+if (-not [RfsThemes.NativeWin32]::SystemParametersInfoW(0x0014, 0, $wpPath, 3)) {
+    throw "[x] Windows changed the colors but could not apply $wpPath. Select the wallpaper in Settings or restore $BackupRegPath."
+}
 $broadcastResult = [System.UIntPtr]::Zero
 $null = [RfsThemes.NativeWin32]::SendMessageTimeoutW(
     [System.IntPtr]0xFFFF,

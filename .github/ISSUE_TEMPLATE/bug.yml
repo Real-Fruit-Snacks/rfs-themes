@@ -1,34 +1,38 @@
-name: Bug report
-description: Report a reproducible defect or platform issue
+name: Theme or gallery issue
+description: Report an installation, contrast, download or preview problem
 labels: ["bug"]
 body:
-  - type: textarea
-    id: summary
+  - type: markdown
     attributes:
-      label: What happened
-      description: Plain description of the input, command or action, and actual output.
+      value: |
+        Issues are public. Use sample text and remove personal details from screenshots and settings.
+        For sensitive reports, follow the [security policy](https://github.com/Real-Fruit-Snacks/rfs-themes/security/policy).
+  - type: input
+    id: app
+    attributes:
+      label: App and version
+      description: For gallery problems, include the browser and screen size.
+      placeholder: VS Code on Windows 11
     validations:
       required: true
-  - type: textarea
-    id: expected
+  - type: dropdown
+    id: theme
     attributes:
-      label: Expected behavior
-      description: What you expected to happen instead.
+      label: Theme
+      options: [Dawn, Steel, Day, All three, Gallery only]
     validations:
       required: true
   - type: textarea
     id: repro
     attributes:
-      label: Reproduction steps
-      placeholder: |
-        1. Run `tool --version`
-        2. Run `tool ...`
+      label: How can we reproduce the problem?
+      description: Include the file you used and the action you took.
     validations:
       required: true
-  - type: input
-    id: env
+  - type: textarea
+    id: summary
     attributes:
-      label: OS and version
-      placeholder: "Windows 11 24H2 / Rust 1.84 / tool v1.0.0"
+      label: What happened?
+      description: Describe what you saw and what you expected to see.
     validations:
       required: true

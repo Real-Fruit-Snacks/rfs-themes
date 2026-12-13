@@ -1,10 +1,12 @@
-## Summary
+## What changed
 
-- Plain summary of what changed and why.
+<!-- Name the affected app, theme or gallery action. -->
 
-## Verification
+## How I tested it
 
-- [ ] Tested locally on target OS/runtime (note OS & version below)
-- [ ] CLI honors `NO_COLOR`, non-TTY stdout, and exit codes `0` / `1` / `2` (if applicable)
-- [ ] Web UI uses `rfs.css` + `rfs-components.css`, below-header scrollbars, and zero native `alert()`/`confirm()`/`prompt()` (if applicable)
-- [ ] Updated README / `cover.toml` if commands or screenshots changed
+<!-- Include the app version and platform. Use sample data in screenshots. -->
+
+- [ ] Compared Dawn, Steel and Day on the affected screens.
+- [ ] Ran `python tools/build_all.py` and `python tools/verify-themes.py` for theme changes.
+- [ ] Checked that the gallery ZIP and installation steps agree.
+- [ ] Reviewed the diff for unrelated files and local settings.

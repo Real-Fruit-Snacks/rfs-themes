@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Reusable 660x390 Cyclorama Dawn SVG preview renderers for rfs-themes.
 
-Every preview shares the exact Cyclorama Dawn telemetry framing (3px Steel->Beacon
-horizon beam, crisp 1px outer frame, zero macOS traffic lights, bottom 10-swatch
-telemetry ribbon) while depicting the authentic UI of each app archetype:
+The shared frame names the app and theme, with the ten reference colors below.
   - render_editor_preview()   : Code editors & IDEs (VS Code, Neovim, Zed, JetBrains)
   - render_terminal_preview() : Terminal emulators (Windows Terminal, WezTerm, Alacritty, Ghostty, Kitty)
   - render_cli_preview()      : CLI/TUI tools (Starship, Oh My Posh, bat, delta, fzf)
@@ -16,6 +14,7 @@ telemetry ribbon) while depicting the authentic UI of each app archetype:
 from __future__ import annotations
 
 from html import escape
+import re
 import os
 
 from rfs_palette import VARIANTS, ansi_list, mix
@@ -37,51 +36,40 @@ def write_preview_pair(slug: str, variant_id: str, svg: str) -> tuple[str, str]:
     return p1, p2
 
 
-def _frame_shell(variant: dict, badge_tag: str, app_title: str, status_tag: str, body: str, swatches: list[tuple[str, str]]) -> str:
+def _frame_shell(variant: dict, app_title: str, body: str, swatches: list[tuple[str, str]]) -> str:
     ui = variant["ui"]
-    mode_lbl = "DARK" if variant["mode"] == "dark" else "LIGHT"
     name = escape(variant["name"])
-    lx = escape(variant["lx"])
-    tag = escape(badge_tag)
     title = escape(app_title)
-    st = escape(status_tag)
-
     sw_svg = []
-    sw_w = 56
+    sw_w = 58
     for idx, (lbl, hx) in enumerate(swatches[:10]):
-        sx = 18 + idx * (sw_w + 6.4)
+        sx = 14 + idx * (sw_w + 5.75)
         sw_svg.append(
             f'<rect x="{sx:.1f}" y="357" width="{sw_w}" height="10" rx="2.5" fill="{hx}" stroke="{ui["border"]}" stroke-width="0.8"/>'
             f'<text x="{sx + sw_w / 2:.1f}" y="378" text-anchor="middle" fill="{ui["mute"]}" '
-            f'font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">{escape(lbl)}</text>'
+            f'font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="600">{escape(lbl)}</text>'
         )
 
-    tag_w = max(84, len(badge_tag) * 6.4 + 22)
-    title_x = 14 + tag_w + 12
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" width="660" height="390" role="img" aria-label="{title} {name} ({lx} {mode_lbl}) theme preview">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" width="660" height="390" role="img" aria-label="{title} in {name}">
   <defs>
-    <linearGradient id="hbeam" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{ui["beam_start"]}"/>
-      <stop offset="100%" stop-color="{ui["beam_end"]}"/>
+    <linearGradient id="hbeam">
+      <stop stop-color="{ui['beam_start']}"/><stop offset="1" stop-color="{ui['beam_end']}"/>
     </linearGradient>
     <clipPath id="frame-clip"><rect x="1" y="1" width="658" height="388" rx="11"/></clipPath>
   </defs>
   <g clip-path="url(#frame-clip)">
     <rect width="660" height="390" fill="{ui["bg"]}"/>
-    <rect width="660" height="3" fill="url(#hbeam)"/>
-
-    <!-- Top chrome bar -->
-    <rect x="0" y="3" width="660" height="33" fill="{ui["surface"]}"/>
-    <line x1="0" y1="36" x2="660" y2="36" stroke="{ui["border"]}" stroke-width="1"/>
-    <rect x="14" y="10" width="{tag_w:.0f}" height="19" rx="4" fill="{ui["raised"]}" stroke="{ui["border"]}" stroke-width="1"/>
-    <text x="23" y="23" fill="{ui["accent"]}" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">{tag}</text>
-    <text x="{title_x:.0f}" y="23" fill="{ui["text"]}" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">{name}</text>
-    <text x="646" y="23" text-anchor="end" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="600">{lx} · {mode_lbl} · {st}</text>
+    <rect width="660" height="36" fill="{ui["surface"]}"/>
+    <path d="M0 35.5H660" stroke="{ui["border"]}"/>
+    <path d="M14 24L20 12H25L19 24ZM22 24L28 12H33L27 24ZM30 24L36 12H41L35 24Z" fill="{ui["accent"]}"/>
+    <g font-family="system-ui,sans-serif" font-weight="650" font-size="13">
+      <text x="52" y="23" fill="{ui["text"]}">{title}</text>
+      <text x="646" y="23" text-anchor="end" fill="{ui["accent"]}">{name}</text>
+    </g>
 
     {body}
 
-    <!-- Bottom palette telemetry ribbon -->
+    <!-- Reference colors -->
     <rect x="0" y="346" width="660" height="44" fill="{ui["surface"]}"/>
     <line x1="0" y1="346" x2="660" y2="346" stroke="{ui["border"]}" stroke-width="1"/>
     {''.join(sw_svg)}
@@ -101,83 +89,110 @@ def _standard_swatches(v: dict) -> list[tuple[str, str]]:
     ]
 
 
-def render_editor_preview(app_name: str, slug: str, variant: dict, active_file: str = "palette.rs", footer_left: str = "main  ·  UTF-8") -> str:
-    ui, syn = variant["ui"], variant["syntax"]
-    sel = mix(ui["surface"], ui["accent"], 0.16 if variant["mode"] == "dark" else 0.12)
-    body = f'''
-    <!-- Activity rail + File tree (x=0..168) -->
-    <rect x="0" y="36" width="32" height="288" fill="{ui["rail"]}"/>
-    <line x1="32" y1="36" x2="32" y2="324" stroke="{ui["border"]}" stroke-width="1"/>
-    <rect x="0" y="50" width="2.5" height="20" fill="{ui["accent"]}"/>
-    <rect x="10" y="54" width="12" height="12" rx="2" fill="none" stroke="{ui["accent"]}" stroke-width="1.5"/>
-    <circle cx="16" cy="90" r="5.5" fill="none" stroke="{ui["mute"]}" stroke-width="1.4"/>
-    <rect x="10" y="114" width="12" height="10" rx="1.5" fill="none" stroke="{ui["mute"]}" stroke-width="1.4"/>
+# Match each sample's language to its file. The same color roles and line
+# positions across all three variants make comparisons predictable.
+def _source_lines(filename: str, v: dict) -> list[str]:
+    theme, accent = v["name"], v["ui"]["accent"]
+    samples = {
+        "py": ['from dataclasses import dataclass', '', '@dataclass', 'class Palette:',
+               f'    name: str = "{theme}"', f'    accent: str = "{accent}"', '    steps: int = 6',
+               '', 'print(Palette().name)'],
+        "lua": ['-- Load the local theme', 'local palette = {', f'  name = "{theme}",',
+                f'  accent = "{accent}",', '  steps = 6,', '}', '',
+                'vim.g.palette = palette', f'vim.cmd.colorscheme("{v["id"]}")'],
+        "kt": ['data class StageCue(', '    val name: String,', '    val accent: String,',
+               '    val steps: Int = 6', ')', '', 'val current = StageCue(',
+               f'    "{theme}", "{accent}"', ')'],
+        "xml": ['<?xml version="1.0" encoding="UTF-8"?>', '<palette>', f'  <name>{theme}</name>',
+                '  <colors>', f'    <accent>{accent}</accent>', f'    <text>{v["ui"]["text"]}</text>',
+                '  </colors>', '  <steps>6</steps>', '</palette>'],
+        "ps1": ['# Save a local preference', '$Palette = @{', f'    Name = "{theme}"', f'    Accent = "{accent}"',
+                '    Steps = 6', '}', '', 'Write-Output $Palette.Name', '$Palette | ConvertTo-Json'],
+        "vim": ['" Set up the editor', 'set termguicolors', 'set number', 'set cursorline', '',
+                f'let g:accent = "{accent}"', f'colorscheme {v["id"]}', '', 'echo g:colors_name'],
+        "el": [';; Choose a palette', '(setq palette', f'  \'((name . "{theme}")', f'    (accent . "{accent}")',
+               '    (steps . 6)))', '', '(defun accent-color ()', "  (alist-get 'accent palette))", '(accent-color)'],
+        "json": ['{', f'    "color_scheme": "{theme}.sublime-color-scheme",', '    "tab_size": 4,',
+                 '    "word_wrap": true,', '    "rulers": [72, 88],', '    "font_size": 14,',
+                 '    "line_padding_top": 3,', '    "highlight_line": true', '}'],
+    }
+    return samples.get(filename.split(".")[-1], [
+        '// Read a local color palette', 'struct Palette {', "    name: &'static str,", "    accent: &'static str,", '}',
+        'const THEME: Palette = Palette {', f'    name: "{theme}",', f'    accent: "{accent}",', '};',
+    ])
 
-    <rect x="32" y="36" width="136" height="288" fill="{ui["surface"]}"/>
-    <line x1="168" y1="36" x2="168" y2="324" stroke="{ui["border"]}" stroke-width="1"/>
-    <text x="44" y="55" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700" letter-spacing="0.8">EXPLORER</text>
-    <text x="44" y="76" fill="{ui["text_soft"]}" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">v src/</text>
-    <rect x="38" y="84" width="124" height="22" rx="4" fill="{sel}"/>
-    <rect x="38" y="86" width="2.5" height="18" rx="1" fill="{ui["accent"]}"/>
-    <text x="50" y="98.5" fill="{ui["text"]}" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">{escape(active_file)}</text>
-    <text x="50" y="120" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="9.5">tokens.json</text>
-    <text x="50" y="140" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="9.5">theme.rs</text>
-    <text x="50" y="160" fill="{ui["signal"]}" font-family="ui-monospace,Consolas,monospace" font-size="9.5">contrast.rs  M</text>
-    <text x="44" y="186" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700" letter-spacing="0.8">DIAGNOSTICS</text>
-    <rect x="44" y="196" width="112" height="20" rx="4" fill="{ui["raised"]}" stroke="{ui["border"]}" stroke-width="1"/>
-    <text x="52" y="209.5" fill="{ui["signal"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">[ok] 0 errors</text>
-    <rect x="44" y="222" width="112" height="20" rx="4" fill="{ui["raised"]}" stroke="{ui["border"]}" stroke-width="1"/>
-    <text x="52" y="235.5" fill="{ui["warning"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">[!] 1 warning</text>
 
-    <!-- Editor tab bar (x=168..660, y=36..64) -->
-    <rect x="168" y="36" width="492" height="28" fill="{ui["rail"]}"/>
-    <line x1="168" y1="64" x2="660" y2="64" stroke="{ui["border"]}" stroke-width="1"/>
-    <rect x="168" y="36" width="128" height="28" fill="{ui["bg"]}"/>
-    <rect x="168" y="36" width="128" height="2" fill="{ui["accent"]}"/>
-    <text x="182" y="54" fill="{ui["text"]}" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">{escape(active_file)}</text>
-    <text x="312" y="54" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="9.5">tokens.json</text>
-    <text x="412" y="54" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="9.5">contrast.rs</text>
+def _tokens(line: str, variant: dict) -> str:
+    syn = variant["syntax"]
+    if line.startswith(("//", "# ", "--", ";;", '" ')):
+        return f'<tspan fill="{syn["comment"]}">{escape(line)}</tspan>'
+    pieces = []
+    for word in re.findall(r'"[^"]*"|\$?[\w-]+|[^\w"]|"', line):
+        if word.startswith('"'):
+            role = "string"
+        elif word.isnumeric():
+            role = "number"
+        elif word in ("val", "data", "struct", "const", "from", "import", "class", "set",
+                      "let", "defun", "setq", "local", "true", "echo", "colorscheme"):
+            role = "keyword"
+        elif word[:1].isupper() or word in ("str", "int"):
+            role = "type"
+        elif word in ("print", "alist-get", "accent-color", "cmd"):
+            role = "function"
+        elif word.isalnum() or word.startswith("$"):
+            role = "property"
+        else:
+            pieces.append(escape(word))
+            continue
+        pieces.append(f'<tspan fill="{syn[role]}">{escape(word)}</tspan>')
+    return "".join(pieces)
 
-    <!-- Code canvas (x=168..660, y=64..324) -->
-    <rect x="168" y="64" width="492" height="260" fill="{ui["bg"]}"/>
-    <!-- Active line highlight -->
-    <rect x="168" y="138" width="492" height="21" fill="{ui["raised"]}"/>
-    <!-- Selection highlight -->
-    <rect x="286" y="160" width="136" height="18" rx="2" fill="{ui["selection_active"]}"/>
-    <!-- Diff gutter markers -->
-    <rect x="200" y="139" width="2.5" height="19" fill="{ui["signal"]}"/>
-    <rect x="200" y="223" width="2.5" height="19" fill="{ui["secondary"]}"/>
 
-    <!-- Line numbers -->
-    <g fill="{ui["subtle"]}" font-family="ui-monospace,Consolas,monospace" font-size="9.5" text-anchor="end">
-      <text x="194" y="88">01</text><text x="194" y="109">02</text><text x="194" y="130">03</text>
-      <text x="194" y="151" fill="{ui["text"]}" font-weight="700">04</text>
-      <text x="194" y="172">05</text><text x="194" y="193">06</text><text x="194" y="214">07</text>
-      <text x="194" y="235">08</text><text x="194" y="256">09</text><text x="194" y="277">10</text>
-      <text x="194" y="298">11</text>
-    </g>
-
-    <!-- Syntax highlighted code -->
-    <g font-family="ui-monospace,Consolas,monospace" font-size="10.2">
-      <text x="212" y="88" fill="{syn["comment"]}">// Cyclorama Dawn v2.1.0 — Steel &amp; Beacon Orange</text>
-      <text x="212" y="109"><tspan fill="{syn["keyword"]}" font-weight="700">pub struct </tspan><tspan fill="{syn["type"]}" font-weight="700">StageCue </tspan><tspan fill="{syn["punctuation"]}">&#123; </tspan><tspan fill="{syn["property"]}">lx</tspan><tspan fill="{syn["punctuation"]}">: </tspan><tspan fill="{syn["type"]}">u16</tspan><tspan fill="{syn["punctuation"]}">, </tspan><tspan fill="{syn["property"]}">name</tspan><tspan fill="{syn["punctuation"]}">: &amp;'static </tspan><tspan fill="{syn["type"]}">str </tspan><tspan fill="{syn["punctuation"]}">&#125;</tspan></text>
-      <text x="212" y="130"><tspan fill="{syn["keyword"]}" font-weight="700">pub const </tspan><tspan fill="{syn["constant"]}" font-weight="700">DEFAULT_CUE</tspan><tspan fill="{syn["punctuation"]}">: </tspan><tspan fill="{syn["type"]}">StageCue </tspan><tspan fill="{syn["operator"]}">= </tspan><tspan fill="{syn["type"]}">StageCue </tspan><tspan fill="{syn["punctuation"]}">&#123;</tspan></text>
-      <text x="212" y="151"><tspan fill="{syn["property"]}">    lx</tspan><tspan fill="{syn["punctuation"]}">: </tspan><tspan fill="{syn["number"]}" font-weight="700">263</tspan><tspan fill="{syn["punctuation"]}">, </tspan><tspan fill="{syn["property"]}">name</tspan><tspan fill="{syn["punctuation"]}">: </tspan><tspan fill="{syn["string"]}">"Beacon Horizon"</tspan><tspan fill="{syn["punctuation"]}">,</tspan></text>
-      <text x="212" y="172"><tspan fill="{syn["punctuation"]}">&#125;; </tspan><tspan fill="{syn["keyword"]}" font-weight="700">pub fn </tspan><tspan fill="{syn["function"]}" font-weight="700">verify_wcag</tspan><tspan fill="{syn["punctuation"]}">(</tspan><tspan fill="{syn["parameter"]}">fg</tspan><tspan fill="{syn["punctuation"]}">: &amp;</tspan><tspan fill="{syn["type"]}">str</tspan><tspan fill="{syn["punctuation"]}">, </tspan><tspan fill="{syn["parameter"]}">bg</tspan><tspan fill="{syn["punctuation"]}">: &amp;</tspan><tspan fill="{syn["type"]}">str</tspan><tspan fill="{syn["punctuation"]}">) -&gt; </tspan><tspan fill="{syn["type"]}">f64 </tspan><tspan fill="{syn["punctuation"]}">&#123;</tspan></text>
-      <text x="212" y="193"><tspan fill="{syn["keyword"]}" font-weight="700">    let </tspan><tspan fill="{ui["text"]}">ratio </tspan><tspan fill="{syn["operator"]}">= </tspan><tspan fill="{syn["function"]}">contrast_ratio</tspan><tspan fill="{syn["punctuation"]}">(</tspan><tspan fill="{syn["parameter"]}">fg</tspan><tspan fill="{syn["punctuation"]}">, </tspan><tspan fill="{syn["parameter"]}">bg</tspan><tspan fill="{syn["punctuation"]}">);</tspan></text>
-      <text x="212" y="214"><tspan fill="{syn["keyword"]}" font-weight="700">    assert!</tspan><tspan fill="{syn["punctuation"]}">(</tspan><tspan fill="{ui["text"]}">ratio </tspan><tspan fill="{syn["operator"]}">&gt;= </tspan><tspan fill="{syn["number"]}" font-weight="700">4.5</tspan><tspan fill="{syn["punctuation"]}">, </tspan><tspan fill="{syn["string"]}">"[x] AA contrast failed"</tspan><tspan fill="{syn["punctuation"]}">);</tspan></text>
-      <text x="212" y="235"><tspan fill="{syn["keyword"]}" font-weight="700">    println!</tspan><tspan fill="{syn["punctuation"]}">(</tspan><tspan fill="{syn["string"]}">"[ok] &#123;ratio:.2&#125;:1 calibrated"</tspan><tspan fill="{syn["punctuation"]}">);</tspan></text>
-      <text x="212" y="256"><tspan fill="{ui["text"]}">    ratio</tspan></text>
-      <text x="212" y="277"><tspan fill="{syn["punctuation"]}">&#125;</tspan></text>
-      <text x="212" y="298" fill="{syn["comment"]}">// Built local-first · Real-Fruit-Snacks</text>
-    </g>
-
-    <!-- Status bar (y=324..346) -->
-    <rect x="0" y="324" width="660" height="22" fill="{ui["accent_fill"]}"/>
-    <text x="14" y="338.5" fill="#FFFFFF" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">{escape(footer_left)}</text>
-    <text x="646" y="338.5" text-anchor="end" fill="#FFFFFF" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="600">{escape(app_name)} · AA PASS</text>
-    '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "AA PASS", body, _standard_swatches(variant))
+def render_editor_preview(app_name: str, slug: str, variant: dict, active_file: str = "palette.rs",
+                          footer_left: str = "main  ·  UTF-8") -> str:
+    ui = variant["ui"]
+    compact = slug in ("neovim", "helix", "vim", "emacs")
+    rail = 0 if compact else 145
+    name = escape(active_file)
+    mono = 'font-family="ui-monospace,Consolas,monospace"'
+    body = f'<rect x="{rail}" y="37" width="{660-rail}" height="34" fill="{ui["surface"]}"/>'
+    if rail:
+        body += f"""
+        <rect x="0" y="37" width="{rail}" height="284" fill="{ui["rail"]}"/>
+        <path d="M144 37V321" stroke="{ui["border"]}"/>
+        <g font-family="system-ui,sans-serif" fill="{ui["mute"]}" font-size="12">
+          <text x="16" y="59" font-weight="650" fill="{ui["text"]}">Palette</text>
+          <path d="M15 81L20 86L25 81" stroke="{ui["mute"]}" fill="none" stroke-width="1.6"/>
+          <text x="32" y="88">src</text>
+          <rect x="8" y="98" width="128" height="27" rx="4" fill="{ui["selection_bg"]}"/>
+          <path d="M9 101V122" stroke="{ui["accent"]}" stroke-width="2"/>
+          <text x="32" y="116" fill="{ui["text"]}">{name}</text>
+          <text x="32" y="144">colors.json</text>
+          <text x="32" y="172">preview.svg</text>
+          <text x="16" y="202">README.md</text>
+        </g>"""
+    body += f"""
+    <g {mono} font-size="12" fill="{ui["mute"]}">
+      <rect x="{rail}" y="37" width="152" height="34" fill="{ui["bg"]}"/>
+      <rect x="{rail}" y="37" width="152" height="2" fill="{ui["accent"]}"/>
+      <text x="{rail+16}" y="59" fill="{ui["text"]}">{name}</text>
+      <text x="{rail+171}" y="59">colors.json</text>
+      <text x="{rail+305}" y="59">README.md</text>
+      <rect x="{rail}" y="178" width="{660-rail}" height="25" fill="{ui["selection_bg"]}"/>
+    </g>"""
+    for i, line in enumerate(_source_lines(active_file, variant)):
+        y = 95 + i * 25
+        gutter = ui["accent"] if i == 4 else ui["mute"]
+        body += f"""
+        <text x="{rail+24}" y="{y}" {mono} text-anchor="end" font-size="12" fill="{gutter}">{i+1}</text>
+        <text x="{rail+42}" y="{y}" {mono} xml:space="preserve" font-size="13" fill="{ui["text"]}">{_tokens(line, variant)}</text>"""
+    body += f"""
+    <rect x="0" y="321" width="660" height="25" fill="{ui["accent_fill"]}"/>
+    <g {mono} fill="{ui["on_accent"]}" font-size="11" font-weight="600">
+      <text x="15" y="338">{escape(footer_left)}</text>
+      <text x="645" y="338" text-anchor="end">Line 5  ·  {active_file.split(".")[-1].upper()}</text>
+    </g>"""
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_terminal_preview(app_name: str, slug: str, variant: dict, shell_cmd: str = "rfs-themes verify --all") -> str:
@@ -199,28 +214,22 @@ def render_terminal_preview(app_name: str, slug: str, variant: dict, shell_cmd: 
         )
 
     body = f'''
-    <!-- Terminal session tab bar -->
-    <rect x="0" y="36" width="660" height="26" fill="{ui["rail"]}"/>
-    <line x1="0" y1="62" x2="660" y2="62" stroke="{ui["border"]}" stroke-width="1"/>
-    <rect x="12" y="39" width="166" height="23" rx="4" fill="{ui["bg"]}"/>
-    <rect x="12" y="39" width="166" height="2" fill="{ui["accent"]}"/>
-    <text x="24" y="54" fill="{ui["text"]}" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="700">1: pwsh  ~/rfs-themes</text>
-    <text x="196" y="54" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="9.2">2: git log</text>
-
-    <!-- Terminal body -->
-    <rect x="0" y="62" width="660" height="284" fill="{ui["bg"]}"/>
-    <g font-family="ui-monospace,Consolas,monospace" font-size="10.5">
-      <text x="24" y="90"><tspan fill="{a["blue"]}" font-weight="700">matt@rfs</tspan><tspan fill="{ui["mute"]}">:</tspan><tspan fill="{a["cyan"]}">~/rfs-themes</tspan><tspan fill="{ui["mute"]}"> (</tspan><tspan fill="{a["magenta"]}">main</tspan><tspan fill="{ui["mute"]}">) </tspan><tspan fill="{a["brightRed"]}" font-weight="700">$</tspan><tspan fill="{ui["text"]}"> {escape(shell_cmd)}</tspan></text>
-      <text x="24" y="114"><tspan fill="{a["green"]}" font-weight="700">[ok]</tspan><tspan fill="{ui["text"]}"> loaded brand/rfs.tokens.json </tspan><tspan fill="{a["yellow"]}">v2.1.0</tspan><tspan fill="{ui["mute"]}"> (Cyclorama Dawn)</tspan></text>
-      <text x="24" y="136"><tspan fill="{a["cyan"]}" font-weight="700">[i] </tspan><tspan fill="{ui["text_soft"]}"> ANSI 0-15 calibrated · cursor </tspan><tspan fill="{ui["cursor"]}" font-weight="700">{ui["cursor"]}</tspan><tspan fill="{ui["mute"]}"> · selection </tspan><tspan fill="{a["blue"]}">{ui["selection_active"]}</tspan></text>
-      <text x="24" y="158"><tspan fill="{a["yellow"]}" font-weight="700">[!] </tspan><tspan fill="{ui["text_soft"]}"> warning token: </tspan><tspan fill="{a["yellow"]}">{a["yellow"]}</tspan><tspan fill="{ui["mute"]}"> · diff-add </tspan><tspan fill="{a["green"]}">+142</tspan><tspan fill="{ui["mute"]}"> / </tspan><tspan fill="{a["red"]}">-18</tspan></text>
-      <text x="24" y="180"><tspan fill="{a["red"]}" font-weight="700">[x] </tspan><tspan fill="{ui["text_soft"]}"> fault token: </tspan><tspan fill="{a["red"]}">{a["red"]}</tspan><tspan fill="{ui["mute"]}"> (Signal Crimson · AA verified)</tspan></text>
-      <text x="24" y="206"><tspan fill="{a["blue"]}" font-weight="700">matt@rfs</tspan><tspan fill="{ui["mute"]}">:</tspan><tspan fill="{a["cyan"]}">~/rfs-themes</tspan><tspan fill="{ui["mute"]}"> </tspan><tspan fill="{a["brightRed"]}" font-weight="700">$</tspan><tspan fill="{ui["text"]}"> </tspan></text>
-      <rect x="200" y="194" width="8" height="15" fill="{ui["cursor"]}"/>
+    <rect x="0" y="37" width="660" height="36" fill="{ui["surface"]}"/>
+    <rect x="12" y="42" width="153" height="31" rx="4" fill="{ui["bg"]}"/>
+    <path d="M13 42H164" stroke="{ui["accent"]}" stroke-width="2"/>
+    <g font-family="ui-monospace,Consolas,monospace" font-size="12">
+      <text x="26" y="62" fill="{ui["text"]}">1 · rfs-themes</text>
+      <text x="186" y="62" fill="{ui["mute"]}">2 · {escape(shell_cmd)}</text>
     </g>
-
-    <!-- ANSI 16 palette grid -->
-    <text x="24" y="256" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700" letter-spacing="0.8">ANSI 16 PALETTE (00-07 NORMAL · 08-15 BRIGHT)</text>
+    <g font-family="ui-monospace,Consolas,monospace" font-size="14">
+      <text x="24" y="106"><tspan fill="{a["blue"]}" font-weight="700">~/rfs-themes </tspan><tspan fill="{ui["accent"]}">$ </tspan><tspan fill="{ui["text"]}">git diff --stat</tspan></text>
+      <text x="24" y="133" fill="{ui["text"]}" xml:space="preserve"> apps/manifest.json    |  6 <tspan fill="{a["green"]}">++++</tspan><tspan fill="{a["red"]}">--</tspan></text>
+      <text x="24" y="155" fill="{ui["text"]}" xml:space="preserve"> brand/rfs.tokens.json |  2 <tspan fill="{a["green"]}">+</tspan><tspan fill="{a["red"]}">-</tspan></text>
+      <text x="24" y="177" fill="{ui["mute"]}">2 files changed, 5 insertions(+), 3 deletions(-)</text>
+      <text x="24" y="211"><tspan fill="{a["blue"]}" font-weight="700">~/rfs-themes </tspan><tspan fill="{ui["accent"]}">$</tspan></text>
+      <rect x="145" y="198" width="8" height="16" fill="{ui["cursor"]}"/>
+    </g>
+    <text x="24" y="250" fill="{ui["mute"]}" font-family="system-ui,sans-serif" font-size="12" font-weight="600">ANSI colors  ·  Normal and bright</text>
     {''.join(ansi_bars)}
     '''
     swatches = [
@@ -228,7 +237,7 @@ def render_terminal_preview(app_name: str, slug: str, variant: dict, shell_cmd: 
         ("RED", a["red"]), ("GRN", a["green"]), ("YLW", a["yellow"]), ("BLU", a["blue"]),
         ("MAG", a["magenta"]), ("CYN", a["cyan"]),
     ]
-    return _frame_shell(variant, f"[{slug}]", app_name, "ANSI 16 AA", body, swatches)
+    return _frame_shell(variant, app_name, body, swatches)
 
 
 def render_cli_preview(app_name: str, slug: str, variant: dict, kind: str) -> str:
@@ -313,7 +322,7 @@ def render_cli_preview(app_name: str, slug: str, variant: dict, kind: str) -> st
         <text x="330" y="116" fill="{ui["secondary"]}" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">PREVIEW · {escape(app_name)}</text>
         <line x1="316" y1="126" x2="640" y2="126" stroke="{ui["border"]}" stroke-width="1"/>
         <g font-family="ui-monospace,Consolas,monospace" font-size="9.5">
-          <text x="330" y="148"><tspan fill="{syn["comment"]}"># Cyclorama Dawn v2.1.0</tspan></text>
+          <text x="330" y="148"><tspan fill="{syn["comment"]}"># Cyclorama Dawn</tspan></text>
           <text x="330" y="170"><tspan fill="{syn["keyword"]}">variant </tspan><tspan fill="{syn["operator"]}">= </tspan><tspan fill="{syn["string"]}">"{escape(variant["id"])}"</tspan></text>
           <text x="330" y="192"><tspan fill="{syn["keyword"]}">accent  </tspan><tspan fill="{syn["operator"]}">= </tspan><tspan fill="{syn["function"]}">"{ui["accent"]}"</tspan></text>
           <text x="330" y="214"><tspan fill="{syn["keyword"]}">steel   </tspan><tspan fill="{syn["operator"]}">= </tspan><tspan fill="{syn["type"]}">"{ui["secondary"]}"</tspan></text>
@@ -322,7 +331,7 @@ def render_cli_preview(app_name: str, slug: str, variant: dict, kind: str) -> st
           <text x="330" y="294"><tspan fill="{ui["signal"]}" font-weight="700">[ok]</tspan><tspan fill="{ui["mute"]}"> WCAG AA calibrated</tspan></text>
         </g>
         '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "AA PASS", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_notes_preview(
@@ -368,7 +377,7 @@ def render_notes_preview(
     <rect x="268" y="84" width="76" height="19" rx="4" fill="{ui["raised"]}" stroke="{ui["border"]}" stroke-width="1"/>
     <text x="306" y="96.5" text-anchor="middle" fill="{ui["accent"]}" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">{escape(tag_secondary)}</text>
 
-    <text x="194" y="128" fill="{ui["text_soft"]}" font-family="system-ui,-apple-system,sans-serif" font-size="11.5">Linked to <tspan fill="{ui["accent"]}" font-weight="700" text-decoration="underline">[[rfs-brand v2.1.0]]</tspan> and <tspan fill="{ui["secondary"]}" font-weight="700" text-decoration="underline">[[LX 263 Lighting Cues]]</tspan>.</text>
+    <text x="194" y="128" fill="{ui["text_soft"]}" font-family="system-ui,-apple-system,sans-serif" font-size="11.5">Linked to <tspan fill="{ui["accent"]}" font-weight="700" text-decoration="underline">[[RFS]]</tspan> and <tspan fill="{ui["secondary"]}" font-weight="700" text-decoration="underline">[[LX 263 Lighting Cues]]</tspan>.</text>
     <text x="194" y="148" fill="{ui["text_soft"]}" font-family="system-ui,-apple-system,sans-serif" font-size="11.5">Every heading, callout, code fence, and graph node stays AA crisp.</text>
 
     <!-- Callout block -->
@@ -385,7 +394,7 @@ def render_notes_preview(
       <text x="208" y="302"><tspan fill="{syn["keyword"]}">--text-accent</tspan><tspan fill="{syn["punctuation"]}">:        </tspan><tspan fill="{syn["function"]}">{ui["accent"]}</tspan><tspan fill="{syn["punctuation"]}">;</tspan></text>
     </g>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "AA PASS", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_browser_preview(
@@ -442,7 +451,7 @@ def render_browser_preview(
     <text x="468" y="274" text-anchor="middle" fill="{ui["signal"]}" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">ntp_bg</text>
     <text x="468" y="292" text-anchor="middle" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="9">{ui["bg"]}</text>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, badge, body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_chat_preview(app_name: str, slug: str, variant: dict) -> str:
@@ -475,7 +484,7 @@ def render_chat_preview(app_name: str, slug: str, variant: dict) -> str:
     <line x1="46" y1="308" x2="190" y2="308" stroke="{ui["border"]}" stroke-width="1"/>
     <circle cx="64" cy="327" r="9" fill="{ui["secondary_fill"]}"/>
     <circle cx="71" cy="334" r="3.5" fill="{ui["signal"]}"/>
-    <text x="80" y="325" fill="{ui["text"]}" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="700">matt</text>
+    <text x="80" y="325" fill="{ui["text"]}" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="700">user</text>
     <text x="80" y="337" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="8">Online · LX 263</text>
 
     <!-- Chat area (x=190..660) -->
@@ -487,7 +496,7 @@ def render_chat_preview(app_name: str, slug: str, variant: dict) -> str:
     <!-- Message 1 -->
     <circle cx="216" cy="96" r="13" fill="{ui["accent_fill"]}"/>
     <text x="238" y="92" font-family="system-ui,-apple-system,sans-serif" font-size="10.5"><tspan fill="{ui["accent"]}" font-weight="700">RFS-Bot</tspan><tspan fill="{ui["mute"]}" font-size="8.5">  Today at 20:55</tspan></text>
-    <text x="238" y="109" fill="{ui["text_soft"]}" font-family="system-ui,-apple-system,sans-serif" font-size="10.5">Shipped <tspan fill="{ui["secondary"]}" font-weight="600">Cyclorama Dawn v2.1.0</tspan> for Vencord &amp; BetterDiscord.</text>
+    <text x="238" y="109" fill="{ui["text_soft"]}" font-family="system-ui,-apple-system,sans-serif" font-size="10.5">Shipped <tspan fill="{ui["secondary"]}" font-weight="600">Cyclorama Dawn</tspan> for Vencord &amp; BetterDiscord.</text>
 
     <!-- Embed card -->
     <rect x="238" y="122" width="390" height="72" rx="6" fill="{ui["surface"]}" stroke="{ui["border"]}" stroke-width="1"/>
@@ -499,14 +508,14 @@ def render_chat_preview(app_name: str, slug: str, variant: dict) -> str:
 
     <!-- Message 2 -->
     <circle cx="216" cy="226" r="13" fill="{ui["secondary_fill"]}"/>
-    <text x="238" y="222" font-family="system-ui,-apple-system,sans-serif" font-size="10.5"><tspan fill="{ui["secondary"]}" font-weight="700">matt</tspan><tspan fill="{ui["mute"]}" font-size="8.5">  Today at 20:56</tspan></text>
+    <text x="238" y="222" font-family="system-ui,-apple-system,sans-serif" font-size="10.5"><tspan fill="{ui["secondary"]}" font-weight="700">user</tspan><tspan fill="{ui["mute"]}" font-size="8.5">  Today at 20:56</tspan></text>
     <text x="238" y="239" fill="{ui["text"]}" font-family="system-ui,-apple-system,sans-serif" font-size="10.5">Clean contrast on every panel — zero washed-out grays.</text>
 
     <!-- Chat composer -->
     <rect x="206" y="294" width="434" height="34" rx="7" fill="{ui["raised"]}" stroke="{ui["border"]}" stroke-width="1"/>
     <text x="222" y="315" fill="{ui["mute"]}" font-family="system-ui,-apple-system,sans-serif" font-size="10.5">Message #themes-lab</text>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "CSS THEME", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_utility_preview(
@@ -549,7 +558,7 @@ def render_utility_preview(
         <!-- Result 3 -->
         <rect x="102" y="236" width="24" height="24" rx="5" fill="{ui["raised"]}" stroke="{ui["border"]}" stroke-width="1"/>
         <text x="138" y="246" fill="{ui["text_soft"]}" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600">Screen Mark — Capture Region</text>
-        <text x="138" y="261" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="9">Local app · Cyclorama Dawn v2.1.0</text>
+        <text x="138" y="261" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="9">Local app · Cyclorama Dawn</text>
 
         <!-- Footer hint -->
         <line x1="70" y1="286" x2="590" y2="286" stroke="{ui["border"]}" stroke-width="1"/>
@@ -613,7 +622,7 @@ def render_utility_preview(
         <text x="14" y="337" fill="{ui["signal"]}" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">DHT: 312 nodes</text>
         <text x="646" y="337" text-anchor="end" fill="{ui["text_soft"]}" font-family="ui-monospace,Consolas,monospace" font-size="9">DL 18.4 MiB/s  ·  UL 6.2 MiB/s</text>
         '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "AA PASS", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_windows_preview(
@@ -636,29 +645,10 @@ def render_windows_preview(
         ]
     active_hex = (colorization_hex or ui["accent_vivid"]).upper()
 
-    if vid == "cyclorama-dawn":
-        floor_stops = (
-            f'<stop offset="0%" stop-color="{ui["secondary_vivid"]}"/>'
-            f'<stop offset="24%" stop-color="{ui["steel_wash"]}"/>'
-            f'<stop offset="50%" stop-color="{ui["bg"]}"/>'
-            f'<stop offset="76%" stop-color="{ui["beacon_wash"]}"/>'
-            f'<stop offset="100%" stop-color="{ui["accent_vivid"]}"/>'
-        )
-        floor_opacity = "0.52"
-    elif vid == "cyclorama-steel":
-        floor_stops = (
-            f'<stop offset="0%" stop-color="{ui["steel_wash"]}"/>'
-            f'<stop offset="50%" stop-color="{ui["accent_vivid"]}"/>'
-            f'<stop offset="100%" stop-color="{ui["accent_fill"]}"/>'
-        )
-        floor_opacity = "0.52"
-    else:
-        floor_stops = (
-            f'<stop offset="0%" stop-color="{ui["steel_wash"]}"/>'
-            f'<stop offset="50%" stop-color="{ui["bg"]}"/>'
-            f'<stop offset="100%" stop-color="{ui["beacon_wash"]}"/>'
-        )
-        floor_opacity = "0.92"
+    from base64 import b64encode
+    from windows_landscape import wallpaper
+
+    desktop = b64encode(wallpaper(vid, 512, 288)).decode("ascii")
 
     slot_labels = ("L3", "L2", "L1", "ACC", "D1", "D2", "D3", "CMP")
     pal_cells = []
@@ -676,26 +666,12 @@ def render_windows_preview(
 
     body = f'''
     <defs>
-      <linearGradient id="win-floor-h" x1="0%" y1="0%" x2="100%" y2="0%">
-        {floor_stops}
-      </linearGradient>
-      <linearGradient id="win-floor-v" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-        <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.18"/>
-        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
-      </linearGradient>
-      <mask id="win-floor-mask">
-        <rect x="0" y="178" width="660" height="134" fill="url(#win-floor-v)"/>
-      </mask>
       <clipPath id="win-settings-clip">
         <rect x="84" y="52" width="492" height="244" rx="8"/>
       </clipPath>
     </defs>
 
-    <!-- Desktop Cyclorama wallpaper stage (y=36..312) -->
-    <rect x="0" y="36" width="660" height="276" fill="{ui["bg"]}"/>
-    <rect x="0" y="178" width="660" height="134" fill="url(#win-floor-h)" fill-opacity="{floor_opacity}" mask="url(#win-floor-mask)"/>
-    <rect x="0" y="310" width="660" height="2" fill="url(#hbeam)" fill-opacity="0.45"/>
+    <image x="0" y="36" width="660" height="276" preserveAspectRatio="none" href="data:image/png;base64,{desktop}"/>
 
     <!-- Windows 11 Settings: Personalization > Colors window (clipped to rx=8) -->
     <g clip-path="url(#win-settings-clip)">
@@ -784,7 +760,7 @@ def render_windows_preview(
     <text x="646" y="328" text-anchor="end" fill="{ui["text_soft"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">21:00</text>
     <text x="646" y="339" text-anchor="end" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="7.5">{escape(variant["lx"])} · WIN11</text>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "WIN11 26H2", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_multiplexer_preview(app_name: str, slug: str, variant: dict) -> str:
@@ -798,7 +774,7 @@ def render_multiplexer_preview(app_name: str, slug: str, variant: dict) -> str:
     <text x="85" y="49" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">pane 0 · active</text>
     <g font-family="ui-monospace,Consolas,monospace" font-size="9.5">
       <text x="26" y="74"><tspan fill="{a["blue"]}" font-weight="700">kali@lab</tspan><tspan fill="{ui["mute"]}">:</tspan><tspan fill="{a["cyan"]}">~/rfs-themes</tspan><tspan fill="{a["brightRed"]}" font-weight="700"> $</tspan><tspan fill="{ui["text"]}"> cargo test</tspan></text>
-      <text x="26" y="96"><tspan fill="{syn["comment"]}">   Compiling cyclorama-core v2.3.2</tspan></text>
+      <text x="26" y="96"><tspan fill="{syn["comment"]}">   Compiling cyclorama-core</tspan></text>
       <text x="26" y="118"><tspan fill="{a["green"]}" font-weight="700">[ok]</tspan><tspan fill="{ui["text"]}"> test contrast::wcag_aa ... </tspan><tspan fill="{a["green"]}">ok</tspan></text>
       <text x="26" y="140"><tspan fill="{a["green"]}" font-weight="700">[ok]</tspan><tspan fill="{ui["text"]}"> test tokens::oklab_sync ... </tspan><tspan fill="{a["green"]}">ok</tspan></text>
       <text x="26" y="162"><tspan fill="{a["yellow"]}" font-weight="700">[i] </tspan><tspan fill="{ui["text_soft"]}"> 168 variants · 0 warnings</tspan></text>
@@ -841,7 +817,7 @@ def render_multiplexer_preview(app_name: str, slug: str, variant: dict) -> str:
     <text x="256" y="337" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.8">3:ssh</text>
     <text x="646" y="337" text-anchor="end" fill="{ui["text_soft"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.8"><tspan fill="{ui["signal"]}">rfs-lab</tspan> · {escape(variant["lx"])}</text>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "MUX AA", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_btop_preview(app_name: str, slug: str, variant: dict) -> str:
@@ -903,7 +879,7 @@ def render_btop_preview(app_name: str, slug: str, variant: dict) -> str:
       <text x="296" y="324" fill="{ui["accent"]}" font-size="8.2">[m]em · [c]pu · [t]ree · [f]ilter · [q]uit</text>
     </g>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "BTOP THEME", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_lazygit_preview(app_name: str, slug: str, variant: dict) -> str:
@@ -935,7 +911,7 @@ def render_lazygit_preview(app_name: str, slug: str, variant: dict) -> str:
     <rect x="24" y="255" width="76" height="13" fill="{ui["bg"]}"/>
     <text x="28" y="265" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">[4]-Commits</text>
     <text x="26" y="286" font-family="ui-monospace,Consolas,monospace" font-size="8.8"><tspan fill="{ui["accent"]}">ba233c0</tspan> <tspan fill="{ui["text_soft"]}">Add 28 new ports</tspan></text>
-    <text x="26" y="306" font-family="ui-monospace,Consolas,monospace" font-size="8.8"><tspan fill="{ui["secondary"]}">79c227e</tspan> <tspan fill="{ui["mute"]}">Sync brand v2.3.2</tspan></text>
+    <text x="26" y="306" font-family="ui-monospace,Consolas,monospace" font-size="8.8"><tspan fill="{ui["secondary"]}">79c227e</tspan> <tspan fill="{ui["mute"]}">Sync brand</tspan></text>
 
     <!-- Right diff pane (x=242..646) -->
     <rect x="242" y="48" width="404" height="276" rx="5" fill="{ui["code_bg"]}" stroke="{ui["border"]}" stroke-width="1"/>
@@ -959,7 +935,7 @@ def render_lazygit_preview(app_name: str, slug: str, variant: dict) -> str:
     <!-- Bottom keybind hints bar -->
     <text x="16" y="339" fill="{ui["secondary"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">space: stage  ·  c: commit  ·  P: push  ·  /: search  ·  ?: help</text>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "GIT TUI", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_yazi_preview(app_name: str, slug: str, variant: dict) -> str:
@@ -1025,7 +1001,7 @@ def render_yazi_preview(app_name: str, slug: str, variant: dict) -> str:
     <text x="88" y="337.5" fill="{ui["text_soft"]}" font-family="ui-monospace,Consolas,monospace" font-size="9">yazi/theme.toml  ·  3.4 KB</text>
     <text x="646" y="337.5" text-anchor="end" fill="{ui["secondary"]}" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">rw-r--r--  1/56</text>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "YAZI TOML", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_ls_preview(app_name: str, slug: str, variant: dict) -> str:
@@ -1036,7 +1012,7 @@ def render_ls_preview(app_name: str, slug: str, variant: dict) -> str:
     <rect x="0" y="36" width="660" height="310" fill="{ui["bg"]}"/>
     <rect x="16" y="48" width="628" height="284" rx="6" fill="{ui["code_bg"]}" stroke="{ui["border"]}" stroke-width="1"/>
     <g font-family="ui-monospace,Consolas,monospace" font-size="9.4">
-      <text x="28" y="74"><tspan fill="{a["blue"]}" font-weight="700">matt@rfs</tspan><tspan fill="{ui["mute"]}">:~/rfs-themes </tspan><tspan fill="{a["brightRed"]}" font-weight="700">$</tspan><tspan fill="{ui["text"]}"> {escape(cmd)}</tspan></text>
+      <text x="28" y="74"><tspan fill="{a["blue"]}" font-weight="700">user@rfs</tspan><tspan fill="{ui["mute"]}">:~/rfs-themes </tspan><tspan fill="{a["brightRed"]}" font-weight="700">$</tspan><tspan fill="{ui["text"]}"> {escape(cmd)}</tspan></text>
       <text x="28" y="100" fill="{ui["mute"]}" font-weight="700">Permissions</text>
       <text x="148" y="100" text-anchor="end" fill="{ui["mute"]}" font-weight="700">Size</text>
       <text x="164" y="100" fill="{ui["mute"]}" font-weight="700">User</text>
@@ -1044,17 +1020,17 @@ def render_ls_preview(app_name: str, slug: str, variant: dict) -> str:
       <text x="312" y="100" fill="{ui["mute"]}" font-weight="700">Git</text>
       <text x="348" y="100" fill="{ui["mute"]}" font-weight="700">Name</text>
       <line x1="28" y1="108" x2="632" y2="108" stroke="{ui["border"]}" stroke-width="1"/>
-      <text x="28" y="130"><tspan fill="{a["blue"]}">d</tspan><tspan fill="{a["green"]}">r</tspan><tspan fill="{a["yellow"]}">w</tspan><tspan fill="{a["red"]}">x</tspan><tspan fill="{ui["subtle"]}">r-xr-x</tspan></text><text x="148" y="130" text-anchor="end" fill="{ui["mute"]}">-</text><text x="164" y="130" fill="{ui["warning"]}">matt</text><text x="212" y="130" fill="{a["cyan"]}">04 Dec 21:00</text><text x="312" y="130" fill="{a["green"]}" font-weight="700">-M</text><text x="348" y="130" fill="{a["blue"]}" font-weight="700">apps/</text>
-      <text x="28" y="154"><tspan fill="{a["blue"]}">d</tspan><tspan fill="{a["green"]}">r</tspan><tspan fill="{a["yellow"]}">w</tspan><tspan fill="{a["red"]}">x</tspan><tspan fill="{ui["subtle"]}">r-xr-x</tspan></text><text x="148" y="154" text-anchor="end" fill="{ui["mute"]}">-</text><text x="164" y="154" fill="{ui["warning"]}">matt</text><text x="212" y="154" fill="{a["cyan"]}">04 Dec 20:54</text><text x="312" y="154" fill="{ui["subtle"]}">--</text><text x="348" y="154" fill="{a["blue"]}" font-weight="700">tools/</text>
-      <text x="28" y="178"><tspan fill="{ui["mute"]}">.</tspan><tspan fill="{a["green"]}">r</tspan><tspan fill="{a["yellow"]}">w</tspan><tspan fill="{a["red"]}">x</tspan><tspan fill="{ui["subtle"]}">r-xr-x</tspan></text><text x="148" y="178" text-anchor="end" fill="{a["green"]}">14k</text><text x="164" y="178" fill="{ui["warning"]}">matt</text><text x="212" y="178" fill="{a["cyan"]}">04 Dec 21:01</text><text x="312" y="178" fill="{a["green"]}" font-weight="700">-N</text><text x="348" y="178" fill="{a["green"]}" font-weight="700">build_all.py*</text>
-      <text x="28" y="202"><tspan fill="{a["cyan"]}">l</tspan><tspan fill="{a["green"]}">r</tspan><tspan fill="{a["yellow"]}">w</tspan><tspan fill="{a["red"]}">x</tspan><tspan fill="{ui["subtle"]}">rwxrwx</tspan></text><text x="148" y="202" text-anchor="end" fill="{ui["mute"]}">24</text><text x="164" y="202" fill="{ui["warning"]}">matt</text><text x="212" y="202" fill="{ui["subtle"]}">01 Dec 14:12</text><text x="312" y="202" fill="{ui["subtle"]}">--</text><text x="348" y="202" fill="{a["cyan"]}">theme.yml -&gt; cyclorama-dawn.yml</text>
-      <text x="28" y="226"><tspan fill="{ui["mute"]}">.</tspan><tspan fill="{a["green"]}">r</tspan><tspan fill="{a["yellow"]}">w</tspan><tspan fill="{ui["subtle"]}">-r--r--</tspan></text><text x="148" y="226" text-anchor="end" fill="{a["yellow"]}">1.2M</text><text x="164" y="226" fill="{ui["warning"]}">matt</text><text x="212" y="226" fill="{ui["subtle"]}">30 Nov 09:40</text><text x="312" y="226" fill="{a["yellow"]}" font-weight="700">-M</text><text x="348" y="226" fill="{ui["text"]}">catalog.json</text>
-      <text x="28" y="250"><tspan fill="{ui["mute"]}">.</tspan><tspan fill="{a["green"]}">r</tspan><tspan fill="{a["yellow"]}">w</tspan><tspan fill="{ui["subtle"]}">-r--r--</tspan></text><text x="148" y="250" text-anchor="end" fill="{a["magenta"]}">8.4M</text><text x="164" y="250" fill="{ui["warning"]}">matt</text><text x="212" y="250" fill="{ui["subtle"]}">28 Nov 18:22</text><text x="312" y="250" fill="{a["red"]}" font-weight="700">-D</text><text x="348" y="250" fill="{a["magenta"]}">rfs-themes-v1.1.0.zip</text>
-      <text x="28" y="274"><tspan fill="{ui["mute"]}">.</tspan><tspan fill="{a["green"]}">r</tspan><tspan fill="{a["yellow"]}">w</tspan><tspan fill="{ui["subtle"]}">-r--r--</tspan></text><text x="148" y="274" text-anchor="end" fill="{ui["subtle"]}">620</text><text x="164" y="274" fill="{ui["warning"]}">matt</text><text x="212" y="274" fill="{ui["subtle"]}">25 Nov 11:05</text><text x="312" y="274" fill="{ui["subtle"]}">I-</text><text x="348" y="274" fill="{ui["subtle"]}">.gitignore</text>
+      <text x="28" y="130"><tspan fill="{a["blue"]}">d</tspan><tspan fill="{a["green"]}">r</tspan><tspan fill="{a["yellow"]}">w</tspan><tspan fill="{a["red"]}">x</tspan><tspan fill="{ui["subtle"]}">r-xr-x</tspan></text><text x="148" y="130" text-anchor="end" fill="{ui["mute"]}">-</text><text x="164" y="130" fill="{ui["warning"]}">user</text><text x="212" y="130" fill="{a["cyan"]}">04 Dec 21:00</text><text x="312" y="130" fill="{a["green"]}" font-weight="700">-M</text><text x="348" y="130" fill="{a["blue"]}" font-weight="700">apps/</text>
+      <text x="28" y="154"><tspan fill="{a["blue"]}">d</tspan><tspan fill="{a["green"]}">r</tspan><tspan fill="{a["yellow"]}">w</tspan><tspan fill="{a["red"]}">x</tspan><tspan fill="{ui["subtle"]}">r-xr-x</tspan></text><text x="148" y="154" text-anchor="end" fill="{ui["mute"]}">-</text><text x="164" y="154" fill="{ui["warning"]}">user</text><text x="212" y="154" fill="{a["cyan"]}">04 Dec 20:54</text><text x="312" y="154" fill="{ui["subtle"]}">--</text><text x="348" y="154" fill="{a["blue"]}" font-weight="700">tools/</text>
+      <text x="28" y="178"><tspan fill="{ui["mute"]}">.</tspan><tspan fill="{a["green"]}">r</tspan><tspan fill="{a["yellow"]}">w</tspan><tspan fill="{a["red"]}">x</tspan><tspan fill="{ui["subtle"]}">r-xr-x</tspan></text><text x="148" y="178" text-anchor="end" fill="{a["green"]}">14k</text><text x="164" y="178" fill="{ui["warning"]}">user</text><text x="212" y="178" fill="{a["cyan"]}">04 Dec 21:01</text><text x="312" y="178" fill="{a["green"]}" font-weight="700">-N</text><text x="348" y="178" fill="{a["green"]}" font-weight="700">build_all.py*</text>
+      <text x="28" y="202"><tspan fill="{a["cyan"]}">l</tspan><tspan fill="{a["green"]}">r</tspan><tspan fill="{a["yellow"]}">w</tspan><tspan fill="{a["red"]}">x</tspan><tspan fill="{ui["subtle"]}">rwxrwx</tspan></text><text x="148" y="202" text-anchor="end" fill="{ui["mute"]}">24</text><text x="164" y="202" fill="{ui["warning"]}">user</text><text x="212" y="202" fill="{ui["subtle"]}">01 Dec 14:12</text><text x="312" y="202" fill="{ui["subtle"]}">--</text><text x="348" y="202" fill="{a["cyan"]}">theme.yml -&gt; cyclorama-dawn.yml</text>
+      <text x="28" y="226"><tspan fill="{ui["mute"]}">.</tspan><tspan fill="{a["green"]}">r</tspan><tspan fill="{a["yellow"]}">w</tspan><tspan fill="{ui["subtle"]}">-r--r--</tspan></text><text x="148" y="226" text-anchor="end" fill="{a["yellow"]}">1.2M</text><text x="164" y="226" fill="{ui["warning"]}">user</text><text x="212" y="226" fill="{ui["subtle"]}">30 Nov 09:40</text><text x="312" y="226" fill="{a["yellow"]}" font-weight="700">-M</text><text x="348" y="226" fill="{ui["text"]}">catalog.json</text>
+      <text x="28" y="250"><tspan fill="{ui["mute"]}">.</tspan><tspan fill="{a["green"]}">r</tspan><tspan fill="{a["yellow"]}">w</tspan><tspan fill="{ui["subtle"]}">-r--r--</tspan></text><text x="148" y="250" text-anchor="end" fill="{a["magenta"]}">8.4M</text><text x="164" y="250" fill="{ui["warning"]}">user</text><text x="212" y="250" fill="{ui["subtle"]}">28 Nov 18:22</text><text x="312" y="250" fill="{a["red"]}" font-weight="700">-D</text><text x="348" y="250" fill="{a["magenta"]}">rfs-themes-v1.1.0.zip</text>
+      <text x="28" y="274"><tspan fill="{ui["mute"]}">.</tspan><tspan fill="{a["green"]}">r</tspan><tspan fill="{a["yellow"]}">w</tspan><tspan fill="{ui["subtle"]}">-r--r--</tspan></text><text x="148" y="274" text-anchor="end" fill="{ui["subtle"]}">620</text><text x="164" y="274" fill="{ui["warning"]}">user</text><text x="212" y="274" fill="{ui["subtle"]}">25 Nov 11:05</text><text x="312" y="274" fill="{ui["subtle"]}">I-</text><text x="348" y="274" fill="{ui["subtle"]}">.gitignore</text>
       <text x="28" y="310"><tspan fill="{ui["signal"]}" font-weight="700">[ok]</tspan><tspan fill="{ui["mute"]}"> Semantic permissions, filekinds, sizes, dates &amp; git status</tspan></text>
     </g>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "LS THEME", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_k9s_preview(app_name: str, slug: str, variant: dict) -> str:
@@ -1100,7 +1076,7 @@ def render_k9s_preview(app_name: str, slug: str, variant: dict) -> str:
     <rect x="74" y="322" width="66" height="18" rx="3" fill="{ui["raised"]}" stroke="{ui["border"]}" stroke-width="0.9"/>
     <text x="107" y="334" text-anchor="middle" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.5">&lt;deploy&gt;</text>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "K9S SKIN", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_glow_preview(app_name: str, slug: str, variant: dict) -> str:
@@ -1131,7 +1107,7 @@ def render_glow_preview(app_name: str, slug: str, variant: dict) -> str:
       <text x="48" y="298"><tspan fill="{ui["signal"]}" font-weight="700">[ok]</tspan> <tspan fill="{ui["mute"]}">zero external theme dependencies</tspan></text>
     </g>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "GLAMOUR", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_mail_preview(app_name: str, slug: str, variant: dict) -> str:
@@ -1163,19 +1139,19 @@ def render_mail_preview(app_name: str, slug: str, variant: dict) -> str:
     <rect x="136" y="66" width="210" height="280" fill="{ui["list"]}"/>
     <line x1="346" y1="66" x2="346" y2="346" stroke="{ui["border"]}" stroke-width="1"/>
     <rect x="142" y="74" width="198" height="54" rx="5" fill="{sel}"/>
-    <text x="152" y="92" fill="{ui["text"]}" font-family="system-ui,-apple-system,sans-serif" font-size="10" font-weight="700">rfs-themes v1.1.0 ready</text>
+    <text x="152" y="92" fill="{ui["text"]}" font-family="system-ui,-apple-system,sans-serif" font-size="10" font-weight="700">Your theme is ready</text>
     <text x="152" y="108" fill="{ui["secondary"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.5">CI Bot · 21:04</text>
     <text x="152" y="121" fill="{ui["mute"]}" font-family="system-ui,-apple-system,sans-serif" font-size="8.5">All 168 variants passed AA checks</text>
 
     <text x="152" y="150" fill="{ui["text_soft"]}" font-family="system-ui,-apple-system,sans-serif" font-size="9.8" font-weight="600">PGP Key Verification</text>
     <text x="152" y="164" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.2">security@rfs.tools · 19:40</text>
     <line x1="146" y1="176" x2="336" y2="176" stroke="{ui["border"]}" stroke-width="0.8"/>
-    <text x="152" y="196" fill="{ui["text_soft"]}" font-family="system-ui,-apple-system,sans-serif" font-size="9.8">Brand Token Sync v2.3.2</text>
+    <text x="152" y="196" fill="{ui["text_soft"]}" font-family="system-ui,-apple-system,sans-serif" font-size="9.8">Brand Token Sync</text>
     <text x="152" y="210" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.2">releases · Yesterday</text>
 
     <!-- Right reading pane (x=346..660) -->
     <rect x="346" y="66" width="314" height="280" fill="{ui["bg"]}"/>
-    <text x="364" y="94" fill="{ui["text"]}" font-family="system-ui,-apple-system,sans-serif" font-size="13.5" font-weight="700">rfs-themes v1.1.0 ready</text>
+    <text x="364" y="94" fill="{ui["text"]}" font-family="system-ui,-apple-system,sans-serif" font-size="13.5" font-weight="700">Your theme is ready</text>
     <text x="364" y="112" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.5">From: Real-Fruit-Snacks · Signed PGP</text>
     <rect x="364" y="122" width="76" height="16" rx="3" fill="{ui["raised"]}" stroke="{ui["signal"]}" stroke-width="0.9"/>
     <text x="402" y="133" text-anchor="middle" fill="{ui["signal"]}" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">OpenPGP OK</text>
@@ -1184,7 +1160,7 @@ def render_mail_preview(app_name: str, slug: str, variant: dict) -> str:
     <text x="364" y="192" fill="{ui["text_soft"]}" font-family="system-ui,-apple-system,sans-serif" font-size="10.2">Folder rail, thread pane, and toolbar chrome</text>
     <text x="364" y="212" fill="{ui["text_soft"]}" font-family="system-ui,-apple-system,sans-serif" font-size="10.2">calibrated to {escape(variant["name"])}.</text>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "MAIL THEME", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_music_preview(app_name: str, slug: str, variant: dict) -> str:
@@ -1235,7 +1211,7 @@ def render_music_preview(app_name: str, slug: str, variant: dict) -> str:
     <rect x="556" y="317" width="84" height="5" rx="2.5" fill="{ui["raised"]}"/>
     <rect x="556" y="317" width="62" height="5" rx="2.5" fill="{ui["secondary"]}"/>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "COLOR.INI", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_bar_preview(app_name: str, slug: str, variant: dict, platform: str = "WAYLAND") -> str:
@@ -1286,7 +1262,7 @@ def render_bar_preview(app_name: str, slug: str, variant: dict, platform: str = 
     <text x="438" y="229" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.5">fill {ui["fault_fill"]}</text>
     <text x="68" y="286" fill="{ui["signal"]}" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">[ok] WCAG AA text, pill, and icon contrast verified</text>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, platform, body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_ghidra_preview(app_name: str, slug: str, variant: dict) -> str:
@@ -1331,7 +1307,7 @@ def render_ghidra_preview(app_name: str, slug: str, variant: dict) -> str:
       <text x="356" y="286" fill="{syn["punctuation"]}">&#125;</text>
     </g>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "GHIDRA 11", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))
 
 
 def render_wireshark_preview(app_name: str, slug: str, variant: dict) -> str:
@@ -1398,4 +1374,4 @@ def render_wireshark_preview(app_name: str, slug: str, variant: dict) -> str:
       <text x="346" y="322"><tspan fill="{ui["subtle"]}">0030</tspan>  <tspan fill="{ui["mute"]}">..E..&lt;.F@.@.....X......</tspan></text>
     </g>
     '''
-    return _frame_shell(variant, f"[{slug}]", app_name, "COLORFILTERS", body, _standard_swatches(variant))
+    return _frame_shell(variant, app_name, body, _standard_swatches(variant))

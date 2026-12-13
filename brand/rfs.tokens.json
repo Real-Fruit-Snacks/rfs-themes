@@ -5,7 +5,7 @@
     "palette": "Steel & Beacon Orange",
     "tagline": "Built local-first.",
     "world": "stagecraft-theater-lighting-cyclorama-dawn",
-    "version": "2.3.2"
+    "version": "3.1.0"
   },
   "color": {
     "dark": {
@@ -160,10 +160,10 @@
     "9": 96
   },
   "radius": {
-    "tile": "0.219em (14/64)",
+    "tile": "21.875%",
     "sm": "6px",
     "card": "10px",
-    "chip": "6px"
+    "chip": "4px"
   },
   "motion": {
     "ease": "cubic-bezier(0.16, 1, 0.3, 1)",

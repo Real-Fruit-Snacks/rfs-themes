@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Cyclorama Dawn v2.1.0 CLI & TUI app theme ports and SVG previews.
+"""Generate Cyclorama Dawn CLI & TUI app theme ports and SVG previews.
 
 Builds 5 CLI & TUI ports from the canonical palette in tools/rfs_palette.py:
   1. apps/starship/    — Starship Prompt (.toml drop-ins + palettes.toml)

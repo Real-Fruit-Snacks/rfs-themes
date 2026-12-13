@@ -1,20 +1,24 @@
 # Cyclorama Dawn for Windows 11
 
-Native Windows 11 `.theme` packs, pure-Oklab 1080p & 4K wallpapers (zero 8-bit banding via 4×4 Bayer dithering), and backup-first PowerShell installers calibrated from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v2.3.2**) for **[Windows 11](https://www.microsoft.com/windows/)** (`Windows 11 .theme + Wallpapers + .ps1`).
+Native Windows 11 `.theme` packs, alpine lake wallpapers in 1080p and 4K, and backup-first PowerShell installers calibrated from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[Windows 11](https://www.microsoft.com/windows/)** (`Windows 11 .theme + Wallpapers + .ps1`).
 
 ## Install
 
-1. Run `.\install-cyclorama-dawn.ps1` (or `steel` / `day`) from `apps/windows/` — it auto-detects `1080p` vs `4k` (`-Resolution auto|1080p|4k`), saves a one-time registry backup to `%LOCALAPPDATA%\rfs-themes\windows\backup-pre-rfs.reg`, installs wallpapers & `.theme` files, sets the 32-byte `AccentPalette`, and refreshes Windows live.
-2. Pass `-TintTaskbar` if you want Start/Taskbar tinted with the accent color (off by default so the taskbar stays matte `#050507` or Alabaster `#F5F7F9`).
-3. Switch between **Cyclorama Dawn**, **Cyclorama Steel**, and **Cyclorama Day** anytime from **Settings -> Personalization -> Themes**, or double-click `backup-pre-rfs.reg` to revert.
+1. For just the picture, open the wallpapers folder and choose the 1080p or 4K image. Use **Set as desktop background**.
+2. For the full theme, open PowerShell in `apps/windows/`. Preview the change with `.\install-cyclorama-dawn.ps1 -WhatIf`. Substitute `steel` or `day` for the other themes.
+3. Run the same command without `-WhatIf` to change the wallpaper and Windows colors. The first run saves your original color settings in `%LOCALAPPDATA%\rfs-themes\windows\backup-pre-rfs.reg`.
+4. Switch themes in **Settings > Personalization > Themes**. Use `-Resolution 4k` to force 4K or `-TintTaskbar` to color Start and the taskbar.
 
-### Quick PowerShell Install
+### Preview and install
 
 ```powershell
-# Auto-detects 4K (>1920x1080 across all monitors: 1440p/ultrawide/4K) vs 1080p and backs up current settings to backup-pre-rfs.reg
+# Preview the changes without applying them
+.\install-cyclorama-dawn.ps1 -WhatIf
+
+# Apply Dawn with automatic resolution selection
 .\install-cyclorama-dawn.ps1
 
-# Optional: force 4K or enable taskbar accent tinting
+# To use Steel instead, with 4K and a tinted taskbar
 .\install-cyclorama-steel.ps1 -Resolution 4k -TintTaskbar
 ```
 
@@ -59,19 +63,19 @@ Double-click `%LOCALAPPDATA%\rfs-themes\windows\backup-pre-rfs.reg` (created aut
 
 ### 1. Cyclorama Dawn (`LX 263 · Beacon Orange`)
 
-Matte #050507 Windows 11 dark stage with Oklab Steel-to-Beacon floor wash, Beacon Orange (#F06E2B) DWM accent, and 8-slot Explorer AccentPalette.
+An orange sunrise over an alpine lake with dark windows and Beacon Orange highlights.
 
 ![Cyclorama Dawn Windows 11 desktop preview](previews/cyclorama-dawn.svg)
 
 ### 2. Cyclorama Steel (`LX 263 · Steel Blue`)
 
-Deep Glacial Steel Windows 11 dark desktop with Oklab Steel wash, #1F547A DWM colorization, and luminous #74B8E8 accent highlights.
+Cool blue light on the same ridges with a dark desktop and Steel highlights.
 
 ![Cyclorama Steel Windows 11 desktop preview](previews/cyclorama-steel.svg)
 
 ### 3. Cyclorama Day (`LX 512 · Alabaster Day`)
 
-Crisp #F5F7F9 Alabaster Day Windows 11 light desktop with subtle frost Steel-to-Dawn floor wash and burnt Beacon (#AD3D0A) accents.
+Pale sky, light windows and a warm orange sun above the lake.
 
 ![Cyclorama Day Windows 11 desktop preview](previews/cyclorama-day.svg)
 

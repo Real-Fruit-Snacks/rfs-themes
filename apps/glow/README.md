@@ -1,6 +1,6 @@
 # Cyclorama Dawn for glow (Glamour)
 
-Charmbracelet Glamour JSON styles for `glow` featuring custom H1–H6 hierarchy, blockquotes, tables, checklists, and full inline Chroma syntax rules. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v2.3.2**) for **[glow (Glamour)](https://github.com/charmbracelet/glow)** (`Glamour JSON Style`).
+Charmbracelet Glamour JSON styles for `glow` featuring custom H1–H6 hierarchy, blockquotes, tables, checklists, and full inline Chroma syntax rules. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[glow (Glamour)](https://github.com/charmbracelet/glow)** (`Glamour JSON Style`).
 
 ## Install
 

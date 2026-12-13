@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Cyclorama Dawn v2.1.0 extra Editor & IDE theme ports for rfs-themes.
+"""Generate Cyclorama Dawn extra Editor & IDE theme ports for rfs-themes.
 
 Generates deterministic, WCAG AA calibrated ports (UTF-8, LF line endings) for:
   1. apps/notepad-plus-plus/  — Notepad++ 8.x XML themes + backup-first Dark Mode .ps1 appliers

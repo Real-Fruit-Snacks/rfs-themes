@@ -1,6 +1,6 @@
 # Cyclorama Dawn for Yazi
 
-Complete Yazi v25+ `theme.toml` packages covering `[mgr]`, `[tabs]`, `[mode]`, `[status]`, `[which]`, `[confirm]`, `[spot]`, `[notify]`, `[pick]`, `[input]`, `[cmp]`, `[tasks]`, `[help]`, and `[filetype]`. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v2.3.2**) for **[Yazi](https://yazi-rs.github.io/)** (`Yazi theme.toml (v25+)`).
+Complete Yazi v25+ `theme.toml` packages covering `[mgr]`, `[tabs]`, `[mode]`, `[status]`, `[which]`, `[confirm]`, `[spot]`, `[notify]`, `[pick]`, `[input]`, `[cmp]`, `[tasks]`, `[help]`, and `[filetype]`. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[Yazi](https://yazi-rs.github.io/)** (`Yazi theme.toml (v25+)`).
 
 ## Install
 

@@ -1,6 +1,6 @@
 # Cyclorama Dawn for KDE Konsole
 
-KDE Konsole `.colorscheme` packs with complete `Background`/`Foreground` + `Color0..7` Normal, Faint, and Intense RGB tables. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v2.3.2**) for **[KDE Konsole](https://konsole.kde.org/)** (`Konsole .colorscheme INI`).
+KDE Konsole `.colorscheme` packs with complete `Background`/`Foreground` + `Color0..7` Normal, Faint, and Intense RGB tables. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[KDE Konsole](https://konsole.kde.org/)** (`Konsole .colorscheme INI`).
 
 ## Install
 
