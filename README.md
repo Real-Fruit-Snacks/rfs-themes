@@ -15,8 +15,9 @@ Dark and light themes for 56 editors, terminals and apps
 2. Download the app ZIP, extract it and open the README inside `apps/<app>/`.
 3. Back up any settings you intend to change. Follow the steps for your app.
 
-If you already have this repository, open the relevant folder in [apps](apps/).
-Each folder contains all three themes and its own instructions.
+For the whole collection, download the [complete release ZIP](https://github.com/Real-Fruit-Snacks/rfs-themes/releases/latest).
+Each folder in [apps](apps/) contains all three themes and its own instructions.
+To browse offline, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` from the extracted folder and open `http://127.0.0.1:8000/`.
 
 ## Choose a palette
 

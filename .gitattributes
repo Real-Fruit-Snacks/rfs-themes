@@ -5,8 +5,7 @@
 *.woff2 binary
 *.zip binary
 
-# Exclude automation and site-only files from the source download.
+# Keep the gallery and its app downloads functional in the release ZIP.
 .github/                export-ignore
-docs/assets/packs/       export-ignore
 .gitattributes           export-ignore
 .gitignore               export-ignore
