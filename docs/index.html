@@ -1,459 +1,211 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <script>
-    try {
-      var s = localStorage.getItem("rfs-theme") || localStorage.getItem("color-scheme");
-      if (s === "light" || s === "dark") {
-        document.querySelector('meta[name="color-scheme"]').content = s;
-      }
-    } catch (e) {}
-  </script>
-  <title>rfs-themes — Cyclorama Dawn Themes for 56 Everyday Apps</title>
-  <meta name="description" content="Cyclorama Dawn themes for 56 everyday apps: 168 verified dark and light ports for editors, terminals, CLI tools, browsers, desktop, and security tools.">
-  <link rel="canonical" href="https://real-fruit-snacks.github.io/rfs-themes/">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon.ico" sizes="32x32">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#050507">
+  <title>RFS Themes — Dark and light themes for 56 editors, terminals and apps</title>
+  <meta name="description" content="Compare Dawn, Steel and Day for 56 apps. Download settings and installation guides for VS Code, Neovim, Windows Terminal, Firefox and more.">
+  <link rel="canonical" href="https://real-fruit-snacks.github.io/rfs-themes/">
   <meta property="og:type" content="website">
+  <meta property="og:title" content="RFS Themes — Dark and light themes for 56 editors, terminals and apps">
+  <meta property="og:description" content="Compare Dawn, Steel and Day for 56 apps. Download settings and installation guides for VS Code, Neovim, Windows Terminal, Firefox and more.">
   <meta property="og:url" content="https://real-fruit-snacks.github.io/rfs-themes/">
-  <meta property="og:title" content="rfs-themes — Cyclorama Dawn Themes for 56 Everyday Apps">
-  <meta property="og:description" content="Cyclorama Dawn (LX 263 Dark &amp; LX 512 Light) ports for 56 everyday applications — 168 WCAG AA verified themes with live SVG previews and one-click copy/download.">
   <meta property="og:image" content="https://real-fruit-snacks.github.io/rfs-themes/assets/social-dark.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Three theme palettes above the Afterglow alpine lake">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="assets/fonts/big-shoulders-stencil-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/azeret-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/rfs.css">
-  <link rel="stylesheet" href="assets/rfs-components.css">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="twitter:image" content="https://real-fruit-snacks.github.io/rfs-themes/assets/social-dark.png">
+  <meta name="twitter:image:alt" content="Three theme palettes above the Afterglow alpine lake">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    try {
+      if ((localStorage.getItem('rfs-theme') || localStorage.getItem('color-scheme')) === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('[name=color-scheme]').content = 'light';
+        document.querySelector('[name=theme-color]').content = '#F5F7F9';
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/rfs-fonts.css">
+  <link rel="stylesheet" href="assets/rfs.css?v=3.1.0">
+  <link rel="stylesheet" href="assets/rfs-components.css?v=3.1.0">
+  <link rel="stylesheet" href="styles.css?v=3.1.0">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "RFS Themes",
+      "description": "Dark and light themes for 56 editors, terminals and apps",
+      "url": "https://real-fruit-snacks.github.io/rfs-themes/",
+      "image": "https://real-fruit-snacks.github.io/rfs-themes/assets/social-dark.png",
+      "license": "https://github.com/Real-Fruit-Snacks/rfs-themes/blob/main/LICENSE",
+      "author": {
+        "@type": "Organization",
+        "name": "Real-Fruit-Snacks",
+        "url": "https://github.com/Real-Fruit-Snacks"
+      }
+    }
+  </script>
+  <script defer src="assets/rfs-motion.js?v=3.1.0"></script>
+  <script defer src="app.js?v=3.1.0"></script>
 </head>
 <body class="rfs-shell">
-  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
-
+  <a class="skip" href="#apps">Skip to the gallery</a>
   <header class="site-header rfs-shell-header">
-    <div class="header-inner">
-      <a class="brand-id" href="#top" aria-label="rfs-themes home">
-        <img class="only-dark" src="icon.svg" alt="" width="28" height="28">
-        <img class="only-light" src="assets/rfs-mark-light.svg" alt="" width="28" height="28">
-        <span class="brand-word">RFS-THEMES</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#apps">Apps</a>
-        <a href="#inspector">Inspector</a>
-        <a href="#architecture">Architecture</a>
-        <a href="https://real-fruit-snacks.github.io/rfs-brand/">Brand Kit</a>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><img class="only-dark" src="assets/rfs-mark-dark.svg" width="38" height="38" alt=""><img class="only-light" src="assets/rfs-mark-light.svg" width="38" height="38" alt="">RFS Themes</a>
+      <nav aria-label="Primary">
+        <a href="#apps" class="medium">Gallery</a>
+        <a href="#architecture" class="wide">Installation</a>
+        <a href="https://github.com/Real-Fruit-Snacks/rfs-themes">GitHub <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-up-right"></use></svg></a>
       </nav>
-
-      <div class="header-actions">
-        <a class="repo-link" href="https://github.com/Real-Fruit-Snacks/rfs-themes" aria-label="Real-Fruit-Snacks/rfs-themes on GitHub">
-          <svg class="rfs-icon" aria-hidden="true"><use href="assets/rfs-icons.svg#rfs-i-git-branch"/></svg>
-          <span>GitHub</span>
-        </a>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle between LX 263 Dark and LX 512 Light">
-          <span class="sw" aria-hidden="true"></span>
-          <span class="lbl-dark">LX 263 Dark</span>
-          <span class="lbl-light">LX 512 Light</span>
-        </button>
-      </div>
+      <button id="theme" class="icon-button" type="button" aria-label="Use light theme" title="Use light theme"><svg class="rfs-icon only-dark" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-sun"></use></svg><svg class="rfs-icon only-light" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-moon"></use></svg></button>
     </div>
   </header>
 
-  <div class="rfs-scroll-region page-scroll" id="page-scroll">
-  <main id="main-content" tabindex="-1">
-    <section class="hero" id="top">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <span class="rfs-badge is-steel">[rfs-brand v2.3.2]</span>
-          <h1>CYCLORAMA DAWN<br>FOR 56 APPS.</h1>
-          <div class="horizon-rule" aria-hidden="true"></div>
-          <p class="hero-lead">One calibrated <strong>Steel &amp; Beacon Orange</strong> theme repository for editors, terminals, CLI tools, notes, browsers, desktop, and security tools. All <strong>168 variants</strong> ship with native configs, live SVG previews, one-click copy/download, and automated WCAG AA checks.</p>
-          <div class="hero-cta-row">
-            <a class="rfs-btn rfs-btn-horizon" href="#apps">
-              <svg class="rfs-icon" aria-hidden="true"><use href="assets/rfs-icons.svg#rfs-i-package"/></svg>
-              <span>Browse All 56 Apps</span>
-            </a>
-            <a class="rfs-btn rfs-btn-outline" href="#inspector">
-              <svg class="rfs-icon" aria-hidden="true"><use href="assets/rfs-icons.svg#rfs-i-code"/></svg>
-              <span>Open Inspector</span>
-            </a>
-            <a class="rfs-btn rfs-btn-outline" href="https://github.com/Real-Fruit-Snacks/rfs-themes/tree/main/apps">
-              <span>Inspect <code>apps/</code></span>
-            </a>
+  <main class="rfs-scroll-region" id="page-scroll" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="title">
+      <div class="wrap">
+        <div class="scene" aria-hidden="true">
+          <img class="only-dark" src="assets/afterglow-dark-static.png" width="1600" height="800" alt="">
+          <img class="only-light" src="assets/afterglow-light-static.png" width="1600" height="800" alt="">
+          <div class="fan"><span class="sample dawn"><strong>Dawn</strong><span><i style="background:#FF9254"></i><i style="background:#74B8E8"></i><i style="background:#3DDC97"></i></span></span>
+<span class="sample steel"><strong>Steel</strong><span><i style="background:#74B8E8"></i><i style="background:#FF9254"></i><i style="background:#C996F5"></i></span></span>
+<span class="sample day"><strong>Day</strong><span><i style="background:#AD3D0A"></i><i style="background:#164669"></i><i style="background:#127247"></i></span></span></div>
+        </div>
+        <div class="lead">
+          <p class="eyebrow">Real-Fruit-Snacks</p>
+          <h1 id="title">RFS Themes</h1>
+          <p>Bring the same colors to your editor, terminal and desktop. Compare two dark themes and one light theme, then download the files for your app.</p>
+          <div class="actions">
+            <a class="rfs-btn rfs-btn-beacon" id="browse" href="#apps"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-search"></use></svg> Browse 56 apps</a>
+            <a class="rfs-btn" id="inspector" href="https://github.com/Real-Fruit-Snacks/rfs-themes/tree/main/apps/vscode">Try VS Code <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-right"></use></svg></a>
           </div>
         </div>
-
-        <aside class="telemetry-card" aria-label="Theme port telemetry">
-          <div class="telemetry-head">
-            <span class="rfs-badge is-beacon">[registry]</span>
-            <span class="telemetry-lx">LX 263 · LX 512</span>
-          </div>
-          <dl class="telemetry-kv">
-            <div><dt>Active App Ports</dt><dd id="stat-apps">56 · Across 6 categories</dd></div>
-            <div><dt>Verified Variants</dt><dd id="stat-variants">168 · Dawn, Steel, Day</dd></div>
-            <div><dt>Contrast Engine</dt><dd class="is-ok">WCAG AA + Spec Checks PASS</dd></div>
-            <div><dt>Token Source</dt><dd id="stat-tokens">rfs.tokens.json v2.3.2</dd></div>
-          </dl>
-        </aside>
       </div>
     </section>
 
-    <!-- 56-App Filterable Directory -->
-    <section class="section" id="apps" aria-labelledby="apps-heading">
-      <div class="section-head">
+    <section class="wrap section" id="apps" aria-labelledby="gallery-title">
+      <div class="heading">
         <div>
-          <span class="section-kicker">[theme directory · 56 ports]</span>
-          <h2 id="apps-heading">All Application Ports</h2>
-          <p class="section-sub">Filter by category, search by app or format, flip every preview between <strong>Dawn</strong>, <strong>Steel</strong>, and <strong>Day</strong>, or click any card to inspect and download its native config.</p>
+          <p class="eyebrow">168 themes</p>
+          <h2 id="gallery-title">Find your app</h2>
         </div>
-
-        <div class="variant-switcher" role="group" aria-label="Global card preview variant">
-          <span class="switcher-label">Preview:</span>
-          <button type="button" class="rfs-chip variant-pill" data-global-variant="cyclorama-dawn" aria-pressed="true">
-            <span class="tab-dot" style="background:#FF9254" aria-hidden="true"></span>
-            <span>Dawn</span>
-          </button>
-          <button type="button" class="rfs-chip variant-pill" data-global-variant="cyclorama-steel" aria-pressed="false">
-            <span class="tab-dot" style="background:#74B8E8" aria-hidden="true"></span>
-            <span>Steel</span>
-          </button>
-          <button type="button" class="rfs-chip variant-pill" data-global-variant="cyclorama-day" aria-pressed="false">
-            <span class="tab-dot tab-dot-day" style="background:#F5F7F9" aria-hidden="true"></span>
-            <span>Day</span>
-          </button>
-        </div>
+        <div class="choice" role="group" aria-label="Preview theme" id="gallery-theme"><button type="button" data-variant="cyclorama-dawn" aria-pressed="true"><span class="chip dawn"></span>Dawn</button>
+<button type="button" data-variant="cyclorama-steel" aria-pressed="false"><span class="chip steel"></span>Steel</button>
+<button type="button" data-variant="cyclorama-day" aria-pressed="false"><span class="chip day"></span>Day</button></div>
       </div>
-
-      <div class="directory-toolbar">
-        <div class="category-bar" id="category-bar" role="group" aria-label="Filter by category">
-          <button type="button" class="rfs-chip" data-category="all" aria-pressed="true"><span class="k">[all]</span> <span>All</span> <span class="chip-count">(56)</span></button>
-          <button type="button" class="rfs-chip" data-category="Editors &amp; IDEs" aria-pressed="false"><span>Editors &amp; IDEs</span> <span class="chip-count">(12)</span></button>
-          <button type="button" class="rfs-chip" data-category="Terminals" aria-pressed="false"><span>Terminals</span> <span class="chip-count">(13)</span></button>
-          <button type="button" class="rfs-chip" data-category="CLI &amp; TUI" aria-pressed="false"><span>CLI &amp; TUI</span> <span class="chip-count">(14)</span></button>
-          <button type="button" class="rfs-chip" data-category="Notes &amp; Writing" aria-pressed="false"><span>Notes &amp; Writing</span> <span class="chip-count">(3)</span></button>
-          <button type="button" class="rfs-chip" data-category="Browsers &amp; Desktop" aria-pressed="false"><span>Browsers &amp; Desktop</span> <span class="chip-count">(12)</span></button>
-          <button type="button" class="rfs-chip" data-category="Security &amp; Analysis" aria-pressed="false"><span>Security &amp; Analysis</span> <span class="chip-count">(2)</span></button>
-        </div>
-
-        <div class="search-row">
-          <div class="search-field">
-            <svg class="rfs-icon rfs-icon-sm search-icon" aria-hidden="true"><use href="assets/rfs-icons.svg#rfs-i-search"/></svg>
-            <label class="visually-hidden" for="app-search">Search 56 app ports</label>
-            <input type="search" id="app-search" class="rfs-input search-input" placeholder="Filter 56 apps (VS Code, Ghostty, tmux, Firefox, Ghidra…)" autocomplete="off" spellcheck="false">
-          </div>
-          <p class="result-count" id="result-count" aria-live="polite">Showing 56 of 56 apps</p>
-        </div>
+      <div class="filters">
+        <label class="search" for="app-search"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-search"></use></svg><span class="visually-hidden">Search apps or file formats</span>
+          <input id="app-search" type="search" autocomplete="off" placeholder="Search apps or file formats">
+        </label>
+        <label class="category"><span class="visually-hidden">Filter by category</span>
+          <select id="category"><option value="">All categories</option></select><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-chevron-down"></use></svg>
+        </label>
       </div>
+      <div class="list-meta">
+        <p role="status" id="result-count">Loading themes…</p>
+        <button type="button" class="text-button" id="reset" hidden>Clear filters</button>
+      </div>
+      <noscript><style>.filters, .list-meta, #pager, .choice, #theme {display:none}</style><p><a href="https://github.com/Real-Fruit-Snacks/rfs-themes/blob/main/docs/PORTS.md">Open the full installation guide</a> to choose an app without JavaScript.</p></noscript>
+      <div id="listing-error" hidden>
+        <h3>Couldn’t load the gallery</h3>
+        <p>Check your connection or use the <a href="https://github.com/Real-Fruit-Snacks/rfs-themes/tree/main/apps">app folders on GitHub</a>.</p>
+        <button id="reload" class="rfs-btn" type="button">Try again</button>
+      </div>
+      <ul class="cards" id="apps-grid"></ul>
+      <nav id="pager" aria-label="Gallery pages">
+        <button id="previous" class="rfs-btn" type="button"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-left"></use></svg> Previous</button>
+        <span id="page-number"></span>
+        <button id="next" class="rfs-btn" type="button">Next <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-right"></use></svg></button>
+      </nav>
+    </section>
 
-      <div class="apps-grid" id="apps-grid">
-        <div class="rfs-state-box">
-          <span class="rfs-badge b-steel"><span class="k">[loading]</span> catalog.json</span>
-          <p class="section-sub">Loading 56 Cyclorama Dawn application ports and 168 SVG previews&hellip;</p>
+    <section class="install section" id="architecture" aria-labelledby="install-title">
+      <div class="wrap">
+        <p class="eyebrow">Installation</p>
+        <h2 id="install-title">Use a theme in your app</h2>
+        <div class="steps">
+          <div><h3><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-eye"></use></svg> Compare the colors</h3><p>Choose Dawn for orange highlights, Steel for blue, or Day for a light background. Your gallery settings stay separate from the site theme.</p></div>
+          <div><h3><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-archive"></use></svg> Extract the ZIP</h3><p>Each download includes all three themes for one app. Keep the files together and open the README in the app folder.</p></div>
+          <div><h3><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-settings"></use></svg> Apply your choice</h3><p>Back up existing settings before editing them. Follow the steps for your app, then reopen it if the new colors don’t appear.</p></div>
+        </div>
+        <div class="actions">
+          <a class="rfs-btn" href="https://github.com/Real-Fruit-Snacks/rfs-themes/blob/main/docs/PORTS.md"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-book"></use></svg> All install guides</a>
+          <a class="rfs-btn" download="rfs.tokens.json" href="assets/rfs.tokens.json"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-download"></use></svg> Color tokens · JSON</a>
         </div>
       </div>
     </section>
-
-    <!-- Interactive App Inspector Console (SSR-style static fallback for PrivacyNotes) -->
-    <section class="section" id="inspector" aria-labelledby="inspector-heading">
-      <div class="section-head inspector-head">
-        <div class="inspector-title-wrap">
-          <div class="inspector-meta-line">
-            <span class="section-kicker" id="inspector-kicker">[notes &amp; writing · 40/56]</span>
-            <span class="rfs-badge is-steel" id="inspector-format">pn1: theme code</span>
-            <a class="inspector-homepage rfs-link-prose" id="inspector-homepage" href="https://privacynotes.app/" target="_blank" rel="noopener noreferrer">Official site</a>
-          </div>
-          <h2 id="inspector-heading">PrivacyNotes</h2>
-          <p class="section-sub" id="inspector-install-summary">Install: <span>Settings &rarr; Design &rarr; Paste theme code</span></p>
-        </div>
-
-        <div class="inspector-nav-controls" aria-label="Switch inspected app">
-          <button type="button" class="rfs-btn rfs-btn-sm rfs-btn-outline" id="inspector-prev" aria-label="Previous app">
-            <svg class="rfs-icon rfs-icon-sm" aria-hidden="true"><use href="assets/rfs-icons.svg#rfs-i-arrow-left"/></svg>
-            <span>Prev</span>
-          </button>
-          <label class="visually-hidden" for="app-select">Select application port</label>
-          <select id="app-select" class="rfs-input inspector-select" aria-label="Select application port">
-            <option value="privacynotes" selected>PrivacyNotes — Notes &amp; Writing</option>
-          </select>
-          <button type="button" class="rfs-btn rfs-btn-sm rfs-btn-outline" id="inspector-next" aria-label="Next app">
-            <span>Next</span>
-            <svg class="rfs-icon rfs-icon-sm" aria-hidden="true"><use href="assets/rfs-icons.svg#rfs-i-arrow-right"/></svg>
-          </button>
-        </div>
+    <footer>
+      <div class="wrap footer-inner">
+        <a href="https://github.com/Real-Fruit-Snacks">Real-Fruit-Snacks</a>
+        <a href="https://real-fruit-snacks.github.io/rfs-brand/">Brand manual</a>
+        <a href="https://github.com/Real-Fruit-Snacks/rfs-themes/blob/main/LICENSE">MIT license</a>
+        <a href="#top">Back to top</a>
       </div>
-
-      <div class="pn-console" id="inspector-console">
-        <div class="pn-console-beam" aria-hidden="true"></div>
-        <div class="pn-tablist" id="inspector-tablist" role="tablist" aria-label="Cyclorama Dawn theme variants">
-          <button type="button" class="pn-tab" role="tab" id="tab-cyclorama-dawn" aria-selected="true" aria-controls="panel-cyclorama-dawn" data-panel="panel-cyclorama-dawn" data-variant-id="cyclorama-dawn">
-            <span class="tab-dot" style="background:#FF9254" aria-hidden="true"></span>
-            <span class="tab-name">Cyclorama Dawn</span>
-            <span class="tab-lx">LX 263 · Beacon</span>
-          </button>
-          <button type="button" class="pn-tab" role="tab" id="tab-cyclorama-steel" aria-selected="false" tabindex="-1" aria-controls="panel-cyclorama-steel" data-panel="panel-cyclorama-steel" data-variant-id="cyclorama-steel">
-            <span class="tab-dot" style="background:#74B8E8" aria-hidden="true"></span>
-            <span class="tab-name">Cyclorama Steel</span>
-            <span class="tab-lx">LX 263 · Steel</span>
-          </button>
-          <button type="button" class="pn-tab" role="tab" id="tab-cyclorama-day" aria-selected="false" tabindex="-1" aria-controls="panel-cyclorama-day" data-panel="panel-cyclorama-day" data-variant-id="cyclorama-day">
-            <span class="tab-dot tab-dot-day" style="background:#F5F7F9" aria-hidden="true"></span>
-            <span class="tab-name">Cyclorama Day</span>
-            <span class="tab-lx">LX 512 · Light</span>
-          </button>
-        </div>
-
-        <div class="pn-panels" id="inspector-panels">
-          <!-- Static SSR Fallback Panel 1: PrivacyNotes Cyclorama Dawn -->
-          <div class="pn-panel" role="tabpanel" id="panel-cyclorama-dawn" aria-labelledby="tab-cyclorama-dawn">
-            <div class="pn-panel-inner">
-              <div class="pn-preview-col">
-                <img src="assets/previews/privacynotes/cyclorama-dawn.svg" alt="PrivacyNotes Cyclorama Dawn dark workspace preview with Beacon Orange accent and Steel Blue folder labels" width="660" height="390">
-                <div class="inspector-guide-card">
-                  <div class="guide-block">
-                    <h4>Install Steps</h4>
-                    <ol class="install-steps-list">
-                      <li>Copy one of the <code>pn1:</code> theme codes below (or grab all three from <code>apps/privacynotes/codes.txt</code>).</li>
-                      <li>Open PrivacyNotes &rarr; Settings &rarr; Design &rarr; Paste theme code.</li>
-                      <li>Switch themes anytime from the Ninja command palette (<code>Ctrl+K</code> &rarr; type <code>theme</code> or <code>cyclorama</code>).</li>
-                    </ol>
-                  </div>
-                  <div class="guide-block">
-                    <h4>Repository Files</h4>
-                    <ul class="raw-files-list">
-                      <li><a href="https://github.com/Real-Fruit-Snacks/rfs-themes/blob/main/apps/privacynotes/codes.txt">All pn1: Theme Codes (codes.txt)</a></li>
-                      <li><a href="https://github.com/Real-Fruit-Snacks/rfs-themes/blob/main/apps/privacynotes/themes.json">Canonical Seeds &amp; Overrides (themes.json)</a></li>
-                      <li><a href="https://github.com/Real-Fruit-Snacks/rfs-themes/blob/main/apps/privacynotes/README.md">Install &amp; Token Guide (README.md)</a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-              <div class="pn-detail-col">
-                <div class="pn-detail-top">
-                  <h3>Cyclorama Dawn</h3>
-                  <div class="detail-badges">
-                    <span class="rfs-badge is-beacon">LX 263 · Dark</span>
-                    <span class="rfs-badge is-ok">[WCAG AA PASS]</span>
-                  </div>
-                </div>
-                <p class="pn-desc">Beacon Orange focus on matte #050507 dark with Steel Blue folder labels.</p>
-
-                <div class="swatch-strip" aria-label="Click any color swatch to copy hex">
-                  <button type="button" class="sw-btn" data-copy="#050507"><span class="sw-chip" style="background:#050507"></span><span>BG</span><code>#050507</code></button>
-                  <button type="button" class="sw-btn" data-copy="#0C0C10"><span class="sw-chip" style="background:#0C0C10"></span><span>Side</span><code>#0C0C10</code></button>
-                  <button type="button" class="sw-btn" data-copy="#FF9254"><span class="sw-chip" style="background:#FF9254"></span><span>Accent</span><code>#FF9254</code></button>
-                  <button type="button" class="sw-btn" data-copy="#BD4811"><span class="sw-chip" style="background:#BD4811"></span><span>Fill</span><code>#BD4811</code></button>
-                  <button type="button" class="sw-btn" data-copy="#74B8E8"><span class="sw-chip" style="background:#74B8E8"></span><span>Label</span><code>#74B8E8</code></button>
-                  <button type="button" class="sw-btn" data-copy="#3DDC97"><span class="sw-chip" style="background:#3DDC97"></span><span>OK</span><code>#3DDC97</code></button>
-                </div>
-
-                <div class="rfs-code-card">
-                  <div class="rfs-code-head">
-                    <span class="rfs-code-lang">[pn1] Copy pn1: code</span>
-                    <div class="code-actions">
-                      <button type="button" class="rfs-btn rfs-btn-sm rfs-btn-outline download-code-btn" data-filename="privacynotes-cyclorama-dawn.txt" data-download="pn1:Cyclorama Dawn:050507,0C0C10,2A2C35,F4F5F8,B3B5C0,FF9254:list=0F1016,paper=050507,well=14141A,soft=D6D8E0,hover=FFB07A,fill=BD4811,fillhover=9E3B0C,danger=FF5C6C,warning=FFC247,success=3DDC97,label=74B8E8,by=Real-Fruit-Snacks">
-                        <svg class="rfs-icon rfs-icon-sm" aria-hidden="true"><use href="assets/rfs-icons.svg#rfs-i-download"/></svg>
-                        <span>Download</span>
-                      </button>
-                      <button type="button" class="rfs-btn rfs-btn-sm rfs-btn-horizon copy-code-btn" data-theme-name="PrivacyNotes — Cyclorama Dawn" data-copy="pn1:Cyclorama Dawn:050507,0C0C10,2A2C35,F4F5F8,B3B5C0,FF9254:list=0F1016,paper=050507,well=14141A,soft=D6D8E0,hover=FFB07A,fill=BD4811,fillhover=9E3B0C,danger=FF5C6C,warning=FFC247,success=3DDC97,label=74B8E8,by=Real-Fruit-Snacks">
-                        <svg class="rfs-icon rfs-icon-sm" aria-hidden="true"><use href="assets/rfs-icons.svg#rfs-i-copy"/></svg>
-                        <span>Copy</span>
-                      </button>
-                    </div>
-                  </div>
-                  <pre class="pn-code-pre"><code><span class="syn-kw">pn1</span>:<span class="syn-fn">Cyclorama Dawn</span>:<span class="syn-str">050507,0C0C10,2A2C35,F4F5F8,B3B5C0,FF9254</span>:<span class="syn-num">list=0F1016,paper=050507,well=14141A,soft=D6D8E0,hover=FFB07A,fill=BD4811,fillhover=9E3B0C,danger=FF5C6C,warning=FFC247,success=3DDC97,label=74B8E8</span>,<span class="syn-cm">by=Real-Fruit-Snacks</span></code></pre>
-                </div>
-
-                <div class="pn-meta-row">
-                  <span>Role: <strong>Beacon Orange</strong></span>
-                  <span>File: <code>apps/privacynotes/codes.txt</code></span>
-                  <a href="https://github.com/Real-Fruit-Snacks/rfs-themes/blob/main/apps/privacynotes/codes.txt">View on GitHub</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Static SSR Fallback Panel 2: PrivacyNotes Cyclorama Steel -->
-          <div class="pn-panel" role="tabpanel" id="panel-cyclorama-steel" aria-labelledby="tab-cyclorama-steel" hidden="until-found">
-            <div class="pn-panel-inner">
-              <div class="pn-preview-col">
-                <img src="assets/previews/privacynotes/cyclorama-steel.svg" alt="PrivacyNotes Cyclorama Steel dark workspace preview with Steel Blue accent and Beacon Orange folder labels" width="660" height="390" loading="lazy">
-              </div>
-              <div class="pn-detail-col">
-                <div class="pn-detail-top">
-                  <h3>Cyclorama Steel</h3>
-                  <div class="detail-badges">
-                    <span class="rfs-badge is-steel">LX 263 · Dark</span>
-                    <span class="rfs-badge is-ok">[WCAG AA PASS]</span>
-                  </div>
-                </div>
-                <p class="pn-desc">Steel Blue controls on matte #050507 dark with Beacon Orange folder labels.</p>
-                <div class="swatch-strip" aria-label="Click any color swatch to copy hex">
-                  <button type="button" class="sw-btn" data-copy="#050507"><span class="sw-chip" style="background:#050507"></span><span>BG</span><code>#050507</code></button>
-                  <button type="button" class="sw-btn" data-copy="#0C0C10"><span class="sw-chip" style="background:#0C0C10"></span><span>Side</span><code>#0C0C10</code></button>
-                  <button type="button" class="sw-btn" data-copy="#74B8E8"><span class="sw-chip" style="background:#74B8E8"></span><span>Accent</span><code>#74B8E8</code></button>
-                  <button type="button" class="sw-btn" data-copy="#18496B"><span class="sw-chip" style="background:#18496B"></span><span>Fill</span><code>#18496B</code></button>
-                  <button type="button" class="sw-btn" data-copy="#FF9254"><span class="sw-chip" style="background:#FF9254"></span><span>Label</span><code>#FF9254</code></button>
-                  <button type="button" class="sw-btn" data-copy="#3DDC97"><span class="sw-chip" style="background:#3DDC97"></span><span>OK</span><code>#3DDC97</code></button>
-                </div>
-                <div class="rfs-code-card">
-                  <div class="rfs-code-head">
-                    <span class="rfs-code-lang">[pn1] Copy pn1: code</span>
-                    <div class="code-actions">
-                      <button type="button" class="rfs-btn rfs-btn-sm rfs-btn-outline download-code-btn" data-filename="privacynotes-cyclorama-steel.txt" data-download="pn1:Cyclorama Steel:050507,0C0C10,27313D,F4F5F8,B3B5C0,74B8E8:list=0E1117,paper=050507,well=131820,soft=D6DCE4,hover=99CDF2,fill=18496B,fillhover=123955,danger=FF5C6C,warning=FFC247,success=3DDC97,label=FF9254,by=Real-Fruit-Snacks">
-                        <svg class="rfs-icon rfs-icon-sm" aria-hidden="true"><use href="assets/rfs-icons.svg#rfs-i-download"/></svg>
-                        <span>Download</span>
-                      </button>
-                      <button type="button" class="rfs-btn rfs-btn-sm rfs-btn-horizon copy-code-btn" data-theme-name="PrivacyNotes — Cyclorama Steel" data-copy="pn1:Cyclorama Steel:050507,0C0C10,27313D,F4F5F8,B3B5C0,74B8E8:list=0E1117,paper=050507,well=131820,soft=D6DCE4,hover=99CDF2,fill=18496B,fillhover=123955,danger=FF5C6C,warning=FFC247,success=3DDC97,label=FF9254,by=Real-Fruit-Snacks">
-                        <svg class="rfs-icon rfs-icon-sm" aria-hidden="true"><use href="assets/rfs-icons.svg#rfs-i-copy"/></svg>
-                        <span>Copy</span>
-                      </button>
-                    </div>
-                  </div>
-                  <pre class="pn-code-pre"><code>pn1:Cyclorama Steel:050507,0C0C10,27313D,F4F5F8,B3B5C0,74B8E8:list=0E1117,paper=050507,well=131820,soft=D6DCE4,hover=99CDF2,fill=18496B,fillhover=123955,danger=FF5C6C,warning=FFC247,success=3DDC97,label=FF9254,by=Real-Fruit-Snacks</code></pre>
-                </div>
-                <div class="pn-meta-row">
-                  <span>Role: <strong>Steel Blue</strong></span>
-                  <span>File: <code>apps/privacynotes/codes.txt</code></span>
-                  <a href="https://github.com/Real-Fruit-Snacks/rfs-themes/blob/main/apps/privacynotes/codes.txt">View on GitHub</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Static SSR Fallback Panel 3: PrivacyNotes Cyclorama Day -->
-          <div class="pn-panel" role="tabpanel" id="panel-cyclorama-day" aria-labelledby="tab-cyclorama-day" hidden="until-found">
-            <div class="pn-panel-inner">
-              <div class="pn-preview-col">
-                <img src="assets/previews/privacynotes/cyclorama-day.svg" alt="PrivacyNotes Cyclorama Day light workspace preview with Alabaster Day surfaces" width="660" height="390" loading="lazy">
-              </div>
-              <div class="pn-detail-col">
-                <div class="pn-detail-top">
-                  <h3>Cyclorama Day</h3>
-                  <div class="detail-badges">
-                    <span class="rfs-badge is-beacon">LX 512 · Light</span>
-                    <span class="rfs-badge is-ok">[WCAG AA PASS]</span>
-                  </div>
-                </div>
-                <p class="pn-desc">Alabaster Day #F5F7F9 workspace with white paper, burnt Beacon links, and Steel buttons.</p>
-                <div class="swatch-strip" aria-label="Click any color swatch to copy hex">
-                  <button type="button" class="sw-btn" data-copy="#F5F7F9"><span class="sw-chip" style="background:#F5F7F9"></span><span>BG</span><code>#F5F7F9</code></button>
-                  <button type="button" class="sw-btn" data-copy="#FFFFFF"><span class="sw-chip" style="background:#FFFFFF"></span><span>Paper</span><code>#FFFFFF</code></button>
-                  <button type="button" class="sw-btn" data-copy="#AD3D0A"><span class="sw-chip" style="background:#AD3D0A"></span><span>Accent</span><code>#AD3D0A</code></button>
-                  <button type="button" class="sw-btn" data-copy="#18496B"><span class="sw-chip" style="background:#18496B"></span><span>Fill</span><code>#18496B</code></button>
-                  <button type="button" class="sw-btn" data-copy="#164669"><span class="sw-chip" style="background:#164669"></span><span>Label</span><code>#164669</code></button>
-                  <button type="button" class="sw-btn" data-copy="#127247"><span class="sw-chip" style="background:#127247"></span><span>OK</span><code>#127247</code></button>
-                </div>
-                <div class="rfs-code-card">
-                  <div class="rfs-code-head">
-                    <span class="rfs-code-lang">[pn1] Copy pn1: code</span>
-                    <div class="code-actions">
-                      <button type="button" class="rfs-btn rfs-btn-sm rfs-btn-outline download-code-btn" data-filename="privacynotes-cyclorama-day.txt" data-download="pn1:Cyclorama Day:F5F7F9,E9EEF3,C8D0DA,0D1016,474D59,AD3D0A:list=F0F3F7,paper=FFFFFF,well=E3E8EE,soft=252A34,hover=8B2F06,fill=18496B,fillhover=113752,danger=B91C2E,warning=8D5400,success=127247,label=164669,by=Real-Fruit-Snacks">
-                        <svg class="rfs-icon rfs-icon-sm" aria-hidden="true"><use href="assets/rfs-icons.svg#rfs-i-download"/></svg>
-                        <span>Download</span>
-                      </button>
-                      <button type="button" class="rfs-btn rfs-btn-sm rfs-btn-horizon copy-code-btn" data-theme-name="PrivacyNotes — Cyclorama Day" data-copy="pn1:Cyclorama Day:F5F7F9,E9EEF3,C8D0DA,0D1016,474D59,AD3D0A:list=F0F3F7,paper=FFFFFF,well=E3E8EE,soft=252A34,hover=8B2F06,fill=18496B,fillhover=113752,danger=B91C2E,warning=8D5400,success=127247,label=164669,by=Real-Fruit-Snacks">
-                        <svg class="rfs-icon rfs-icon-sm" aria-hidden="true"><use href="assets/rfs-icons.svg#rfs-i-copy"/></svg>
-                        <span>Copy</span>
-                      </button>
-                    </div>
-                  </div>
-                  <pre class="pn-code-pre"><code>pn1:Cyclorama Day:F5F7F9,E9EEF3,C8D0DA,0D1016,474D59,AD3D0A:list=F0F3F7,paper=FFFFFF,well=E3E8EE,soft=252A34,hover=8B2F06,fill=18496B,fillhover=113752,danger=B91C2E,warning=8D5400,success=127247,label=164669,by=Real-Fruit-Snacks</code></pre>
-                </div>
-                <div class="pn-meta-row">
-                  <span>Role: <strong>Alabaster Day</strong></span>
-                  <span>File: <code>apps/privacynotes/codes.txt</code></span>
-                  <a href="https://github.com/Real-Fruit-Snacks/rfs-themes/blob/main/apps/privacynotes/codes.txt">View on GitHub</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Architecture & Build System -->
-    <section class="section" id="architecture" aria-labelledby="arch-heading">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">[single-source token pipeline]</span>
-          <h2 id="arch-heading">One Token File, 168 Deterministic Themes</h2>
-          <p class="section-sub">Every app port is compiled from <code>brand/rfs.tokens.json</code> through zero-dependency Python builders into native configs, 660&times;390 SVG previews, and CI-verified contrast outputs.</p>
-        </div>
-      </div>
-
-      <div class="arch-grid">
-        <div class="rfs-code-card">
-          <div class="rfs-code-head">
-            <span class="rfs-code-lang">[tree] Repository layout</span>
-            <span class="rfs-badge is-steel">v2.3.2</span>
-          </div>
-          <pre><code><span class="syn-fn">rfs-themes/</span>
-├── <span class="syn-kw">apps/</span>
-│   ├── <span class="syn-str">manifest.json</span>            <span class="syn-cm"># Registry of all 56 app ports</span>
-│   ├── <span class="syn-fn">vscode/ neovim/ zed/ jetbrains/ vim/ helix/ sublime-text/ emacs/ …</span>
-│   ├── <span class="syn-fn">windows-terminal/ wezterm/ alacritty/ ghostty/ kitty/ iterm2/ warp/ …</span>
-│   ├── <span class="syn-fn">starship/ bat/ delta/ fzf/ tmux/ zellij/ btop/ lazygit/ yazi/ k9s/ …</span>
-│   ├── <span class="syn-fn">privacynotes/ obsidian/ logseq/</span>
-│   ├── <span class="syn-fn">windows/ chromium/ firefox/ vivaldi/ thunderbird/ discord/ waybar/ …</span>
-│   └── <span class="syn-fn">ghidra/ wireshark/</span>
-├── <span class="syn-kw">brand/</span>rfs.tokens.json        <span class="syn-cm"># Canonical rfs-brand v2.3.2 tokens</span>
-├── <span class="syn-kw">tools/</span>
-│   ├── <span class="syn-str">rfs_palette.py</span>           <span class="syn-cm"># Shared AA palette &amp; ANSI-16 engine</span>
-│   ├── <span class="syn-str">svg_previews.py</span>          <span class="syn-cm"># 660x390 SVG preview renderers</span>
-│   ├── <span class="syn-str">build_all.py</span>             <span class="syn-cm"># Runs all 13 builders + emits catalogs</span>
-│   └── <span class="syn-str">verify-themes.py</span>         <span class="syn-cm"># Automated contrast &amp; invariant CI</span>
-└── <span class="syn-kw">docs/</span>assets/catalog.json     <span class="syn-cm"># Normalized 56-app gallery feed</span></code></pre>
-        </div>
-
-        <div class="next-apps-card">
-          <div class="next-apps-head">
-            <span class="rfs-badge is-ok">[56 live ports]</span>
-            <h3>6 Categories Covered</h3>
-          </div>
-          <p>Run <code>python tools/build_all.py</code> and <code>python tools/verify-themes.py</code> to regenerate all 168 variants deterministically and assert WCAG AA contrast:</p>
-          <ul class="slot-list">
-            <li><span class="rfs-badge is-ok">[12]</span> <strong>Editors &amp; IDEs</strong> — VS Code, Neovim, Zed, JetBrains, Notepad++, Python IDLE, PowerShell ISE, T3 Code, Vim, Helix, Sublime Text, Emacs</li>
-            <li><span class="rfs-badge is-ok">[13]</span> <strong>Terminals</strong> — Windows Terminal, WezTerm, Alacritty, Ghostty, Kitty, Git Bash, QTerminal, Windows Console, iTerm2, Konsole, Warp, PuTTY, MobaXterm</li>
-            <li><span class="rfs-badge is-ok">[14]</span> <strong>CLI &amp; TUI</strong> — Starship, Oh My Posh, bat, git-delta, fzf, tmux, Zellij, btop++, lazygit, Yazi, eza, lsd, k9s, glow</li>
-            <li><span class="rfs-badge is-ok">[03]</span> <strong>Notes &amp; Writing</strong> — PrivacyNotes, Obsidian, Logseq</li>
-            <li><span class="rfs-badge is-ok">[12]</span> <strong>Browsers &amp; Desktop</strong> — Windows 11, Chromium, Firefox, Vivaldi, Thunderbird, Discord, Spicetify, qBittorrent, Flow Launcher, Rofi, Waybar, YASB</li>
-            <li><span class="rfs-badge is-ok">[02]</span> <strong>Security &amp; Analysis</strong> — Ghidra, Wireshark</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    </footer>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <img class="only-dark" src="icon.svg" alt="" width="22" height="22">
-        <img class="only-light" src="assets/rfs-mark-light.svg" alt="" width="22" height="22">
-        <span>REAL-FRUIT-SNACKS · RFS-THEMES</span>
+  <dialog id="detail" class="rfs-dialog" aria-labelledby="detail-title">
+    <header class="dialog-head">
+      <div><p id="detail-category"></p><h2 id="detail-title">Theme preview</h2></div>
+      <button type="button" class="icon-button" id="close" aria-label="Close preview" autofocus><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-close"></use></svg></button>
+    </header>
+    <div class="dialog-scroll" tabindex="0" role="region" aria-label="Preview and installation">
+      <div class="detail-controls">
+        <div class="choice" role="group" id="detail-theme" aria-label="App theme"><button type="button" data-variant="cyclorama-dawn" aria-pressed="true"><span class="chip dawn"></span>Dawn</button>
+<button type="button" data-variant="cyclorama-steel" aria-pressed="false"><span class="chip steel"></span>Steel</button>
+<button type="button" data-variant="cyclorama-day" aria-pressed="false"><span class="chip day"></span>Day</button></div>
+        <label class="category"><span class="visually-hidden">Choose another app</span><select id="app-select"></select><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-chevron-down"></use></svg></label>
       </div>
-      <div class="footer-links">
-        <a href="https://real-fruit-snacks.github.io/">Catalog</a>
-        <a href="https://real-fruit-snacks.github.io/rfs-brand/">Brand Manual</a>
-        <a href="https://rfs.tools/">rfs.tools</a>
-        <a href="https://github.com/Real-Fruit-Snacks/rfs-themes">Source</a>
+      <div class="detail-columns">
+        <div>
+          <figure class="preview">
+            <img id="preview" alt="" width="660" height="390">
+            <figcaption><strong id="color-name"></strong><a id="full-size" target="_blank" rel="noopener" aria-label="Open full-size preview in a new tab">Full size <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-up-right"></use></svg></a></figcaption>
+          </figure>
+          <div id="swatches" role="group" aria-label="Copy a theme color"></div>
+        </div>
+        <div class="setup">
+          <h3 id="setup-title">Installation</h3>
+          <p id="format"></p>
+          <a class="rfs-btn rfs-btn-beacon" id="pack" download><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-archive"></use></svg> <span>Download ZIP</span></a>
+          <p class="hint" id="package-size"></p>
+          <p>Extract the ZIP, then follow these steps.</p>
+          <ol id="steps"></ol>
+          <a id="source">Theme files on GitHub <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-up-right"></use></svg></a>
+        </div>
       </div>
+      <details class="code-details" id="snippet">
+        <summary><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-code"></use></svg> <span id="code-label"></span> <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-chevron-down"></use></svg></summary>
+        <div class="rfs-code-card">
+          <div class="code-head"><span id="language"></span>
+            <button type="button" id="copy"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-copy"></use></svg> Copy</button>
+            <button type="button" id="save"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-download"></use></svg> Save snippet</button>
+          </div>
+          <pre><code id="code"></code></pre>
+        </div>
+      </details>
+      <details class="code-details">
+        <summary><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-folder"></use></svg> Files and documentation <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-chevron-down"></use></svg></summary>
+        <ul id="files"></ul>
+      </details>
     </div>
-  </footer>
-  </div>
-
-  <!-- Persistent accessible toast region + live announcement fallback -->
-  <p class="visually-hidden">Notifications</p>
-  <div class="visually-hidden" id="live-status" aria-live="polite" aria-atomic="true"></div>
-  <div class="rfs-toast-region" id="toast-region" popover="manual" role="region" aria-label="Notifications"></div>
-
-  <script src="app.js" defer></script>
+    <div class="dialog-footer">
+      <button type="button" id="prev-app" class="rfs-btn"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-left"></use></svg> Previous<span> app</span></button>
+      <button type="button" id="share" class="text-button"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-link"></use></svg> Copy link</button>
+      <button type="button" id="next-app" class="rfs-btn">Next<span> app</span> <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-right"></use></svg></button>
+    </div>
+    <p id="feedback" class="rfs-toast is-ok" role="status" hidden></p>
+  </dialog>
 </body>
 </html>

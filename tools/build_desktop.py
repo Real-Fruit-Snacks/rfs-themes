@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Cyclorama Dawn v2.1.0 desktop, notes, browser & chat app ports.
+"""Generate Cyclorama Dawn desktop, notes, browser & chat app ports.
 
 Generates 5 self-contained app ports under apps/<slug>/ plus paired SVG previews
 in apps/<slug>/previews/ and docs/assets/previews/<slug>/:

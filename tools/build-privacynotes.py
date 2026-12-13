@@ -3,8 +3,7 @@
 
 Implements PrivacyNotes' exact themeCode.ts resolution and 17-check WCAG contrast
 validator using only the Python standard library (zero external dependencies).
-Also copies the RFS brand mark into apps/privacynotes/icons/ for the theme
-editor's "Upload or drop a custom icon" slot.
+Builds the product icons for the custom sidebar slot.
 
 Usage:
     python tools/build-privacynotes.py
@@ -23,12 +22,6 @@ CODES_TXT = os.path.join(APP_DIR, "codes.txt")
 PREVIEW_DIR = os.path.join(APP_DIR, "previews")
 DOCS_PREVIEW_DIR = os.path.join(ROOT, "docs", "assets", "previews", "privacynotes")
 ICON_DIR = os.path.join(APP_DIR, "icons")
-# Byte-exact copies of rfs-brand brand/mark/rfs-mark-small-{dark,light}.svg. The brand
-# uses its small-size optical variant at 16-48 px, and PrivacyNotes shows the icon at 40 px.
-BRAND_MARKS = {
-    "dark": os.path.join(ROOT, "brand", "rfs-mark-small-dark.svg"),
-    "light": os.path.join(ROOT, "brand", "rfs-mark-small-light.svg"),
-}
 
 SEED_KEYS = ("background", "sidebar", "border", "text", "muted", "accent")
 MORE_KEYS = (
@@ -277,15 +270,12 @@ def render_preview_svg(theme: dict, resolved: dict) -> str:
   </defs>
   <g clip-path="url(#frame-clip)">
     <rect width="660" height="390" fill="{bg}"/>
-    <rect width="660" height="3" fill="url(#hbeam)"/>
-
-    <!-- Top workspace bar -->
-    <rect x="0" y="3" width="660" height="33" fill="{sidebar}"/>
-    <line x1="0" y1="36" x2="660" y2="36" stroke="{border}" stroke-width="1"/>
-    <rect x="14" y="10" width="96" height="19" rx="4" fill="{well}" stroke="{border}" stroke-width="1"/>
-    <text x="23" y="23" fill="{accent}" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">[privacynotes]</text>
-    <text x="122" y="23" fill="{ink}" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">{name}</text>
-    <text x="646" y="23" text-anchor="end" fill="{mute}" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="600">{lx} · {mode_lbl} · 17/17 PASS</text>
+    <rect width="660" height="36" fill="{sidebar}"/>
+    <path d="M14 24L20 12H25L19 24ZM22 24L28 12H33L27 24ZM30 24L36 12H41L35 24Z" fill="{accent}"/>
+    <g font-family="system-ui,sans-serif" font-weight="650" font-size="13">
+      <text x="52" y="23" fill="{ink}">PrivacyNotes</text>
+      <text x="646" y="23" text-anchor="end" fill="{accent}">{name}</text>
+    </g>
 
     <!-- Pane 1: Sidebar (x=0..154) -->
     <rect x="0" y="36" width="154" height="310" fill="{sidebar}"/>
@@ -329,32 +319,32 @@ def render_preview_svg(theme: dict, resolved: dict) -> str:
 
     <!-- Active note card -->
     <rect x="162" y="75" width="162" height="68" rx="6" fill="{sel_list}" stroke="{accent}" stroke-width="1"/>
-    <text x="172" y="94" fill="{ink}" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">Cyclorama Dawn v2.1</text>
-    <text x="172" y="110" fill="{soft}" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">Zero-knowledge notes synced</text>
-    <text x="172" y="123" fill="{soft}" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">with calibrated AA tokens.</text>
+    <text x="172" y="94" fill="{ink}" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">Cyclorama Dawn</text>
+    <text x="172" y="110" fill="{soft}" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">Compare three color themes</text>
+    <text x="172" y="123" fill="{soft}" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">in the same workspace.</text>
     <text x="172" y="136" fill="{accent}" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="600">Updated 2m ago</text>
 
     <!-- Second note card -->
     <rect x="162" y="152" width="162" height="58" rx="6" fill="{paper}" stroke="{border}" stroke-width="1"/>
-    <text x="172" y="170" fill="{ink}" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600">port-sync Checklist</text>
-    <text x="172" y="185" fill="{mute}" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">Forwarded port 51037 check</text>
+    <text x="172" y="170" fill="{ink}" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600">Weekend checklist</text>
+    <text x="172" y="185" fill="{mute}" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">Charge camera batteries</text>
     <text x="172" y="199" fill="{mute}" font-family="ui-monospace,Consolas,monospace" font-size="8.5">Yesterday · #local</text>
 
     <!-- Third note card -->
     <rect x="162" y="219" width="162" height="58" rx="6" fill="{paper}" stroke="{border}" stroke-width="1"/>
-    <text x="172" y="237" fill="{ink}" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600">mTLS Cert Store Guide</text>
-    <text x="172" y="252" fill="{mute}" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">CurrentUser\\My client cert</text>
+    <text x="172" y="237" fill="{ink}" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600">Trail notes</text>
+    <text x="172" y="252" fill="{mute}" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">Meet by the lake at dawn</text>
     <text x="172" y="266" fill="{mute}" font-family="ui-monospace,Consolas,monospace" font-size="8.5">Nov 21 · #e2ee</text>
 
     <!-- Pane 3: Writing Paper (x=332..660) -->
     <rect x="332" y="36" width="328" height="310" fill="{paper}"/>
-    <text x="352" y="66" fill="{ink}" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="800">Cyclorama Dawn v2.1</text>
+    <text x="352" y="66" fill="{ink}" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="800">Cyclorama Dawn</text>
     <text x="352" y="84" fill="{mute}" font-family="ui-monospace,Consolas,monospace" font-size="9">Encrypted locally  ·  #local  ·  by Real-Fruit-Snacks</text>
     <line x1="352" y1="95" x2="640" y2="95" stroke="{border}" stroke-width="1"/>
 
-    <text x="352" y="116" fill="{soft}" font-family="system-ui,-apple-system,sans-serif" font-size="11">Calibrated directly from rfs-brand v2.1.0 tokens.</text>
-    <text x="352" y="133" fill="{soft}" font-family="system-ui,-apple-system,sans-serif" font-size="11">Every surface, tint, and status role passes all 17</text>
-    <text x="352" y="150" fill="{soft}" font-family="system-ui,-apple-system,sans-serif" font-size="11">built-in PrivacyNotes contrast checks with zero edits.</text>
+    <text x="352" y="116" fill="{soft}" font-family="system-ui,-apple-system,sans-serif" font-size="11">Choose a theme for your notebook.</text>
+    <text x="352" y="133" fill="{soft}" font-family="system-ui,-apple-system,sans-serif" font-size="11">Keep a copy of your current theme before you</text>
+    <text x="352" y="150" fill="{soft}" font-family="system-ui,-apple-system,sans-serif" font-size="11">paste the new code in Settings.</text>
 
     <!-- Code well inside editor -->
     <rect x="352" y="166" width="288" height="58" rx="6" fill="{well}" stroke="{border}" stroke-width="1"/>
@@ -386,44 +376,10 @@ def render_preview_svg(theme: dict, resolved: dict) -> str:
 '''
 
 
-# Logo icon options.
-# - "monogram" uses the canonical rfs-brand master RFS stencil path (rfs-mark-dark.svg,
-#   [dwg] rfs-01 optical proportions: x 9.82..54.18) on the shared 64x64 rx 14 Cyclorama
-#   chassis with variant-calibrated Dawn (Steel->Beacon), Steel (Beacon->Steel + Steel-first
-#   wash), and Day (Alabaster Light) floor washes and horizon rule bars.
-# - "page-lock", "stencil-lock", and "shield-note" follow the rfs-brand [dwg] rfs-06
-#   Product Icon contract: bar-free 64x64 rx 14 Cyclorama rising-wash chassis, crisp
-#   square/miter silkscreen geometry filling the centered 44x44u slot (x 10..54, y 10..54),
-#   and distinct Dawn (Beacon-first), Steel (Steel-first), and Day (Alabaster Light) palettes.
-RFS_MASTER_PATH = (
-    "M18.54 40 16.22 31.46H16.07V27.65H16.19Q17.17 27.65 17.67 27.21Q18.17 26.78 18.21 25.95"
-    "Q18.26 25.09 18.27 24.21Q18.29 23.33 18.28 22.45Q18.26 21.57 18.21 20.71Q18.16 19.87 17.67 19.44"
-    "Q17.17 19.01 16.19 19.01H16.05V15.2H16.19Q19.49 15.2 20.96 16.53Q22.42 17.86 22.53 20.94"
-    "Q22.56 21.89 22.57 22.63Q22.58 23.36 22.57 24.09Q22.56 24.81 22.53 25.73Q22.39 29.44 20.18 30.66"
-    "L23.03 40ZM9.82 40V15.2H14.13V40Z M27.02 40V15.2H31.34V40ZM33.3 29.31V25.5H37.57V29.31Z"
-    "M33.3 19.01V15.2H37.88V19.01Z M46.67 40.26Q43.87 40.07 42.6 38.69Q41.32 37.31 41.2 34.36"
-    "Q41.19 33.81 41.19 33.18Q41.19 32.56 41.22 31.93Q41.24 31.31 41.32 30.75H45.38Q45.32 31.92 45.31 33.04"
-    "Q45.29 34.17 45.38 35.14Q45.43 35.73 45.75 36.11Q46.07 36.48 46.67 36.64ZM48.62 40.26V36.63"
-    "Q49.15 36.46 49.44 36.09Q49.74 35.72 49.81 35.14Q49.87 34.59 49.89 34.03Q49.91 33.48 49.89 32.92"
-    "Q49.86 32.36 49.81 31.81Q49.75 31.07 49.27 30.51Q48.8 29.96 48.01 29.79L45.34 29.17"
-    "Q43.76 28.81 42.85 28.05Q41.94 27.29 41.54 26.13Q41.14 24.98 41.09 23.43Q41.08 22.7 41.08 22.08"
-    "Q41.08 21.46 41.1 20.81Q41.21 17.87 42.51 16.49Q43.82 15.12 46.67 14.94V18.56Q46.09 18.72 45.79 19.09"
-    "Q45.48 19.45 45.41 20.03Q45.32 20.88 45.33 21.73Q45.33 22.58 45.41 23.43Q45.48 24.16 45.84 24.7"
-    "Q46.19 25.23 46.99 25.41L49.35 25.91Q51.04 26.28 52.08 27.06Q53.12 27.84 53.61 29.04"
-    "Q54.1 30.23 54.16 31.81Q54.18 32.21 54.18 32.65Q54.18 33.09 54.17 33.52Q54.15 33.96 54.14 34.36"
-    "Q54.02 37.29 52.73 38.69Q51.44 40.08 48.62 40.26ZM49.83 24.39Q49.87 23.27 49.89 22.19"
-    "Q49.9 21.11 49.85 20.03Q49.84 19.44 49.52 19.07Q49.21 18.7 48.62 18.55V14.94Q51.39 15.13 52.66 16.51"
-    "Q53.93 17.89 54.04 20.81Q54.07 21.52 54.05 22.51Q54.03 23.5 53.99 24.39Z"
-)
-
+# PrivacyNotes uses its own symbols on the 64-unit RFS product tile.
 ICON_PALETTES = {
     "cyclorama-dawn": {
         "mode": "dark",
-        "border": "rgba(255,255,255,0.22)",
-        "border_w": "1.25",
-        "wash_op": "0.78",
-        "stops": (("#133954", "0%"), ("#1F547A", "44%"), ("#CC5016", "76%"), ("#F06E2B", "100%")),
-        "rule": (("#74B8E8", "0%"), ("#E06424", "55%"), ("#F06E2B", "100%")),
         "ink": "#F4F5F8",
         "primary": "#F06E2B",
         "secondary": "#74B8E8",
@@ -431,11 +387,6 @@ ICON_PALETTES = {
     },
     "cyclorama-steel": {
         "mode": "dark",
-        "border": "rgba(255,255,255,0.22)",
-        "border_w": "1.25",
-        "wash_op": "0.78",
-        "stops": (("#0E2A40", "0%"), ("#18496B", "46%"), ("#2C6F9E", "78%"), ("#CC5016", "100%")),
-        "rule": (("#F06E2B", "0%"), ("#3B85B8", "42%"), ("#74B8E8", "100%")),
         "ink": "#F4F5F8",
         "primary": "#74B8E8",
         "secondary": "#F06E2B",
@@ -443,11 +394,6 @@ ICON_PALETTES = {
     },
     "cyclorama-day": {
         "mode": "light",
-        "border": "#CFD5DC",
-        "border_w": "1.5",
-        "wash_op": "0.34",
-        "stops": (("#133954", "0%"), ("#1F547A", "44%"), ("#CC5016", "76%"), ("#F06E2B", "100%")),
-        "rule": (("#18496B", "0%"), ("#1F547A", "48%"), ("#AD3D0A", "100%")),
         "ink": "#0D1016",
         "primary": "#AD3D0A",
         "secondary": "#18496B",
@@ -457,17 +403,15 @@ ICON_PALETTES = {
 
 ICON_OPTIONS = {
     "monogram": (
-        "RFS",
-        f'<path d="{RFS_MASTER_PATH}" fill="{{INK}}"/>'
-        '<rect x="9.82" y="45.26" width="44.36" height="3.60" rx="1.80" fill="url(#rule-g)"/>',
+        "PrivacyNotes · folded P",
+        '<path fill="{INK}" fill-rule="evenodd" d="M16 53V11H38L49 22V32L40 41H25V53ZM25 20V32H35L40 27V25L35 20Z"/>'
+        '<path fill="{PRI}" d="M39 11H51V23Z"/>'
+        '<path fill="{SEC}" d="M31 45H44L36 53H31Z"/>',
     ),
     "pn-monogram": (
         "PrivacyNotes · PN monogram",
-        '<g fill="{INK}">'
-        '<path d="M12.5 40V15.2H17.6V40Z M19.9 29.8V25.2H22.2Q24.4 25.2 24.4 22.5Q24.4 19.8 22.2 19.8H19.9V15.2H22.6Q29.5 15.2 29.5 22.5Q29.5 29.8 22.6 29.8Z"/>'
-        '<path d="M34.2 40V15.2H39.1V40Z M46.4 40V15.2H51.5V40Z M40.9 15.2L44.8 31.2V40L40.9 24Z"/>'
-        '</g>'
-        '<rect x="12.5" y="45.26" width="39" height="3.60" rx="1.80" fill="url(#rule-g)"/>',
+        '<path fill="{INK}" fill-rule="evenodd" d="M10 49V15H25L31 21V30L25 36H17V49ZM17 22V29H22L24 27V24L22 22Z"/>'
+        '<path fill="{PRI}" d="M34 49V15H40L48 34V15H54V49H48L40 30V49Z"/>',
     ),
     "page-lock": (
         "PrivacyNotes · page and lock",
@@ -549,29 +493,17 @@ ICON_OPTIONS = {
 
 
 def icon_svg(theme: dict, option: str = "monogram") -> str:
-    """One logo icon option for this theme's PrivacyNotes logo slot.
-
-    "monogram" and "pn-monogram" pair stencil lettering with variant-calibrated Dawn,
-    Steel, and Day floor washes and horizon rule bars. The eight PrivacyNotes product
-    icons use the bar-free [dwg] rfs-06 tile chassis with variant-specific accents.
-    """
+    """Keep the glyph optically centered, with a shallow steel facet behind it."""
     label, glyph = ICON_OPTIONS[option]
     p = ICON_PALETTES[theme["id"]]
-    stops = "".join(f'<stop offset="{off}" stop-color="{col}"/>' for col, off in p["stops"])
     extra_defs = []
-    if "url(#rule-g)" in glyph:
-        r_stops = "".join(f'<stop offset="{off}" stop-color="{col}"/>' for col, off in p["rule"])
-        extra_defs.append(f'<linearGradient id="rule-g" x1="0" y1="0" x2="1" y2="0">{r_stops}</linearGradient>')
     if "url(#eye-cut)" in glyph:
         extra_defs.append(
             '<mask id="eye-cut"><rect width="64" height="64" fill="#FFFFFF"/>'
             '<line x1="14" y1="50" x2="50" y2="14" stroke="#000000" stroke-width="8.6" stroke-linecap="butt"/></mask>'
         )
-    bg_rect = (
-        '<rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="#FFFFFF"/>'
-        if p["mode"] == "light"
-        else '<rect width="64" height="64" rx="14" fill="#050507"/>'
-    )
+    light = p["mode"] == "light"
+    base, ridge, edge = ("#FFFFFF", "#DDEAF4", "#9FADBA") if light else ("#050507", "#10273B", "#354351")
     body = (
         glyph.replace("{INK}", p["ink"])
         .replace("{PRI}", p["primary"])
@@ -580,20 +512,10 @@ def icon_svg(theme: dict, option: str = "monogram") -> str:
     )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="{label}">'
-        f'<defs>'
-        f'<linearGradient id="cyc-h" x1="0%" y1="0%" x2="100%" y2="0%">{stops}</linearGradient>'
-        f'<linearGradient id="cyc-f" x1="0%" y1="0%" x2="0%" y2="100%">'
-        f'<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>'
-        f'<stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.07"/>'
-        f'<stop offset="76%" stop-color="#FFFFFF" stop-opacity="0.54"/>'
-        f'<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.96"/>'
-        f'</linearGradient>'
-        f'<mask id="cyc-m" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#cyc-f)"/></mask>'
-        f'{"".join(extra_defs)}'
-        f'</defs>'
-        f'{bg_rect}'
-        f'<rect width="64" height="64" rx="14" fill="url(#cyc-h)" opacity="{p["wash_op"]}" mask="url(#cyc-m)"/>'
-        f'<rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="{p["border"]}" stroke-width="{p["border_w"]}"/>'
+        f'<defs><clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath>{"".join(extra_defs)}</defs>'
+        f'<g clip-path="url(#tile)"><rect width="64" height="64" fill="{base}"/>'
+        f'<path fill="{ridge}" d="M0 45L10 35L40 65H0ZM32 64L65 31V65Z"/></g>'
+        f'<rect x=".6" y=".6" width="62.8" height="62.8" rx="13.4" fill="none" stroke="{edge}" stroke-width="1.2"/>'
         f'{body}'
         f'</svg>\n'
     )

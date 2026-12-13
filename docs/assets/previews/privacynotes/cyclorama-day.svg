@@ -8,15 +8,12 @@
   </defs>
   <g clip-path="url(#frame-clip)">
     <rect width="660" height="390" fill="#F5F7F9"/>
-    <rect width="660" height="3" fill="url(#hbeam)"/>
-
-    <!-- Top workspace bar -->
-    <rect x="0" y="3" width="660" height="33" fill="#E9EEF3"/>
-    <line x1="0" y1="36" x2="660" y2="36" stroke="#C8D0DA" stroke-width="1"/>
-    <rect x="14" y="10" width="96" height="19" rx="4" fill="#E3E8EE" stroke="#C8D0DA" stroke-width="1"/>
-    <text x="23" y="23" fill="#AD3D0A" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">[privacynotes]</text>
-    <text x="122" y="23" fill="#0D1016" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">Cyclorama Day</text>
-    <text x="646" y="23" text-anchor="end" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="600">LX 512 · LIGHT · 17/17 PASS</text>
+    <rect width="660" height="36" fill="#E9EEF3"/>
+    <path d="M14 24L20 12H25L19 24ZM22 24L28 12H33L27 24ZM30 24L36 12H41L35 24Z" fill="#AD3D0A"/>
+    <g font-family="system-ui,sans-serif" font-weight="650" font-size="13">
+      <text x="52" y="23" fill="#0D1016">PrivacyNotes</text>
+      <text x="646" y="23" text-anchor="end" fill="#AD3D0A">Cyclorama Day</text>
+    </g>
 
     <!-- Pane 1: Sidebar (x=0..154) -->
     <rect x="0" y="36" width="154" height="310" fill="#E9EEF3"/>
@@ -60,32 +57,32 @@
 
     <!-- Active note card -->
     <rect x="162" y="75" width="162" height="68" rx="6" fill="#E6D8D3" stroke="#AD3D0A" stroke-width="1"/>
-    <text x="172" y="94" fill="#0D1016" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">Cyclorama Dawn v2.1</text>
-    <text x="172" y="110" fill="#252A34" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">Zero-knowledge notes synced</text>
-    <text x="172" y="123" fill="#252A34" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">with calibrated AA tokens.</text>
+    <text x="172" y="94" fill="#0D1016" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">Cyclorama Dawn</text>
+    <text x="172" y="110" fill="#252A34" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">Compare three color themes</text>
+    <text x="172" y="123" fill="#252A34" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">in the same workspace.</text>
     <text x="172" y="136" fill="#AD3D0A" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="600">Updated 2m ago</text>
 
     <!-- Second note card -->
     <rect x="162" y="152" width="162" height="58" rx="6" fill="#FFFFFF" stroke="#C8D0DA" stroke-width="1"/>
-    <text x="172" y="170" fill="#0D1016" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600">port-sync Checklist</text>
-    <text x="172" y="185" fill="#474D59" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">Forwarded port 51037 check</text>
+    <text x="172" y="170" fill="#0D1016" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600">Weekend checklist</text>
+    <text x="172" y="185" fill="#474D59" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">Charge camera batteries</text>
     <text x="172" y="199" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8.5">Yesterday · #local</text>
 
     <!-- Third note card -->
     <rect x="162" y="219" width="162" height="58" rx="6" fill="#FFFFFF" stroke="#C8D0DA" stroke-width="1"/>
-    <text x="172" y="237" fill="#0D1016" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600">mTLS Cert Store Guide</text>
-    <text x="172" y="252" fill="#474D59" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">CurrentUser\My client cert</text>
+    <text x="172" y="237" fill="#0D1016" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600">Trail notes</text>
+    <text x="172" y="252" fill="#474D59" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">Meet by the lake at dawn</text>
     <text x="172" y="266" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8.5">Nov 21 · #e2ee</text>
 
     <!-- Pane 3: Writing Paper (x=332..660) -->
     <rect x="332" y="36" width="328" height="310" fill="#FFFFFF"/>
-    <text x="352" y="66" fill="#0D1016" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="800">Cyclorama Dawn v2.1</text>
+    <text x="352" y="66" fill="#0D1016" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="800">Cyclorama Dawn</text>
     <text x="352" y="84" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="9">Encrypted locally  ·  #local  ·  by Real-Fruit-Snacks</text>
     <line x1="352" y1="95" x2="640" y2="95" stroke="#C8D0DA" stroke-width="1"/>
 
-    <text x="352" y="116" fill="#252A34" font-family="system-ui,-apple-system,sans-serif" font-size="11">Calibrated directly from rfs-brand v2.1.0 tokens.</text>
-    <text x="352" y="133" fill="#252A34" font-family="system-ui,-apple-system,sans-serif" font-size="11">Every surface, tint, and status role passes all 17</text>
-    <text x="352" y="150" fill="#252A34" font-family="system-ui,-apple-system,sans-serif" font-size="11">built-in PrivacyNotes contrast checks with zero edits.</text>
+    <text x="352" y="116" fill="#252A34" font-family="system-ui,-apple-system,sans-serif" font-size="11">Choose a theme for your notebook.</text>
+    <text x="352" y="133" fill="#252A34" font-family="system-ui,-apple-system,sans-serif" font-size="11">Keep a copy of your current theme before you</text>
+    <text x="352" y="150" fill="#252A34" font-family="system-ui,-apple-system,sans-serif" font-size="11">paste the new code in Settings.</text>
 
     <!-- Code well inside editor -->
     <rect x="352" y="166" width="288" height="58" rx="6" fill="#E3E8EE" stroke="#C8D0DA" stroke-width="1"/>

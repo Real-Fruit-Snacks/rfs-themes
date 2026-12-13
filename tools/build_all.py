@@ -24,6 +24,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import rfs_palette as pal  # noqa: E402
+from theme_packs import write_packs  # noqa: E402
 
 MANIFEST_PATH = os.path.join(ROOT, "apps", "manifest.json")
 CATALOG_PATH = os.path.join(ROOT, "docs", "assets", "catalog.json")
@@ -92,7 +93,7 @@ PRIVACYNOTES_META = {
         {"label": "All pn1: Theme Codes (codes.txt)", "path": "apps/privacynotes/codes.txt"},
         {"label": "Canonical Seeds & Overrides (themes.json)", "path": "apps/privacynotes/themes.json"},
         {"label": "Install & Token Guide (README.md)", "path": "apps/privacynotes/README.md"},
-        {"label": "Logo Icons · RFS monogram (icons/monogram/)", "path": "apps/privacynotes/icons/monogram"},
+        {"label": "Folded P (icons/monogram/)", "path": "apps/privacynotes/icons/monogram"},
         {"label": "Logo Icons · PN monogram (icons/pn-monogram/)", "path": "apps/privacynotes/icons/pn-monogram"},
         {"label": "Logo Icons · Page and lock (icons/page-lock/)", "path": "apps/privacynotes/icons/page-lock"},
         {"label": "Logo Icons · Stencil lock (icons/stencil-lock/)", "path": "apps/privacynotes/icons/stencil-lock"},
@@ -354,6 +355,7 @@ def compile_registries() -> tuple[dict, dict]:
         "apps": catalog_apps,
     }
 
+    write_packs(catalog_apps)
     _write_json(MANIFEST_PATH, manifest)
     _write_json(CATALOG_PATH, catalog)
     print(

@@ -621,8 +621,9 @@ def main() -> int:
     e0 = len(errors)
     svg_ns = "{http://www.w3.org/2000/svg}"
     banned = {"text", "image", "script", "style", "foreignObject", "use"}
-    if read_utf8(build_pn.BRAND_MARKS["dark"]) != read_utf8(os.path.join(ROOT, "docs", "icon.svg")):
-        fail("brand/rfs-mark-small-dark.svg != docs/icon.svg (both are rfs-brand's small dark mark)")
+    favicon = ET.parse(os.path.join(ROOT, "docs", "icon.svg")).getroot()
+    if favicon.get("viewBox") != "0 0 64 64":
+        fail("The gallery favicon must use the 64-unit Sunrise drawing")
     expected = {
         f"{option}/{t['id']}.svg" for option in build_pn.ICON_OPTIONS for t in pn_data["themes"]
     }
@@ -659,7 +660,7 @@ def main() -> int:
             if any(k.endswith("href") for k in el.attrib):
                 fail(f"{rel}: external/href reference on <{tag}>")
     if len(errors) == e0:
-        ok(f"privacynotes: {len(expected)} logo icons ({len(build_pn.ICON_OPTIONS)} options) built on rfs-brand rfs-01/rfs-06 tiles, self-contained")
+        ok(f"privacynotes: {len(expected)} logo icons ({len(build_pn.ICON_OPTIONS)} options) built on product tiles, self-contained")
 
     # 6.2 VS Code
     e0 = len(errors)
@@ -2173,12 +2174,12 @@ def main() -> int:
     e0 = len(errors)
     md_files = [
         os.path.join(ROOT, "README.md"),
-        os.path.join(ROOT, "AGENTS.md"),
+        os.path.join(ROOT, "CONTRIBUTING.md"),
         os.path.join(ROOT, "docs", "PORTS.md"),
         *(os.path.join(ROOT, "apps", slug, "README.md") for slug in sorted(EXPECTED_APPS)),
     ]
     if len(md_files) != 59:
-        fail(f"expected 59 Markdown files (README.md, AGENTS.md, docs/PORTS.md, + 56 app READMEs), got {len(md_files)}")
+        fail(f"expected 59 Markdown files (README.md, CONTRIBUTING.md, docs/PORTS.md, + 56 app READMEs), got {len(md_files)}")
     md_link_rx = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
     bad_space_link_rx = re.compile(r"!?\[[^\]]*\]\((?!<)[^)\n]+\s+[^)\n]*\)")
     html_attr_rx = re.compile(r'(?:href|src|srcset)="([^"]+)"')
@@ -2213,29 +2214,16 @@ def main() -> int:
 
     docs_html_path = os.path.join(ROOT, "docs", "index.html")
     docs_html = read_utf8(docs_html_path)
-    for req_html_copy in (
-        "56 · Across 6 categories",
-        "168 · Dawn, Steel, Day",
-        "Showing 56 of 56 apps",
-        '<span>All</span> <span class="chip-count">(56)</span>',
-        '<span>Editors &amp; IDEs</span> <span class="chip-count">(12)</span>',
-        '<span>Terminals</span> <span class="chip-count">(13)</span>',
-        '<span>CLI &amp; TUI</span> <span class="chip-count">(14)</span>',
-        '<span>Notes &amp; Writing</span> <span class="chip-count">(3)</span>',
-        '<span>Browsers &amp; Desktop</span> <span class="chip-count">(12)</span>',
-        '<span>Security &amp; Analysis</span> <span class="chip-count">(2)</span>',
-    ):
-        if req_html_copy not in docs_html:
-            fail(f"docs/index.html missing updated 56-app/168-variant copy: {req_html_copy!r}")
-    if re.search(
-        r"\b(?:20\s+everyday|60\s+verified|20\s+ports|Showing\s+20|"
-        r"21\s+everyday|63\s+verified|21\s+ports|Showing\s+21|21\s*·\s*Across|63\s*·\s*Dawn|"
-        r"28\s+everyday|84\s+verified|28\s+ports|Showing\s+28|28\s*·\s*Across|84\s*·\s*Dawn|"
-        r"29\s+everyday|87\s+verified|29\s+ports|Showing\s+29|29\s*·\s*Across|87\s*·\s*Dawn)\b",
-        docs_html,
-        re.I,
-    ):
-        fail("docs/index.html contains stale 20/21/28/29-app or 60/63/84/87-variant telemetry copy")
+    # User-facing counts come from the same manifest as the filter options.
+    stats = catalog["stats"]
+    for label in (f'{stats["apps"]} apps', f'{stats["variants"]} themes'):
+        if label not in docs_html:
+            fail(f"docs/index.html missing current count {label!r}")
+    if sum(c["count"] for c in catalog["categories"]) != stats["apps"]:
+        fail("The category counts do not add up to the full directory")
+    for c in catalog["categories"]:
+        if c["count"] != sum(a["category"] == c["name"] for a in catalog["apps"]):
+            fail(f"Category out of sync: {c['name']}")
 
     doc_ids = set(re.findall(r'\bid="([^"]+)"', docs_html))
     for m in html_attr_rx.finditer(docs_html):
@@ -2256,9 +2244,25 @@ def main() -> int:
                     fail(f"missing SVG symbol #{parts[1]} referenced in docs/index.html")
 
     if len(errors) == e0:
-        ok(f"all relative links & 56-app telemetry verified across {len(md_files)} Markdown files and docs/index.html")
+        ok(f"all relative links & gallery counts verified across {len(md_files)} Markdown files and docs/index.html")
 
     # ------------------------------------------------------------------
+    # Every download must contain the actual install files and its guide.
+    from theme_packs import OUTPUT, build_pack
+
+    expected_packs = set()
+    for app in catalog["apps"]:
+        name = f"rfs-{app['slug']}.zip"
+        expected_packs.add(name)
+        download = app.get("download", {})
+        bundle = OUTPUT / name
+        if (download.get("path") != f"assets/packs/{name}" or not bundle.is_file()
+                or download.get("bytes") != bundle.stat().st_size
+                or bundle.read_bytes() != build_pack(app)):
+            fail(f"{name}: rebuild the gallery download with tools/build_all.py")
+    if expected_packs != {path.name for path in OUTPUT.glob("*.zip")}:
+        fail("Unexpected or missing gallery downloads")
+
     # 8. Brand & hygiene invariants (oklch, modals, innerHTML, URLs, CRLF)
     # ------------------------------------------------------------------
     if "rfs-shell" not in docs_html or "rfs-scroll-region" not in docs_html:
@@ -2274,7 +2278,9 @@ def main() -> int:
         chk = subprocess.run(["node", "--check", app_js_path], capture_output=True, text=True)
         if chk.returncode != 0:
             fail(f"node --check docs/app.js failed: {chk.stderr.strip()}")
-        m_fn = re.search(r"const deriveDownloadFilename = \(app, variant\) => \{.*?\n  \};", app_js, flags=re.S)
+        m_fn = re.search(r"const deriveDownloadFilename = \(app, variant\) => \{.*?\n\};", app_js, flags=re.S)
+        if not m_fn:
+            fail("The snippet filename helper could not be tested")
         if m_fn and catalog.get("apps"):
             js_probe = (
                 f"{m_fn.group(0)}\n"

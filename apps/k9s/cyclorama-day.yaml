@@ -1,5 +1,5 @@
 # Cyclorama Day (LX 512 · Light) skin for k9s
-# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 # Copy to ~/.config/k9s/skins/cyclorama-day.yaml and set k9s.ui.skin: cyclorama-day in config.yaml
 
 k9s:

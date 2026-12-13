@@ -1,6 +1,6 @@
 # Cyclorama Dawn for eza + LS_COLORS
 
-Complete `eza` `theme.yml` definitions (filekinds, permissions, sizes, users, git, repo, dates) paired with true-color `LS_COLORS` shell and PowerShell exports. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v2.3.2**) for **[eza + LS_COLORS](https://github.com/eza-community/eza)** (`eza theme.yml + LS_COLORS`).
+Complete `eza` `theme.yml` definitions (filekinds, permissions, sizes, users, git, repo, dates) paired with true-color `LS_COLORS` shell and PowerShell exports. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[eza + LS_COLORS](https://github.com/eza-community/eza)** (`eza theme.yml + LS_COLORS`).
 
 ## Install
 

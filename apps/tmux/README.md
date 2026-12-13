@@ -1,6 +1,6 @@
 # Cyclorama Dawn for tmux
 
-Zero-plugin true-color tmux configuration files styling status bars, window tabs, pane borders, messages, and copy-mode. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v2.3.2**) for **[tmux](https://github.com/tmux/tmux)** (`tmux .conf Theme`).
+Zero-plugin true-color tmux configuration files styling status bars, window tabs, pane borders, messages, and copy-mode. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[tmux](https://github.com/tmux/tmux)** (`tmux .conf Theme`).
 
 ## Install
 

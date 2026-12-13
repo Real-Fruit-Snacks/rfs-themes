@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Cyclorama Dawn v2.1.0 T3 Code v1 themes, previews, and metadata.
+"""Generate Cyclorama Dawn T3 Code v1 themes, previews, and metadata.
 
 Generates deterministic, WCAG AA calibrated T3 Code v1 theme ports (UTF-8 LF) in
 apps/t3code/:
@@ -474,7 +474,7 @@ def render_t3code_preview(v: dict, colors: dict[str, str]) -> str:
     <rect x="564" y="302" width="68" height="22" rx="5" fill="{c["messageAction"]}"/>
     <text x="598" y="316.5" text-anchor="middle" fill="{c["messageActionForeground"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="700">Send</text>
     '''
-    return _frame_shell(v, f"[{SLUG}]", APP_NAME, "V1 · 61 ROLES", body, _standard_swatches(v))
+    return _frame_shell(v, APP_NAME, body, _standard_swatches(v))
 
 
 def _swatches(v: dict, colors: dict[str, str]) -> list[dict]:

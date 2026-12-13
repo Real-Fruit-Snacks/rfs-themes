@@ -1,6 +1,6 @@
 # Cyclorama Dawn for PrivacyNotes
 
-Three **Cyclorama Dawn v2.0 (Steel & Beacon Orange)** color themes for **[PrivacyNotes](https://privacynotes.app/)**, calibrated from [`Real-Fruit-Snacks/rfs-brand`](https://github.com/Real-Fruit-Snacks/rfs-brand) and verified against **all 17** built-in `themeCode.ts` contrast checks (`state: "pass"`, zero `Fix all` adjustments).
+Three **Cyclorama Dawn (Steel & Beacon Orange)** color themes for **[PrivacyNotes](https://privacynotes.app/)**, calibrated from [`Real-Fruit-Snacks/rfs-brand`](https://github.com/Real-Fruit-Snacks/rfs-brand) and verified against **all 17** built-in `themeCode.ts` contrast checks (`state: "pass"`, zero `Fix all` adjustments).
 
 ## Install
 
@@ -10,11 +10,11 @@ Three **Cyclorama Dawn v2.0 (Steel & Beacon Orange)** color themes for **[Privac
 
 ## Logo icon
 
-PrivacyNotes can show an icon of your choice in the sidebar in place of its own logo. There are ten options aligned with [`rfs-brand`](https://github.com/Real-Fruit-Snacks/rfs-brand): two stencil monograms (**RFS** and **PN**) with Dawn, Steel, and Day floor washes and horizon rule bars, plus eight bar-free **Product Icon** options (`[dwg] rfs-06`) filling the full centered `44×44u` slot with crisp silkscreen geometry and distinct **Dawn** (Beacon-first), **Steel** (Steel-first), and **Day** (Alabaster Light) chromatic accents.
+Choose a sidebar icon below. Save the SVG for the theme you use. The lettering and symbols belong to PrivacyNotes, with distinct orange, steel and light versions.
 
 | Option | Cyclorama Dawn | Cyclorama Steel | Cyclorama Day |
 |---|:---:|:---:|:---:|
-| [**RFS monogram**](icons/monogram/) | <img src="icons/monogram/cyclorama-dawn.svg" width="64" height="64" alt="RFS monogram, Dawn"> | <img src="icons/monogram/cyclorama-steel.svg" width="64" height="64" alt="RFS monogram, Steel"> | <img src="icons/monogram/cyclorama-day.svg" width="64" height="64" alt="RFS monogram, Day"> |
+| [**Folded P**](icons/monogram/) | <img src="icons/monogram/cyclorama-dawn.svg" width="64" height="64" alt="Folded P, Dawn"> | <img src="icons/monogram/cyclorama-steel.svg" width="64" height="64" alt="Folded P, Steel"> | <img src="icons/monogram/cyclorama-day.svg" width="64" height="64" alt="Folded P, Day"> |
 | [**PN monogram**](icons/pn-monogram/) | <img src="icons/pn-monogram/cyclorama-dawn.svg" width="64" height="64" alt="PN monogram, Dawn"> | <img src="icons/pn-monogram/cyclorama-steel.svg" width="64" height="64" alt="PN monogram, Steel"> | <img src="icons/pn-monogram/cyclorama-day.svg" width="64" height="64" alt="PN monogram, Day"> |
 | [**Page and lock**](icons/page-lock/) | <img src="icons/page-lock/cyclorama-dawn.svg" width="64" height="64" alt="Page and lock, Dawn"> | <img src="icons/page-lock/cyclorama-steel.svg" width="64" height="64" alt="Page and lock, Steel"> | <img src="icons/page-lock/cyclorama-day.svg" width="64" height="64" alt="Page and lock, Day"> |
 | [**Stencil lock**](icons/stencil-lock/) | <img src="icons/stencil-lock/cyclorama-dawn.svg" width="64" height="64" alt="Stencil lock, Dawn"> | <img src="icons/stencil-lock/cyclorama-steel.svg" width="64" height="64" alt="Stencil lock, Steel"> | <img src="icons/stencil-lock/cyclorama-day.svg" width="64" height="64" alt="Stencil lock, Day"> |

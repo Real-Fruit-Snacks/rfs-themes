@@ -40,7 +40,7 @@
       "file": "apps/warp/cyclorama_dawn.yaml",
       "copyLang": "yaml",
       "copyLabel": "Copy cyclorama_dawn.yaml",
-      "copySnippet": "# Cyclorama Dawn (LX 263 · Dark) for Warp Terminal\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\nname: \"Cyclorama Dawn\"\naccent: \"#FF9254\"\ncursor: \"#F06E2B\"\nbackground: \"#050507\"\nforeground: \"#F4F5F8\"\ndetails: \"darker\"\nterminal_colors:\n  normal:\n    black: \"#0C0C10\"\n    red: \"#FF5C6C\"\n    green: \"#3DDC97\"\n    yellow: \"#FFC247\"\n    blue: \"#74B8E8\"\n    magenta: \"#C996F5\"\n    cyan: \"#56D4E0\"\n    white: \"#D6D8E0\"\n  bright:\n    black: \"#8C8F9D\"\n    red: \"#FF9254\"\n    green: \"#6CE8B2\"\n    yellow: \"#FFD475\"\n    blue: \"#99CDF2\"\n    magenta: \"#DCB8FA\"\n    cyan: \"#85E3EC\"\n    white: \"#F4F5F8\"\n",
+      "copySnippet": "# Cyclorama Dawn (LX 263 · Dark) for Warp Terminal\n# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes\nname: \"Cyclorama Dawn\"\naccent: \"#FF9254\"\ncursor: \"#F06E2B\"\nbackground: \"#050507\"\nforeground: \"#F4F5F8\"\ndetails: \"darker\"\nterminal_colors:\n  normal:\n    black: \"#0C0C10\"\n    red: \"#FF5C6C\"\n    green: \"#3DDC97\"\n    yellow: \"#FFC247\"\n    blue: \"#74B8E8\"\n    magenta: \"#C996F5\"\n    cyan: \"#56D4E0\"\n    white: \"#D6D8E0\"\n  bright:\n    black: \"#8C8F9D\"\n    red: \"#FF9254\"\n    green: \"#6CE8B2\"\n    yellow: \"#FFD475\"\n    blue: \"#99CDF2\"\n    magenta: \"#DCB8FA\"\n    cyan: \"#85E3EC\"\n    white: \"#F4F5F8\"\n",
       "swatches": [
         {
           "label": "BG",
@@ -79,7 +79,7 @@
       "file": "apps/warp/cyclorama_steel.yaml",
       "copyLang": "yaml",
       "copyLabel": "Copy cyclorama_steel.yaml",
-      "copySnippet": "# Cyclorama Steel (LX 263 · Dark) for Warp Terminal\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\nname: \"Cyclorama Steel\"\naccent: \"#74B8E8\"\ncursor: \"#74B8E8\"\nbackground: \"#050507\"\nforeground: \"#F4F5F8\"\ndetails: \"darker\"\nterminal_colors:\n  normal:\n    black: \"#0C0C10\"\n    red: \"#FF5C6C\"\n    green: \"#3DDC97\"\n    yellow: \"#FFC247\"\n    blue: \"#74B8E8\"\n    magenta: \"#C996F5\"\n    cyan: \"#56D4E0\"\n    white: \"#D6D8E0\"\n  bright:\n    black: \"#8C96A6\"\n    red: \"#FF9254\"\n    green: \"#6CE8B2\"\n    yellow: \"#FFD475\"\n    blue: \"#99CDF2\"\n    magenta: \"#DCB8FA\"\n    cyan: \"#85E3EC\"\n    white: \"#F4F5F8\"\n",
+      "copySnippet": "# Cyclorama Steel (LX 263 · Dark) for Warp Terminal\n# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes\nname: \"Cyclorama Steel\"\naccent: \"#74B8E8\"\ncursor: \"#74B8E8\"\nbackground: \"#050507\"\nforeground: \"#F4F5F8\"\ndetails: \"darker\"\nterminal_colors:\n  normal:\n    black: \"#0C0C10\"\n    red: \"#FF5C6C\"\n    green: \"#3DDC97\"\n    yellow: \"#FFC247\"\n    blue: \"#74B8E8\"\n    magenta: \"#C996F5\"\n    cyan: \"#56D4E0\"\n    white: \"#D6D8E0\"\n  bright:\n    black: \"#8C96A6\"\n    red: \"#FF9254\"\n    green: \"#6CE8B2\"\n    yellow: \"#FFD475\"\n    blue: \"#99CDF2\"\n    magenta: \"#DCB8FA\"\n    cyan: \"#85E3EC\"\n    white: \"#F4F5F8\"\n",
       "swatches": [
         {
           "label": "BG",
@@ -118,7 +118,7 @@
       "file": "apps/warp/cyclorama_day.yaml",
       "copyLang": "yaml",
       "copyLabel": "Copy cyclorama_day.yaml",
-      "copySnippet": "# Cyclorama Day (LX 512 · Light) for Warp Terminal\n# Generated from brand/rfs.tokens.json (rfs-brand v2.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\nname: \"Cyclorama Day\"\naccent: \"#AD3D0A\"\ncursor: \"#AD3D0A\"\nbackground: \"#F5F7F9\"\nforeground: \"#0D1016\"\ndetails: \"lighter\"\nterminal_colors:\n  normal:\n    black: \"#0D1016\"\n    red: \"#B91C2E\"\n    green: \"#127247\"\n    yellow: \"#885800\"\n    blue: \"#164669\"\n    magenta: \"#6B38B8\"\n    cyan: \"#0E6674\"\n    white: \"#E3E8EE\"\n  bright:\n    black: \"#58606E\"\n    red: \"#AD3D0A\"\n    green: \"#0D5A37\"\n    yellow: \"#704700\"\n    blue: \"#1F547A\"\n    magenta: \"#572A9E\"\n    cyan: \"#0A525E\"\n    white: \"#FFFFFF\"\n",
+      "copySnippet": "# Cyclorama Day (LX 512 · Light) for Warp Terminal\n# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes\nname: \"Cyclorama Day\"\naccent: \"#AD3D0A\"\ncursor: \"#AD3D0A\"\nbackground: \"#F5F7F9\"\nforeground: \"#0D1016\"\ndetails: \"lighter\"\nterminal_colors:\n  normal:\n    black: \"#0D1016\"\n    red: \"#B91C2E\"\n    green: \"#127247\"\n    yellow: \"#885800\"\n    blue: \"#164669\"\n    magenta: \"#6B38B8\"\n    cyan: \"#0E6674\"\n    white: \"#E3E8EE\"\n  bright:\n    black: \"#58606E\"\n    red: \"#AD3D0A\"\n    green: \"#0D5A37\"\n    yellow: \"#704700\"\n    blue: \"#1F547A\"\n    magenta: \"#572A9E\"\n    cyan: \"#0A525E\"\n    white: \"#FFFFFF\"\n",
       "swatches": [
         {
           "label": "BG",

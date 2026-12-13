@@ -1,6 +1,6 @@
 # Cyclorama Dawn for MobaXterm
 
-Drop-in MobaXterm `[Colors]` INI blocks configuring foreground, background, cursor, and all 16 ANSI RGB triples. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v2.3.2**) for **[MobaXterm](https://mobaxterm.mobatek.net/)** (`MobaXterm.ini [Colors]`).
+Drop-in MobaXterm `[Colors]` INI blocks configuring foreground, background, cursor, and all 16 ANSI RGB triples. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[MobaXterm](https://mobaxterm.mobatek.net/)** (`MobaXterm.ini [Colors]`).
 
 ## Install
 

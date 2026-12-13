@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Canonical Cyclorama Dawn v2.1.0 palette engine for all rfs-themes ports.
+"""Canonical Cyclorama Dawn palette engine for all rfs-themes ports.
 
 Single source of truth derived from brand/rfs.tokens.json so every app port
 (editors, terminals, CLI/TUI, notes, browsers, desktop utilities) shares

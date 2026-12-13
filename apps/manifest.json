@@ -1,6 +1,6 @@
 {
   "brand": "Cyclorama Dawn",
-  "version": "2.3.2",
+  "version": "3.1.0",
   "source": "https://github.com/Real-Fruit-Snacks/rfs-brand",
   "apps": [
     {
@@ -1647,7 +1647,7 @@
       "category": "Browsers & Desktop",
       "homepage": "https://www.microsoft.com/windows/",
       "format": "Windows 11 .theme + Wallpapers + .ps1",
-      "install": "Run install-cyclorama-dawn.ps1 or double-click .theme",
+      "install": "Extract the ZIP, open apps/windows in PowerShell and run the script for your theme",
       "variants": [
         {
           "id": "cyclorama-dawn",
@@ -1655,7 +1655,7 @@
           "lx": "LX 263",
           "mode": "dark",
           "accentRole": "Beacon Orange",
-          "summary": "Matte #050507 Windows 11 dark stage with Oklab Steel-to-Beacon floor wash, Beacon Orange (#F06E2B) DWM accent, and 8-slot Explorer AccentPalette.",
+          "summary": "An orange sunrise over an alpine lake with dark windows and Beacon Orange highlights.",
           "preview": "apps/windows/previews/cyclorama-dawn.svg"
         },
         {
@@ -1664,7 +1664,7 @@
           "lx": "LX 263",
           "mode": "dark",
           "accentRole": "Steel Blue",
-          "summary": "Deep Glacial Steel Windows 11 dark desktop with Oklab Steel wash, #1F547A DWM colorization, and luminous #74B8E8 accent highlights.",
+          "summary": "Cool blue light on the same ridges with a dark desktop and Steel highlights.",
           "preview": "apps/windows/previews/cyclorama-steel.svg"
         },
         {
@@ -1673,7 +1673,7 @@
           "lx": "LX 512",
           "mode": "light",
           "accentRole": "Alabaster Day",
-          "summary": "Crisp #F5F7F9 Alabaster Day Windows 11 light desktop with subtle frost Steel-to-Dawn floor wash and burnt Beacon (#AD3D0A) accents.",
+          "summary": "Pale sky, light windows and a warm orange sun above the lake.",
           "preview": "apps/windows/previews/cyclorama-day.svg"
         }
       ],

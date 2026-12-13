@@ -1,4 +1,4 @@
--- Cyclorama Dawn v2.1.0 Lualine theme helper
+-- Cyclorama Dawn Lualine theme helper
 -- Usage: require("lualine").setup({ options = { theme = require("cyclorama.lualine") } })
 local cyclorama = require("cyclorama")
 local p = cyclorama.get_palette(vim.g.colors_name)

@@ -1,6 +1,6 @@
 # Cyclorama Dawn for Logseq
 
-Drop-in Logseq `custom.css` themes overriding `--ls-*` surfaces, guidelines, tags, page references, and CodeMirror blocks. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v2.3.2**) for **[Logseq](https://logseq.com/)** (`Logseq custom.css`).
+Drop-in Logseq `custom.css` themes overriding `--ls-*` surfaces, guidelines, tags, page references, and CodeMirror blocks. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[Logseq](https://logseq.com/)** (`Logseq custom.css`).
 
 ## Install
 

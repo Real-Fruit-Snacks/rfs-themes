@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 3 Cyclorama Dawn v2.1.0 Terminal & Console ports for rfs-themes.
+"""Generate 3 Cyclorama Dawn Terminal & Console ports for rfs-themes.
 
 Builds 3 self-contained app ports (9 total variants across Dawn, Steel, and Day)
 plus mirrored SVG previews in apps/<slug>/previews/ and docs/assets/previews/<slug>/:

@@ -2,6 +2,15 @@
 
 Each release publishes `rfs-themes-vX.Y.Z.zip` (all application ports, canonical tokens, documentation, and builders) alongside `SHA256SUMS.txt`.
 
+## Unreleased
+
+- Download an individual app ZIP from the gallery. Each ZIP includes all three themes, the install guide and any companion files.
+- Search and compare the 168 previews on a phone or desktop. Copy a color, share a preview link or save a settings snippet separately.
+- Refresh the gallery, preview illustrations, PrivacyNotes symbols and shared design tokens for RFS v3.1.0.
+- Add alpine lake wallpapers for Windows 11 in 1080p and 4K, with warm Dawn, cool Steel and light Day versions.
+- Preview a Windows theme installation with `-WhatIf`. Installation now stops if Windows cannot back up existing colors.
+- Keep generated theme files identical on Windows and Linux.
+
 ## 1.1.0 (2026-12-05)
 
 Doubled the application catalog from 28 to **56 application ports (168 verified Cyclorama Dawn variants)** across **6 categories**, adding bespoke `660×390` SVG preview renderers and full schema/contrast verification for every new format.

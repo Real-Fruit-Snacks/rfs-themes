@@ -1,6 +1,6 @@
 # Cyclorama Dawn for Ghidra
 
-Official Ghidra 10.3+/11+ Theme Manager `.theme` property packs calibrating FlatLaf chrome, Listing disassembly fields, XREFs, and Decompiler C tokens. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v2.3.2**) for **[Ghidra](https://ghidra-sre.org/)** (`Ghidra .theme Properties`).
+Official Ghidra 10.3+/11+ Theme Manager `.theme` property packs calibrating FlatLaf chrome, Listing disassembly fields, XREFs, and Decompiler C tokens. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[Ghidra](https://ghidra-sre.org/)** (`Ghidra .theme Properties`).
 
 ## Install
 

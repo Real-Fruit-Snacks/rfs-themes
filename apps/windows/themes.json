@@ -4,14 +4,15 @@
   "category": "Browsers & Desktop",
   "homepage": "https://www.microsoft.com/windows/",
   "format": "Windows 11 .theme + Wallpapers + .ps1",
-  "install": "Run install-cyclorama-dawn.ps1 or double-click .theme",
+  "install": "Extract the ZIP, open apps/windows in PowerShell and run the script for your theme",
   "installSteps": [
-    "Run `.\\install-cyclorama-dawn.ps1` (or `steel` / `day`) from `apps/windows/` — it auto-detects `1080p` vs `4k` (`-Resolution auto|1080p|4k`), saves a one-time registry backup to `%LOCALAPPDATA%\\rfs-themes\\windows\\backup-pre-rfs.reg`, installs wallpapers & `.theme` files, sets the 32-byte `AccentPalette`, and refreshes Windows live.",
-    "Pass `-TintTaskbar` if you want Start/Taskbar tinted with the accent color (off by default so the taskbar stays matte `#050507` or Alabaster `#F5F7F9`).",
-    "Switch between **Cyclorama Dawn**, **Cyclorama Steel**, and **Cyclorama Day** anytime from **Settings -> Personalization -> Themes**, or double-click `backup-pre-rfs.reg` to revert."
+    "For just the picture, open the wallpapers folder and choose the 1080p or 4K image. Use **Set as desktop background**.",
+    "For the full theme, open PowerShell in `apps/windows/`. Preview the change with `.\\install-cyclorama-dawn.ps1 -WhatIf`. Substitute `steel` or `day` for the other themes.",
+    "Run the same command without `-WhatIf` to change the wallpaper and Windows colors. The first run saves your original color settings in `%LOCALAPPDATA%\\rfs-themes\\windows\\backup-pre-rfs.reg`.",
+    "Switch themes in **Settings > Personalization > Themes**. Use `-Resolution 4k` to force 4K or `-TintTaskbar` to color Start and the taskbar."
   ],
   "author": "Real-Fruit-Snacks",
-  "brandVersion": "2.3.2",
+  "brandVersion": "3.1.0",
   "primaryFile": "apps/windows/Cyclorama Dawn.theme",
   "files": [
     {
@@ -70,12 +71,12 @@
       "lx": "LX 263",
       "mode": "dark",
       "accentRole": "Beacon Orange",
-      "tagline": "Matte #050507 Windows 11 dark stage with Oklab Steel-to-Beacon floor wash, Beacon Orange (#F06E2B) DWM accent, and 8-slot Explorer AccentPalette.",
+      "tagline": "An orange sunrise over an alpine lake with dark windows and Beacon Orange highlights.",
       "preview": "apps/windows/previews/cyclorama-dawn.svg",
       "file": "apps/windows/Cyclorama Dawn.theme",
       "copyLang": "ini",
       "copyLabel": "Copy Cyclorama Dawn Windows 11 .theme",
-      "copySnippet": "; Cyclorama Dawn (LX 263 Dark · Beacon Orange) — Windows 11 Theme\n; Brand: Cyclorama Dawn v2.3.2 | Author: Real-Fruit-Snacks\n; Source: https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[Theme]\nDisplayName=Cyclorama Dawn\nThemeId={9DDFDA6F-AEE0-50E4-B435-D5E07DF06759}\n\n[Control Panel\\Desktop]\nWallpaper=%LOCALAPPDATA%\\rfs-themes\\windows\\wallpapers\\cyclorama-dawn-1080p.png\nPattern=\nMultimonBackgrounds=0\nPicturePosition=4\n\n[Control Panel\\Colors]\nBackground=5 5 7\n\n[VisualStyles]\nPath=%SystemRoot%\\resources\\themes\\Aero\\Aero.msstyles\nColorStyle=NormalColor\nSize=NormalSize\nAutoColorization=0\nColorizationColor=0xC4F06E2B\nVisualStyleVersion=10\nSystemMode=Dark\nAppMode=Dark\n\n[MasterThemeSelector]\nMTSM=RJSPBS\n\n[boot]\nSCRNSAVE.EXE=",
+      "copySnippet": "; Cyclorama Dawn (LX 263 Dark · Beacon Orange) — Windows 11 Theme\n; Brand: Cyclorama Dawn v3.1.0 | Author: Real-Fruit-Snacks\n; Source: https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[Theme]\nDisplayName=Cyclorama Dawn\nThemeId={9DDFDA6F-AEE0-50E4-B435-D5E07DF06759}\n\n[Control Panel\\Desktop]\nWallpaper=%LOCALAPPDATA%\\rfs-themes\\windows\\wallpapers\\cyclorama-dawn-1080p.png\nPattern=\nMultimonBackgrounds=0\nPicturePosition=4\n\n[Control Panel\\Colors]\nBackground=5 5 7\n\n[VisualStyles]\nPath=%SystemRoot%\\resources\\themes\\Aero\\Aero.msstyles\nColorStyle=NormalColor\nSize=NormalSize\nAutoColorization=0\nColorizationColor=0xC4F06E2B\nVisualStyleVersion=10\nSystemMode=Dark\nAppMode=Dark\n\n[MasterThemeSelector]\nMTSM=RJSPBS\n\n[boot]\nSCRNSAVE.EXE=",
       "swatches": [
         {
           "label": "Background",
@@ -109,12 +110,12 @@
       "lx": "LX 263",
       "mode": "dark",
       "accentRole": "Steel Blue",
-      "tagline": "Deep Glacial Steel Windows 11 dark desktop with Oklab Steel wash, #1F547A DWM colorization, and luminous #74B8E8 accent highlights.",
+      "tagline": "Cool blue light on the same ridges with a dark desktop and Steel highlights.",
       "preview": "apps/windows/previews/cyclorama-steel.svg",
       "file": "apps/windows/Cyclorama Steel.theme",
       "copyLang": "ini",
       "copyLabel": "Copy Cyclorama Steel Windows 11 .theme",
-      "copySnippet": "; Cyclorama Steel (LX 263 Dark · Steel Blue) — Windows 11 Theme\n; Brand: Cyclorama Dawn v2.3.2 | Author: Real-Fruit-Snacks\n; Source: https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[Theme]\nDisplayName=Cyclorama Steel\nThemeId={3761E5D4-ED79-5CE8-911B-3DCE6E8C8A7A}\n\n[Control Panel\\Desktop]\nWallpaper=%LOCALAPPDATA%\\rfs-themes\\windows\\wallpapers\\cyclorama-steel-1080p.png\nPattern=\nMultimonBackgrounds=0\nPicturePosition=4\n\n[Control Panel\\Colors]\nBackground=5 5 7\n\n[VisualStyles]\nPath=%SystemRoot%\\resources\\themes\\Aero\\Aero.msstyles\nColorStyle=NormalColor\nSize=NormalSize\nAutoColorization=0\nColorizationColor=0xC41F547A\nVisualStyleVersion=10\nSystemMode=Dark\nAppMode=Dark\n\n[MasterThemeSelector]\nMTSM=RJSPBS\n\n[boot]\nSCRNSAVE.EXE=",
+      "copySnippet": "; Cyclorama Steel (LX 263 Dark · Steel Blue) — Windows 11 Theme\n; Brand: Cyclorama Dawn v3.1.0 | Author: Real-Fruit-Snacks\n; Source: https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[Theme]\nDisplayName=Cyclorama Steel\nThemeId={3761E5D4-ED79-5CE8-911B-3DCE6E8C8A7A}\n\n[Control Panel\\Desktop]\nWallpaper=%LOCALAPPDATA%\\rfs-themes\\windows\\wallpapers\\cyclorama-steel-1080p.png\nPattern=\nMultimonBackgrounds=0\nPicturePosition=4\n\n[Control Panel\\Colors]\nBackground=5 5 7\n\n[VisualStyles]\nPath=%SystemRoot%\\resources\\themes\\Aero\\Aero.msstyles\nColorStyle=NormalColor\nSize=NormalSize\nAutoColorization=0\nColorizationColor=0xC41F547A\nVisualStyleVersion=10\nSystemMode=Dark\nAppMode=Dark\n\n[MasterThemeSelector]\nMTSM=RJSPBS\n\n[boot]\nSCRNSAVE.EXE=",
       "swatches": [
         {
           "label": "Background",
@@ -148,12 +149,12 @@
       "lx": "LX 512",
       "mode": "light",
       "accentRole": "Alabaster Day",
-      "tagline": "Crisp #F5F7F9 Alabaster Day Windows 11 light desktop with subtle frost Steel-to-Dawn floor wash and burnt Beacon (#AD3D0A) accents.",
+      "tagline": "Pale sky, light windows and a warm orange sun above the lake.",
       "preview": "apps/windows/previews/cyclorama-day.svg",
       "file": "apps/windows/Cyclorama Day.theme",
       "copyLang": "ini",
       "copyLabel": "Copy Cyclorama Day Windows 11 .theme",
-      "copySnippet": "; Cyclorama Day (LX 512 Light · Alabaster Day) — Windows 11 Theme\n; Brand: Cyclorama Dawn v2.3.2 | Author: Real-Fruit-Snacks\n; Source: https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[Theme]\nDisplayName=Cyclorama Day\nThemeId={3D9B7F12-161C-5234-9FC0-7951A0F89626}\n\n[Control Panel\\Desktop]\nWallpaper=%LOCALAPPDATA%\\rfs-themes\\windows\\wallpapers\\cyclorama-day-1080p.png\nPattern=\nMultimonBackgrounds=0\nPicturePosition=4\n\n[Control Panel\\Colors]\nBackground=245 247 249\n\n[VisualStyles]\nPath=%SystemRoot%\\resources\\themes\\Aero\\Aero.msstyles\nColorStyle=NormalColor\nSize=NormalSize\nAutoColorization=0\nColorizationColor=0xC4AD3D0A\nVisualStyleVersion=10\nSystemMode=Light\nAppMode=Light\n\n[MasterThemeSelector]\nMTSM=RJSPBS\n\n[boot]\nSCRNSAVE.EXE=",
+      "copySnippet": "; Cyclorama Day (LX 512 Light · Alabaster Day) — Windows 11 Theme\n; Brand: Cyclorama Dawn v3.1.0 | Author: Real-Fruit-Snacks\n; Source: https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[Theme]\nDisplayName=Cyclorama Day\nThemeId={3D9B7F12-161C-5234-9FC0-7951A0F89626}\n\n[Control Panel\\Desktop]\nWallpaper=%LOCALAPPDATA%\\rfs-themes\\windows\\wallpapers\\cyclorama-day-1080p.png\nPattern=\nMultimonBackgrounds=0\nPicturePosition=4\n\n[Control Panel\\Colors]\nBackground=245 247 249\n\n[VisualStyles]\nPath=%SystemRoot%\\resources\\themes\\Aero\\Aero.msstyles\nColorStyle=NormalColor\nSize=NormalSize\nAutoColorization=0\nColorizationColor=0xC4AD3D0A\nVisualStyleVersion=10\nSystemMode=Light\nAppMode=Light\n\n[MasterThemeSelector]\nMTSM=RJSPBS\n\n[boot]\nSCRNSAVE.EXE=",
       "swatches": [
         {
           "label": "Background",

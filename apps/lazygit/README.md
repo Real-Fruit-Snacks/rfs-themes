@@ -1,6 +1,6 @@
 # Cyclorama Dawn for lazygit
 
-Drop-in `gui.theme` YAML blocks for lazygit covering active/inactive/search borders, selection rows, cherry-picked commits, and unstaged changes. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v2.3.2**) for **[lazygit](https://github.com/jesseduffield/lazygit)** (`lazygit config.yml`).
+Drop-in `gui.theme` YAML blocks for lazygit covering active/inactive/search borders, selection rows, cherry-picked commits, and unstaged changes. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[lazygit](https://github.com/jesseduffield/lazygit)** (`lazygit config.yml`).
 
 ## Install
 

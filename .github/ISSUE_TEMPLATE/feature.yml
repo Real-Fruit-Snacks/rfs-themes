@@ -1,18 +1,23 @@
-name: Feature request
-description: Propose a concrete local-first capability or improvement
+name: Theme request
+description: Request a new app or suggest an improvement to a theme
 labels: ["enhancement"]
 body:
+  - type: input
+    id: app
+    attributes:
+      label: App or gallery feature
+      placeholder: App name and supported platforms
+    validations:
+      required: true
   - type: textarea
     id: problem
     attributes:
-      label: Problem to solve
-      description: Describe the workflow gap and real inputs/outputs involved.
+      label: What would this help you do?
+      description: Describe where you want to use the theme or which part of the gallery could work better.
     validations:
       required: true
-  - type: textarea
-    id: proposal
+  - type: input
+    id: reference
     attributes:
-      label: Proposed behavior
-      description: Concrete CLI flags, UI controls, or file format you have in mind.
-    validations:
-      required: true
+      label: Theme documentation
+      description: For a new app, include a public link to its supported theme format if available.

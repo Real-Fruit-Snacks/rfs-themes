@@ -1,5 +1,12 @@
-# Left out of the release zip (git archive): repo plumbing and this repo's own cover.
-.github/        export-ignore
-docs/           export-ignore
-.gitattributes  export-ignore
-.gitignore      export-ignore
+# The theme generators and the gallery use the same bytes on every OS.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.woff2 binary
+*.zip binary
+
+# Exclude automation and site-only files from the source download.
+.github/                export-ignore
+docs/assets/packs/       export-ignore
+.gitattributes           export-ignore
+.gitignore               export-ignore

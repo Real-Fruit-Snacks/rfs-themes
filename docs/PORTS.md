@@ -1,8 +1,8 @@
-# Cyclorama Dawn Application Ports (56 Apps · 168 Variants)
+# Theme installation guide
 
-Complete directory of all **56 everyday application ports** (**168 verified variants** across `Cyclorama Dawn`, `Cyclorama Steel`, and `Cyclorama Day`), built deterministically from [`brand/rfs.tokens.json`](../brand/rfs.tokens.json) (`rfs-brand` `v2.3.2`).
+[Open the gallery](https://real-fruit-snacks.github.io/rfs-themes/) to compare the three themes and download a ZIP for your app. Extract the ZIP first, then follow the link for your app below. Keep the folders together. For settings stored in a shared file, back up your current settings and merge the new values.
 
-Browse live previews, filter by category, copy snippets, and download configs at **[real-fruit-snacks.github.io/rfs-themes](https://real-fruit-snacks.github.io/rfs-themes/)**.
+The 56 apps use the [same source palette](../brand/rfs.tokens.json). There are 168 theme variants in total.
 
 ## Three Standard Variants
 
@@ -78,7 +78,7 @@ Browse live previews, filter by category, copy snippets, and download configs at
 
 | App | Format | Install Summary | Port |
 |---|---|---|---|
-| **Windows 11** | `.theme` + Oklab Wallpapers + `.ps1` | Run `install-cyclorama-dawn.ps1` (auto 1080p/4K + registry backup) or double-click `.theme` | [`apps/windows/`](../apps/windows/) |
+| **Windows 11** | `.theme` + Alpine wallpapers + `.ps1` | Preview with `install-cyclorama-dawn.ps1 -WhatIf` before applying a theme | [`apps/windows/`](../apps/windows/) |
 | **Brave / Chrome / Edge** | Chromium MV3 Browser Theme | Extensions → Developer mode → Load unpacked variant folder | [`apps/chromium/`](../apps/chromium/) |
 | [**Firefox**](https://www.mozilla.org/firefox/) | Firefox WebExtension Theme | Zip `cyclorama-dawn/` as `.xpi` or load `manifest.json` via `about:debugging` (works in LibreWolf & Waterfox) | [`apps/firefox/`](../apps/firefox/) |
 | [**Vivaldi**](https://vivaldi.com/) | Vivaldi Theme JSON | Zip `cyclorama-dawn.json` as `settings.json` and import in Settings → Themes → Open Theme | [`apps/vivaldi/`](../apps/vivaldi/) |
@@ -104,7 +104,7 @@ Browse live previews, filter by category, copy snippets, and download configs at
 |---|---|
 | `apps/<slug>/` | Self-contained theme port for each application (`themes.json`, native configs/codes, `previews/`, `README.md`) |
 | `apps/manifest.json` | Machine-readable registry of all 56 supported apps and 168 variants |
-| `brand/rfs.tokens.json` | Canonical Cyclorama Dawn tokens synced from `rfs-brand` `v2.3.2` |
+| `brand/rfs.tokens.json` | Canonical Cyclorama Dawn tokens synced from `rfs-brand` `v3.1.0` |
 | `tools/` | Zero-dependency Python palette engine, SVG preview renderers, 13 builders, master orchestrator, and CI validator |
 | `docs/` | Interactive Cyclorama Dawn 56-app theme gallery published via GitHub Pages (`docs/assets/catalog.json`) |
 
