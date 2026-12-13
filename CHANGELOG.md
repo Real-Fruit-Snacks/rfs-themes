@@ -2,6 +2,10 @@
 
 Each release publishes `rfs-themes-vX.Y.Z.zip` (all application ports, canonical tokens, documentation, and builders) alongside `SHA256SUMS.txt`.
 
+## 1.2.2 (2026-12-13)
+
+- Keep the gallery, theme ZIP and PrivacyNotes SVG buttons readable in Windows contrast themes. The 56 theme packs and all 30 sidebar icons are unchanged.
+
 ## 1.2.1 (2026-12-13)
 
 - Redraw the ten PrivacyNotes sidebar icons for Dawn, Steel and Day. Existing theme codes and file paths stay the same.
