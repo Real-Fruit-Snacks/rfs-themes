@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PrivacyNotes · vault book"><defs><clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#tile)"><rect width="64" height="64" fill="#050507"/><path fill="#10273B" d="M0 45L10 35L40 65H0ZM32 64L65 31V65Z"/></g><rect x=".6" y=".6" width="62.8" height="62.8" rx="13.4" fill="none" stroke="#354351" stroke-width="1.2"/><g fill="none" stroke-linecap="square" stroke-linejoin="miter"><path stroke="#74B8E8" stroke-width="3.6" d="M21 13V51"/><rect x="14.5" y="12" width="33.5" height="40" rx="2" stroke="#F4F5F8" stroke-width="3.8"/><rect x="37" y="26.5" width="14.5" height="11" rx="1.5" fill="#F06E2B"/><rect x="40.5" y="30.2" width="3.6" height="3.6" rx="0.8" fill="#050507"/><path stroke="#F4F5F8" stroke-width="3.2" d="M26.5 21H39 M26.5 43H36"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PrivacyNotes · Vault book · Cyclorama Dawn">
+<defs><linearGradient id="rise" x2="0%" y2="100%"><stop offset=".5" stop-color="#050507"/><stop offset="1" stop-color="#18232D"/></linearGradient></defs>
+<rect width="64" height="64" rx="14" fill="url(#rise)"/>
+<rect x=".625" y=".625" width="62.75" height="62.75" rx="13.375" fill="none" stroke="#5A7183" stroke-width="1.25"/>
+<path fill="#F4F5F8" fill-rule="evenodd" d="M21 10H49V54H21Q13 54 13 46V18Q13 10 21 10Z"/>
+<path fill="#74B8E8" fill-rule="evenodd" d="M22 10V44H20Q15 44 13 47V18Q13 10 21 10Z"/>
+<path fill="#050507" fill-rule="evenodd" d="M21 42H49V50H21A4 4 0 0 1 21 42Z"/>
+<path fill="#BADAF1" fill-rule="evenodd" d="M22 45H46V50H22A2.5 2.5 0 0 1 22 45Z"/>
+<path fill="#050507" fill-rule="evenodd" d="M24 10H27V42H24ZM31 16H43V20H31ZM49 23V40H39A8.5 8.5 0 0 1 39 23Z"/>
+<path fill="#F06E2B" fill-rule="evenodd" d="M40 26H52V37H40A5.5 5.5 0 0 1 40 26Z"/>
+<path fill="#050507" fill-rule="evenodd" d="M38 30H42V34H38Z"/>
+</svg>

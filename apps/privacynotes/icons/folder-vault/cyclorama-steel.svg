@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PrivacyNotes · folder vault"><defs><clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#tile)"><rect width="64" height="64" fill="#050507"/><path fill="#10273B" d="M0 45L10 35L40 65H0ZM32 64L65 31V65Z"/></g><rect x=".6" y=".6" width="62.8" height="62.8" rx="13.4" fill="none" stroke="#354351" stroke-width="1.2"/><g fill="none" stroke-linecap="square" stroke-linejoin="miter"><path stroke="#F06E2B" stroke-width="3.6" d="M14.3 18V14.2H27.5L31.3 18"/><path stroke="#F4F5F8" stroke-width="3.8" d="M12.5 19.5H51.5V49.5H12.5Z"/><path stroke="#F4F5F8" stroke-width="3.2" d="M27.8 33.5V30A4.2 4.2 0 0 1 36.2 30V33.5"/><rect x="24" y="32.5" width="16" height="11" rx="1.5" fill="#74B8E8"/><rect x="30.7" y="35.6" width="2.6" height="4.8" rx="0.8" fill="#050507"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PrivacyNotes · Folder vault · Cyclorama Steel">
+<defs><linearGradient id="rise" x2="0%" y2="100%"><stop offset=".5" stop-color="#0A131C"/><stop offset="1" stop-color="#1C2F3F"/></linearGradient></defs>
+<rect width="64" height="64" rx="14" fill="url(#rise)"/>
+<rect x=".625" y=".625" width="62.75" height="62.75" rx="13.375" fill="none" stroke="#617B8F" stroke-width="1.25"/>
+<path fill="#F06E2B" fill-rule="evenodd" d="M10 25V14H25L31 20H51V25Z"/>
+<path fill="#F4F5F8" fill-rule="evenodd" d="M15 25V21H40L44 25Z"/>
+<path fill="#74B8E8" fill-rule="evenodd" d="M10 28H54V46L50 50H14L10 46Z"/>
+<path fill="#93C7EC" fill-rule="evenodd" d="M10 28H32L14 46H10Z"/>
+<path fill="#5A8FB5" fill-rule="evenodd" d="M54 28V46L50 50H32Z"/>
+<path fill="#0A131C" fill-rule="evenodd" d="M29 40A5 5 0 1 1 35 40V46H29Z"/>
+</svg>

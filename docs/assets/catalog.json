@@ -6212,63 +6212,63 @@
       "format": "pn1: theme code",
       "install": "Settings -> Design -> Paste theme code",
       "installSteps": [
-        "Copy one of the `pn1:` theme codes below (or grab all three from `apps/privacynotes/codes.txt`).",
-        "Open PrivacyNotes -> Settings -> Design -> Paste theme code.",
-        "Switch themes anytime from the Ninja command palette (`Ctrl+K` -> type `theme` or `cyclorama`)."
+        "Copy the `pn1:` code below, or open `codes.txt` in the ZIP.",
+        "In Settings → Design, choose **Paste theme code**.",
+        "To add an icon, open **Logo** in the theme editor and upload your SVG."
       ],
       "path": "apps/privacynotes",
       "primaryFile": "apps/privacynotes/codes.txt",
       "files": [
         {
-          "label": "All pn1: Theme Codes (codes.txt)",
+          "label": "Theme codes",
           "path": "apps/privacynotes/codes.txt"
         },
         {
-          "label": "Canonical Seeds & Overrides (themes.json)",
+          "label": "Colors and overrides",
           "path": "apps/privacynotes/themes.json"
         },
         {
-          "label": "Install & Token Guide (README.md)",
+          "label": "Installation guide",
           "path": "apps/privacynotes/README.md"
         },
         {
-          "label": "Folded P (icons/monogram/)",
+          "label": "Folded P · SVGs",
           "path": "apps/privacynotes/icons/monogram"
         },
         {
-          "label": "Logo Icons · PN monogram (icons/pn-monogram/)",
+          "label": "PN monogram · SVGs",
           "path": "apps/privacynotes/icons/pn-monogram"
         },
         {
-          "label": "Logo Icons · Page and lock (icons/page-lock/)",
+          "label": "Page and lock · SVGs",
           "path": "apps/privacynotes/icons/page-lock"
         },
         {
-          "label": "Logo Icons · Stencil lock (icons/stencil-lock/)",
+          "label": "Stencil lock · SVGs",
           "path": "apps/privacynotes/icons/stencil-lock"
         },
         {
-          "label": "Logo Icons · Shield note (icons/shield-note/)",
+          "label": "Shield note · SVGs",
           "path": "apps/privacynotes/icons/shield-note"
         },
         {
-          "label": "Logo Icons · Vault book (icons/vault-book/)",
+          "label": "Vault book · SVGs",
           "path": "apps/privacynotes/icons/vault-book"
         },
         {
-          "label": "Logo Icons · Folder vault (icons/folder-vault/)",
+          "label": "Folder vault · SVGs",
           "path": "apps/privacynotes/icons/folder-vault"
         },
         {
-          "label": "Logo Icons · Key frame (icons/key-frame/)",
+          "label": "Key frame · SVGs",
           "path": "apps/privacynotes/icons/key-frame"
         },
         {
-          "label": "Logo Icons · Pen nib (icons/pen-nib/)",
+          "label": "Pen nib · SVGs",
           "path": "apps/privacynotes/icons/pen-nib"
         },
         {
-          "label": "Logo Icons · Cipher eye (icons/cipher-eye/)",
+          "label": "Cipher eye · SVGs",
           "path": "apps/privacynotes/icons/cipher-eye"
         }
       ],
@@ -6283,8 +6283,64 @@
           "preview": "assets/previews/privacynotes/cyclorama-dawn.svg",
           "file": "apps/privacynotes/codes.txt",
           "copyLang": "pn1",
-          "copyLabel": "Copy pn1: code",
+          "copyLabel": "Theme code",
           "copySnippet": "pn1:Cyclorama Dawn:050507,0C0C10,2A2C35,F4F5F8,B3B5C0,FF9254:list=0F1016,paper=050507,well=14141A,soft=D6D8E0,hover=FFB07A,fill=BD4811,fillhover=9E3B0C,danger=FF5C6C,warning=FFC247,success=3DDC97,label=74B8E8,by=Real-Fruit-Snacks",
+          "sidebar": {
+            "background": "#0C0C10",
+            "text": "#F4F5F8",
+            "icons": [
+              {
+                "id": "monogram",
+                "label": "Folded P",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Folded P · Cyclorama Dawn\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#050507\"/><stop offset=\"1\" stop-color=\"#18232D\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#5A7183\" stroke-width=\"1.25\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M14 54V10H35L50 25V34L41 43H25V54ZM25 20H35L40 25V29L36 33H25Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M14 54V43L25 33V54Z\"/>\n<path fill=\"#BADAF1\" fill-rule=\"evenodd\" d=\"M25 43V33H35Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M35 10L50 25H35Z\"/>\n<path fill=\"#F18E5C\" fill-rule=\"evenodd\" d=\"M35 10L42.5 17.5L35 25Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "pn-monogram",
+                "label": "PN monogram",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · PN monogram · Cyclorama Dawn\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#050507\"/><stop offset=\"1\" stop-color=\"#18232D\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#5A7183\" stroke-width=\"1.25\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M10 50V14H24L30 20V31L24 37H18V50ZM18 21V30H22L24 28V23L22 21Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M10 50V45L18 37V50Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M33 50V14H40L47 32V14H54V50H47L40 32V50Z\"/>\n<path fill=\"#B55422\" fill-rule=\"evenodd\" d=\"M33 50V14L40 32V50Z\"/>\n<path fill=\"#F18E5C\" fill-rule=\"evenodd\" d=\"M47 14H54V50L47 32Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "page-lock",
+                "label": "Page and lock",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Page and lock · Cyclorama Dawn\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#050507\"/><stop offset=\"1\" stop-color=\"#18232D\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#5A7183\" stroke-width=\"1.25\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M12 54V14L16 10H33V25H47V54Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M36 10L48 22H36Z\"/>\n<path fill=\"#050507\" fill-rule=\"evenodd\" d=\"M18 17H29V21H18ZM18 26H25V30H18Z\"/>\n<path fill=\"#BADAF1\" fill-rule=\"evenodd\" d=\"M12 54L24 42V54Z\"/>\n<path fill=\"#050507\" fill-rule=\"evenodd\" d=\"M23 54V36H26V34A11.5 11.5 0 0 1 49 34V36H54V54Z\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M29 39V34A8.5 8.5 0 0 1 46 34V39H41V34A3.5 3.5 0 0 0 34 34V39Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M26 38H52V51L49 54H26Z\"/>\n<path fill=\"#F18E5C\" fill-rule=\"evenodd\" d=\"M26 38H43L27 54H26Z\"/>\n<path fill=\"#050507\" fill-rule=\"evenodd\" d=\"M37 42H41V50H37Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "stencil-lock",
+                "label": "Stencil lock",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Stencil lock · Cyclorama Dawn\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#050507\"/><stop offset=\"1\" stop-color=\"#18232D\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#5A7183\" stroke-width=\"1.25\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M17 31V25Q17 10 32 10T47 25V31H40V25Q40 17 32 17T24 25V31Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M17 28V24L24 19V28Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M12 28H52V48L46 54H35V45A6 6 0 1 0 29 45V54H18L12 48Z\"/>\n<path fill=\"#F18E5C\" fill-rule=\"evenodd\" d=\"M12 28H32L26 34H12Z\"/>\n<path fill=\"#B55422\" fill-rule=\"evenodd\" d=\"M52 36V48L46 54H35V53Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "shield-note",
+                "label": "Shield note",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Shield note · Cyclorama Dawn\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#050507\"/><stop offset=\"1\" stop-color=\"#18232D\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#5A7183\" stroke-width=\"1.25\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M32 10L52 17V29Q52 46 32 54Q12 46 12 29V17Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M32 54V10L52 17V29Q52 46 32 54Z\"/>\n<path fill=\"#050507\" fill-rule=\"evenodd\" d=\"M32 16L46 21V29Q46 41 32 48Q18 41 18 29V21Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M22 23H42V27H22Z\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M22 31H42V35H22ZM26 39H38L34 43H30Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "vault-book",
+                "label": "Vault book",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Vault book · Cyclorama Dawn\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#050507\"/><stop offset=\"1\" stop-color=\"#18232D\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#5A7183\" stroke-width=\"1.25\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M21 10H49V54H21Q13 54 13 46V18Q13 10 21 10Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M22 10V44H20Q15 44 13 47V18Q13 10 21 10Z\"/>\n<path fill=\"#050507\" fill-rule=\"evenodd\" d=\"M21 42H49V50H21A4 4 0 0 1 21 42Z\"/>\n<path fill=\"#BADAF1\" fill-rule=\"evenodd\" d=\"M22 45H46V50H22A2.5 2.5 0 0 1 22 45Z\"/>\n<path fill=\"#050507\" fill-rule=\"evenodd\" d=\"M24 10H27V42H24ZM31 16H43V20H31ZM49 23V40H39A8.5 8.5 0 0 1 39 23Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M40 26H52V37H40A5.5 5.5 0 0 1 40 26Z\"/>\n<path fill=\"#050507\" fill-rule=\"evenodd\" d=\"M38 30H42V34H38Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "folder-vault",
+                "label": "Folder vault",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Folder vault · Cyclorama Dawn\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#050507\"/><stop offset=\"1\" stop-color=\"#18232D\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#5A7183\" stroke-width=\"1.25\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M10 25V14H25L31 20H51V25Z\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M15 25V21H40L44 25Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M10 28H54V46L50 50H14L10 46Z\"/>\n<path fill=\"#F18E5C\" fill-rule=\"evenodd\" d=\"M10 28H32L14 46H10Z\"/>\n<path fill=\"#B55422\" fill-rule=\"evenodd\" d=\"M54 28V46L50 50H32Z\"/>\n<path fill=\"#050507\" fill-rule=\"evenodd\" d=\"M29 40A5 5 0 1 1 35 40V46H29Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "key-frame",
+                "label": "Key frame",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Key frame · Cyclorama Dawn\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#050507\"/><stop offset=\"1\" stop-color=\"#18232D\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#5A7183\" stroke-width=\"1.25\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M10 25V10H25V15H15V25ZM39 54V49H49V39H54V54Z\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M10 48L31 27L37 33L32 38L36 42L31 47L27 43L24 46L28 50L24 54L20 50L16 54H10Z\"/>\n<path fill=\"#BADAF1\" fill-rule=\"evenodd\" d=\"M10 54L34 30L37 33L32 38L36 42L31 47L27 43L24 46L28 50L24 54L20 50L16 54Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M36 10H47L54 17V28L46 36H34L28 30V18ZM39 17L35 21V26L38 29H43L47 25V20L44 17Z\"/>\n<path fill=\"#F18E5C\" fill-rule=\"evenodd\" d=\"M28 18L36 10H47L40 17H39L35 21V22L28 29Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "pen-nib",
+                "label": "Pen nib",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Pen nib · Cyclorama Dawn\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#050507\"/><stop offset=\"1\" stop-color=\"#18232D\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#5A7183\" stroke-width=\"1.25\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M17 33L24 17L54 10L47 40L31 47Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M54 10L47 40L31 47L24 40Z\"/>\n<path fill=\"#050507\" fill-rule=\"evenodd\" d=\"M29 29L54 10L35 35Z\"/>\n<path fill=\"#050507\" fill-rule=\"evenodd\" d=\"M32 26A6 6 0 1 0 32 38A6 6 0 1 0 32 26Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M10 40L14 36L28 50L24 54H18L10 46Z\"/>\n<path fill=\"#F18E5C\" fill-rule=\"evenodd\" d=\"M10 40L14 36L21 43L14 50L10 46Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "cipher-eye",
+                "label": "Cipher eye",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Cipher eye · Cyclorama Dawn\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#050507\"/><stop offset=\"1\" stop-color=\"#18232D\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#5A7183\" stroke-width=\"1.25\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M10 32Q20 15 32 15T54 32Q44 49 32 49T10 32ZM17 32Q24 21 32 21T47 32Q40 43 32 43T17 32Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M32 22A10 10 0 1 0 32 42A10 10 0 1 0 32 22ZM32 27A5 5 0 1 0 32 37A5 5 0 1 0 32 27Z\"/>\n<path fill=\"#050507\" fill-rule=\"evenodd\" d=\"M10 46L46 10H54V18L18 54H10Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M11 48L48 11L53 16L16 53Z\"/>\n<path fill=\"#F18E5C\" fill-rule=\"evenodd\" d=\"M11 48L32 27V37L16 53Z\"/>\n</svg>\n"
+              }
+            ]
+          },
           "swatches": [
             {
               "label": "BG",
@@ -6322,8 +6378,64 @@
           "preview": "assets/previews/privacynotes/cyclorama-steel.svg",
           "file": "apps/privacynotes/codes.txt",
           "copyLang": "pn1",
-          "copyLabel": "Copy pn1: code",
+          "copyLabel": "Theme code",
           "copySnippet": "pn1:Cyclorama Steel:050507,0C0C10,27313D,F4F5F8,B3B5C0,74B8E8:list=0E1117,paper=050507,well=131820,soft=D6DCE4,hover=99CDF2,fill=18496B,fillhover=123955,danger=FF5C6C,warning=FFC247,success=3DDC97,label=FF9254,by=Real-Fruit-Snacks",
+          "sidebar": {
+            "background": "#0C0C10",
+            "text": "#F4F5F8",
+            "icons": [
+              {
+                "id": "monogram",
+                "label": "Folded P",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Folded P · Cyclorama Steel\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#0A131C\"/><stop offset=\"1\" stop-color=\"#1C2F3F\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#617B8F\" stroke-width=\"1.25\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M14 54V10H35L50 25V34L41 43H25V54ZM25 20H35L40 25V29L36 33H25Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M14 54V43L25 33V54Z\"/>\n<path fill=\"#BADAF1\" fill-rule=\"evenodd\" d=\"M25 43V33H35Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M35 10L50 25H35Z\"/>\n<path fill=\"#93C7EC\" fill-rule=\"evenodd\" d=\"M35 10L42.5 17.5L35 25Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "pn-monogram",
+                "label": "PN monogram",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · PN monogram · Cyclorama Steel\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#0A131C\"/><stop offset=\"1\" stop-color=\"#1C2F3F\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#617B8F\" stroke-width=\"1.25\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M10 50V14H24L30 20V31L24 37H18V50ZM18 21V30H22L24 28V23L22 21Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M10 50V45L18 37V50Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M33 50V14H40L47 32V14H54V50H47L40 32V50Z\"/>\n<path fill=\"#5A8FB5\" fill-rule=\"evenodd\" d=\"M33 50V14L40 32V50Z\"/>\n<path fill=\"#93C7EC\" fill-rule=\"evenodd\" d=\"M47 14H54V50L47 32Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "page-lock",
+                "label": "Page and lock",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Page and lock · Cyclorama Steel\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#0A131C\"/><stop offset=\"1\" stop-color=\"#1C2F3F\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#617B8F\" stroke-width=\"1.25\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M12 54V14L16 10H33V25H47V54Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M36 10L48 22H36Z\"/>\n<path fill=\"#0A131C\" fill-rule=\"evenodd\" d=\"M18 17H29V21H18ZM18 26H25V30H18Z\"/>\n<path fill=\"#BADAF1\" fill-rule=\"evenodd\" d=\"M12 54L24 42V54Z\"/>\n<path fill=\"#0A131C\" fill-rule=\"evenodd\" d=\"M23 54V36H26V34A11.5 11.5 0 0 1 49 34V36H54V54Z\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M29 39V34A8.5 8.5 0 0 1 46 34V39H41V34A3.5 3.5 0 0 0 34 34V39Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M26 38H52V51L49 54H26Z\"/>\n<path fill=\"#93C7EC\" fill-rule=\"evenodd\" d=\"M26 38H43L27 54H26Z\"/>\n<path fill=\"#0A131C\" fill-rule=\"evenodd\" d=\"M37 42H41V50H37Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "stencil-lock",
+                "label": "Stencil lock",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Stencil lock · Cyclorama Steel\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#0A131C\"/><stop offset=\"1\" stop-color=\"#1C2F3F\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#617B8F\" stroke-width=\"1.25\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M17 31V25Q17 10 32 10T47 25V31H40V25Q40 17 32 17T24 25V31Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M17 28V24L24 19V28Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M12 28H52V48L46 54H35V45A6 6 0 1 0 29 45V54H18L12 48Z\"/>\n<path fill=\"#93C7EC\" fill-rule=\"evenodd\" d=\"M12 28H32L26 34H12Z\"/>\n<path fill=\"#5A8FB5\" fill-rule=\"evenodd\" d=\"M52 36V48L46 54H35V53Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "shield-note",
+                "label": "Shield note",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Shield note · Cyclorama Steel\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#0A131C\"/><stop offset=\"1\" stop-color=\"#1C2F3F\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#617B8F\" stroke-width=\"1.25\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M32 10L52 17V29Q52 46 32 54Q12 46 12 29V17Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M32 54V10L52 17V29Q52 46 32 54Z\"/>\n<path fill=\"#0A131C\" fill-rule=\"evenodd\" d=\"M32 16L46 21V29Q46 41 32 48Q18 41 18 29V21Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M22 23H42V27H22Z\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M22 31H42V35H22ZM26 39H38L34 43H30Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "vault-book",
+                "label": "Vault book",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Vault book · Cyclorama Steel\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#0A131C\"/><stop offset=\"1\" stop-color=\"#1C2F3F\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#617B8F\" stroke-width=\"1.25\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M21 10H49V54H21Q13 54 13 46V18Q13 10 21 10Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M22 10V44H20Q15 44 13 47V18Q13 10 21 10Z\"/>\n<path fill=\"#0A131C\" fill-rule=\"evenodd\" d=\"M21 42H49V50H21A4 4 0 0 1 21 42Z\"/>\n<path fill=\"#BADAF1\" fill-rule=\"evenodd\" d=\"M22 45H46V50H22A2.5 2.5 0 0 1 22 45Z\"/>\n<path fill=\"#0A131C\" fill-rule=\"evenodd\" d=\"M24 10H27V42H24ZM31 16H43V20H31ZM49 23V40H39A8.5 8.5 0 0 1 39 23Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M40 26H52V37H40A5.5 5.5 0 0 1 40 26Z\"/>\n<path fill=\"#0A131C\" fill-rule=\"evenodd\" d=\"M38 30H42V34H38Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "folder-vault",
+                "label": "Folder vault",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Folder vault · Cyclorama Steel\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#0A131C\"/><stop offset=\"1\" stop-color=\"#1C2F3F\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#617B8F\" stroke-width=\"1.25\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M10 25V14H25L31 20H51V25Z\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M15 25V21H40L44 25Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M10 28H54V46L50 50H14L10 46Z\"/>\n<path fill=\"#93C7EC\" fill-rule=\"evenodd\" d=\"M10 28H32L14 46H10Z\"/>\n<path fill=\"#5A8FB5\" fill-rule=\"evenodd\" d=\"M54 28V46L50 50H32Z\"/>\n<path fill=\"#0A131C\" fill-rule=\"evenodd\" d=\"M29 40A5 5 0 1 1 35 40V46H29Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "key-frame",
+                "label": "Key frame",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Key frame · Cyclorama Steel\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#0A131C\"/><stop offset=\"1\" stop-color=\"#1C2F3F\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#617B8F\" stroke-width=\"1.25\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M10 25V10H25V15H15V25ZM39 54V49H49V39H54V54Z\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M10 48L31 27L37 33L32 38L36 42L31 47L27 43L24 46L28 50L24 54L20 50L16 54H10Z\"/>\n<path fill=\"#BADAF1\" fill-rule=\"evenodd\" d=\"M10 54L34 30L37 33L32 38L36 42L31 47L27 43L24 46L28 50L24 54L20 50L16 54Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M36 10H47L54 17V28L46 36H34L28 30V18ZM39 17L35 21V26L38 29H43L47 25V20L44 17Z\"/>\n<path fill=\"#93C7EC\" fill-rule=\"evenodd\" d=\"M28 18L36 10H47L40 17H39L35 21V22L28 29Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "pen-nib",
+                "label": "Pen nib",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Pen nib · Cyclorama Steel\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#0A131C\"/><stop offset=\"1\" stop-color=\"#1C2F3F\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#617B8F\" stroke-width=\"1.25\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M17 33L24 17L54 10L47 40L31 47Z\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M54 10L47 40L31 47L24 40Z\"/>\n<path fill=\"#0A131C\" fill-rule=\"evenodd\" d=\"M29 29L54 10L35 35Z\"/>\n<path fill=\"#0A131C\" fill-rule=\"evenodd\" d=\"M32 26A6 6 0 1 0 32 38A6 6 0 1 0 32 26Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M10 40L14 36L28 50L24 54H18L10 46Z\"/>\n<path fill=\"#F18E5C\" fill-rule=\"evenodd\" d=\"M10 40L14 36L21 43L14 50L10 46Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "cipher-eye",
+                "label": "Cipher eye",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Cipher eye · Cyclorama Steel\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#0A131C\"/><stop offset=\"1\" stop-color=\"#1C2F3F\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#617B8F\" stroke-width=\"1.25\"/>\n<path fill=\"#F4F5F8\" fill-rule=\"evenodd\" d=\"M10 32Q20 15 32 15T54 32Q44 49 32 49T10 32ZM17 32Q24 21 32 21T47 32Q40 43 32 43T17 32Z\"/>\n<path fill=\"#F06E2B\" fill-rule=\"evenodd\" d=\"M32 22A10 10 0 1 0 32 42A10 10 0 1 0 32 22ZM32 27A5 5 0 1 0 32 37A5 5 0 1 0 32 27Z\"/>\n<path fill=\"#0A131C\" fill-rule=\"evenodd\" d=\"M10 46L46 10H54V18L18 54H10Z\"/>\n<path fill=\"#74B8E8\" fill-rule=\"evenodd\" d=\"M11 48L48 11L53 16L16 53Z\"/>\n<path fill=\"#93C7EC\" fill-rule=\"evenodd\" d=\"M11 48L32 27V37L16 53Z\"/>\n</svg>\n"
+              }
+            ]
+          },
           "swatches": [
             {
               "label": "BG",
@@ -6361,8 +6473,64 @@
           "preview": "assets/previews/privacynotes/cyclorama-day.svg",
           "file": "apps/privacynotes/codes.txt",
           "copyLang": "pn1",
-          "copyLabel": "Copy pn1: code",
+          "copyLabel": "Theme code",
           "copySnippet": "pn1:Cyclorama Day:F5F7F9,E9EEF3,C8D0DA,0D1016,474D59,AD3D0A:list=F0F3F7,paper=FFFFFF,well=E3E8EE,soft=252A34,hover=8B2F06,fill=18496B,fillhover=113752,danger=B91C2E,warning=8D5400,success=127247,label=164669,by=Real-Fruit-Snacks",
+          "sidebar": {
+            "background": "#E9EEF3",
+            "text": "#0D1016",
+            "icons": [
+              {
+                "id": "monogram",
+                "label": "Folded P",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Folded P · Cyclorama Day\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#EAEEF2\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#7D8992\" stroke-width=\"1.25\"/>\n<path fill=\"#0D1016\" fill-rule=\"evenodd\" d=\"M14 54V10H35L50 25V34L41 43H25V54ZM25 20H35L40 25V29L36 33H25Z\"/>\n<path fill=\"#1F547A\" fill-rule=\"evenodd\" d=\"M14 54V43L25 33V54Z\"/>\n<path fill=\"#11283B\" fill-rule=\"evenodd\" d=\"M25 43V33H35Z\"/>\n<path fill=\"#CC5016\" fill-rule=\"evenodd\" d=\"M35 10L50 25H35Z\"/>\n<path fill=\"#C67049\" fill-rule=\"evenodd\" d=\"M35 10L42.5 17.5L35 25Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "pn-monogram",
+                "label": "PN monogram",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · PN monogram · Cyclorama Day\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#EAEEF2\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#7D8992\" stroke-width=\"1.25\"/>\n<path fill=\"#0D1016\" fill-rule=\"evenodd\" d=\"M10 50V14H24L30 20V31L24 37H18V50ZM18 21V30H22L24 28V23L22 21Z\"/>\n<path fill=\"#1F547A\" fill-rule=\"evenodd\" d=\"M10 50V45L18 37V50Z\"/>\n<path fill=\"#CC5016\" fill-rule=\"evenodd\" d=\"M33 50V14H40L47 32V14H54V50H47L40 32V50Z\"/>\n<path fill=\"#9C4016\" fill-rule=\"evenodd\" d=\"M33 50V14L40 32V50Z\"/>\n<path fill=\"#C67049\" fill-rule=\"evenodd\" d=\"M47 14H54V50L47 32Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "page-lock",
+                "label": "Page and lock",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Page and lock · Cyclorama Day\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#EAEEF2\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#7D8992\" stroke-width=\"1.25\"/>\n<path fill=\"#0D1016\" fill-rule=\"evenodd\" d=\"M12 54V14L16 10H33V25H47V54Z\"/>\n<path fill=\"#1F547A\" fill-rule=\"evenodd\" d=\"M36 10L48 22H36Z\"/>\n<path fill=\"#FFFFFF\" fill-rule=\"evenodd\" d=\"M18 17H29V21H18ZM18 26H25V30H18Z\"/>\n<path fill=\"#11283B\" fill-rule=\"evenodd\" d=\"M12 54L24 42V54Z\"/>\n<path fill=\"#FFFFFF\" fill-rule=\"evenodd\" d=\"M23 54V36H26V34A11.5 11.5 0 0 1 49 34V36H54V54Z\"/>\n<path fill=\"#0D1016\" fill-rule=\"evenodd\" d=\"M29 39V34A8.5 8.5 0 0 1 46 34V39H41V34A3.5 3.5 0 0 0 34 34V39Z\"/>\n<path fill=\"#CC5016\" fill-rule=\"evenodd\" d=\"M26 38H52V51L49 54H26Z\"/>\n<path fill=\"#C67049\" fill-rule=\"evenodd\" d=\"M26 38H43L27 54H26Z\"/>\n<path fill=\"#FFFFFF\" fill-rule=\"evenodd\" d=\"M37 42H41V50H37Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "stencil-lock",
+                "label": "Stencil lock",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Stencil lock · Cyclorama Day\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#EAEEF2\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#7D8992\" stroke-width=\"1.25\"/>\n<path fill=\"#0D1016\" fill-rule=\"evenodd\" d=\"M17 31V25Q17 10 32 10T47 25V31H40V25Q40 17 32 17T24 25V31Z\"/>\n<path fill=\"#1F547A\" fill-rule=\"evenodd\" d=\"M17 28V24L24 19V28Z\"/>\n<path fill=\"#CC5016\" fill-rule=\"evenodd\" d=\"M12 28H52V48L46 54H35V45A6 6 0 1 0 29 45V54H18L12 48Z\"/>\n<path fill=\"#C67049\" fill-rule=\"evenodd\" d=\"M12 28H32L26 34H12Z\"/>\n<path fill=\"#9C4016\" fill-rule=\"evenodd\" d=\"M52 36V48L46 54H35V53Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "shield-note",
+                "label": "Shield note",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Shield note · Cyclorama Day\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#EAEEF2\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#7D8992\" stroke-width=\"1.25\"/>\n<path fill=\"#0D1016\" fill-rule=\"evenodd\" d=\"M32 10L52 17V29Q52 46 32 54Q12 46 12 29V17Z\"/>\n<path fill=\"#1F547A\" fill-rule=\"evenodd\" d=\"M32 54V10L52 17V29Q52 46 32 54Z\"/>\n<path fill=\"#FFFFFF\" fill-rule=\"evenodd\" d=\"M32 16L46 21V29Q46 41 32 48Q18 41 18 29V21Z\"/>\n<path fill=\"#CC5016\" fill-rule=\"evenodd\" d=\"M22 23H42V27H22Z\"/>\n<path fill=\"#0D1016\" fill-rule=\"evenodd\" d=\"M22 31H42V35H22ZM26 39H38L34 43H30Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "vault-book",
+                "label": "Vault book",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Vault book · Cyclorama Day\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#EAEEF2\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#7D8992\" stroke-width=\"1.25\"/>\n<path fill=\"#0D1016\" fill-rule=\"evenodd\" d=\"M21 10H49V54H21Q13 54 13 46V18Q13 10 21 10Z\"/>\n<path fill=\"#1F547A\" fill-rule=\"evenodd\" d=\"M22 10V44H20Q15 44 13 47V18Q13 10 21 10Z\"/>\n<path fill=\"#FFFFFF\" fill-rule=\"evenodd\" d=\"M21 42H49V50H21A4 4 0 0 1 21 42Z\"/>\n<path fill=\"#11283B\" fill-rule=\"evenodd\" d=\"M22 45H46V50H22A2.5 2.5 0 0 1 22 45Z\"/>\n<path fill=\"#FFFFFF\" fill-rule=\"evenodd\" d=\"M24 10H27V42H24ZM31 16H43V20H31ZM49 23V40H39A8.5 8.5 0 0 1 39 23Z\"/>\n<path fill=\"#CC5016\" fill-rule=\"evenodd\" d=\"M40 26H52V37H40A5.5 5.5 0 0 1 40 26Z\"/>\n<path fill=\"#FFFFFF\" fill-rule=\"evenodd\" d=\"M38 30H42V34H38Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "folder-vault",
+                "label": "Folder vault",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Folder vault · Cyclorama Day\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#EAEEF2\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#7D8992\" stroke-width=\"1.25\"/>\n<path fill=\"#1F547A\" fill-rule=\"evenodd\" d=\"M10 25V14H25L31 20H51V25Z\"/>\n<path fill=\"#0D1016\" fill-rule=\"evenodd\" d=\"M15 25V21H40L44 25Z\"/>\n<path fill=\"#CC5016\" fill-rule=\"evenodd\" d=\"M10 28H54V46L50 50H14L10 46Z\"/>\n<path fill=\"#C67049\" fill-rule=\"evenodd\" d=\"M10 28H32L14 46H10Z\"/>\n<path fill=\"#9C4016\" fill-rule=\"evenodd\" d=\"M54 28V46L50 50H32Z\"/>\n<path fill=\"#FFFFFF\" fill-rule=\"evenodd\" d=\"M29 40A5 5 0 1 1 35 40V46H29Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "key-frame",
+                "label": "Key frame",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Key frame · Cyclorama Day\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#EAEEF2\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#7D8992\" stroke-width=\"1.25\"/>\n<path fill=\"#1F547A\" fill-rule=\"evenodd\" d=\"M10 25V10H25V15H15V25ZM39 54V49H49V39H54V54Z\"/>\n<path fill=\"#0D1016\" fill-rule=\"evenodd\" d=\"M10 48L31 27L37 33L32 38L36 42L31 47L27 43L24 46L28 50L24 54L20 50L16 54H10Z\"/>\n<path fill=\"#11283B\" fill-rule=\"evenodd\" d=\"M10 54L34 30L37 33L32 38L36 42L31 47L27 43L24 46L28 50L24 54L20 50L16 54Z\"/>\n<path fill=\"#CC5016\" fill-rule=\"evenodd\" d=\"M36 10H47L54 17V28L46 36H34L28 30V18ZM39 17L35 21V26L38 29H43L47 25V20L44 17Z\"/>\n<path fill=\"#C67049\" fill-rule=\"evenodd\" d=\"M28 18L36 10H47L40 17H39L35 21V22L28 29Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "pen-nib",
+                "label": "Pen nib",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Pen nib · Cyclorama Day\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#EAEEF2\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#7D8992\" stroke-width=\"1.25\"/>\n<path fill=\"#0D1016\" fill-rule=\"evenodd\" d=\"M17 33L24 17L54 10L47 40L31 47Z\"/>\n<path fill=\"#1F547A\" fill-rule=\"evenodd\" d=\"M54 10L47 40L31 47L24 40Z\"/>\n<path fill=\"#FFFFFF\" fill-rule=\"evenodd\" d=\"M29 29L54 10L35 35Z\"/>\n<path fill=\"#FFFFFF\" fill-rule=\"evenodd\" d=\"M32 26A6 6 0 1 0 32 38A6 6 0 1 0 32 26Z\"/>\n<path fill=\"#CC5016\" fill-rule=\"evenodd\" d=\"M10 40L14 36L28 50L24 54H18L10 46Z\"/>\n<path fill=\"#C67049\" fill-rule=\"evenodd\" d=\"M10 40L14 36L21 43L14 50L10 46Z\"/>\n</svg>\n"
+              },
+              {
+                "id": "cipher-eye",
+                "label": "Cipher eye",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"PrivacyNotes · Cipher eye · Cyclorama Day\">\n<defs><linearGradient id=\"rise\" x2=\"0%\" y2=\"100%\"><stop offset=\".5\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#EAEEF2\"/></linearGradient></defs>\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#rise)\"/>\n<rect x=\".625\" y=\".625\" width=\"62.75\" height=\"62.75\" rx=\"13.375\" fill=\"none\" stroke=\"#7D8992\" stroke-width=\"1.25\"/>\n<path fill=\"#0D1016\" fill-rule=\"evenodd\" d=\"M10 32Q20 15 32 15T54 32Q44 49 32 49T10 32ZM17 32Q24 21 32 21T47 32Q40 43 32 43T17 32Z\"/>\n<path fill=\"#1F547A\" fill-rule=\"evenodd\" d=\"M32 22A10 10 0 1 0 32 42A10 10 0 1 0 32 22ZM32 27A5 5 0 1 0 32 37A5 5 0 1 0 32 27Z\"/>\n<path fill=\"#FFFFFF\" fill-rule=\"evenodd\" d=\"M10 46L46 10H54V18L18 54H10Z\"/>\n<path fill=\"#CC5016\" fill-rule=\"evenodd\" d=\"M11 48L48 11L53 16L16 53Z\"/>\n<path fill=\"#C67049\" fill-rule=\"evenodd\" d=\"M11 48L32 27V37L16 53Z\"/>\n</svg>\n"
+              }
+            ]
+          },
           "swatches": [
             {
               "label": "BG",
@@ -6393,7 +6561,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-privacynotes.zip",
-        "bytes": 80176
+        "bytes": 86952
       }
     },
     {

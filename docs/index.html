@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="assets/rfs-fonts.css">
   <link rel="stylesheet" href="assets/rfs.css?v=3.1.0">
   <link rel="stylesheet" href="assets/rfs-components.css?v=3.1.0">
-  <link rel="stylesheet" href="styles.css?v=3.1.0">
+  <link rel="stylesheet" href="styles.css?v=1.2.1">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -56,7 +56,7 @@
     }
   </script>
   <script defer src="assets/rfs-motion.js?v=3.1.0"></script>
-  <script defer src="app.js?v=3.1.0"></script>
+  <script defer src="app.js?v=1.2.1"></script>
 </head>
 <body class="rfs-shell">
   <a class="skip" href="#apps">Skip to the gallery</a>
@@ -181,11 +181,28 @@
           <p id="format"></p>
           <a class="rfs-btn rfs-btn-beacon" id="pack" download><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-archive"></use></svg> <span>Download ZIP</span></a>
           <p class="hint" id="package-size"></p>
-          <p>Extract the ZIP, then follow these steps.</p>
+          <p id="extract">Extract the ZIP, then follow these steps.</p>
           <ol id="steps"></ol>
+          <div id="sidebar-actions" hidden>
+            <button type="button" id="copy-theme" class="rfs-btn"><svg class="rfs-icon" aria-hidden="true" width="18" height="18"><use href="assets/rfs-icons.svg#rfs-i-copy"></use></svg> Copy theme code</button>
+            <button type="button" id="go-icons" class="text-button">Choose icon <svg class="rfs-icon" aria-hidden="true" width="18" height="18"><use href="assets/rfs-icons.svg#rfs-i-chevron-down"></use></svg></button>
+          </div>
           <a id="source">Theme files on GitHub <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-up-right"></use></svg></a>
         </div>
       </div>
+      <section id="sidebar-icons" aria-labelledby="icon-title" hidden>
+        <h3 id="icon-title">Sidebar icons</h3>
+        <p>Choose a design, then compare it at 40 px on each sidebar.</p>
+        <div id="icon-options" role="radiogroup" aria-label="Sidebar design"></div>
+        <div id="icon-variants" role="group" aria-label="Choose the app theme"></div>
+        <div class="icon-file">
+          <div>
+            <strong id="icon-selection" aria-live="polite" aria-atomic="true"></strong>
+            <p>Upload the SVG under <b>Logo</b> in the theme editor.</p>
+          </div>
+          <button type="button" id="icon-save" class="rfs-btn rfs-btn-beacon" aria-describedby="icon-selection"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-download"></use></svg> Save SVG</button>
+        </div>
+      </section>
       <details class="code-details" id="snippet">
         <summary><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-code"></use></svg> <span id="code-label"></span> <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-chevron-down"></use></svg></summary>
         <div class="rfs-code-card">

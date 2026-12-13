@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PrivacyNotes · folded P"><defs><clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#tile)"><rect width="64" height="64" fill="#050507"/><path fill="#10273B" d="M0 45L10 35L40 65H0ZM32 64L65 31V65Z"/></g><rect x=".6" y=".6" width="62.8" height="62.8" rx="13.4" fill="none" stroke="#354351" stroke-width="1.2"/><path fill="#F4F5F8" fill-rule="evenodd" d="M16 53V11H38L49 22V32L40 41H25V53ZM25 20V32H35L40 27V25L35 20Z"/><path fill="#F06E2B" d="M39 11H51V23Z"/><path fill="#74B8E8" d="M31 45H44L36 53H31Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PrivacyNotes · Folded P · Cyclorama Dawn">
+<defs><linearGradient id="rise" x2="0%" y2="100%"><stop offset=".5" stop-color="#050507"/><stop offset="1" stop-color="#18232D"/></linearGradient></defs>
+<rect width="64" height="64" rx="14" fill="url(#rise)"/>
+<rect x=".625" y=".625" width="62.75" height="62.75" rx="13.375" fill="none" stroke="#5A7183" stroke-width="1.25"/>
+<path fill="#F4F5F8" fill-rule="evenodd" d="M14 54V10H35L50 25V34L41 43H25V54ZM25 20H35L40 25V29L36 33H25Z"/>
+<path fill="#74B8E8" fill-rule="evenodd" d="M14 54V43L25 33V54Z"/>
+<path fill="#BADAF1" fill-rule="evenodd" d="M25 43V33H35Z"/>
+<path fill="#F06E2B" fill-rule="evenodd" d="M35 10L50 25H35Z"/>
+<path fill="#F18E5C" fill-rule="evenodd" d="M35 10L42.5 17.5L35 25Z"/>
+</svg>

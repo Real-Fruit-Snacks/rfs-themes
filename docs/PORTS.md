@@ -70,7 +70,7 @@ The 56 apps use the [same source palette](../brand/rfs.tokens.json). There are 1
 
 | App | Format | Install Summary | Port |
 |---|---|---|---|
-| **PrivacyNotes** | `pn1:` theme code + SVG logo icon | Settings → Design → Paste theme code (17/17 contrast checks passing); upload one of ten `icons/<option>/cyclorama-*.svg` under the theme editor's Logo panel | [`apps/privacynotes/`](../apps/privacynotes/) |
+| **PrivacyNotes** | `pn1:` theme code and sidebar icons | Settings → Design → Paste theme code. [Choose an SVG](https://real-fruit-snacks.github.io/rfs-themes/#app=privacynotes&variant=cyclorama-dawn&icon=monogram) and upload it under **Logo** in the theme editor. | [`apps/privacynotes/`](../apps/privacynotes/) |
 | **Obsidian** | Obsidian Theme (`manifest.json` + `theme.css`) | Copy into `.obsidian/themes/Cyclorama Dawn/` or enable CSS snippets | [`apps/obsidian/`](../apps/obsidian/) |
 | [**Logseq**](https://logseq.com/) | Logseq `custom.css` | Copy `cyclorama-dawn.css` into `<your-graph>/logseq/custom.css` | [`apps/logseq/`](../apps/logseq/) |
 

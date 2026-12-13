@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PrivacyNotes · PN monogram"><defs><clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#tile)"><rect width="64" height="64" fill="#050507"/><path fill="#10273B" d="M0 45L10 35L40 65H0ZM32 64L65 31V65Z"/></g><rect x=".6" y=".6" width="62.8" height="62.8" rx="13.4" fill="none" stroke="#354351" stroke-width="1.2"/><path fill="#F4F5F8" fill-rule="evenodd" d="M10 49V15H25L31 21V30L25 36H17V49ZM17 22V29H22L24 27V24L22 22Z"/><path fill="#F06E2B" d="M34 49V15H40L48 34V15H54V49H48L40 30V49Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PrivacyNotes · PN monogram · Cyclorama Dawn">
+<defs><linearGradient id="rise" x2="0%" y2="100%"><stop offset=".5" stop-color="#050507"/><stop offset="1" stop-color="#18232D"/></linearGradient></defs>
+<rect width="64" height="64" rx="14" fill="url(#rise)"/>
+<rect x=".625" y=".625" width="62.75" height="62.75" rx="13.375" fill="none" stroke="#5A7183" stroke-width="1.25"/>
+<path fill="#F4F5F8" fill-rule="evenodd" d="M10 50V14H24L30 20V31L24 37H18V50ZM18 21V30H22L24 28V23L22 21Z"/>
+<path fill="#74B8E8" fill-rule="evenodd" d="M10 50V45L18 37V50Z"/>
+<path fill="#F06E2B" fill-rule="evenodd" d="M33 50V14H40L47 32V14H54V50H47L40 32V50Z"/>
+<path fill="#B55422" fill-rule="evenodd" d="M33 50V14L40 32V50Z"/>
+<path fill="#F18E5C" fill-rule="evenodd" d="M47 14H54V50L47 32Z"/>
+</svg>

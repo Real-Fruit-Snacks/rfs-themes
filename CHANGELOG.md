@@ -2,6 +2,12 @@
 
 Each release publishes `rfs-themes-vX.Y.Z.zip` (all application ports, canonical tokens, documentation, and builders) alongside `SHA256SUMS.txt`.
 
+## 1.2.1 (2026-12-13)
+
+- Redraw the ten PrivacyNotes sidebar icons for Dawn, Steel and Day. Existing theme codes and file paths stay the same.
+- Compare each icon at sidebar size in all three themes, save an individual SVG or share a link to the selected design.
+- Check the gallery, guide, preview artwork and ZIP against the same source drawings during verification.
+
 ## 1.2.0 (2026-12-13)
 
 - Download an individual app ZIP from the gallery. Each ZIP includes all three themes, the install guide and any companion files.

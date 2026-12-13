@@ -1,15 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" width="660" height="390" role="img" aria-label="PrivacyNotes Cyclorama Steel (LX 263 DARK) workspace preview">
   <defs>
-    <linearGradient id="hbeam" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#74B8E8"/>
-      <stop offset="100%" stop-color="#F06E2B"/>
-    </linearGradient>
     <clipPath id="frame-clip"><rect x="1" y="1" width="658" height="388" rx="11"/></clipPath>
   </defs>
   <g clip-path="url(#frame-clip)">
     <rect width="660" height="390" fill="#050507"/>
     <rect width="660" height="36" fill="#0C0C10"/>
-    <path d="M14 24L20 12H25L19 24ZM22 24L28 12H33L27 24ZM30 24L36 12H41L35 24Z" fill="#74B8E8"/>
+    <g transform="translate(14 4) scale(.4375)"><defs><linearGradient id="rise" x2="0%" y2="100%"><stop offset=".5" stop-color="#0A131C"/><stop offset="1" stop-color="#1C2F3F"/></linearGradient></defs>
+<rect width="64" height="64" rx="14" fill="url(#rise)"/>
+<rect x=".625" y=".625" width="62.75" height="62.75" rx="13.375" fill="none" stroke="#617B8F" stroke-width="1.25"/>
+<path fill="#F4F5F8" fill-rule="evenodd" d="M14 54V10H35L50 25V34L41 43H25V54ZM25 20H35L40 25V29L36 33H25Z"/>
+<path fill="#F06E2B" fill-rule="evenodd" d="M14 54V43L25 33V54Z"/>
+<path fill="#BADAF1" fill-rule="evenodd" d="M25 43V33H35Z"/>
+<path fill="#74B8E8" fill-rule="evenodd" d="M35 10L50 25H35Z"/>
+<path fill="#93C7EC" fill-rule="evenodd" d="M35 10L42.5 17.5L35 25Z"/></g>
     <g font-family="system-ui,sans-serif" font-weight="650" font-size="13">
       <text x="52" y="23" fill="#F4F5F8">PrivacyNotes</text>
       <text x="646" y="23" text-anchor="end" fill="#74B8E8">Cyclorama Steel</text>
@@ -21,7 +24,7 @@
 
     <!-- Sidebar search well -->
     <rect x="12" y="48" width="130" height="24" rx="5" fill="#131820" stroke="#27313D" stroke-width="1"/>
-    <text x="22" y="63.5" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9.5">Ninja...  Ctrl+K</text>
+    <text x="22" y="63.5" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9.5">Search     Ctrl+K</text>
 
     <!-- Sidebar folders -->
     <text x="14" y="92" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700" letter-spacing="0.8">FOLDERS</text>
@@ -57,7 +60,7 @@
 
     <!-- Active note card -->
     <rect x="162" y="75" width="162" height="68" rx="6" fill="#223241" stroke="#74B8E8" stroke-width="1"/>
-    <text x="172" y="94" fill="#F4F5F8" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">Cyclorama Dawn</text>
+    <text x="172" y="94" fill="#F4F5F8" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">Cyclorama Steel</text>
     <text x="172" y="110" fill="#D6DCE4" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">Compare three color themes</text>
     <text x="172" y="123" fill="#D6DCE4" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">in the same workspace.</text>
     <text x="172" y="136" fill="#74B8E8" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="600">Updated 2m ago</text>
@@ -76,8 +79,8 @@
 
     <!-- Pane 3: Writing Paper (x=332..660) -->
     <rect x="332" y="36" width="328" height="310" fill="#050507"/>
-    <text x="352" y="66" fill="#F4F5F8" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="800">Cyclorama Dawn</text>
-    <text x="352" y="84" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9">Encrypted locally  ·  #local  ·  by Real-Fruit-Snacks</text>
+    <text x="352" y="66" fill="#F4F5F8" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="800">Cyclorama Steel</text>
+    <text x="352" y="84" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9">Notebook  ·  #local  ·  Real-Fruit-Snacks</text>
     <line x1="352" y1="95" x2="640" y2="95" stroke="#27313D" stroke-width="1"/>
 
     <text x="352" y="116" fill="#D6DCE4" font-family="system-ui,-apple-system,sans-serif" font-size="11">Choose a theme for your notebook.</text>
@@ -87,11 +90,11 @@
     <!-- Code well inside editor -->
     <rect x="352" y="166" width="288" height="58" rx="6" fill="#131820" stroke="#27313D" stroke-width="1"/>
     <rect x="352" y="166" width="3" height="58" rx="1.5" fill="#74B8E8"/>
-    <text x="364" y="185" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9"># Settings -&gt; Design -&gt; Paste theme code</text>
+    <text x="364" y="185" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="9"># Settings → Design → Paste theme code</text>
     <text x="364" y="202" fill="#74B8E8" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">pn1:Cyclorama Steel</text>
     <text x="364" y="216" fill="#F4F5F8" font-family="ui-monospace,Consolas,monospace" font-size="8.5">by=Real-Fruit-Snacks</text>
 
-    <!-- Semantic status pills -->
+    <!-- Status badges -->
     <rect x="352" y="242" width="84" height="22" rx="4" fill="#131820" stroke="#3DDC97" stroke-width="1"/>
     <text x="394" y="256.5" text-anchor="middle" fill="#3DDC97" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">[ok] synced</text>
     <rect x="444" y="242" width="90" height="22" rx="4" fill="#131820" stroke="#FFC247" stroke-width="1"/>
@@ -100,11 +103,11 @@
     <text x="591" y="256.5" text-anchor="middle" fill="#FF5C6C" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">[err] locked</text>
 
     <!-- Editor footer action row -->
-    <text x="352" y="308" fill="#74B8E8" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600" text-decoration="underline">Open theme repository -&gt;</text>
+    <text x="352" y="308" fill="#74B8E8" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600" text-decoration="underline">Browse themes →</text>
     <rect x="540" y="292" width="100" height="26" rx="5" fill="#18496B"/>
-    <text x="590" y="308.5" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="700">Apply Theme</text>
+    <text x="590" y="308.5" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="700">Apply theme</text>
 
-    <!-- Bottom palette telemetry ribbon -->
+    <!-- Palette key -->
     <rect x="0" y="346" width="660" height="44" fill="#0C0C10"/>
     <line x1="0" y1="346" x2="660" y2="346" stroke="#27313D" stroke-width="1"/>
     <rect x="18.0" y="357" width="56" height="10" rx="2.5" fill="#050507" stroke="#27313D" stroke-width="0.8"/><text x="46.0" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">BG</text><rect x="80.4" y="357" width="56" height="10" rx="2.5" fill="#0C0C10" stroke="#27313D" stroke-width="0.8"/><text x="108.4" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">SIDE</text><rect x="142.8" y="357" width="56" height="10" rx="2.5" fill="#0E1117" stroke="#27313D" stroke-width="0.8"/><text x="170.8" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">LIST</text><rect x="205.2" y="357" width="56" height="10" rx="2.5" fill="#131820" stroke="#27313D" stroke-width="0.8"/><text x="233.2" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">WELL</text><rect x="267.6" y="357" width="56" height="10" rx="2.5" fill="#74B8E8" stroke="#27313D" stroke-width="0.8"/><text x="295.6" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ACCENT</text><rect x="330.0" y="357" width="56" height="10" rx="2.5" fill="#18496B" stroke="#27313D" stroke-width="0.8"/><text x="358.0" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">FILL</text><rect x="392.4" y="357" width="56" height="10" rx="2.5" fill="#FF9254" stroke="#27313D" stroke-width="0.8"/><text x="420.4" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">LABEL</text><rect x="454.8" y="357" width="56" height="10" rx="2.5" fill="#3DDC97" stroke="#27313D" stroke-width="0.8"/><text x="482.8" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">OK</text><rect x="517.2" y="357" width="56" height="10" rx="2.5" fill="#FFC247" stroke="#27313D" stroke-width="0.8"/><text x="545.2" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">WARN</text><rect x="579.6" y="357" width="56" height="10" rx="2.5" fill="#FF5C6C" stroke="#27313D" stroke-width="0.8"/><text x="607.6" y="378" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600">ERR</text>

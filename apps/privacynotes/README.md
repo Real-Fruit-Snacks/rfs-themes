@@ -1,35 +1,35 @@
-# Cyclorama Dawn for PrivacyNotes
+# Cyclorama themes for PrivacyNotes
 
-Three **Cyclorama Dawn (Steel & Beacon Orange)** color themes for **[PrivacyNotes](https://privacynotes.app/)**, calibrated from [`Real-Fruit-Snacks/rfs-brand`](https://github.com/Real-Fruit-Snacks/rfs-brand) and verified against **all 17** built-in `themeCode.ts` contrast checks (`state: "pass"`, zero `Fix all` adjustments).
+Dawn and Steel use a dark sidebar. Day pairs a pale sidebar with white paper.
+Each theme comes with ten optional icons. You can switch icons without changing the colors of your notes.
 
 ## Install
 
-1. Copy one of the `pn1:` theme codes below (or grab all three from [`codes.txt`](codes.txt)).
-2. Open **PrivacyNotes** → **Settings → Design → Paste theme code**.
-3. Switch themes anytime from the Ninja command palette (`Ctrl+K` → type `theme` or `cyclorama`).
+1. Copy a `pn1:` code from this guide or [codes.txt](codes.txt).
+2. In [PrivacyNotes](https://privacynotes.app/), open **Settings → Design → Paste theme code**.
+3. Press `Ctrl+K` and search for `cyclorama` to switch themes.
 
 ## Logo icon
 
-Choose a sidebar icon below. Save the SVG for the theme you use. The lettering and symbols belong to PrivacyNotes, with distinct orange, steel and light versions.
+[Compare all ten sidebar icons](https://real-fruit-snacks.github.io/rfs-themes/#app=privacynotes&variant=cyclorama-dawn&icon=monogram) at [40 px](https://privacynotes.app/changelog). Pick an icon and theme, then choose **Save SVG**.
+In the table, a name opens that design in the gallery and each picture links to its SVG file.
 
-| Option | Cyclorama Dawn | Cyclorama Steel | Cyclorama Day |
+1. In **Settings → Design**, edit the theme you use.
+2. Under **Logo**, choose **Upload or drop a custom icon** and select your SVG.
+3. If the icon stays hidden, turn on **Settings → Design → Theme app icons** on this device.
+
+| Design | Cyclorama Dawn | Cyclorama Steel | Cyclorama Day |
 |---|:---:|:---:|:---:|
-| [**Folded P**](icons/monogram/) | <img src="icons/monogram/cyclorama-dawn.svg" width="64" height="64" alt="Folded P, Dawn"> | <img src="icons/monogram/cyclorama-steel.svg" width="64" height="64" alt="Folded P, Steel"> | <img src="icons/monogram/cyclorama-day.svg" width="64" height="64" alt="Folded P, Day"> |
-| [**PN monogram**](icons/pn-monogram/) | <img src="icons/pn-monogram/cyclorama-dawn.svg" width="64" height="64" alt="PN monogram, Dawn"> | <img src="icons/pn-monogram/cyclorama-steel.svg" width="64" height="64" alt="PN monogram, Steel"> | <img src="icons/pn-monogram/cyclorama-day.svg" width="64" height="64" alt="PN monogram, Day"> |
-| [**Page and lock**](icons/page-lock/) | <img src="icons/page-lock/cyclorama-dawn.svg" width="64" height="64" alt="Page and lock, Dawn"> | <img src="icons/page-lock/cyclorama-steel.svg" width="64" height="64" alt="Page and lock, Steel"> | <img src="icons/page-lock/cyclorama-day.svg" width="64" height="64" alt="Page and lock, Day"> |
-| [**Stencil lock**](icons/stencil-lock/) | <img src="icons/stencil-lock/cyclorama-dawn.svg" width="64" height="64" alt="Stencil lock, Dawn"> | <img src="icons/stencil-lock/cyclorama-steel.svg" width="64" height="64" alt="Stencil lock, Steel"> | <img src="icons/stencil-lock/cyclorama-day.svg" width="64" height="64" alt="Stencil lock, Day"> |
-| [**Shield note**](icons/shield-note/) | <img src="icons/shield-note/cyclorama-dawn.svg" width="64" height="64" alt="Shield note, Dawn"> | <img src="icons/shield-note/cyclorama-steel.svg" width="64" height="64" alt="Shield note, Steel"> | <img src="icons/shield-note/cyclorama-day.svg" width="64" height="64" alt="Shield note, Day"> |
-| [**Vault book**](icons/vault-book/) | <img src="icons/vault-book/cyclorama-dawn.svg" width="64" height="64" alt="Vault book, Dawn"> | <img src="icons/vault-book/cyclorama-steel.svg" width="64" height="64" alt="Vault book, Steel"> | <img src="icons/vault-book/cyclorama-day.svg" width="64" height="64" alt="Vault book, Day"> |
-| [**Folder vault**](icons/folder-vault/) | <img src="icons/folder-vault/cyclorama-dawn.svg" width="64" height="64" alt="Folder vault, Dawn"> | <img src="icons/folder-vault/cyclorama-steel.svg" width="64" height="64" alt="Folder vault, Steel"> | <img src="icons/folder-vault/cyclorama-day.svg" width="64" height="64" alt="Folder vault, Day"> |
-| [**Key frame**](icons/key-frame/) | <img src="icons/key-frame/cyclorama-dawn.svg" width="64" height="64" alt="Key frame, Dawn"> | <img src="icons/key-frame/cyclorama-steel.svg" width="64" height="64" alt="Key frame, Steel"> | <img src="icons/key-frame/cyclorama-day.svg" width="64" height="64" alt="Key frame, Day"> |
-| [**Pen nib**](icons/pen-nib/) | <img src="icons/pen-nib/cyclorama-dawn.svg" width="64" height="64" alt="Pen nib, Dawn"> | <img src="icons/pen-nib/cyclorama-steel.svg" width="64" height="64" alt="Pen nib, Steel"> | <img src="icons/pen-nib/cyclorama-day.svg" width="64" height="64" alt="Pen nib, Day"> |
-| [**Cipher eye**](icons/cipher-eye/) | <img src="icons/cipher-eye/cyclorama-dawn.svg" width="64" height="64" alt="Cipher eye, Dawn"> | <img src="icons/cipher-eye/cyclorama-steel.svg" width="64" height="64" alt="Cipher eye, Steel"> | <img src="icons/cipher-eye/cyclorama-day.svg" width="64" height="64" alt="Cipher eye, Day"> |
-
-1. Pick an option and download the SVG for your theme from its folder, for example `icons/stencil-lock/cyclorama-dawn.svg`.
-2. In **Settings → Design**, open the Cyclorama theme in the theme editor.
-3. Under **Logo**, choose **Upload or drop a custom icon** and pick the SVG.
-
-PrivacyNotes turns the SVG into an 80×80 WebP (about 1.5 KB of its 5 KB limit) and syncs it with the theme. If the icon does not show, turn on **Settings → Design → Theme app icons**; that switch is saved per device.
+| [**Folded P**](https://real-fruit-snacks.github.io/rfs-themes/#app=privacynotes&variant=cyclorama-dawn&icon=monogram) | [<img src="icons/monogram/cyclorama-dawn.svg" alt="Folded P · Dawn" width="64" height="64">](icons/monogram/cyclorama-dawn.svg) | [<img src="icons/monogram/cyclorama-steel.svg" alt="Folded P · Steel" width="64" height="64">](icons/monogram/cyclorama-steel.svg) | [<img src="icons/monogram/cyclorama-day.svg" alt="Folded P · Day" width="64" height="64">](icons/monogram/cyclorama-day.svg) |
+| [**PN monogram**](https://real-fruit-snacks.github.io/rfs-themes/#app=privacynotes&variant=cyclorama-dawn&icon=pn-monogram) | [<img src="icons/pn-monogram/cyclorama-dawn.svg" alt="PN monogram · Dawn" width="64" height="64">](icons/pn-monogram/cyclorama-dawn.svg) | [<img src="icons/pn-monogram/cyclorama-steel.svg" alt="PN monogram · Steel" width="64" height="64">](icons/pn-monogram/cyclorama-steel.svg) | [<img src="icons/pn-monogram/cyclorama-day.svg" alt="PN monogram · Day" width="64" height="64">](icons/pn-monogram/cyclorama-day.svg) |
+| [**Page and lock**](https://real-fruit-snacks.github.io/rfs-themes/#app=privacynotes&variant=cyclorama-dawn&icon=page-lock) | [<img src="icons/page-lock/cyclorama-dawn.svg" alt="Page and lock · Dawn" width="64" height="64">](icons/page-lock/cyclorama-dawn.svg) | [<img src="icons/page-lock/cyclorama-steel.svg" alt="Page and lock · Steel" width="64" height="64">](icons/page-lock/cyclorama-steel.svg) | [<img src="icons/page-lock/cyclorama-day.svg" alt="Page and lock · Day" width="64" height="64">](icons/page-lock/cyclorama-day.svg) |
+| [**Stencil lock**](https://real-fruit-snacks.github.io/rfs-themes/#app=privacynotes&variant=cyclorama-dawn&icon=stencil-lock) | [<img src="icons/stencil-lock/cyclorama-dawn.svg" alt="Stencil lock · Dawn" width="64" height="64">](icons/stencil-lock/cyclorama-dawn.svg) | [<img src="icons/stencil-lock/cyclorama-steel.svg" alt="Stencil lock · Steel" width="64" height="64">](icons/stencil-lock/cyclorama-steel.svg) | [<img src="icons/stencil-lock/cyclorama-day.svg" alt="Stencil lock · Day" width="64" height="64">](icons/stencil-lock/cyclorama-day.svg) |
+| [**Shield note**](https://real-fruit-snacks.github.io/rfs-themes/#app=privacynotes&variant=cyclorama-dawn&icon=shield-note) | [<img src="icons/shield-note/cyclorama-dawn.svg" alt="Shield note · Dawn" width="64" height="64">](icons/shield-note/cyclorama-dawn.svg) | [<img src="icons/shield-note/cyclorama-steel.svg" alt="Shield note · Steel" width="64" height="64">](icons/shield-note/cyclorama-steel.svg) | [<img src="icons/shield-note/cyclorama-day.svg" alt="Shield note · Day" width="64" height="64">](icons/shield-note/cyclorama-day.svg) |
+| [**Vault book**](https://real-fruit-snacks.github.io/rfs-themes/#app=privacynotes&variant=cyclorama-dawn&icon=vault-book) | [<img src="icons/vault-book/cyclorama-dawn.svg" alt="Vault book · Dawn" width="64" height="64">](icons/vault-book/cyclorama-dawn.svg) | [<img src="icons/vault-book/cyclorama-steel.svg" alt="Vault book · Steel" width="64" height="64">](icons/vault-book/cyclorama-steel.svg) | [<img src="icons/vault-book/cyclorama-day.svg" alt="Vault book · Day" width="64" height="64">](icons/vault-book/cyclorama-day.svg) |
+| [**Folder vault**](https://real-fruit-snacks.github.io/rfs-themes/#app=privacynotes&variant=cyclorama-dawn&icon=folder-vault) | [<img src="icons/folder-vault/cyclorama-dawn.svg" alt="Folder vault · Dawn" width="64" height="64">](icons/folder-vault/cyclorama-dawn.svg) | [<img src="icons/folder-vault/cyclorama-steel.svg" alt="Folder vault · Steel" width="64" height="64">](icons/folder-vault/cyclorama-steel.svg) | [<img src="icons/folder-vault/cyclorama-day.svg" alt="Folder vault · Day" width="64" height="64">](icons/folder-vault/cyclorama-day.svg) |
+| [**Key frame**](https://real-fruit-snacks.github.io/rfs-themes/#app=privacynotes&variant=cyclorama-dawn&icon=key-frame) | [<img src="icons/key-frame/cyclorama-dawn.svg" alt="Key frame · Dawn" width="64" height="64">](icons/key-frame/cyclorama-dawn.svg) | [<img src="icons/key-frame/cyclorama-steel.svg" alt="Key frame · Steel" width="64" height="64">](icons/key-frame/cyclorama-steel.svg) | [<img src="icons/key-frame/cyclorama-day.svg" alt="Key frame · Day" width="64" height="64">](icons/key-frame/cyclorama-day.svg) |
+| [**Pen nib**](https://real-fruit-snacks.github.io/rfs-themes/#app=privacynotes&variant=cyclorama-dawn&icon=pen-nib) | [<img src="icons/pen-nib/cyclorama-dawn.svg" alt="Pen nib · Dawn" width="64" height="64">](icons/pen-nib/cyclorama-dawn.svg) | [<img src="icons/pen-nib/cyclorama-steel.svg" alt="Pen nib · Steel" width="64" height="64">](icons/pen-nib/cyclorama-steel.svg) | [<img src="icons/pen-nib/cyclorama-day.svg" alt="Pen nib · Day" width="64" height="64">](icons/pen-nib/cyclorama-day.svg) |
+| [**Cipher eye**](https://real-fruit-snacks.github.io/rfs-themes/#app=privacynotes&variant=cyclorama-dawn&icon=cipher-eye) | [<img src="icons/cipher-eye/cyclorama-dawn.svg" alt="Cipher eye · Dawn" width="64" height="64">](icons/cipher-eye/cyclorama-dawn.svg) | [<img src="icons/cipher-eye/cyclorama-steel.svg" alt="Cipher eye · Steel" width="64" height="64">](icons/cipher-eye/cyclorama-steel.svg) | [<img src="icons/cipher-eye/cyclorama-day.svg" alt="Cipher eye · Day" width="64" height="64">](icons/cipher-eye/cyclorama-day.svg) |
 
 ---
 
@@ -65,7 +65,7 @@ pn1:Cyclorama Day:F5F7F9,E9EEF3,C8D0DA,0D1016,474D59,AD3D0A:list=F0F3F7,paper=FF
 
 ---
 
-## Token Mapping
+## Color mapping
 
 | PrivacyNotes Role | Cyclorama Dawn (`LX 263`) | Cyclorama Steel (`LX 263`) | Cyclorama Day (`LX 512`) |
 |---|---|---|---|
@@ -78,9 +78,9 @@ pn1:Cyclorama Day:F5F7F9,E9EEF3,C8D0DA,0D1016,474D59,AD3D0A:list=F0F3F7,paper=FF
 | `label` (folders & tags) | `#74B8E8` | `#FF9254` | `#164669` |
 | `success` / `warning` / `danger` | `#3DDC97` / `#FFC247` / `#FF5C6C` | `#3DDC97` / `#FFC247` / `#FF5C6C` | `#127247` / `#8D5400` / `#B91C2E` |
 
-## Regenerating & Validating
+## Rebuild and check the gallery
 
 ```sh
-python tools/build-privacynotes.py
+python tools/build_all.py
 python tools/verify-themes.py
 ```

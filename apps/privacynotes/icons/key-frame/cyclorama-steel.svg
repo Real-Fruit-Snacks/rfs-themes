@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PrivacyNotes · key frame"><defs><clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#tile)"><rect width="64" height="64" fill="#050507"/><path fill="#10273B" d="M0 45L10 35L40 65H0ZM32 64L65 31V65Z"/></g><rect x=".6" y=".6" width="62.8" height="62.8" rx="13.4" fill="none" stroke="#354351" stroke-width="1.2"/><g fill="none" stroke-linecap="square" stroke-linejoin="miter"><path stroke="#F06E2B" stroke-width="3.2" d="M12.5 21V12.5H21 M43 51.5H51.5V43"/><rect x="15.5" y="24" width="15" height="16" rx="2" fill="#74B8E8"/><rect x="20.2" y="29.2" width="5.6" height="5.6" rx="1" fill="#050507"/><path stroke="#F4F5F8" stroke-width="4" d="M31.5 32H49.5 M42 32V39 M48.5 32V37.5"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PrivacyNotes · Key frame · Cyclorama Steel">
+<defs><linearGradient id="rise" x2="0%" y2="100%"><stop offset=".5" stop-color="#0A131C"/><stop offset="1" stop-color="#1C2F3F"/></linearGradient></defs>
+<rect width="64" height="64" rx="14" fill="url(#rise)"/>
+<rect x=".625" y=".625" width="62.75" height="62.75" rx="13.375" fill="none" stroke="#617B8F" stroke-width="1.25"/>
+<path fill="#F06E2B" fill-rule="evenodd" d="M10 25V10H25V15H15V25ZM39 54V49H49V39H54V54Z"/>
+<path fill="#F4F5F8" fill-rule="evenodd" d="M10 48L31 27L37 33L32 38L36 42L31 47L27 43L24 46L28 50L24 54L20 50L16 54H10Z"/>
+<path fill="#BADAF1" fill-rule="evenodd" d="M10 54L34 30L37 33L32 38L36 42L31 47L27 43L24 46L28 50L24 54L20 50L16 54Z"/>
+<path fill="#74B8E8" fill-rule="evenodd" d="M36 10H47L54 17V28L46 36H34L28 30V18ZM39 17L35 21V26L38 29H43L47 25V20L44 17Z"/>
+<path fill="#93C7EC" fill-rule="evenodd" d="M28 18L36 10H47L40 17H39L35 21V22L28 29Z"/>
+</svg>
