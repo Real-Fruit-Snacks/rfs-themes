@@ -36,9 +36,9 @@ window.addEventListener('storage', e => {
 });
 setTheme(root.dataset.theme);
 
-const triggerDownload = (filename, content) => {
+const triggerDownload = (filename, content, type = "text/plain;charset=utf-8") => {
   const blob = new Blob([content.endsWith("\n") ? content : `${content}\n`], {
-    type: "text/plain;charset=utf-8",
+    type,
   });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -272,7 +272,8 @@ function labelVariant(container, value) {
 function selectPage(index, move = false) {
   const query = search.value.trim().toLowerCase();
   visible = catalog.apps.filter(a => (!category.value || a.category === category.value)
-    && [a.name, a.slug, a.format, a.category, ...a.variants.map(v => v.file)]
+    && [a.name, a.slug, a.format, a.category, ...a.variants.map(v => v.file),
+      ...(a.variants[0].sidebar?.icons.map(icon => icon.label) || [])]
       .some(value => value.toLowerCase().includes(query)));
   const pages = Math.ceil(visible.length / limit);
   page = Math.max(0, Math.min(pages - 1, index));
@@ -327,6 +328,117 @@ function openApp(a, id, trigger) {
   inspect(a, id);
 }
 
+let iconId;
+const designList = $('#icon-options');
+const themeSamples = $('#icon-variants');
+
+function iconChoice(name, size) {
+  const button = el('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', name);
+  const image = new Image(size, size);
+  image.alt = '';
+  button.append(image, el('span', name));
+  return button;
+}
+
+function mountIcons(app, requested) {
+  const sidebar = app.variants[0].sidebar;
+  $('#sidebar-icons').hidden = $('#sidebar-actions').hidden = !sidebar;
+  $('#extract').hidden = !!sidebar;
+  iconId = sidebar?.icons.find(icon => icon.id === requested)?.id;
+  if (!sidebar || designList.childElementCount) return;
+
+  for (const icon of sidebar.icons) {
+    const button = iconChoice(icon.label, 64);
+    button.setAttribute('role', 'radio');
+    button.dataset.icon = icon.id;
+    button.title = icon.label;
+    button.addEventListener('click', () => {
+      iconId = icon.id;
+      renderIcons();
+      updateRoute();
+    });
+    designList.append(button);
+  }
+  for (const v of app.variants) {
+    const button = iconChoice(v.name.replace(/^Cyclorama /, ''), 40);
+    button.setAttribute('aria-label', v.name);
+    button.style.backgroundColor = v.sidebar.background;
+    button.style.color = v.sidebar.text;
+    button.addEventListener('click', () => {
+      iconId = currentIcon(variant).id;
+      renderSample(v.id);
+    });
+    themeSamples.append(button);
+  }
+}
+
+function currentIcon(v) {
+  return v.sidebar.icons.find(icon => icon.id === iconId) || v.sidebar.icons[0];
+}
+
+function setDrawing(button, icon) {
+  const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(icon.svg);
+  const img = button.querySelector('img');
+  if (img.getAttribute('src') !== url) img.src = url;
+}
+
+function renderIcons() {
+  if (!variant.sidebar) return;
+  const active = currentIcon(variant);
+  variant.sidebar.icons.forEach((icon, i) => {
+    const button = designList.children[i];
+    const checked = icon === active;
+    button.setAttribute('aria-checked', String(checked));
+    button.tabIndex = checked ? 0 : -1;
+    setDrawing(button, icon);
+  });
+  selected.variants.forEach((v, i) => {
+    const button = themeSamples.children[i];
+    button.setAttribute('aria-pressed', String(v === variant));
+    setDrawing(button, currentIcon(v));
+  });
+  $('#icon-selection').textContent = active.label + ' · ' + variant.name;
+  $('#feedback').hidden = true;
+}
+
+function showIcons() {
+  designList.querySelector('[aria-checked=true]').focus({preventScroll:true});
+  $('#sidebar-icons').scrollIntoView({block:'start'});
+}
+
+designList.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const buttons = [...designList.children];
+  const i = buttons.indexOf(e.target);
+  if (i < 0) return;
+  const columns = getComputedStyle(designList).gridTemplateColumns.split(' ').length;
+  const next = {ArrowRight:i+1, ArrowLeft:i-1, ArrowUp:i-columns, ArrowDown:i+columns,
+    Home:0, End:buttons.length-1}[e.key];
+  if (next === undefined) return;
+  e.preventDefault();
+  const target = buttons[(next + buttons.length) % buttons.length];
+  target.click();
+  target.focus();
+});
+$('#go-icons').addEventListener('click', () => {
+  iconId = currentIcon(variant).id;
+  updateRoute();
+  showIcons();
+});
+$('#icon-save').addEventListener('click', () => {
+  const active = currentIcon(variant);
+  const file = selected.slug + '-' + active.id + '-' + variant.id + '.svg';
+  triggerDownload(file, active.svg, 'image/svg+xml;charset=utf-8');
+  note('Download started for ' + active.label + ' · ' + variant.name + '.', 'ok');
+});
+
+function updateRoute() {
+  const target = route(selected, variant.id) + (iconId ? '&icon=' + encodeURIComponent(iconId) : '');
+  if (location.hash !== target) history.replaceState(history.state, '', target);
+}
+
 function renderSample(id) {
   variant = selected.variants.find(v => v.id === id) || selected.variants[0];
   labelVariant($('#detail-theme'), variant.id);
@@ -348,12 +460,14 @@ function renderSample(id) {
     return button;
   }));
   $('#feedback').hidden = true;
-  if (location.hash !== route(selected, variant.id)) history.replaceState(history.state, '', route(selected, variant.id));
+  renderIcons();
+  updateRoute();
 }
 
-function inspect(a, id) {
+function inspect(a, id, requestedIcon) {
   cancelDownload();
   selected = a;
+  mountIcons(a, requestedIcon);
   $('#detail-title').textContent = a.name;
   $('#detail-category').textContent = a.category;
   $('#app-select').value = a.slug;
@@ -386,6 +500,7 @@ function inspect(a, id) {
   renderSample(id);
   if (!dialog.open) dialog.showModal();
   $('.dialog-scroll').scrollTop = 0;
+  if (iconId) showIcons();
 }
 
 function navigate() {
@@ -395,7 +510,7 @@ function navigate() {
   const slug = raw === 'inspector' ? 'vscode' : params.get('app') || raw;
   const a = catalog.apps.find(t => t.slug === slug);
   if (a) {
-    inspect(a, params.get('variant') || theme);
+    inspect(a, params.get('variant') || theme, params.get('icon'));
   } else if (dialog.open) {
     cancelDownload();
     dialog.close();
@@ -428,6 +543,8 @@ async function copy(text, label) {
   } catch {
     const selection = window.getSelection();
     if (text === variant.copySnippet && selection) {
+      $('#snippet').open = true;
+      $('#code').scrollIntoView({block:'center'});
       selection.selectAllChildren($('#code'));
       note('Text selected. Use your device’s Copy command.', 'info');
     } else if (text === location.href) note('Copy the link from your address bar.', 'info');
@@ -500,13 +617,21 @@ $('#prev-app').addEventListener('click', () => step(-1));
 $('#next-app').addEventListener('click', () => step(1));
 $('#close').addEventListener('click', closePreview);
 dialog.addEventListener('cancel', e => { e.preventDefault(); closePreview(); });
-dialog.addEventListener('click', e => {
-  if (e.target !== dialog) return;
+function onBackdrop(e) {
+  if (e.target !== dialog) return false;
   const box = dialog.getBoundingClientRect();
-  if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) closePreview();
+  return e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom;
+}
+let backdropPress = false;
+dialog.addEventListener('pointerdown', e => { backdropPress = e.isPrimary && onBackdrop(e); });
+dialog.addEventListener('pointercancel', () => { backdropPress = false; });
+dialog.addEventListener('click', e => {
+  if (backdropPress && onBackdrop(e)) closePreview();
+  backdropPress = false;
 });
 $('#share').addEventListener('click', () => copy(location.href, 'Preview link copied.'));
 $('#copy').addEventListener('click', () => copy(variant.copySnippet, 'Snippet copied.'));
+$('#copy-theme').addEventListener('click', () => copy(variant.copySnippet, 'Theme code copied.'));
 $('#save').addEventListener('click', () => triggerDownload(deriveDownloadFilename(selected, variant), variant.copySnippet));
 $('#previous').addEventListener('click', () => selectPage(page-1, true));
 $('#next').addEventListener('click', () => selectPage(page+1, true));
@@ -531,7 +656,7 @@ async function load() {
   $('#listing-error').hidden = $('#pager').hidden = true;
   $('#result-count').textContent = 'Loading themes…';
   try {
-    const response = await fetch('assets/catalog.json?v=3.1.0');
+    const response = await fetch('assets/catalog.json?v=1.2.1');
     if (!response.ok) throw Error(response.status);
     catalog = await response.json();
     $('#inspector').href = '#app=vscode&variant=' + theme;

@@ -84,25 +84,15 @@ PRIVACYNOTES_META = {
     "format": "pn1: theme code",
     "install": "Settings -> Design -> Paste theme code",
     "installSteps": [
-        "Copy one of the `pn1:` theme codes below (or grab all three from `apps/privacynotes/codes.txt`).",
-        "Open PrivacyNotes -> Settings -> Design -> Paste theme code.",
-        "Switch themes anytime from the Ninja command palette (`Ctrl+K` -> type `theme` or `cyclorama`).",
+        "Copy the `pn1:` code below, or open `codes.txt` in the ZIP.",
+        "In Settings → Design, choose **Paste theme code**.",
+        "To add an icon, open **Logo** in the theme editor and upload your SVG.",
     ],
     "primaryFile": "apps/privacynotes/codes.txt",
     "files": [
-        {"label": "All pn1: Theme Codes (codes.txt)", "path": "apps/privacynotes/codes.txt"},
-        {"label": "Canonical Seeds & Overrides (themes.json)", "path": "apps/privacynotes/themes.json"},
-        {"label": "Install & Token Guide (README.md)", "path": "apps/privacynotes/README.md"},
-        {"label": "Folded P (icons/monogram/)", "path": "apps/privacynotes/icons/monogram"},
-        {"label": "Logo Icons · PN monogram (icons/pn-monogram/)", "path": "apps/privacynotes/icons/pn-monogram"},
-        {"label": "Logo Icons · Page and lock (icons/page-lock/)", "path": "apps/privacynotes/icons/page-lock"},
-        {"label": "Logo Icons · Stencil lock (icons/stencil-lock/)", "path": "apps/privacynotes/icons/stencil-lock"},
-        {"label": "Logo Icons · Shield note (icons/shield-note/)", "path": "apps/privacynotes/icons/shield-note"},
-        {"label": "Logo Icons · Vault book (icons/vault-book/)", "path": "apps/privacynotes/icons/vault-book"},
-        {"label": "Logo Icons · Folder vault (icons/folder-vault/)", "path": "apps/privacynotes/icons/folder-vault"},
-        {"label": "Logo Icons · Key frame (icons/key-frame/)", "path": "apps/privacynotes/icons/key-frame"},
-        {"label": "Logo Icons · Pen nib (icons/pen-nib/)", "path": "apps/privacynotes/icons/pen-nib"},
-        {"label": "Logo Icons · Cipher eye (icons/cipher-eye/)", "path": "apps/privacynotes/icons/cipher-eye"},
+        {"label": "Theme codes", "path": "apps/privacynotes/codes.txt"},
+        {"label": "Colors and overrides", "path": "apps/privacynotes/themes.json"},
+        {"label": "Installation guide", "path": "apps/privacynotes/README.md"},
     ],
 }
 
@@ -124,7 +114,7 @@ def _write_json(path: str, data: dict) -> None:
         fh.write("\n")
 
 
-def _normalize_privacynotes(raw: dict) -> tuple[dict, dict]:
+def _normalize_privacynotes(raw: dict, builder) -> tuple[dict, dict]:
     slug = raw["slug"]
     manifest_variants = []
     catalog_variants = []
@@ -163,8 +153,16 @@ def _normalize_privacynotes(raw: dict) -> tuple[dict, dict]:
             "preview": f"assets/previews/{slug}/{vid}.svg",
             "file": "apps/privacynotes/codes.txt",
             "copyLang": "pn1",
-            "copyLabel": "Copy pn1: code",
+            "copyLabel": "Theme code",
             "copySnippet": t["code"],
+            "sidebar": {
+                "background": seeds["sidebar"],
+                "text": seeds["text"],
+                "icons": [
+                    {"id": key, "label": label, "svg": builder.icon_svg(t, key)}
+                    for key, (label, _) in builder.ICON_OPTIONS.items()
+                ],
+            },
             "swatches": swatches,
         })
 
@@ -190,7 +188,10 @@ def _normalize_privacynotes(raw: dict) -> tuple[dict, dict]:
         "installSteps": list(PRIVACYNOTES_META["installSteps"]),
         "path": f"apps/{slug}",
         "primaryFile": PRIVACYNOTES_META["primaryFile"],
-        "files": [dict(f) for f in PRIVACYNOTES_META["files"]],
+        "files": [dict(f) for f in PRIVACYNOTES_META["files"]] + [
+            {"label": f"{label} · SVGs", "path": f"apps/{slug}/icons/{key}"}
+            for key, (label, _) in builder.ICON_OPTIONS.items()
+        ],
         "variants": catalog_variants,
     }
     return manifest_app, catalog_app
@@ -310,7 +311,8 @@ def compile_registries() -> tuple[dict, dict]:
                 raw = json.load(fh)
 
             if slug == "privacynotes":
-                m_app, c_app = _normalize_privacynotes(raw)
+                builder = _load_module("build_privacynotes", "build-privacynotes.py")
+                m_app, c_app = _normalize_privacynotes(raw, builder)
             else:
                 m_app, c_app = _normalize_standard_app(raw, cat_name)
 

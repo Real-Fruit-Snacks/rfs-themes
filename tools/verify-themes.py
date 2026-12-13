@@ -627,6 +627,34 @@ def main() -> int:
     expected = {
         f"{option}/{t['id']}.svg" for option in build_pn.ICON_OPTIONS for t in pn_data["themes"]
     }
+    if pn_data.get("brandVersion") != pal.VARIANTS["cyclorama-dawn"]["version"]:
+        fail("PrivacyNotes brand version differs from the shared palette")
+    pn_app = next((a for a in catalog.get("apps", []) if a["slug"] == "privacynotes"), {})
+    sidebars = {v["id"]: v.get("sidebar", {}) for v in pn_app.get("variants", [])}
+    drawings = {tuple(paths) for _, paths in build_pn.ICON_OPTIONS.values()}
+    if len(drawings) != len(build_pn.ICON_OPTIONS) or len(drawings) < 10:
+        fail("Expected at least ten distinct PrivacyNotes drawings")
+    guide = read_utf8(os.path.join(ROOT, "apps", "privacynotes", "README.md"))
+    for t in pn_data["themes"]:
+        vid = t["id"]
+        sidebar = sidebars.get(vid, {})
+        seeds = t["seeds"]
+        if sidebar.get("background") != seeds["sidebar"] or sidebar.get("text") != seeds["text"]:
+            fail(f"{vid}: gallery samples must use the actual sidebar colors")
+        icons = [
+            {"id": key, "label": name, "svg": build_pn.icon_svg(t, key)}
+            for key, (name, _) in build_pn.ICON_OPTIONS.items()
+        ]
+        if sidebar.get("icons") != icons:
+            fail(f"{vid}: sidebar gallery differs from the generated icons")
+        preview = read_utf8(os.path.join(ROOT, "apps", "privacynotes", "previews", f"{vid}.svg"))
+        if build_pn.icon_art(t, "monogram") not in preview:
+            fail(f"{vid}: workspace preview is missing the Folded P")
+        colors = build_pn.icon_palette(t)
+        backgrounds = [colors["base"], colors["wash"], seeds["sidebar"]]
+        for role, color in colors.items():
+            if role not in {"base", "wash"} and build_pn.worst_on(color, backgrounds) < 3:
+                fail(f"{vid}: {role} has insufficient contrast on the tile or sidebar")
     on_disk = {
         os.path.relpath(os.path.join(d, f), build_pn.ICON_DIR).replace(os.sep, "/")
         for d, _, files in os.walk(build_pn.ICON_DIR) for f in files
@@ -636,6 +664,9 @@ def main() -> int:
     for option, t in ((o, t) for o in build_pn.ICON_OPTIONS for t in pn_data["themes"]):
         rel = f"apps/privacynotes/icons/{option}/{t['id']}.svg"
         p = os.path.join(ROOT, rel)
+        ref = f"icons/{option}/{t['id']}.svg"
+        if f'src="{ref}"' not in guide or f"]({ref})" not in guide:
+            fail(f"{rel}: missing thumbnail or file link in the PrivacyNotes guide")
         if not os.path.exists(p):
             fail(f"{rel}: missing (run tools/build-privacynotes.py)")
             continue
@@ -651,8 +682,8 @@ def main() -> int:
             fail(f"{rel}: invalid XML ({exc})")
             continue
         vb = root_el.get("viewBox", "").split()
-        if len(vb) != 4 or vb[2] != vb[3] or root_el.get("width") != root_el.get("height"):
-            fail(f"{rel}: icon must be square (viewBox {root_el.get('viewBox')!r})")
+        if vb != ["0", "0", "64", "64"] or (root_el.get("width"), root_el.get("height")) != ("64", "64"):
+            fail(f"{rel}: expected a 64×64 product tile (viewBox {root_el.get('viewBox')!r})")
         for el in root_el.iter():
             tag = el.tag.replace(svg_ns, "")
             if tag in banned:

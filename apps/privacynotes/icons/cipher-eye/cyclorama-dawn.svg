@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PrivacyNotes · cipher eye"><defs><clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath><mask id="eye-cut"><rect width="64" height="64" fill="#FFFFFF"/><line x1="14" y1="50" x2="50" y2="14" stroke="#000000" stroke-width="8.6" stroke-linecap="butt"/></mask></defs><g clip-path="url(#tile)"><rect width="64" height="64" fill="#050507"/><path fill="#10273B" d="M0 45L10 35L40 65H0ZM32 64L65 31V65Z"/></g><rect x=".6" y=".6" width="62.8" height="62.8" rx="13.4" fill="none" stroke="#354351" stroke-width="1.2"/><g fill="none" stroke-linecap="square" stroke-linejoin="miter"><g mask="url(#eye-cut)"><path stroke="#F4F5F8" stroke-width="3.8" d="M11.5 32L21.5 20.5H42.5L52.5 32L42.5 43.5H21.5Z"/><rect x="26.5" y="26.5" width="11" height="11" rx="1.5" fill="#74B8E8"/></g><line x1="14.5" y1="49.5" x2="49.5" y2="14.5" stroke="#F06E2B" stroke-width="4.2" stroke-linecap="square"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PrivacyNotes · Cipher eye · Cyclorama Dawn">
+<defs><linearGradient id="rise" x2="0%" y2="100%"><stop offset=".5" stop-color="#050507"/><stop offset="1" stop-color="#18232D"/></linearGradient></defs>
+<rect width="64" height="64" rx="14" fill="url(#rise)"/>
+<rect x=".625" y=".625" width="62.75" height="62.75" rx="13.375" fill="none" stroke="#5A7183" stroke-width="1.25"/>
+<path fill="#F4F5F8" fill-rule="evenodd" d="M10 32Q20 15 32 15T54 32Q44 49 32 49T10 32ZM17 32Q24 21 32 21T47 32Q40 43 32 43T17 32Z"/>
+<path fill="#74B8E8" fill-rule="evenodd" d="M32 22A10 10 0 1 0 32 42A10 10 0 1 0 32 22ZM32 27A5 5 0 1 0 32 37A5 5 0 1 0 32 27Z"/>
+<path fill="#050507" fill-rule="evenodd" d="M10 46L46 10H54V18L18 54H10Z"/>
+<path fill="#F06E2B" fill-rule="evenodd" d="M11 48L48 11L53 16L16 53Z"/>
+<path fill="#F18E5C" fill-rule="evenodd" d="M11 48L32 27V37L16 53Z"/>
+</svg>

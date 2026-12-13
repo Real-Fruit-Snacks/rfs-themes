@@ -29,6 +29,7 @@ To browse offline, run `python -m http.server 8000 --bind 127.0.0.1 --directory 
 
 - Preview the same colors in [VS Code](apps/vscode/), [Neovim](apps/neovim/) and [Windows Terminal](apps/windows-terminal/).
 - Copy settings snippets or individual color values directly from the gallery.
+- Compare [ten PrivacyNotes sidebar icons](https://real-fruit-snacks.github.io/rfs-themes/#app=privacynotes&variant=cyclorama-dawn&icon=monogram) and save an SVG for your theme.
 - Use the [source colors](brand/rfs.tokens.json) to match your own tools.
 
 ## Build locally

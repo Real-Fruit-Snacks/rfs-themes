@@ -14,6 +14,8 @@ import os
 import re
 import sys
 
+import rfs_palette as pal
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 APP_DIR = os.path.join(ROOT, "apps", "privacynotes")
@@ -240,8 +242,6 @@ def render_preview_svg(theme: dict, resolved: dict) -> str:
     level = 0.20 if dark else 0.15
     sel_side = mix(sidebar, accent, level)
     sel_list = mix(note_list, accent, level)
-    beam_start = "#74B8E8" if dark else "#18496B"
-    beam_end = "#F06E2B" if dark else "#AD3D0A"
     name = escape(theme["name"])
     lx = escape(theme["lx"])
     mode_lbl = "DARK" if dark else "LIGHT"
@@ -262,16 +262,12 @@ def render_preview_svg(theme: dict, resolved: dict) -> str:
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" width="660" height="390" role="img" aria-label="PrivacyNotes {name} ({lx} {mode_lbl}) workspace preview">
   <defs>
-    <linearGradient id="hbeam" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{beam_start}"/>
-      <stop offset="100%" stop-color="{beam_end}"/>
-    </linearGradient>
     <clipPath id="frame-clip"><rect x="1" y="1" width="658" height="388" rx="11"/></clipPath>
   </defs>
   <g clip-path="url(#frame-clip)">
     <rect width="660" height="390" fill="{bg}"/>
     <rect width="660" height="36" fill="{sidebar}"/>
-    <path d="M14 24L20 12H25L19 24ZM22 24L28 12H33L27 24ZM30 24L36 12H41L35 24Z" fill="{accent}"/>
+    <g transform="translate(14 4) scale(.4375)">{icon_art(theme, "monogram")}</g>
     <g font-family="system-ui,sans-serif" font-weight="650" font-size="13">
       <text x="52" y="23" fill="{ink}">PrivacyNotes</text>
       <text x="646" y="23" text-anchor="end" fill="{accent}">{name}</text>
@@ -283,7 +279,7 @@ def render_preview_svg(theme: dict, resolved: dict) -> str:
 
     <!-- Sidebar search well -->
     <rect x="12" y="48" width="130" height="24" rx="5" fill="{well}" stroke="{border}" stroke-width="1"/>
-    <text x="22" y="63.5" fill="{mute}" font-family="ui-monospace,Consolas,monospace" font-size="9.5">Ninja...  Ctrl+K</text>
+    <text x="22" y="63.5" fill="{mute}" font-family="ui-monospace,Consolas,monospace" font-size="9.5">Search     Ctrl+K</text>
 
     <!-- Sidebar folders -->
     <text x="14" y="92" fill="{mute}" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700" letter-spacing="0.8">FOLDERS</text>
@@ -319,7 +315,7 @@ def render_preview_svg(theme: dict, resolved: dict) -> str:
 
     <!-- Active note card -->
     <rect x="162" y="75" width="162" height="68" rx="6" fill="{sel_list}" stroke="{accent}" stroke-width="1"/>
-    <text x="172" y="94" fill="{ink}" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">Cyclorama Dawn</text>
+    <text x="172" y="94" fill="{ink}" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700">{name}</text>
     <text x="172" y="110" fill="{soft}" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">Compare three color themes</text>
     <text x="172" y="123" fill="{soft}" font-family="system-ui,-apple-system,sans-serif" font-size="9.5">in the same workspace.</text>
     <text x="172" y="136" fill="{accent}" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="600">Updated 2m ago</text>
@@ -338,8 +334,8 @@ def render_preview_svg(theme: dict, resolved: dict) -> str:
 
     <!-- Pane 3: Writing Paper (x=332..660) -->
     <rect x="332" y="36" width="328" height="310" fill="{paper}"/>
-    <text x="352" y="66" fill="{ink}" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="800">Cyclorama Dawn</text>
-    <text x="352" y="84" fill="{mute}" font-family="ui-monospace,Consolas,monospace" font-size="9">Encrypted locally  ·  #local  ·  by Real-Fruit-Snacks</text>
+    <text x="352" y="66" fill="{ink}" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="800">{name}</text>
+    <text x="352" y="84" fill="{mute}" font-family="ui-monospace,Consolas,monospace" font-size="9">Notebook  ·  #local  ·  Real-Fruit-Snacks</text>
     <line x1="352" y1="95" x2="640" y2="95" stroke="{border}" stroke-width="1"/>
 
     <text x="352" y="116" fill="{soft}" font-family="system-ui,-apple-system,sans-serif" font-size="11">Choose a theme for your notebook.</text>
@@ -349,11 +345,11 @@ def render_preview_svg(theme: dict, resolved: dict) -> str:
     <!-- Code well inside editor -->
     <rect x="352" y="166" width="288" height="58" rx="6" fill="{well}" stroke="{border}" stroke-width="1"/>
     <rect x="352" y="166" width="3" height="58" rx="1.5" fill="{accent}"/>
-    <text x="364" y="185" fill="{mute}" font-family="ui-monospace,Consolas,monospace" font-size="9"># Settings -&gt; Design -&gt; Paste theme code</text>
+    <text x="364" y="185" fill="{mute}" font-family="ui-monospace,Consolas,monospace" font-size="9"># Settings → Design → Paste theme code</text>
     <text x="364" y="202" fill="{accent}" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">pn1:{name}</text>
     <text x="364" y="216" fill="{ink}" font-family="ui-monospace,Consolas,monospace" font-size="8.5">by=Real-Fruit-Snacks</text>
 
-    <!-- Semantic status pills -->
+    <!-- Status badges -->
     <rect x="352" y="242" width="84" height="22" rx="4" fill="{well}" stroke="{success}" stroke-width="1"/>
     <text x="394" y="256.5" text-anchor="middle" fill="{success}" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">[ok] synced</text>
     <rect x="444" y="242" width="90" height="22" rx="4" fill="{well}" stroke="{warning}" stroke-width="1"/>
@@ -362,11 +358,11 @@ def render_preview_svg(theme: dict, resolved: dict) -> str:
     <text x="591" y="256.5" text-anchor="middle" fill="{danger}" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">[err] locked</text>
 
     <!-- Editor footer action row -->
-    <text x="352" y="308" fill="{accent}" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600" text-decoration="underline">Open theme repository -&gt;</text>
+    <text x="352" y="308" fill="{accent}" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="600" text-decoration="underline">Browse themes →</text>
     <rect x="540" y="292" width="100" height="26" rx="5" fill="{fill}"/>
-    <text x="590" y="308.5" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="700">Apply Theme</text>
+    <text x="590" y="308.5" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="700">Apply theme</text>
 
-    <!-- Bottom palette telemetry ribbon -->
+    <!-- Palette key -->
     <rect x="0" y="346" width="660" height="44" fill="{sidebar}"/>
     <line x1="0" y1="346" x2="660" y2="346" stroke="{border}" stroke-width="1"/>
     {''.join(sw_svg)}
@@ -376,148 +372,148 @@ def render_preview_svg(theme: dict, resolved: dict) -> str:
 '''
 
 
-# PrivacyNotes uses its own symbols on the 64-unit RFS product tile.
-ICON_PALETTES = {
-    "cyclorama-dawn": {
-        "mode": "dark",
-        "ink": "#F4F5F8",
-        "primary": "#F06E2B",
-        "secondary": "#74B8E8",
-        "cutout": "#050507",
-    },
-    "cyclorama-steel": {
-        "mode": "dark",
-        "ink": "#F4F5F8",
-        "primary": "#74B8E8",
-        "secondary": "#F06E2B",
-        "cutout": "#050507",
-    },
-    "cyclorama-day": {
-        "mode": "light",
-        "ink": "#0D1016",
-        "primary": "#AD3D0A",
-        "secondary": "#18496B",
-        "cutout": "#FFFFFF",
-    },
+# Draw once at 64 units. The preview, gallery and uploaded SVG share these paths.
+# Only filled geometry goes in the central 44-unit square. Cutouts have enough
+# room to survive the sidebar's 40 px render and the smaller gallery previews.
+ICON_OPTIONS = {
+    "monogram": ("Folded P", [
+        ("ink", "M14 54V10H35L50 25V34L41 43H25V54ZM25 20H35L40 25V29L36 33H25Z"),
+        ("cool", "M14 54V43L25 33V54Z"),
+        ("edge", "M25 43V33H35Z"),
+        ("accent", "M35 10L50 25H35Z"),
+        ("light", "M35 10L42.5 17.5L35 25Z"),
+    ]),
+    "pn-monogram": ("PN monogram", [
+        ("ink", "M10 50V14H24L30 20V31L24 37H18V50ZM18 21V30H22L24 28V23L22 21Z"),
+        ("cool", "M10 50V45L18 37V50Z"),
+        ("accent", "M33 50V14H40L47 32V14H54V50H47L40 32V50Z"),
+        ("shade", "M33 50V14L40 32V50Z"),
+        ("light", "M47 14H54V50L47 32Z"),
+    ]),
+    "page-lock": ("Page and lock", [
+        ("ink", "M12 54V14L16 10H33V25H47V54Z"),
+        ("cool", "M36 10L48 22H36Z"),
+        ("base", "M18 17H29V21H18ZM18 26H25V30H18Z"),
+        ("edge", "M12 54L24 42V54Z"),
+        ("base", "M23 54V36H26V34A11.5 11.5 0 0 1 49 34V36H54V54Z"),
+        ("ink", "M29 39V34A8.5 8.5 0 0 1 46 34V39H41V34A3.5 3.5 0 0 0 34 34V39Z"),
+        ("accent", "M26 38H52V51L49 54H26Z"),
+        ("light", "M26 38H43L27 54H26Z"),
+        ("base", "M37 42H41V50H37Z"),
+    ]),
+    "stencil-lock": ("Stencil lock", [
+        ("ink", "M17 31V25Q17 10 32 10T47 25V31H40V25Q40 17 32 17T24 25V31Z"),
+        ("cool", "M17 28V24L24 19V28Z"),
+        ("accent", "M12 28H52V48L46 54H35V45A6 6 0 1 0 29 45V54H18L12 48Z"),
+        ("light", "M12 28H32L26 34H12Z"),
+        ("shade", "M52 36V48L46 54H35V53Z"),
+    ]),
+    "shield-note": ("Shield note", [
+        ("ink", "M32 10L52 17V29Q52 46 32 54Q12 46 12 29V17Z"),
+        ("cool", "M32 54V10L52 17V29Q52 46 32 54Z"),
+        ("base", "M32 16L46 21V29Q46 41 32 48Q18 41 18 29V21Z"),
+        ("accent", "M22 23H42V27H22Z"),
+        ("ink", "M22 31H42V35H22ZM26 39H38L34 43H30Z"),
+    ]),
+    "vault-book": ("Vault book", [
+        ("ink", "M21 10H49V54H21Q13 54 13 46V18Q13 10 21 10Z"),
+        ("cool", "M22 10V44H20Q15 44 13 47V18Q13 10 21 10Z"),
+        ("base", "M21 42H49V50H21A4 4 0 0 1 21 42Z"),
+        ("edge", "M22 45H46V50H22A2.5 2.5 0 0 1 22 45Z"),
+        ("base", "M24 10H27V42H24ZM31 16H43V20H31ZM49 23V40H39A8.5 8.5 0 0 1 39 23Z"),
+        ("accent", "M40 26H52V37H40A5.5 5.5 0 0 1 40 26Z"),
+        ("base", "M38 30H42V34H38Z"),
+    ]),
+    "folder-vault": ("Folder vault", [
+        ("cool", "M10 25V14H25L31 20H51V25Z"),
+        ("ink", "M15 25V21H40L44 25Z"),
+        ("accent", "M10 28H54V46L50 50H14L10 46Z"),
+        ("light", "M10 28H32L14 46H10Z"),
+        ("shade", "M54 28V46L50 50H32Z"),
+        ("base", "M29 40A5 5 0 1 1 35 40V46H29Z"),
+    ]),
+    "key-frame": ("Key frame", [
+        ("cool", "M10 25V10H25V15H15V25ZM39 54V49H49V39H54V54Z"),
+        ("ink", "M10 48L31 27L37 33L32 38L36 42L31 47L27 43L24 46L28 50L24 54L20 50L16 54H10Z"),
+        ("edge", "M10 54L34 30L37 33L32 38L36 42L31 47L27 43L24 46L28 50L24 54L20 50L16 54Z"),
+        ("accent", "M36 10H47L54 17V28L46 36H34L28 30V18ZM39 17L35 21V26L38 29H43L47 25V20L44 17Z"),
+        ("light", "M28 18L36 10H47L40 17H39L35 21V22L28 29Z"),
+    ]),
+    "pen-nib": ("Pen nib", [
+        ("paper", "M17 33L24 17L54 10L47 40L31 47Z"),
+        ("fold", "M54 10L47 40L31 47L24 40Z"),
+        ("base", "M29 29L54 10L35 35Z"),
+        ("base", "M32 26A6 6 0 1 0 32 38A6 6 0 1 0 32 26Z"),
+        ("warm", "M10 40L14 36L28 50L24 54H18L10 46Z"),
+        ("warm_edge", "M10 40L14 36L21 43L14 50L10 46Z"),
+    ]),
+    "cipher-eye": ("Cipher eye", [
+        ("ink", "M10 32Q20 15 32 15T54 32Q44 49 32 49T10 32ZM17 32Q24 21 32 21T47 32Q40 43 32 43T17 32Z"),
+        ("cool", "M32 22A10 10 0 1 0 32 42A10 10 0 1 0 32 22ZM32 27A5 5 0 1 0 32 37A5 5 0 1 0 32 27Z"),
+        ("base", "M10 46L46 10H54V18L18 54H10Z"),
+        ("accent", "M11 48L48 11L53 16L16 53Z"),
+        ("light", "M11 48L32 27V37L16 53Z"),
+    ]),
 }
 
-ICON_OPTIONS = {
-    "monogram": (
-        "PrivacyNotes · folded P",
-        '<path fill="{INK}" fill-rule="evenodd" d="M16 53V11H38L49 22V32L40 41H25V53ZM25 20V32H35L40 27V25L35 20Z"/>'
-        '<path fill="{PRI}" d="M39 11H51V23Z"/>'
-        '<path fill="{SEC}" d="M31 45H44L36 53H31Z"/>',
-    ),
-    "pn-monogram": (
-        "PrivacyNotes · PN monogram",
-        '<path fill="{INK}" fill-rule="evenodd" d="M10 49V15H25L31 21V30L25 36H17V49ZM17 22V29H22L24 27V24L22 22Z"/>'
-        '<path fill="{PRI}" d="M34 49V15H40L48 34V15H54V49H48L40 30V49Z"/>',
-    ),
-    "page-lock": (
-        "PrivacyNotes · page and lock",
-        '<g fill="none" stroke-linecap="square" stroke-linejoin="miter">'
-        '<path stroke="{SEC}" stroke-width="3.2" d="M38 13V23H48 M21.5 20H31"/>'
-        '<path stroke="{INK}" stroke-width="3.6" d="M14.5 11.5H38L49.5 23V52.5H14.5Z"/>'
-        '<path stroke="{INK}" stroke-width="3.4" d="M27.2 36V32.2A4.8 4.8 0 0 1 36.8 32.2V36"/>'
-        '<rect x="23" y="35" width="18" height="12" rx="1.5" fill="{PRI}"/>'
-        '<rect x="30.6" y="38.4" width="2.8" height="5.2" rx="1" fill="{CUT}"/>'
-        '</g>',
-    ),
-    "stencil-lock": (
-        "PrivacyNotes · stencil lock",
-        '<g fill="none" stroke-linecap="square" stroke-linejoin="miter">'
-        '<path stroke="{PRI}" stroke-width="4" stroke-linecap="butt" d="M22 27.5V19.5Q22 13 28.5 13H30.2 M42 27.5V19.5Q42 13 35.5 13H33.8"/>'
-        '<rect x="14.5" y="27.5" width="35" height="24" rx="2" stroke="{INK}" stroke-width="3.8"/>'
-        '<rect x="20.5" y="34.2" width="4.2" height="10.6" rx="1" fill="{SEC}"/>'
-        '<path stroke="{INK}" stroke-width="3.4" d="M29.5 36.5H43 M29.5 42.5H38.5"/>'
-        '</g>',
-    ),
-    "shield-note": (
-        "PrivacyNotes · shield note",
-        '<g fill="none" stroke-linecap="square" stroke-linejoin="miter">'
-        '<path stroke="{INK}" stroke-width="3.8" d="M32 11.5L50 17.5V32C50 42.8 42.2 49.6 32 53C21.8 49.6 14 42.8 14 32V17.5Z"/>'
-        '<path stroke="{PRI}" stroke-width="4.2" d="M23 24H41"/>'
-        '<path stroke="{INK}" stroke-width="3.4" d="M23 31.5H39"/>'
-        '<path stroke="{SEC}" stroke-width="3.4" d="M23 38.5H33.5"/>'
-        '</g>',
-    ),
-    "vault-book": (
-        "PrivacyNotes · vault book",
-        '<g fill="none" stroke-linecap="square" stroke-linejoin="miter">'
-        '<path stroke="{SEC}" stroke-width="3.6" d="M21 13V51"/>'
-        '<rect x="14.5" y="12" width="33.5" height="40" rx="2" stroke="{INK}" stroke-width="3.8"/>'
-        '<rect x="37" y="26.5" width="14.5" height="11" rx="1.5" fill="{PRI}"/>'
-        '<rect x="40.5" y="30.2" width="3.6" height="3.6" rx="0.8" fill="{CUT}"/>'
-        '<path stroke="{INK}" stroke-width="3.2" d="M26.5 21H39 M26.5 43H36"/>'
-        '</g>',
-    ),
-    "folder-vault": (
-        "PrivacyNotes · folder vault",
-        '<g fill="none" stroke-linecap="square" stroke-linejoin="miter">'
-        '<path stroke="{SEC}" stroke-width="3.6" d="M14.3 18V14.2H27.5L31.3 18"/>'
-        '<path stroke="{INK}" stroke-width="3.8" d="M12.5 19.5H51.5V49.5H12.5Z"/>'
-        '<path stroke="{INK}" stroke-width="3.2" d="M27.8 33.5V30A4.2 4.2 0 0 1 36.2 30V33.5"/>'
-        '<rect x="24" y="32.5" width="16" height="11" rx="1.5" fill="{PRI}"/>'
-        '<rect x="30.7" y="35.6" width="2.6" height="4.8" rx="0.8" fill="{CUT}"/>'
-        '</g>',
-    ),
-    "key-frame": (
-        "PrivacyNotes · key frame",
-        '<g fill="none" stroke-linecap="square" stroke-linejoin="miter">'
-        '<path stroke="{SEC}" stroke-width="3.2" d="M12.5 21V12.5H21 M43 51.5H51.5V43"/>'
-        '<rect x="15.5" y="24" width="15" height="16" rx="2" fill="{PRI}"/>'
-        '<rect x="20.2" y="29.2" width="5.6" height="5.6" rx="1" fill="{CUT}"/>'
-        '<path stroke="{INK}" stroke-width="4" d="M31.5 32H49.5 M42 32V39 M48.5 32V37.5"/>'
-        '</g>',
-    ),
-    "pen-nib": (
-        "PrivacyNotes · pen nib",
-        '<g fill="none" stroke-linecap="square" stroke-linejoin="miter">'
-        '<path stroke="{INK}" stroke-width="3.8" d="M32 11.5L47 31.5L41.5 42.5H22.5L17 31.5Z"/>'
-        '<path stroke="{PRI}" stroke-width="3.6" d="M32 14V27.5"/>'
-        '<rect x="28.6" y="27" width="6.8" height="6.8" rx="1" fill="{PRI}"/>'
-        '<rect x="20.5" y="46.5" width="23" height="5.5" rx="1.2" fill="{SEC}"/>'
-        '</g>',
-    ),
-    "cipher-eye": (
-        "PrivacyNotes · cipher eye",
-        '<g fill="none" stroke-linecap="square" stroke-linejoin="miter">'
-        '<g mask="url(#eye-cut)">'
-        '<path stroke="{INK}" stroke-width="3.8" d="M11.5 32L21.5 20.5H42.5L52.5 32L42.5 43.5H21.5Z"/>'
-        '<rect x="26.5" y="26.5" width="11" height="11" rx="1.5" fill="{SEC}"/>'
-        '</g>'
-        '<line x1="14.5" y1="49.5" x2="49.5" y2="14.5" stroke="{PRI}" stroke-width="4.2" stroke-linecap="square"/>'
-        '</g>',
-    ),
-}
+
+def icon_palette(theme: dict) -> dict:
+    """Resolve the paper, binding, folded faces and chassis from the shared palette."""
+    ui = pal.VARIANTS[theme["id"]]["ui"]
+    daylight = theme["mode"] == "light"
+    steel = theme["id"] == "cyclorama-steel"
+    blue = ui["accent"] if steel else ui["secondary"]
+    base = ui["surface"] if daylight else ui["bg"]
+    if steel:
+        base = pal.mix(base, ui["accent_vivid"], 0.18)
+    cool = ui["secondary_vivid"] if daylight or steel else blue
+    ink = ui["text"]
+    accent = ui["accent"] if steel else ui["accent_vivid"]
+    warm = cool if steel else accent
+    wash = pal.mix(base, blue, 0.09 if daylight else 0.17)
+    backgrounds = [base, wash, theme["seeds"]["sidebar"]]
+
+    def visible(color):
+        return walk(color, ink, lambda c: worst_on(c, backgrounds) >= 3.05)
+
+    return {
+        "base": base,
+        "ink": ink,
+        "accent": accent,
+        "cool": cool,
+        "paper": accent if steel else ink,
+        "fold": ink if steel else cool,
+        "warm": warm,
+        "warm_edge": visible(pal.mix(warm, base if daylight else ink, 0.24)),
+        "edge": pal.mix(ink, blue, 0.45),
+        "shade": visible(pal.mix(accent, ink if daylight else base, 0.25)),
+        "light": visible(pal.mix(accent, base if daylight else ink, 0.24)),
+        "rim": visible(pal.mix(base, blue, 0.32 if daylight else 0.42)),
+        "wash": wash,
+    }
+
+
+def icon_art(theme: dict, option: str) -> str:
+    p = icon_palette(theme)
+    parts = [
+        '<defs><linearGradient id="rise" x2="0%" y2="100%">'
+        f'<stop offset=".5" stop-color="{p["base"]}"/>'
+        f'<stop offset="1" stop-color="{p["wash"]}"/></linearGradient></defs>',
+        '<rect width="64" height="64" rx="14" fill="url(#rise)"/>',
+        f'<rect x=".625" y=".625" width="62.75" height="62.75" rx="13.375" fill="none" '
+        f'stroke="{p["rim"]}" stroke-width="1.25"/>',
+    ]
+    for role, path in ICON_OPTIONS[option][1]:
+        parts.append(f'<path fill="{p[role]}" fill-rule="evenodd" d="{path}"/>')
+    return "\n".join(parts)
 
 
 def icon_svg(theme: dict, option: str = "monogram") -> str:
-    """Keep the glyph optically centered, with a shallow steel facet behind it."""
-    label, glyph = ICON_OPTIONS[option]
-    p = ICON_PALETTES[theme["id"]]
-    extra_defs = []
-    if "url(#eye-cut)" in glyph:
-        extra_defs.append(
-            '<mask id="eye-cut"><rect width="64" height="64" fill="#FFFFFF"/>'
-            '<line x1="14" y1="50" x2="50" y2="14" stroke="#000000" stroke-width="8.6" stroke-linecap="butt"/></mask>'
-        )
-    light = p["mode"] == "light"
-    base, ridge, edge = ("#FFFFFF", "#DDEAF4", "#9FADBA") if light else ("#050507", "#10273B", "#354351")
-    body = (
-        glyph.replace("{INK}", p["ink"])
-        .replace("{PRI}", p["primary"])
-        .replace("{SEC}", p["secondary"])
-        .replace("{CUT}", p["cutout"])
-    )
+    label = escape(f"PrivacyNotes · {ICON_OPTIONS[option][0]} · {theme['name']}")
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="{label}">'
-        f'<defs><clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath>{"".join(extra_defs)}</defs>'
-        f'<g clip-path="url(#tile)"><rect width="64" height="64" fill="{base}"/>'
-        f'<path fill="{ridge}" d="M0 45L10 35L40 65H0ZM32 64L65 31V65Z"/></g>'
-        f'<rect x=".6" y=".6" width="62.8" height="62.8" rx="13.4" fill="none" stroke="{edge}" stroke-width="1.2"/>'
-        f'{body}'
-        f'</svg>\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" '
+        f'width="64" height="64" role="img" aria-label="{label}">\n'
+        f'{icon_art(theme, option)}\n</svg>\n'
     )
 
 

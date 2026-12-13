@@ -159,6 +159,46 @@ figcaption a, .setup > a:not(.rfs-btn) { display: inline-flex; align-items: cent
 #format, .hint { font-size: .92rem; color: var(--rfs-mute); margin: .55rem 0 1rem }
 #pack { width: 100% }
 .hint { text-align: center }
+#sidebar-actions { display: flex; flex-wrap: wrap; gap: .35rem .98rem; margin-block: .9rem .35rem }
+#sidebar-actions button { font-size: .94rem }
+#copy-theme { padding-inline: .85rem }
+#sidebar-icons { border-top: 1px solid var(--rfs-line); padding-block: 1.4rem; scroll-margin-top: .2rem }
+#sidebar-icons button:focus-visible { outline-color: var(--rfs-steel-ink) }
+#sidebar-icons p { margin: .38rem 0 0; font-size: .94rem; color: var(--rfs-mute) }
+#icon-options, #icon-variants { display: grid; gap: clamp(.55rem, 1.3vw, .9rem); margin-top: 1.15rem }
+#icon-options { grid-template-columns: repeat(5, minmax(0, 1fr)) }
+#icon-variants { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+#sidebar-icons button:not(.rfs-btn) { min-width: 0; position: relative; display: flex; justify-content: center; align-items: center; font-weight: 650; border: 1px solid var(--rfs-line); border-radius: var(--rfs-radius-md); line-height: 1.26; scroll-margin-block: 1rem }
+#icon-options button { flex-direction: column; gap: .72rem; padding: 1.05rem .4rem .82rem; background: var(--rfs-surface); font-size: .93rem }
+#icon-variants button { gap: .76rem; padding: .85rem .44rem }
+#sidebar-icons button:not(.rfs-btn):hover { border-color: var(--rfs-steel-ink) }
+#sidebar-icons button:is([aria-checked=true],[aria-pressed=true]) { border-color: var(--rfs-beacon-ink); box-shadow: 0 0 0 1px var(--rfs-beacon-ink) }
+#sidebar-icons button:is([aria-checked=true],[aria-pressed=true])::after { position: absolute; content: ""; top: .52rem; right: .7rem; width: .38rem; height: .7rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) }
+#icon-options [aria-checked=true] { background: color-mix(in oklab,var(--rfs-beacon) 8%,var(--rfs-bg)); color: var(--rfs-beacon-ink) }
+.icon-file { margin-top: 1.24rem; display: flex; justify-content: space-between; align-items: center; gap: .76rem; flex-wrap: wrap }
+#icon-selection { display: block; line-height: 1.28 }
+#icon-save { min-width: 9.6rem }
+@media (prefers-reduced-motion:no-preference) {
+  #sidebar-icons button:not(.rfs-btn) { transition: border-color var(--rfs-dur-fast), background-color var(--rfs-dur-fast) }
+}
+@media (max-width: 49rem) {
+  #icon-options button { font-size: .86rem }
+  #icon-options img { width: 52px }
+  #icon-options button span { min-height: 2.45em; display: grid; place-items: center }
+}
+@media (max-width: 40rem) {
+  #icon-options { gap: clamp(.32rem, 1.8vw, .6rem) }
+  #icon-options button { padding: .55rem .18rem }
+  #icon-options button span { display: none }
+  #icon-options img { width: 44px }
+  #sidebar-icons #icon-options button[aria-checked=true]::after { width: .5rem; height: 3px; border: 0; background: currentColor; top: auto; right: 50%; bottom: 2px; transform: translateX(50%) }
+  #icon-variants button { flex-direction: column; font-size: .9rem; gap: .48rem; padding-block: .72rem }
+  #sidebar-icons #icon-variants button[aria-pressed=true]::after { top: .35rem; right: .43rem; width: .3rem; height: .58rem }
+  #icon-save { flex: 1 1 100% }
+}
+@media (forced-colors: active) {
+  #sidebar-icons button:is([aria-checked=true],[aria-pressed=true]) { outline: 2px solid Highlight; outline-offset: -4px }
+}
 .code-details { border-top: 1px solid var(--rfs-line); overflow-wrap: anywhere }
 .code-details:last-of-type { border-bottom: 1px solid var(--rfs-line) }
 summary { list-style: none; gap: .7rem; font-weight: 660; cursor: pointer; padding: 1rem .25rem }
