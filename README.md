@@ -4,7 +4,7 @@ Dark and light themes for 56 editors, terminals and apps
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/cover-light.svg">
-  <img src="docs/assets/cover-dark.svg" width="100%" alt="Dawn, Steel and Day color palettes over an alpine sunrise">
+  <img src="docs/assets/cover-dark.svg" width="100%" alt="RFS Themes. Dawn and Day color samples fan out from a miniature lake scene drawn in the Steel palette.">
 </picture>
 
 [Browse the gallery](https://real-fruit-snacks.github.io/rfs-themes/) · [Install guides](docs/PORTS.md) · [Release notes](CHANGELOG.md)
