@@ -88,10 +88,10 @@
     <!-- Bottom composer card with accent focus ring + messageAction Send button -->
     <rect x="192" y="264" width="452" height="70" rx="7" fill="#14141A" stroke="#FF9254" stroke-width="1.3"/>
     <text x="206" y="285" fill="#F4F5F8" font-family="system-ui,-apple-system,sans-serif" font-size="9.8">Run python tools/build_all.py and confirm zero-byte drift</text>
-    <rect x="468" y="274" width="1.8" height="13" fill="#F06E2B"/>
+    <rect x="468" y="274" width="1.8" height="13" fill="#FF9254"/>
 
     <rect x="206" y="303" width="102" height="20" rx="4" fill="#0C0C10" stroke="#2A2C35" stroke-width="1"/>
-    <text x="257" y="316" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8.2">Cyclorama v3.1.0</text>
+    <text x="257" y="316" text-anchor="middle" fill="#B3B5C0" font-family="ui-monospace,Consolas,monospace" font-size="8.2">Cyclorama v3.3.0</text>
     <rect x="316" y="303" width="84" height="20" rx="4" fill="#2B160D"/>
     <text x="358" y="316" text-anchor="middle" fill="#FF9254" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">61 roles · AA</text>
 

@@ -1,6 +1,6 @@
 /*
  * Cyclorama Dawn (LX 263 · Beacon Orange) — Standalone Obsidian CSS Snippet
- * Author: Real-Fruit-Snacks · Cyclorama Dawn v3.1.0
+ * Author: Real-Fruit-Snacks · Cyclorama Dawn v3.3.0
  * Drop into <vault>/.obsidian/snippets/ and enable in Settings -> Appearance -> CSS snippets.
  */
 
@@ -45,8 +45,8 @@
   --text-error: #FF5C6C;
   --text-warning: #FFC247;
   --text-success: #3DDC97;
-  --text-selection: #3D2B24;
-  --text-highlight-bg: #4A3619;
+  --text-selection: #2B2220;
+  --text-highlight-bg: #2C2113;
   --text-accent: #FF9254;
   --text-accent-hover: #FFB07A;
 
@@ -59,7 +59,7 @@
   --interactive-accent: #BD4811;
   --interactive-accent-hover: #9E3B0C;
   --interactive-accent-rgb: 189, 72, 17;
-  --caret-color: #F06E2B;
+  --caret-color: #FF9254;
 
   /* Links, Tags & Navigation */
   --link-color: #FF9254;

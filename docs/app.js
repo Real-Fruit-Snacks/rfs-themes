@@ -13,28 +13,52 @@ function setTheme(name) {
   themeButton.ariaLabel = themeButton.title = name === 'light' ? 'Use dark theme' : 'Use light theme';
 
 }
-themeButton.addEventListener('click', async () => {
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+let desiredTheme = root.dataset.theme;
+let changingTheme = false;
+
+async function renderTheme() {
+  if (changingTheme) return;
+  changingTheme = true;
   try {
-    localStorage.setItem('rfs-theme', next);
-    localStorage.setItem('color-scheme', next);
+    // Keep a single reveal in flight. Rapid input only changes the destination.
+    while (desiredTheme !== root.dataset.theme) {
+      const next = desiredTheme;
+      if (reduced.matches || !document.startViewTransition || document.hidden) {
+        setTheme(next);
+        break;
+      }
+      const rect = themeButton.getBoundingClientRect();
+      const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+      const radius = Math.ceil(Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y)));
+      const transition = document.startViewTransition(() => setTheme(next));
+      try {
+        await transition.ready;
+        root.animate({clipPath: [0,radius].map(r => 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)')},
+          {duration: 440, easing: 'ease-out', pseudoElement: '::view-transition-new(root)'});
+      } catch { /* A hidden page can skip the reveal. */ }
+      await transition.finished;
+    }
+  } catch {
+    setTheme(desiredTheme);
+  } finally {
+    changingTheme = false;
+  }
+}
+themeButton.addEventListener('click', () => {
+  desiredTheme = desiredTheme === 'dark' ? 'light' : 'dark';
+  try {
+    localStorage.setItem('rfs-theme', desiredTheme);
+    localStorage.setItem('color-scheme', desiredTheme);
   } catch {}
-  if (reduced.matches || !document.startViewTransition) return setTheme(next);
-  const rect = themeButton.getBoundingClientRect();
-  const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
-  const radius = Math.ceil(Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y)));
-  const transition = document.startViewTransition(() => setTheme(next));
-  try {
-    await transition.ready;
-    root.animate({clipPath: [0,radius].map(r => `circle(${r}px at ${x}px ${y}px)`)},
-      {duration: 440, easing: 'ease-out', pseudoElement: '::view-transition-new(root)'});
-  } catch { /* A second click can supersede the transition. */ }
+  renderTheme();
 });
 window.addEventListener('storage', e => {
-  if (['rfs-theme','color-scheme'].includes(e.key) && ['light','dark'].includes(e.newValue)
-      && root.dataset.theme !== e.newValue) setTheme(e.newValue);
+  if (['rfs-theme','color-scheme'].includes(e.key) && ['light','dark'].includes(e.newValue)) {
+    desiredTheme = e.newValue;
+    if (!changingTheme) setTheme(desiredTheme);
+  }
 });
-setTheme(root.dataset.theme);
+setTheme(desiredTheme);
 
 const triggerDownload = (filename, content, type = "text/plain;charset=utf-8") => {
   const blob = new Blob([content.endsWith("\n") ? content : `${content}\n`], {
@@ -314,8 +338,10 @@ function selectPage(index, move = false) {
   });
   list.replaceChildren(...items);
   if (move) {
-    $('#apps').scrollIntoView();
-    list.querySelector('a')?.focus({preventScroll:true});
+    const first = list.querySelector('a');
+    first?.focus({preventScroll:true});
+    first?.scrollIntoView({block:'center'});
+    first?.querySelector('.caption').scrollIntoView({block:'nearest'});
   }
 }
 
@@ -439,11 +465,29 @@ function updateRoute() {
   if (location.hash !== target) history.replaceState(history.state, '', target);
 }
 
+function renderPreview() {
+  const views = $('#windows-views');
+  views.hidden = selected.slug !== 'windows';
+  const wallpaper = !views.hidden && views.querySelector('[data-view=wallpaper]').getAttribute('aria-pressed') === 'true';
+  const path = wallpaper ? 'assets/previews/windows/' + variant.id + '-wallpaper.png' : variant.preview;
+  $('#preview').src = $('#full-size').href = path;
+  $('#preview').classList.toggle('wallpaper', wallpaper);
+  $('#preview').alt = wallpaper ? variant.name + ' desktop wallpaper without windows.'
+    : selected.name + ' in ' + variant.name + ' with the theme colors below.';
+}
+$('#windows-views').addEventListener('click', e => {
+  const chosen = e.target.closest('button');
+  if (!chosen) return;
+  for (const button of e.currentTarget.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button === chosen));
+  }
+  renderPreview();
+});
+
 function renderSample(id) {
   variant = selected.variants.find(v => v.id === id) || selected.variants[0];
   labelVariant($('#detail-theme'), variant.id);
-  $('#preview').src = $('#full-size').href = variant.preview;
-  $('#preview').alt = selected.name + ' in ' + variant.name + ' with the theme colors below.';
+  renderPreview();
   $('#color-name').textContent = variant.name + ' · ' + (variant.mode === 'light' ? 'Light' : 'Dark');
   $('#code-label').textContent = variant.copyLabel || 'Settings snippet';
   $('#language').textContent = variant.copyLang.toUpperCase();
@@ -516,6 +560,8 @@ function navigate() {
     dialog.close();
     const back = lastCard?.isConnected ? lastCard : $('#browse');
     back.focus({preventScroll:true});
+    back.scrollIntoView({block:'nearest'});
+    back.querySelector('.caption')?.scrollIntoView({block:'nearest'});
     lastCard = null;
   }
 }
@@ -596,14 +642,26 @@ $('#detail-theme').addEventListener('click', e => {
   const button = e.target.closest('button');
   if (button) renderSample(button.dataset.variant);
 });
-$('#gallery-theme').addEventListener('click', e => {
+const studies = {
+  'cyclorama-dawn': ['afterglow','An orange sunrise reflected in an alpine lake.'],
+  'cyclorama-steel': ['stillwater','Blue mountain ridges reflected in a still lake.'],
+  'cyclorama-day': ['alpine-day','A sunlit alpine lake beneath snow-covered peaks.']
+};
+
+function choosePalette(e) {
   const button = e.target.closest('button');
   if (!button || theme === button.dataset.variant) return;
   theme = button.dataset.variant;
   labelVariant($('#gallery-theme'), theme);
+  labelVariant($('#lights'), theme);
+  const [file, description] = studies[theme];
+  $('#light-study').src = 'assets/landscapes/' + file + '.webp';
+  $('#light-study').alt = description;
   $('#inspector').href = '#app=vscode&variant=' + theme;
   if (catalog) selectPage(page);
-});
+}
+$('#lights').addEventListener('click', choosePalette);
+$('#gallery-theme').addEventListener('click', choosePalette);
 $('#inspector').addEventListener('click', e => {
   if (!catalog || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
@@ -643,7 +701,7 @@ $('#reset').addEventListener('click', () => {
   search.focus();
 });
 document.addEventListener('keydown', e => {
-  if (dialog.open || e.ctrlKey || e.altKey || e.metaKey || e.key !== '/' || e.target.closest('input,select,textarea,button')) return;
+  if (dialog.open || e.ctrlKey || e.altKey || e.metaKey || e.key !== '/' || e.target.closest('input,select,textarea,[contenteditable]')) return;
   e.preventDefault();
   $('#apps').scrollIntoView();
   search.focus({preventScroll:true});
@@ -656,7 +714,7 @@ async function load() {
   $('#listing-error').hidden = $('#pager').hidden = true;
   $('#result-count').textContent = 'Loading themes…';
   try {
-    const response = await fetch('assets/catalog.json?v=1.2.1');
+    const response = await fetch('assets/catalog.json?v=1.3.0');
     if (!response.ok) throw Error(response.status);
     catalog = await response.json();
     $('#inspector').href = '#app=vscode&variant=' + theme;

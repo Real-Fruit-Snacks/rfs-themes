@@ -1,11 +1,11 @@
-# Cyclorama Dawn v3.1.0 — fzf Color Palette (PowerShell / pwsh)
+# Cyclorama Dawn v3.3.0 — fzf Color Palette (PowerShell / pwsh)
 # Variant: Cyclorama Day (LX 512 · Light · Alabaster Day)
 # Author:  Real-Fruit-Snacks
 # Source:  https://github.com/Real-Fruit-Snacks/rfs-themes
 
 $cycloramaFzfColors = @(
   'bg:#F5F7F9'
-  'bg+:#DCE7F0'
+  'bg+:#EBF0F5'
   'fg:#252A34'
   'fg+:#0D1016'
   'hl:#164669'

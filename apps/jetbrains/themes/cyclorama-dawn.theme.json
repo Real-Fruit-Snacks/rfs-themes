@@ -26,8 +26,8 @@
     "signal": "#3DDC97",
     "warning": "#FFC247",
     "fault": "#FF5C6C",
-    "selectionBg": "#2B2220",
-    "selectionActive": "#3D2B24",
+    "selectionBg": "#181414",
+    "selectionActive": "#2B2220",
     "hoverBg": "#291C18"
   },
   "ui": {

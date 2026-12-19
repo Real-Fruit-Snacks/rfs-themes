@@ -23,7 +23,7 @@
 
         <!-- Left match list -->
         <rect x="20" y="94" width="286" height="236" rx="6" fill="#0C0C10" stroke="#27313D" stroke-width="1"/>
-        <rect x="26" y="102" width="274" height="26" rx="4" fill="#1D3B57"/>
+        <rect x="26" y="102" width="274" height="26" rx="4" fill="#15293D"/>
         <rect x="26" y="104" width="3" height="22" rx="1" fill="#74B8E8"/>
         <text x="38" y="119" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700"><tspan fill="#74B8E8">&gt; </tspan><tspan fill="#F4F5F8">apps/vscode/</tspan><tspan fill="#FF9254">cyclorama</tspan></text>
         <text x="38" y="148" fill="#D6DCE4" font-family="ui-monospace,Consolas,monospace" font-size="10">  apps/neovim/<tspan fill="#74B8E8">cyclorama</tspan>.lua</text>

@@ -1,11 +1,11 @@
-# Cyclorama Dawn v3.1.0 — fzf Color Palette (PowerShell / pwsh)
+# Cyclorama Dawn v3.3.0 — fzf Color Palette (PowerShell / pwsh)
 # Variant: Cyclorama Steel (LX 263 · Dark · Steel Blue)
 # Author:  Real-Fruit-Snacks
 # Source:  https://github.com/Real-Fruit-Snacks/rfs-themes
 
 $cycloramaFzfColors = @(
   'bg:#050507'
-  'bg+:#1D3B57'
+  'bg+:#15293D'
   'fg:#D6DCE4'
   'fg+:#F4F5F8'
   'hl:#FF9254'

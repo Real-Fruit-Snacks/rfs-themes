@@ -1,5 +1,5 @@
 # Cyclorama Dawn (LX 263 · Dark) for tmux
-# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 
 set -g status on
 set -g status-interval 5
@@ -30,5 +30,5 @@ set -g display-panes-active-colour "#FF9254"
 # Messages, command prompt, and copy-mode selection
 set -g message-style "bg=#0C0C10,fg=#FF9254,bold"
 set -g message-command-style "bg=#0C0C10,fg=#74B8E8,bold"
-setw -g mode-style "bg=#3D2B24,fg=#F4F5F8,bold"
+setw -g mode-style "bg=#2B2220,fg=#F4F5F8,bold"
 setw -g clock-mode-colour "#FF9254"

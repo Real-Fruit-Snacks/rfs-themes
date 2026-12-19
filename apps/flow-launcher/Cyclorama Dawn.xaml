@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Cyclorama Dawn (LX 263 · Beacon Orange) — Flow Launcher WPF XAML Theme
-  Author: Real-Fruit-Snacks · Cyclorama Dawn v3.1.0
+  Author: Real-Fruit-Snacks · Cyclorama Dawn v3.3.0
   Source: https://github.com/Real-Fruit-Snacks/rfs-themes
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -17,8 +17,8 @@
     <Style x:Key="BaseQueryTextBoxStyle" TargetType="{x:Type TextBox}">
         <Setter Property="Background" Value="#FF14141A" />
         <Setter Property="Foreground" Value="#FFF4F5F8" />
-        <Setter Property="CaretBrush" Value="#FFF06E2B" />
-        <Setter Property="SelectionBrush" Value="#FF3D2B24" />
+        <Setter Property="CaretBrush" Value="#FFFF9254" />
+        <Setter Property="SelectionBrush" Value="#FF2B2220" />
         <Setter Property="BorderBrush" Value="#FF2A2C35" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="FontSize" Value="24" />
@@ -29,8 +29,8 @@
     <Style x:Key="QueryBoxStyle" BasedOn="{StaticResource BaseQueryTextBoxStyle}" TargetType="{x:Type TextBox}">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="#FFF4F5F8" />
-        <Setter Property="CaretBrush" Value="#FFF06E2B" />
-        <Setter Property="SelectionBrush" Value="#FF3D2B24" />
+        <Setter Property="CaretBrush" Value="#FFFF9254" />
+        <Setter Property="SelectionBrush" Value="#FF2B2220" />
     </Style>
 
     <!-- Autocomplete Suggestion Overlay -->

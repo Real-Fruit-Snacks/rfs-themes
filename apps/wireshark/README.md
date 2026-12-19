@@ -1,6 +1,6 @@
 # Cyclorama Dawn for Wireshark
 
-Wireshark profile `colorfilters` packs with 20 network & security protocol rules (Bad TCP, RST, Checksum/ICMP errors, Kerberos, LDAP, SMB, SSH, TLS, HTTP, DNS, ARP) encoded in 16-bit RGB and AA contrast-checked. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[Wireshark](https://www.wireshark.org/)** (`Wireshark colorfilters Profile`).
+Wireshark profile `colorfilters` packs with 20 network & security protocol rules (Bad TCP, RST, Checksum/ICMP errors, Kerberos, LDAP, SMB, SSH, TLS, HTTP, DNS, ARP) encoded in 16-bit RGB and AA contrast-checked. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[Wireshark](https://www.wireshark.org/)** (`Wireshark colorfilters Profile`).
 
 ## Install
 

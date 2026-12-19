@@ -19,13 +19,13 @@
         "element.background": "#131820",
         "element.hover": "#18212A",
         "element.active": "#212E3B",
-        "element.selected": "#1D3B57",
+        "element.selected": "#15293D",
         "element.disabled": "#0C0C10",
         "drop_target.background": "#74B8E828",
         "ghost_element.background": "#05050700",
         "ghost_element.hover": "#18212A",
         "ghost_element.active": "#212E3B",
-        "ghost_element.selected": "#15293D",
+        "ghost_element.selected": "#0F1C29",
         "ghost_element.disabled": "#05050700",
         "text": "#F4F5F8",
         "text.muted": "#B3B5C0",
@@ -44,7 +44,7 @@
         "tab_bar.background": "#07080B",
         "tab.inactive_background": "#07080B",
         "tab.active_background": "#050507",
-        "search.match_background": "#FFC24744",
+        "search.match_background": "#FFC2471A",
         "panel.background": "#0C0C10",
         "panel.focused_border": "#74B8E8",
         "pane.focused_border": "#74B8E8",
@@ -64,18 +64,18 @@
         "editor.invisible": "#27313D",
         "editor.wrap_guide": "#222B36",
         "editor.active_wrap_guide": "#637284",
-        "editor.document_highlight.read_background": "#FF925426",
-        "editor.document_highlight.write_background": "#74B8E833",
+        "editor.document_highlight.read_background": "#FF92541A",
+        "editor.document_highlight.write_background": "#74B8E81A",
         "terminal.background": "#050507",
         "terminal.foreground": "#F4F5F8",
         "terminal.bright_foreground": "#F4F5F8",
         "terminal.dim_foreground": "#B3B5C0",
         "terminal.ansi.black": "#0C0C10",
         "terminal.ansi.bright_black": "#8C96A6",
-        "terminal.ansi.dim_black": "#0A0A0E",
+        "terminal.ansi.dim_black": "#0C0C10",
         "terminal.ansi.red": "#FF5C6C",
         "terminal.ansi.bright_red": "#FF9254",
-        "terminal.ansi.dim_red": "#C14653",
+        "terminal.ansi.dim_red": "#CB4A57",
         "terminal.ansi.green": "#3DDC97",
         "terminal.ansi.bright_green": "#6CE8B2",
         "terminal.ansi.dim_green": "#2FA673",
@@ -96,16 +96,16 @@
         "terminal.ansi.dim_white": "#A2A3AA",
         "link_text.hover": "#99CDF2",
         "conflict": "#FFC247",
-        "conflict.background": "#3B3117",
+        "conflict.background": "#231E11",
         "conflict.border": "#FFC247",
         "created": "#3DDC97",
-        "created.background": "#0D291E",
+        "created.background": "#091713",
         "created.border": "#3DDC97",
         "deleted": "#FF5C6C",
-        "deleted.background": "#301218",
+        "deleted.background": "#1B0C10",
         "deleted.border": "#FF5C6C",
         "error": "#FF5C6C",
-        "error.background": "#301218",
+        "error.background": "#1B0C10",
         "error.border": "#FF5C6C",
         "hidden": "#8C96A6",
         "hidden.background": "#0C0C10",
@@ -129,44 +129,44 @@
         "renamed.background": "#13293D",
         "renamed.border": "#56D4E0",
         "success": "#3DDC97",
-        "success.background": "#0D291E",
+        "success.background": "#091713",
         "success.border": "#3DDC97",
         "unreachable": "#B3B5C0",
         "unreachable.background": "#0C0C10",
         "unreachable.border": "#27313D",
         "warning": "#FFC247",
-        "warning.background": "#3B3117",
+        "warning.background": "#231E11",
         "warning.border": "#FFC247",
         "players": [
           {
             "cursor": "#74B8E8",
             "background": "#74B8E8",
-            "selection": "#74B8E83D"
+            "selection": "#74B8E81A"
           },
           {
             "cursor": "#FF9254",
             "background": "#FF9254",
-            "selection": "#FF92543D"
+            "selection": "#FF92541A"
           },
           {
             "cursor": "#3DDC97",
             "background": "#3DDC97",
-            "selection": "#3DDC973D"
+            "selection": "#3DDC971A"
           },
           {
             "cursor": "#FFC247",
             "background": "#FFC247",
-            "selection": "#FFC2473D"
+            "selection": "#FFC2471A"
           },
           {
             "cursor": "#C996F5",
             "background": "#C996F5",
-            "selection": "#C996F53D"
+            "selection": "#C996F51A"
           },
           {
             "cursor": "#56D4E0",
             "background": "#56D4E0",
-            "selection": "#56D4E03D"
+            "selection": "#56D4E01A"
           }
         ],
         "syntax": {

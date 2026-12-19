@@ -51,7 +51,7 @@
     "messageActionHover": "#123955",
     "codeBackground": "#080A0E",
     "codeForeground": "#F4F5F8",
-    "searchMatchBackground": "#3B3117",
+    "searchMatchBackground": "#231E11",
     "searchMatchForeground": "#F4F5F8",
     "searchMatchActiveBackground": "#74B8E8",
     "searchMatchActiveForeground": "#050507",
@@ -66,9 +66,9 @@
     "terminalBackground": "#080A0E",
     "terminalForeground": "#F4F5F8",
     "terminalCursor": "#74B8E8",
-    "terminalSelection": "#1D3B57",
+    "terminalSelection": "#15293D",
     "terminalScrollbar": "#63728466",
     "terminalScrollbarHover": "#637284AA"
   },
-  "css": ".dark svg.lucide {\n  stroke-width: 1.75;\n  stroke-linecap: square;\n  stroke-linejoin: miter;\n}\n.dark [data-chat-header] {\n  background-image: linear-gradient(90deg, #74B8E8, #F06E2B);\n  background-size: 100% 2px;\n  background-position: 0 100%;\n  background-repeat: no-repeat;\n}\n.dark [data-slot='composer-host']:focus-within {\n  border-color: #74B8E8;\n  box-shadow: 0 0 0 1px #74B8E8;\n}\n.dark [data-slot='scroll-area-thumb'] {\n  background-color: #63728466;\n  border-radius: 2px;\n}\n.dark [data-slot='scroll-area-thumb']:hover {\n  background-color: #637284AA;\n}\n.dark ::selection {\n  background-color: #1D3B57;\n  color: #F4F5F8;\n}\n.dark input,\n.dark textarea,\n.dark .composer-tiptap {\n  caret-color: #74B8E8;\n}\n.dark [data-thread-item][data-active='true'],\n.dark [data-thread-item][aria-current='page'] {\n  box-shadow: inset 2px 0 0 0 #74B8E8;\n}"
+  "css": ".dark svg.lucide {\n  stroke-width: 1.75;\n  stroke-linecap: square;\n  stroke-linejoin: miter;\n}\n.dark [data-chat-header] {\n  background-image: linear-gradient(90deg in oklab, #74B8E8, #F06E2B);\n  background-size: 100% 2px;\n  background-position: 0 100%;\n  background-repeat: no-repeat;\n}\n.dark [data-slot='composer-host']:focus-within {\n  border-color: #74B8E8;\n  box-shadow: 0 0 0 1px #74B8E8;\n}\n.dark [data-slot='scroll-area-thumb'] {\n  background-color: #63728466;\n  border-radius: 2px;\n}\n.dark [data-slot='scroll-area-thumb']:hover {\n  background-color: #637284AA;\n}\n.dark ::selection {\n  background-color: #74B8E8;\n  color: #050507;\n}\n.dark input,\n.dark textarea,\n.dark .composer-tiptap {\n  caret-color: #74B8E8;\n}\n.dark [data-thread-item][data-active='true'],\n.dark [data-thread-item][aria-current='page'] {\n  box-shadow: inset 2px 0 0 0 #74B8E8;\n}"
 }

@@ -1,6 +1,6 @@
 /*
  * Cyclorama Day (LX 512 · Alabaster Day) — qBittorrent Qt QSS Stylesheet
- * Author: Real-Fruit-Snacks · Cyclorama Dawn v3.1.0
+ * Author: Real-Fruit-Snacks · Cyclorama Dawn v3.3.0
  * Source: https://github.com/Real-Fruit-Snacks/rfs-themes
  */
 
@@ -177,7 +177,7 @@ QPushButton {
 }
 
 QPushButton:hover {
-  background-color: #D7DFE8;
+  background-color: #DBE3ED;
   border-color: #AD3D0A;
 }
 

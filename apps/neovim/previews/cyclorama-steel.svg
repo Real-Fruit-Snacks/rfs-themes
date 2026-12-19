@@ -22,7 +22,7 @@
       <text x="16" y="59" fill="#F4F5F8">init.lua</text>
       <text x="171" y="59">colors.json</text>
       <text x="305" y="59">README.md</text>
-      <rect x="0" y="178" width="660" height="25" fill="#15293D"/>
+      <rect x="0" y="178" width="660" height="25" fill="#0F1C29"/>
     </g>
         <text x="24" y="95" font-family="ui-monospace,Consolas,monospace" text-anchor="end" font-size="12" fill="#B3B5C0">1</text>
         <text x="42" y="95" font-family="ui-monospace,Consolas,monospace" xml:space="preserve" font-size="13" fill="#F4F5F8"><tspan fill="#8C96A6">-- Load the local theme</tspan></text>

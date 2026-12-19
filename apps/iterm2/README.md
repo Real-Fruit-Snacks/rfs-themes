@@ -1,6 +1,6 @@
 # Cyclorama Dawn for iTerm2
 
-Apple XML Property List `.itermcolors` presets with explicit `sRGB` color space calibration. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[iTerm2](https://iterm2.com/)** (`iTerm2 .itermcolors Plist`).
+Apple XML Property List `.itermcolors` presets with explicit `sRGB` color space calibration. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[iTerm2](https://iterm2.com/)** (`iTerm2 .itermcolors Plist`).
 
 ## Install
 
@@ -21,7 +21,7 @@ Apple XML Property List `.itermcolors` presets with explicit `sRGB` color space 
 
 | Variant | Lighting Cue | Mode | Background | Foreground | Cursor |
 |---|---|---|---|---|---|
-| **Cyclorama Dawn** | `LX 263` | Dark | `#050507` | `#F4F5F8` | `#F06E2B` |
+| **Cyclorama Dawn** | `LX 263` | Dark | `#050507` | `#F4F5F8` | `#FF9254` |
 | **Cyclorama Steel** | `LX 263` | Dark | `#050507` | `#F4F5F8` | `#74B8E8` |
 | **Cyclorama Day** | `LX 512` | Light | `#F5F7F9` | `#0D1016` | `#AD3D0A` |
 

@@ -1,5 +1,5 @@
 " Cyclorama Steel (LX 263 · Dark) for Classic Vim
-" Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+" Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 
 hi clear
 if exists("syntax_on")
@@ -37,9 +37,9 @@ hi! FoldColumn guifg=#8C96A6 ctermfg=103 guibg=#050507 ctermbg=232 gui=NONE cter
 hi! Folded guifg=#B3B5C0 ctermfg=250 guibg=#0C0C10 ctermbg=233 gui=italic cterm=italic
 hi! VertSplit guifg=#27313D ctermfg=236 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE
 hi! WinSeparator guifg=#27313D ctermfg=236 guibg=#050507 ctermbg=232 gui=NONE cterm=NONE
-hi! Visual guifg=NONE ctermfg=NONE guibg=#1D3B57 ctermbg=237 gui=NONE cterm=NONE
-hi! VisualNOS guifg=NONE ctermfg=NONE guibg=#15293D ctermbg=235 gui=NONE cterm=NONE
-hi! Search guifg=#F4F5F8 ctermfg=255 guibg=#3B3117 ctermbg=236 gui=bold cterm=bold
+hi! Visual guifg=NONE ctermfg=NONE guibg=#15293D ctermbg=235 gui=NONE cterm=NONE
+hi! VisualNOS guifg=NONE ctermfg=NONE guibg=#0F1C29 ctermbg=234 gui=NONE cterm=NONE
+hi! Search guifg=#F4F5F8 ctermfg=255 guibg=#231E11 ctermbg=234 gui=bold cterm=bold
 hi! IncSearch guifg=#FFFFFF ctermfg=231 guibg=#18496B ctermbg=23 gui=bold cterm=bold
 hi! CurSearch guifg=#FFFFFF ctermfg=231 guibg=#18496B ctermbg=23 gui=bold cterm=bold
 hi! MatchParen guifg=#74B8E8 ctermfg=110 guibg=#1A222E ctermbg=235 gui=bold cterm=bold
@@ -53,7 +53,7 @@ hi! Pmenu guifg=#F4F5F8 ctermfg=255 guibg=#0C0C10 ctermbg=233 gui=NONE cterm=NON
 hi! PmenuSel guifg=#FFFFFF ctermfg=231 guibg=#18496B ctermbg=23 gui=bold cterm=bold
 hi! PmenuSbar guifg=NONE ctermfg=NONE guibg=#131820 ctermbg=234 gui=NONE cterm=NONE
 hi! PmenuThumb guifg=NONE ctermfg=NONE guibg=#637284 ctermbg=60 gui=NONE cterm=NONE
-hi! QuickFixLine guifg=#F4F5F8 ctermfg=255 guibg=#1D3B57 ctermbg=237 gui=bold cterm=bold
+hi! QuickFixLine guifg=#F4F5F8 ctermfg=255 guibg=#15293D ctermbg=235 gui=bold cterm=bold
 hi! Title guifg=#74B8E8 ctermfg=110 guibg=NONE ctermbg=NONE gui=bold cterm=bold
 hi! Directory guifg=#FF9254 ctermfg=209 guibg=NONE ctermbg=NONE gui=bold cterm=bold
 hi! ErrorMsg guifg=#FF5C6C ctermfg=203 guibg=#050507 ctermbg=232 gui=bold cterm=bold
@@ -65,10 +65,10 @@ hi! SpellBad guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm
 hi! SpellCap guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#FFC247
 hi! SpellLocal guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#FF9254
 hi! SpellRare guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=undercurl cterm=underline guisp=#C996F5
-hi! DiffAdd guifg=#3DDC97 ctermfg=78 guibg=#0D291E ctermbg=234 gui=NONE cterm=NONE
+hi! DiffAdd guifg=#3DDC97 ctermfg=78 guibg=#091713 ctermbg=233 gui=NONE cterm=NONE
 hi! DiffChange guifg=#FF9254 ctermfg=209 guibg=#13293D ctermbg=235 gui=NONE cterm=NONE
-hi! DiffDelete guifg=#FF5C6C ctermfg=203 guibg=#301218 ctermbg=234 gui=NONE cterm=NONE
-hi! DiffText guifg=#F4F5F8 ctermfg=255 guibg=#1D3B57 ctermbg=237 gui=bold cterm=bold
+hi! DiffDelete guifg=#FF5C6C ctermfg=203 guibg=#1B0C10 ctermbg=233 gui=NONE cterm=NONE
+hi! DiffText guifg=#F4F5F8 ctermfg=255 guibg=#15293D ctermbg=235 gui=bold cterm=bold
 hi! Comment guifg=#8C96A6 ctermfg=103 guibg=NONE ctermbg=NONE gui=italic cterm=italic
 hi! Constant guifg=#C996F5 ctermfg=177 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
 hi! String guifg=#FFC247 ctermfg=215 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE

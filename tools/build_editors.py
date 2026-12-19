@@ -30,6 +30,7 @@ from rfs_palette import (  # noqa: E402
     VARIANT_ORDER,
     VARIANTS,
     ansi_list,
+    contrast,
     mix,
     with_alpha,
 )
@@ -196,21 +197,16 @@ def _vscode_theme_payload(v: dict) -> dict:
     hover_bg = mix(ui["surface"], ui["accent"], 0.10 if is_dark else 0.08)
     list_sel = mix(ui["surface"], ui["accent"], 0.18 if is_dark else 0.14)
     list_inactive = mix(ui["surface"], ui["secondary"], 0.12 if is_dark else 0.10)
-    bracket_bg = with_alpha(ui["accent"], "26")
-    find_hl = with_alpha(ui["warning"], "38" if is_dark else "45")
-    word_hl = with_alpha(ui["secondary"], "2A" if is_dark else "33")
-    word_strong = with_alpha(ui["accent"], "33" if is_dark else "3D")
-    diff_add_txt = with_alpha(ui["signal"], "2B" if is_dark else "38")
-    diff_del_txt = with_alpha(ui["fault"], "2B" if is_dark else "38")
-    diff_add_line = with_alpha(ui["diff_add_bg"], "CC")
-    diff_del_line = with_alpha(ui["diff_del_bg"], "CC")
+    editor = v["editor"]
+    word_hl = editor["editor.findMatchHighlightBackground"]
+    word_strong = with_alpha(ui["accent"], "18" if is_dark else "06")
     scroll_bg = with_alpha(ui["border_strong"], "55")
     scroll_hover = with_alpha(ui["border_strong"], "88")
     scroll_active = with_alpha(ui["accent"], "AA")
 
     colors = {
+        **editor,
         # Base & focus
-        "focusBorder": ui["accent"],
         "foreground": ui["text"],
         "disabledForeground": ui["subtle"],
         "widget.border": ui["border"],
@@ -304,38 +300,30 @@ def _vscode_theme_payload(v: dict) -> dict:
         "editorGroupHeader.tabsBorder": ui["border"],
         "tab.activeBackground": ui["bg"],
         "tab.activeForeground": ui["text"],
-        "tab.activeBorderTop": ui["accent"],
         "tab.border": ui["border_subtle"],
         "tab.inactiveBackground": ui["rail"],
         "tab.inactiveForeground": ui["mute"],
         "tab.hoverBackground": ui["surface"],
-        "tab.unfocusedActiveBorderTop": ui["secondary"],
-        "tab.activeModifiedBorder": ui["secondary"],
         # Editor core
         "editor.background": ui["bg"],
         "editor.foreground": ui["text"],
-        "editorCursor.foreground": ui["cursor"],
         "editorCursor.background": ui["cursor_text"],
         "editorLineNumber.foreground": ui["subtle"],
         "editorLineNumber.activeForeground": ui["text"],
         "editor.lineHighlightBackground": ui["raised"],
         "editor.lineHighlightBorder": transparent,
-        "editor.selectionBackground": ui["selection_active"],
-        "editor.inactiveSelectionBackground": ui["selection_bg"],
-        "editor.selectionHighlightBackground": word_hl,
         "editor.wordHighlightBackground": word_hl,
+        "editor.wordHighlightBorder": editor["editor.selectionHighlightBorder"],
+        "editor.wordHighlightStrongBorder": ui["accent"],
         "editor.wordHighlightStrongBackground": word_strong,
-        "editor.findMatchBackground": ui["find_match"],
-        "editor.findMatchHighlightBackground": find_hl,
-        "editor.findMatchBorder": ui["warning"],
-        "editor.hoverHighlightBackground": hover_bg,
+        "editor.hoverHighlightBackground": word_hl,
         "editorIndentGuide.background1": ui["border_subtle"],
         "editorIndentGuide.activeBackground1": ui["border_strong"],
         "editorRuler.foreground": ui["border_subtle"],
         "editorWhitespace.foreground": ui["border"],
         "editorLink.activeForeground": ui["accent"],
         "editorCodeLens.foreground": ui["subtle"],
-        "editorBracketMatch.background": bracket_bg,
+        "editorBracketMatch.background": word_strong,
         "editorBracketMatch.border": ui["accent"],
         # Bracket pair colorization
         "editorBracketHighlight.foreground1": ui["accent"],
@@ -370,10 +358,6 @@ def _vscode_theme_payload(v: dict) -> dict:
         "problemsWarningIcon.foreground": ui["warning"],
         "problemsInfoIcon.foreground": ui["secondary"],
         # Diff editor
-        "diffEditor.insertedTextBackground": diff_add_txt,
-        "diffEditor.removedTextBackground": diff_del_txt,
-        "diffEditor.insertedLineBackground": diff_add_line,
-        "diffEditor.removedLineBackground": diff_del_line,
         "diffEditor.diagonalFill": ui["border_subtle"],
         "diffEditor.border": ui["border"],
         # Peek view & quick input
@@ -1412,11 +1396,18 @@ def _zed_variant_obj(v: dict) -> dict:
     hover_el = mix(ui["surface"], ui["accent"], 0.12 if is_dark else 0.09)
     active_el = mix(ui["surface"], ui["accent"], 0.20 if is_dark else 0.16)
     drop_bg = with_alpha(ui["accent"], "28")
-    doc_read = with_alpha(ui["secondary"], "26" if is_dark else "33")
-    doc_write = with_alpha(ui["accent"], "33" if is_dark else "3D")
-    search_match = with_alpha(ui["warning"], "44" if is_dark else "55")
-    dim_factor = 0.25 if is_dark else 0.20
-    dim_base = ui["bg"]
+    alpha = "1A" if is_dark else "0A"
+    doc_read = with_alpha(ui["secondary"], alpha)
+    doc_write = with_alpha(ui["accent"], alpha)
+    search_match = with_alpha(ui["warning"], alpha)
+
+    def dim(color: str) -> str:
+        # Reserved background swatches already match the terminal surface.
+        for step in range(25 if is_dark else 20, 0, -1):
+            ink = mix(color, ui["bg"], step / 100)
+            if contrast(ink, ui["bg"]) >= 4.5:
+                return ink
+        return color
 
     style = {
         "border": ui["border"],
@@ -1484,28 +1475,28 @@ def _zed_variant_obj(v: dict) -> dict:
         "terminal.dim_foreground": ui["mute"],
         "terminal.ansi.black": ansi["black"],
         "terminal.ansi.bright_black": ansi["brightBlack"],
-        "terminal.ansi.dim_black": mix(ansi["black"], dim_base, dim_factor),
+        "terminal.ansi.dim_black": dim(ansi["black"]),
         "terminal.ansi.red": ansi["red"],
         "terminal.ansi.bright_red": ansi["brightRed"],
-        "terminal.ansi.dim_red": mix(ansi["red"], dim_base, dim_factor),
+        "terminal.ansi.dim_red": dim(ansi["red"]),
         "terminal.ansi.green": ansi["green"],
         "terminal.ansi.bright_green": ansi["brightGreen"],
-        "terminal.ansi.dim_green": mix(ansi["green"], dim_base, dim_factor),
+        "terminal.ansi.dim_green": dim(ansi["green"]),
         "terminal.ansi.yellow": ansi["yellow"],
         "terminal.ansi.bright_yellow": ansi["brightYellow"],
-        "terminal.ansi.dim_yellow": mix(ansi["yellow"], dim_base, dim_factor),
+        "terminal.ansi.dim_yellow": dim(ansi["yellow"]),
         "terminal.ansi.blue": ansi["blue"],
         "terminal.ansi.bright_blue": ansi["brightBlue"],
-        "terminal.ansi.dim_blue": mix(ansi["blue"], dim_base, dim_factor),
+        "terminal.ansi.dim_blue": dim(ansi["blue"]),
         "terminal.ansi.magenta": ansi["magenta"],
         "terminal.ansi.bright_magenta": ansi["brightMagenta"],
-        "terminal.ansi.dim_magenta": mix(ansi["magenta"], dim_base, dim_factor),
+        "terminal.ansi.dim_magenta": dim(ansi["magenta"]),
         "terminal.ansi.cyan": ansi["cyan"],
         "terminal.ansi.bright_cyan": ansi["brightCyan"],
-        "terminal.ansi.dim_cyan": mix(ansi["cyan"], dim_base, dim_factor),
+        "terminal.ansi.dim_cyan": dim(ansi["cyan"]),
         "terminal.ansi.white": ansi["white"],
         "terminal.ansi.bright_white": ansi["brightWhite"],
-        "terminal.ansi.dim_white": mix(ansi["white"], dim_base, dim_factor),
+        "terminal.ansi.dim_white": dim(ansi["white"]),
         "link_text.hover": ui["accent_hover"],
         "conflict": ui["warning"],
         "conflict.background": ui["find_match"],
@@ -1553,32 +1544,32 @@ def _zed_variant_obj(v: dict) -> dict:
             {
                 "cursor": ui["cursor"],
                 "background": ui["cursor"],
-                "selection": with_alpha(ui["accent"], "3D"),
+                "selection": with_alpha(ui["accent"], alpha),
             },
             {
                 "cursor": ui["secondary"],
                 "background": ui["secondary"],
-                "selection": with_alpha(ui["secondary"], "3D"),
+                "selection": with_alpha(ui["secondary"], alpha),
             },
             {
                 "cursor": ui["signal"],
                 "background": ui["signal"],
-                "selection": with_alpha(ui["signal"], "3D"),
+                "selection": with_alpha(ui["signal"], alpha),
             },
             {
                 "cursor": ui["warning"],
                 "background": ui["warning"],
-                "selection": with_alpha(ui["warning"], "3D"),
+                "selection": with_alpha(ui["warning"], alpha),
             },
             {
                 "cursor": ui["magenta"],
                 "background": ui["magenta"],
-                "selection": with_alpha(ui["magenta"], "3D"),
+                "selection": with_alpha(ui["magenta"], alpha),
             },
             {
                 "cursor": ui["cyan"],
                 "background": ui["cyan"],
-                "selection": with_alpha(ui["cyan"], "3D"),
+                "selection": with_alpha(ui["cyan"], alpha),
             },
         ],
         "syntax": {

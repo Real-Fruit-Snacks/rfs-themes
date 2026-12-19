@@ -11,7 +11,7 @@
     "Open a new shell session and run `fzf` to confirm the Cyclorama Dawn palette."
   ],
   "author": "Real-Fruit-Snacks",
-  "brandVersion": "3.1.0",
+  "brandVersion": "3.3.0",
   "primaryFile": "apps/fzf/cyclorama-dawn.sh",
   "files": [
     {
@@ -51,7 +51,7 @@
       "file": "apps/fzf/cyclorama-dawn.sh",
       "copyLang": "sh",
       "copyLabel": "Copy Cyclorama Dawn fzf export",
-      "copySnippet": "export FZF_DEFAULT_OPTS=\"$FZF_DEFAULT_OPTS --color=bg:#050507,bg+:#3D2B24,fg:#D6D8E0,fg+:#F4F5F8,hl:#74B8E8,hl+:#FF9254,info:#FFC247,marker:#3DDC97,pointer:#FF9254,prompt:#FF9254,spinner:#74B8E8,header:#B3B5C0,border:#2A2C35,gutter:#0C0C10,label:#F4F5F8,query:#F4F5F8\"",
+      "copySnippet": "export FZF_DEFAULT_OPTS=\"$FZF_DEFAULT_OPTS --color=bg:#050507,bg+:#2B2220,fg:#D6D8E0,fg+:#F4F5F8,hl:#74B8E8,hl+:#FF9254,info:#FFC247,marker:#3DDC97,pointer:#FF9254,prompt:#FF9254,spinner:#74B8E8,header:#B3B5C0,border:#2A2C35,gutter:#0C0C10,label:#F4F5F8,query:#F4F5F8\"",
       "swatches": [
         {
           "label": "Background",
@@ -90,7 +90,7 @@
       "file": "apps/fzf/cyclorama-steel.sh",
       "copyLang": "sh",
       "copyLabel": "Copy Cyclorama Steel fzf export",
-      "copySnippet": "export FZF_DEFAULT_OPTS=\"$FZF_DEFAULT_OPTS --color=bg:#050507,bg+:#1D3B57,fg:#D6DCE4,fg+:#F4F5F8,hl:#FF9254,hl+:#74B8E8,info:#FFC247,marker:#3DDC97,pointer:#74B8E8,prompt:#74B8E8,spinner:#FF9254,header:#B3B5C0,border:#27313D,gutter:#0C0C10,label:#F4F5F8,query:#F4F5F8\"",
+      "copySnippet": "export FZF_DEFAULT_OPTS=\"$FZF_DEFAULT_OPTS --color=bg:#050507,bg+:#15293D,fg:#D6DCE4,fg+:#F4F5F8,hl:#FF9254,hl+:#74B8E8,info:#FFC247,marker:#3DDC97,pointer:#74B8E8,prompt:#74B8E8,spinner:#FF9254,header:#B3B5C0,border:#27313D,gutter:#0C0C10,label:#F4F5F8,query:#F4F5F8\"",
       "swatches": [
         {
           "label": "Background",
@@ -129,7 +129,7 @@
       "file": "apps/fzf/cyclorama-day.sh",
       "copyLang": "sh",
       "copyLabel": "Copy Cyclorama Day fzf export",
-      "copySnippet": "export FZF_DEFAULT_OPTS=\"$FZF_DEFAULT_OPTS --color=bg:#F5F7F9,bg+:#DCE7F0,fg:#252A34,fg+:#0D1016,hl:#164669,hl+:#AD3D0A,info:#885800,marker:#127247,pointer:#AD3D0A,prompt:#AD3D0A,spinner:#164669,header:#474D59,border:#C8D0DA,gutter:#FFFFFF,label:#0D1016,query:#0D1016\"",
+      "copySnippet": "export FZF_DEFAULT_OPTS=\"$FZF_DEFAULT_OPTS --color=bg:#F5F7F9,bg+:#EBF0F5,fg:#252A34,fg+:#0D1016,hl:#164669,hl+:#AD3D0A,info:#885800,marker:#127247,pointer:#AD3D0A,prompt:#AD3D0A,spinner:#164669,header:#474D59,border:#C8D0DA,gutter:#FFFFFF,label:#0D1016,query:#0D1016\"",
       "swatches": [
         {
           "label": "Background",

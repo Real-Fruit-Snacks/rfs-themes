@@ -1,6 +1,6 @@
 # Cyclorama Dawn for PuTTY
 
-Non-destructive PuTTY Windows Registry `.reg` files mapping all 22 official `Colour0`..`Colour21` RGB slots into dedicated saved sessions. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[PuTTY](https://www.putty.org/)** (`Windows Registry .reg`).
+Non-destructive PuTTY Windows Registry `.reg` files mapping all 22 official `Colour0`..`Colour21` RGB slots into dedicated saved sessions. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[PuTTY](https://www.putty.org/)** (`Windows Registry .reg`).
 
 ## Install
 
@@ -21,7 +21,7 @@ Non-destructive PuTTY Windows Registry `.reg` files mapping all 22 official `Col
 
 | Variant | Lighting Cue | Mode | Background | Foreground | Cursor |
 |---|---|---|---|---|---|
-| **Cyclorama Dawn** | `LX 263` | Dark | `#050507` | `#F4F5F8` | `#F06E2B` |
+| **Cyclorama Dawn** | `LX 263` | Dark | `#050507` | `#F4F5F8` | `#FF9254` |
 | **Cyclorama Steel** | `LX 263` | Dark | `#050507` | `#F4F5F8` | `#74B8E8` |
 | **Cyclorama Day** | `LX 512` | Light | `#F5F7F9` | `#0D1016` | `#AD3D0A` |
 

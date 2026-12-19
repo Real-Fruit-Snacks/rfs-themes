@@ -1,5 +1,5 @@
 # Cyclorama Day (LX 512 · Light) for lazygit
-# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 # Merge into ~/.config/lazygit/config.yml (Linux/macOS) or %LOCALAPPDATA%\lazygit\config.yml (Windows)
 
 gui:
@@ -15,7 +15,7 @@ gui:
     optionsTextColor:
       - "#164669"
     selectedLineBgColor:
-      - "#C6DAEB"
+      - "#DCE7F0"
     inactiveViewSelectedLineBgColor:
       - "#E3E8EE"
     cherryPickedCommitFgColor:
@@ -23,7 +23,7 @@ gui:
     cherryPickedCommitBgColor:
       - "#E3E8EE"
     markedBaseCommitFgColor:
-      - "#164669"
+      - "#F5F7F9"
     markedBaseCommitBgColor:
       - "#885800"
     unstagedChangesColor:

@@ -15,10 +15,10 @@
     "toolbarBorder": "#C8D0DA",
     "toolbarControl": "#E3E8EE",
     "toolbarControlForeground": "#0D1016",
-    "toolbarControlHover": "#D7DFE8",
+    "toolbarControlHover": "#DBE3ED",
     "surface": "#FFFFFF",
     "surfaceRaised": "#E3E8EE",
-    "surfaceOverlay": "#D7DFE8",
+    "surfaceOverlay": "#DBE3ED",
     "text": "#0D1016",
     "textMuted": "#474D59",
     "border": "#C8D0DA",
@@ -51,7 +51,7 @@
     "messageActionHover": "#113752",
     "codeBackground": "#EEF2F5",
     "codeForeground": "#0D1016",
-    "searchMatchBackground": "#F5DFB0",
+    "searchMatchBackground": "#F5E9CE",
     "searchMatchForeground": "#0D1016",
     "searchMatchActiveBackground": "#AD3D0A",
     "searchMatchActiveForeground": "#FFFFFF",
@@ -66,9 +66,9 @@
     "terminalBackground": "#EEF2F5",
     "terminalForeground": "#0D1016",
     "terminalCursor": "#AD3D0A",
-    "terminalSelection": "#C6DAEB",
+    "terminalSelection": "#DCE7F0",
     "terminalScrollbar": "#6E768266",
     "terminalScrollbarHover": "#6E7682AA"
   },
-  "css": ":root:not(.dark) svg.lucide {\n  stroke-width: 1.75;\n  stroke-linecap: square;\n  stroke-linejoin: miter;\n}\n:root:not(.dark) [data-chat-header] {\n  background-image: linear-gradient(90deg, #18496B, #AD3D0A);\n  background-size: 100% 2px;\n  background-position: 0 100%;\n  background-repeat: no-repeat;\n}\n:root:not(.dark) [data-slot='composer-host']:focus-within {\n  border-color: #AD3D0A;\n  box-shadow: 0 0 0 1px #AD3D0A;\n}\n:root:not(.dark) [data-slot='scroll-area-thumb'] {\n  background-color: #6E768266;\n  border-radius: 2px;\n}\n:root:not(.dark) [data-slot='scroll-area-thumb']:hover {\n  background-color: #6E7682AA;\n}\n:root:not(.dark) ::selection {\n  background-color: #C6DAEB;\n  color: #0D1016;\n}\n:root:not(.dark) input,\n:root:not(.dark) textarea,\n:root:not(.dark) .composer-tiptap {\n  caret-color: #AD3D0A;\n}\n:root:not(.dark) [data-thread-item][data-active='true'],\n:root:not(.dark) [data-thread-item][aria-current='page'] {\n  box-shadow: inset 2px 0 0 0 #AD3D0A;\n}"
+  "css": ":root:not(.dark) svg.lucide {\n  stroke-width: 1.75;\n  stroke-linecap: square;\n  stroke-linejoin: miter;\n}\n:root:not(.dark) [data-chat-header] {\n  background-image: linear-gradient(90deg in oklab, #18496B, #AD3D0A);\n  background-size: 100% 2px;\n  background-position: 0 100%;\n  background-repeat: no-repeat;\n}\n:root:not(.dark) [data-slot='composer-host']:focus-within {\n  border-color: #AD3D0A;\n  box-shadow: 0 0 0 1px #AD3D0A;\n}\n:root:not(.dark) [data-slot='scroll-area-thumb'] {\n  background-color: #6E768266;\n  border-radius: 2px;\n}\n:root:not(.dark) [data-slot='scroll-area-thumb']:hover {\n  background-color: #6E7682AA;\n}\n:root:not(.dark) ::selection {\n  background-color: #164669;\n  color: #FFFFFF;\n}\n:root:not(.dark) input,\n:root:not(.dark) textarea,\n:root:not(.dark) .composer-tiptap {\n  caret-color: #AD3D0A;\n}\n:root:not(.dark) [data-thread-item][data-active='true'],\n:root:not(.dark) [data-thread-item][aria-current='page'] {\n  box-shadow: inset 2px 0 0 0 #AD3D0A;\n}"
 }

@@ -1,6 +1,6 @@
 # Cyclorama Dawn for Vim
 
-Lightweight zero-plugin Vimscript colorschemes with both `termguicolors` hex and calibrated xterm-256 fallbacks. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[Vim](https://www.vim.org/)** (`Vimscript colors/*.vim`).
+Lightweight zero-plugin Vimscript colorschemes with both `termguicolors` hex and calibrated xterm-256 fallbacks. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[Vim](https://www.vim.org/)** (`Vimscript colors/*.vim`).
 
 ## Install
 

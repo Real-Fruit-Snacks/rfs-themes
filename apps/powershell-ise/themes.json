@@ -11,7 +11,7 @@
     "Alternatively, click **Import...** inside **Manage Themes** and choose any `.StorableColorTheme.ps1xml` file directly."
   ],
   "author": "Real-Fruit-Snacks",
-  "brandVersion": "3.1.0",
+  "brandVersion": "3.3.0",
   "primaryFile": "apps/powershell-ise/Cyclorama Dawn.StorableColorTheme.ps1xml",
   "files": [
     {

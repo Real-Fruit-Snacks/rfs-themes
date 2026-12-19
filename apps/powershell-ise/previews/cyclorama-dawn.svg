@@ -22,7 +22,7 @@
           <text x="16" y="59" font-weight="650" fill="#F4F5F8">Palette</text>
           <path d="M15 81L20 86L25 81" stroke="#B3B5C0" fill="none" stroke-width="1.6"/>
           <text x="32" y="88">src</text>
-          <rect x="8" y="98" width="128" height="27" rx="4" fill="#2B2220"/>
+          <rect x="8" y="98" width="128" height="27" rx="4" fill="#181414"/>
           <path d="M9 101V122" stroke="#FF9254" stroke-width="2"/>
           <text x="32" y="116" fill="#F4F5F8">profile.ps1</text>
           <text x="32" y="144">colors.json</text>
@@ -35,7 +35,7 @@
       <text x="161" y="59" fill="#F4F5F8">profile.ps1</text>
       <text x="316" y="59">colors.json</text>
       <text x="450" y="59">README.md</text>
-      <rect x="145" y="178" width="515" height="25" fill="#2B2220"/>
+      <rect x="145" y="178" width="515" height="25" fill="#181414"/>
     </g>
         <text x="169" y="95" font-family="ui-monospace,Consolas,monospace" text-anchor="end" font-size="12" fill="#B3B5C0">1</text>
         <text x="187" y="95" font-family="ui-monospace,Consolas,monospace" xml:space="preserve" font-size="13" fill="#F4F5F8"><tspan fill="#8C8F9D"># Save a local preference</tspan></text>

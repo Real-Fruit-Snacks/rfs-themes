@@ -1,6 +1,6 @@
 # Cyclorama Dawn for Warp
 
-Official Warp Terminal custom YAML themes with `accent`, `cursor`, `details`, and complete `terminal_colors`. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[Warp](https://www.warp.dev/)** (`Warp YAML Theme`).
+Official Warp Terminal custom YAML themes with `accent`, `cursor`, `details`, and complete `terminal_colors`. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[Warp](https://www.warp.dev/)** (`Warp YAML Theme`).
 
 ## Install
 
@@ -21,7 +21,7 @@ Official Warp Terminal custom YAML themes with `accent`, `cursor`, `details`, an
 
 | Variant | Lighting Cue | Mode | Background | Foreground | Cursor |
 |---|---|---|---|---|---|
-| **Cyclorama Dawn** | `LX 263` | Dark | `#050507` | `#F4F5F8` | `#F06E2B` |
+| **Cyclorama Dawn** | `LX 263` | Dark | `#050507` | `#F4F5F8` | `#FF9254` |
 | **Cyclorama Steel** | `LX 263` | Dark | `#050507` | `#F4F5F8` | `#74B8E8` |
 | **Cyclorama Day** | `LX 512` | Light | `#F5F7F9` | `#0D1016` | `#AD3D0A` |
 

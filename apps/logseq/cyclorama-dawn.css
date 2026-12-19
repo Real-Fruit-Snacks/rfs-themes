@@ -1,5 +1,5 @@
 /* Cyclorama Dawn (LX 263 · Dark) for Logseq
- * Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+ * Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
  * Copy into <your-graph>/logseq/custom.css
  */
 
@@ -30,8 +30,8 @@
   --ls-active-primary-color: #FF9254;
   --ls-active-secondary-color: #74B8E8;
   --ls-external-link-color: #74B8E8;
-  --ls-selection-background-color: #3D2B24;
-  --ls-block-highlight-color: #2B2220;
+  --ls-selection-background-color: #2B2220;
+  --ls-block-highlight-color: #181414;
   --ls-page-checkbox-color: #BD4811;
   --ls-page-checkbox-border-color: #62646D;
   --ls-page-blockquote-color: #D6D8E0;

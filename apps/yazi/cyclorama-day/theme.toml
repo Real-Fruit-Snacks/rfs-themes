@@ -1,10 +1,10 @@
 # Cyclorama Day (LX 512 · Light) for Yazi (v25+)
-# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 
 [mgr]
 cwd = { fg = "#0E6674", bold = true }
 hovered = { fg = "#FFFFFF", bg = "#18496B", bold = true }
-preview_hovered = { bg = "#C6DAEB", underline = true }
+preview_hovered = { bg = "#DCE7F0", underline = true }
 find_keyword = { fg = "#885800", bold = true, italic = true, underline = true }
 find_position = { fg = "#6B38B8", bg = "reset", bold = true, italic = true }
 symlink_target = { fg = "#0E6674", italic = true }
@@ -66,7 +66,7 @@ btn_no = { fg = "#0D1016", bg = "#E3E8EE" }
 border = { fg = "#164669" }
 title = { fg = "#164669", bold = true }
 tbl_col = { fg = "#0E6674" }
-tbl_cell = { fg = "#0D1016", bg = "#C6DAEB" }
+tbl_cell = { fg = "#0D1016", bg = "#DCE7F0" }
 
 [notify]
 title_info = { fg = "#164669", bold = true }
@@ -82,7 +82,7 @@ inactive = { fg = "#252A34" }
 border = { fg = "#AD3D0A" }
 title = { fg = "#AD3D0A", bold = true }
 value = { fg = "#0D1016" }
-selected = { bg = "#C6DAEB" }
+selected = { bg = "#DCE7F0" }
 
 [cmp]
 border = { fg = "#164669" }
@@ -107,7 +107,7 @@ rules = [
   { mime = "{audio,video}/*", fg = "#6B38B8" },
   { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#B91C2E" },
   { mime = "application/{pdf,doc,rtf}", fg = "#127247" },
-  { name = "*", is = "orphan", fg = "#B91C2E", bg = "#F8DADF" },
+  { name = "*", is = "orphan", fg = "#B91C2E", bg = "#F7E8EC" },
   { name = "*", is = "exec", fg = "#127247", bold = true },
   { name = "*", is = "link", fg = "#0E6674" },
   { name = "*/", fg = "#164669", bold = true },

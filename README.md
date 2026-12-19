@@ -3,6 +3,8 @@
 Dark and light themes for 56 editors, terminals and apps
 
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/assets/cover-light.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/cover-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/cover-light.svg">
   <img src="docs/assets/cover-dark.svg" width="100%" alt="RFS Themes. Dawn and Day color samples fan out from a miniature lake scene drawn in the Steel palette.">
 </picture>
@@ -30,7 +32,7 @@ To browse offline, run `python -m http.server 8000 --bind 127.0.0.1 --directory 
 - Preview the same colors in [VS Code](apps/vscode/), [Neovim](apps/neovim/) and [Windows Terminal](apps/windows-terminal/).
 - Copy settings snippets or individual color values directly from the gallery.
 - Compare [ten PrivacyNotes sidebar icons](https://real-fruit-snacks.github.io/rfs-themes/#app=privacynotes&variant=cyclorama-dawn&icon=monogram) and save an SVG for your theme.
-- Use the [source colors](brand/rfs.tokens.json) to match your own tools.
+- Check [selections, searches and diffs](https://real-fruit-snacks.github.io/rfs-brand/#editor-colors) or use the [source colors](brand/rfs.tokens.json) in your own tools.
 
 ## Build locally
 

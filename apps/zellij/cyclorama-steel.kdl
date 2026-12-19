@@ -1,5 +1,5 @@
 // Cyclorama Steel (LX 263 · Dark) for Zellij (v0.41+ component KDL schema)
-// Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+// Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 
 themes {
     cyclorama-steel {
@@ -28,10 +28,10 @@ themes {
             emphasis_3 201 150 245
         }
         ribbon_selected {
-            base 255 255 255
-            background 24 73 107
+            base 244 245 248
+            background 21 41 61
             emphasis_0 255 194 71
-            emphasis_1 255 255 255
+            emphasis_1 244 245 248
             emphasis_2 61 220 151
             emphasis_3 86 212 224
         }
@@ -53,7 +53,7 @@ themes {
         }
         table_cell_selected {
             base 244 245 248
-            background 29 59 87
+            background 21 41 61
             emphasis_0 116 184 232
             emphasis_1 86 212 224
             emphasis_2 61 220 151
@@ -68,10 +68,10 @@ themes {
             emphasis_3 201 150 245
         }
         list_selected {
-            base 255 255 255
-            background 24 73 107
+            base 244 245 248
+            background 21 41 61
             emphasis_0 255 194 71
-            emphasis_1 255 255 255
+            emphasis_1 244 245 248
             emphasis_2 61 220 151
             emphasis_3 86 212 224
         }
@@ -103,7 +103,7 @@ themes {
             base 61 220 151
             background 5 5 7
             emphasis_0 86 212 224
-            emphasis_1 5 5 7
+            emphasis_1 244 245 248
             emphasis_2 61 220 151
             emphasis_3 255 146 84
         }
@@ -111,7 +111,7 @@ themes {
             base 255 92 108
             background 5 5 7
             emphasis_0 255 194 71
-            emphasis_1 5 5 7
+            emphasis_1 244 245 248
             emphasis_2 255 92 108
             emphasis_3 201 150 245
         }

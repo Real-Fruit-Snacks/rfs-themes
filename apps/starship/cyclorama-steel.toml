@@ -1,4 +1,4 @@
-# Cyclorama Dawn v3.1.0 — Starship Prompt Configuration
+# Cyclorama Dawn v3.3.0 — Starship Prompt Configuration
 # Variant: Cyclorama Steel (LX 263 · Dark · Steel Blue)
 # Author:  Real-Fruit-Snacks
 # Source:  https://github.com/Real-Fruit-Snacks/rfs-themes
@@ -105,16 +105,20 @@ cyan = "#56D4E0"
 magenta = "#C996F5"
 steel_wash = "#133954"
 beacon_wash = "#CC5016"
-selection_bg = "#15293D"
-selection_active = "#1D3B57"
-find_match = "#3B3117"
-diff_add_bg = "#0D291E"
-diff_del_bg = "#301218"
 diff_chg_bg = "#13293D"
-cursor = "#74B8E8"
 cursor_text = "#050507"
 beam_start = "#74B8E8"
 beam_end = "#F06E2B"
+web_selection = "#74B8E8"
+web_ink = "#050507"
+selection_active = "#15293D"
+selection_bg = "#0F1C29"
+find_match = "#231E11"
+cursor = "#74B8E8"
+diff_add_bg = "#091713"
+diff_add_text = "#0B1F18"
+diff_del_bg = "#1B0C10"
+diff_del_text = "#240F14"
 syntax_keyword = "#74B8E8"
 syntax_function = "#FF9254"
 syntax_string = "#FFC247"

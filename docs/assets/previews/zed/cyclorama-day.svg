@@ -22,7 +22,7 @@
           <text x="16" y="59" font-weight="650" fill="#0D1016">Palette</text>
           <path d="M15 81L20 86L25 81" stroke="#474D59" fill="none" stroke-width="1.6"/>
           <text x="32" y="88">src</text>
-          <rect x="8" y="98" width="128" height="27" rx="4" fill="#DCE7F0"/>
+          <rect x="8" y="98" width="128" height="27" rx="4" fill="#EBF0F5"/>
           <path d="M9 101V122" stroke="#AD3D0A" stroke-width="2"/>
           <text x="32" y="116" fill="#0D1016">theme.rs</text>
           <text x="32" y="144">colors.json</text>
@@ -35,7 +35,7 @@
       <text x="161" y="59" fill="#0D1016">theme.rs</text>
       <text x="316" y="59">colors.json</text>
       <text x="450" y="59">README.md</text>
-      <rect x="145" y="178" width="515" height="25" fill="#DCE7F0"/>
+      <rect x="145" y="178" width="515" height="25" fill="#EBF0F5"/>
     </g>
         <text x="169" y="95" font-family="ui-monospace,Consolas,monospace" text-anchor="end" font-size="12" fill="#474D59">1</text>
         <text x="187" y="95" font-family="ui-monospace,Consolas,monospace" xml:space="preserve" font-size="13" fill="#0D1016"><tspan fill="#58606E">// Read a local color palette</tspan></text>

@@ -1,4 +1,4 @@
-# Cyclorama Dawn v3.1.0 — git-delta (Cyclorama Day)
+# Cyclorama Dawn v3.3.0 — git-delta (Cyclorama Day)
 # Variant: Cyclorama Day (LX 512 · Light · Alabaster Day)
 # Author:  Real-Fruit-Snacks
 # Source:  https://github.com/Real-Fruit-Snacks/rfs-themes
@@ -12,14 +12,14 @@
     dark = false
     light = true
     syntax-theme = Cyclorama Day
-    plus-style = syntax "#D9F0E4"
-    plus-non-emph-style = syntax "#D9F0E4"
-    plus-emph-style = syntax "#A9D2BE"
-    plus-empty-line-marker-style = normal "#D9F0E4"
-    minus-style = syntax "#F8DADF"
-    minus-non-emph-style = syntax "#F8DADF"
-    minus-emph-style = syntax "#E9ACB5"
-    minus-empty-line-marker-style = normal "#F8DADF"
+    plus-style = syntax "#E7F3EE"
+    plus-non-emph-style = syntax "#E7F3EE"
+    plus-emph-style = syntax "#DFEEE7"
+    plus-empty-line-marker-style = normal "#E7F3EE"
+    minus-style = syntax "#F7E8EC"
+    minus-non-emph-style = syntax "#F7E8EC"
+    minus-emph-style = syntax "#F5E0E5"
+    minus-empty-line-marker-style = normal "#F7E8EC"
     zero-style = syntax
     line-numbers = true
     line-numbers-left-style = "#58606E"
@@ -39,7 +39,7 @@
     hunk-header-file-style = bold "#164669"
     hunk-header-line-number-style = bold "#AD3D0A"
     whitespace-error-style = reverse "#B91C2E"
-    blame-palette = "#F5F7F9 #FFFFFF #E3E8EE #D7DFE8 #DCE8F3"
+    blame-palette = "#F5F7F9 #FFFFFF #E3E8EE #DBE3ED #DCE8F3"
     merge-conflict-begin-symbol = ~
     merge-conflict-end-symbol = ~
     merge-conflict-ours-diff-header-style = bold "#164669"

@@ -1,6 +1,6 @@
 # Cyclorama Dawn for Spicetify (Spotify)
 
-Spicetify `color.ini` packs (combined `[Dawn]`/`[Steel]`/`[Day]` file + standalone variants) mapping all 18 standard Spotify UI tokens. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[Spicetify (Spotify)](https://spicetify.app/)** (`Spicetify color.ini`).
+Spicetify `color.ini` packs (combined `[Dawn]`/`[Steel]`/`[Day]` file + standalone variants) mapping all 18 standard Spotify UI tokens. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[Spicetify (Spotify)](https://spicetify.app/)** (`Spicetify color.ini`).
 
 ## Install
 

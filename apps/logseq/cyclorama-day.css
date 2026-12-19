@@ -1,5 +1,5 @@
 /* Cyclorama Day (LX 512 · Light) for Logseq
- * Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+ * Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
  * Copy into <your-graph>/logseq/custom.css
  */
 
@@ -7,7 +7,7 @@
   --ls-primary-background-color: #F5F7F9;
   --ls-secondary-background-color: #FFFFFF;
   --ls-tertiary-background-color: #E3E8EE;
-  --ls-quaternary-background-color: #D7DFE8;
+  --ls-quaternary-background-color: #DBE3ED;
   --ls-table-tr-even-background-color: #FFFFFF;
   --ls-callout-bg-color: #FFFFFF;
   --ls-block-properties-background-color: #FFFFFF;
@@ -30,8 +30,8 @@
   --ls-active-primary-color: #AD3D0A;
   --ls-active-secondary-color: #164669;
   --ls-external-link-color: #164669;
-  --ls-selection-background-color: #C6DAEB;
-  --ls-block-highlight-color: #DCE7F0;
+  --ls-selection-background-color: #DCE7F0;
+  --ls-block-highlight-color: #EBF0F5;
   --ls-page-checkbox-color: #18496B;
   --ls-page-checkbox-border-color: #6E7682;
   --ls-page-blockquote-color: #252A34;

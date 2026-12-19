@@ -46,9 +46,9 @@
     <rect x="242" y="48" width="404" height="276" rx="5" fill="#080A0E" stroke="#27313D" stroke-width="1"/>
     <rect x="254" y="41" width="136" height="13" fill="#050507"/>
     <text x="258" y="51" fill="#FF9254" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">Unstaged · diff</text>
-    <rect x="244" y="106" width="400" height="22" fill="#301218"/>
-    <rect x="244" y="130" width="400" height="22" fill="#0D291E"/>
-    <rect x="244" y="154" width="400" height="22" fill="#0D291E"/>
+    <rect x="244" y="106" width="400" height="22" fill="#1B0C10"/>
+    <rect x="244" y="130" width="400" height="22" fill="#091713"/>
+    <rect x="244" y="154" width="400" height="22" fill="#091713"/>
     <g font-family="ui-monospace,Consolas,monospace" font-size="9.4">
       <text x="254" y="78" fill="#FF9254">@@ -32,4 +32,6 @@ CATEGORY_SPEC = [</text>
       <text x="254" y="98" fill="#8C96A6">   ("CLI &amp; TUI", "cli-tui", [</text>
@@ -57,7 +57,7 @@
       <text x="254" y="169"><tspan fill="#3DDC97" font-weight="700">+    "tmux", "btop", "lazygit", "yazi"</tspan></text>
       <text x="254" y="196" fill="#8C96A6">   ]),</text>
       <text x="254" y="226" fill="#8C96A6"># activeBorderColor: ["#74B8E8", "bold"]</text>
-      <text x="254" y="248" fill="#8C96A6"># selectedLineBgColor: ["#1D3B57"]</text>
+      <text x="254" y="248" fill="#8C96A6"># selectedLineBgColor: ["#15293D"]</text>
       <text x="254" y="270" fill="#8C96A6"># unstagedChangesColor: ["#FF5C6C"]</text>
     </g>
 

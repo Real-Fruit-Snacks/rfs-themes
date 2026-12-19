@@ -4,6 +4,8 @@ Each app has a folder under `apps/` with its settings, three previews, a README 
 
 ## Change a theme
 
+Keep the web selection ink and fill paired. Editors that preserve syntax colors use the separate editor highlights in <code>brand/rfs-editor.json</code>. The checks composite the actual exported layers over normal lines, active lines and diffs before measuring contrast.
+
 1. Locate the app in `CATEGORY_SPEC` in `tools/build_all.py`. Find its generator under `tools/`. Most app files, guides and previews are generated, so make the change at the source.
 2. Use the roles in `tools/rfs_palette.py`. The shared color source is [rfs.tokens.json](brand/rfs.tokens.json). Check all three variants against their actual backgrounds.
 3. Keep installation steps specific. Explain how to preserve existing settings. Where a theme needs several files, list them in the app record so the ZIP contains all of them.
@@ -27,11 +29,19 @@ The Windows gallery preview and both wallpaper sizes use the same drawing in `to
 
 ## Shared artwork
 
-The optional cover build uses [rfs-brand](https://github.com/Real-Fruit-Snacks/rfs-brand) v3.1.0 and its graphics dependencies in a sibling checkout. These commands prepare the artwork and export the README images and social preview.
+The optional cover build uses [rfs-brand](https://github.com/Real-Fruit-Snacks/rfs-brand) v3.3.0 and its graphics dependencies in a sibling checkout. These commands prepare the artwork and export the README images and social preview.
 
 ```sh
 python tools/cover.py
 python ../rfs-brand/tools/make-cover.py docs/assets/cover.toml
 ```
 
-Keep the two SVG covers and dark social image. The other exports are local working files. The gallery uses the Sunrise favicon family from the brand kit.
+Keep the light and dark SVG covers, their still PNGs and the dark social image. The light social preview and intermediate palette drawings are local working files.
+
+The gallery pairs each palette with a 1920 × 1080 WebP still from the [Afterglow collection](https://github.com/Real-Fruit-Snacks/rfs-brand/blob/main/docs/LANDSCAPES.md). These generated stills illustrate the palettes. The Windows pack includes the separate illustrated wallpapers shown in its preview.
+
+The three swatches in docs/icon.svg identify the gallery. Rebuild the browser icon family with the v3.3 generator.
+
+~~~sh
+python ../rfs-brand/tools/make-app-icon.py --svg docs/icon.svg --out docs --favicon-pngs
+~~~

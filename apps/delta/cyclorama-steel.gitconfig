@@ -1,4 +1,4 @@
-# Cyclorama Dawn v3.1.0 — git-delta (Cyclorama Steel)
+# Cyclorama Dawn v3.3.0 — git-delta (Cyclorama Steel)
 # Variant: Cyclorama Steel (LX 263 · Dark · Steel Blue)
 # Author:  Real-Fruit-Snacks
 # Source:  https://github.com/Real-Fruit-Snacks/rfs-themes
@@ -12,14 +12,14 @@
     dark = true
     light = false
     syntax-theme = Cyclorama Steel
-    plus-style = syntax "#0D291E"
-    plus-non-emph-style = syntax "#0D291E"
-    plus-emph-style = syntax "#1A5B40"
-    plus-empty-line-marker-style = normal "#0D291E"
-    minus-style = syntax "#301218"
-    minus-non-emph-style = syntax "#301218"
-    minus-emph-style = syntax "#6E2831"
-    minus-empty-line-marker-style = normal "#301218"
+    plus-style = syntax "#091713"
+    plus-non-emph-style = syntax "#091713"
+    plus-emph-style = syntax "#0B1F18"
+    plus-empty-line-marker-style = normal "#091713"
+    minus-style = syntax "#1B0C10"
+    minus-non-emph-style = syntax "#1B0C10"
+    minus-emph-style = syntax "#240F14"
+    minus-empty-line-marker-style = normal "#1B0C10"
     zero-style = syntax
     line-numbers = true
     line-numbers-left-style = "#8C96A6"

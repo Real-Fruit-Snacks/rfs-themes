@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Cyclorama Steel (LX 263)",
-  "version": "3.1.0",
-  "description": "Cool steel-charcoal dark stage with Steel Blue controls and Beacon Orange highlights. (Cyclorama Dawn v3.1.0 by Real-Fruit-Snacks)",
+  "version": "3.3.0",
+  "description": "Cool steel-charcoal dark stage with Steel Blue controls and Beacon Orange highlights. (Cyclorama Dawn v3.3.0 by Real-Fruit-Snacks)",
   "theme": {
     "colors": {
       "frame": [

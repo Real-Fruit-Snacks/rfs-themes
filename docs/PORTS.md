@@ -104,7 +104,8 @@ The 56 apps use the [same source palette](../brand/rfs.tokens.json). There are 1
 |---|---|
 | `apps/<slug>/` | Self-contained theme port for each application (`themes.json`, native configs/codes, `previews/`, `README.md`) |
 | `apps/manifest.json` | Machine-readable registry of all 56 supported apps and 168 variants |
-| `brand/rfs.tokens.json` | Canonical Cyclorama Dawn tokens synced from `rfs-brand` `v3.1.0` |
+| `brand/rfs.tokens.json` | Canonical Cyclorama Dawn tokens synced from `rfs-brand` `v3.3.0` |
+| `brand/rfs-editor.json` | Editor highlights, cursors and diff borders from the [v3.3 manual](https://real-fruit-snacks.github.io/rfs-brand/#editor-colors) |
 | `tools/` | Zero-dependency Python palette engine, SVG preview renderers, 13 builders, master orchestrator, and CI validator |
 | `docs/` | Interactive Cyclorama Dawn 56-app theme gallery published via GitHub Pages (`docs/assets/catalog.json`) |
 

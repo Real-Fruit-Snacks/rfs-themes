@@ -1,11 +1,11 @@
-# Cyclorama Dawn v3.1.0 — fzf Color Palette (PowerShell / pwsh)
+# Cyclorama Dawn v3.3.0 — fzf Color Palette (PowerShell / pwsh)
 # Variant: Cyclorama Dawn (LX 263 · Dark · Beacon Orange)
 # Author:  Real-Fruit-Snacks
 # Source:  https://github.com/Real-Fruit-Snacks/rfs-themes
 
 $cycloramaFzfColors = @(
   'bg:#050507'
-  'bg+:#3D2B24'
+  'bg+:#2B2220'
   'fg:#D6D8E0'
   'fg+:#F4F5F8'
   'hl:#74B8E8'
