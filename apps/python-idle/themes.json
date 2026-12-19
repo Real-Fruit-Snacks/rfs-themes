@@ -11,7 +11,7 @@
     "Optional: copy the matching `config-main-dawn.cfg`, `config-main-steel.cfg`, or `config-main-day.cfg` `[Theme]` block into `~/.idlerc/config-main.cfg` to activate immediately."
   ],
   "author": "Real-Fruit-Snacks",
-  "brandVersion": "3.1.0",
+  "brandVersion": "3.3.0",
   "primaryFile": "apps/python-idle/config-highlight.cfg",
   "files": [
     {
@@ -55,7 +55,7 @@
       "file": "apps/python-idle/cyclorama-dawn.cfg",
       "copyLang": "ini",
       "copyLabel": "IDLE config-highlight.cfg section",
-      "copySnippet": "[Cyclorama Dawn]\nnormal-foreground = #F4F5F8\nnormal-background = #050507\nkeyword-foreground = #74B8E8\nkeyword-background = #050507\nbuiltin-foreground = #56D4E0\nbuiltin-background = #050507\ncomment-foreground = #8C8F9D\ncomment-background = #050507\nstring-foreground = #FFC247\nstring-background = #050507\ndefinition-foreground = #FF9254\ndefinition-background = #050507\nhilite-foreground = #F4F5F8\nhilite-background = #3D2B24\nbreak-foreground = #F4F5F8\nbreak-background = #4A3619\nhit-foreground = #FFFFFF\nhit-background = #BD4811\nerror-foreground = #FFFFFF\nerror-background = #C92438\ncontext-foreground = #F4F5F8\ncontext-background = #14141A\nlinenumber-foreground = #8C8F9D\nlinenumber-background = #0C0C10\ncursor-foreground = #F06E2B\nstdout-foreground = #74B8E8\nstdout-background = #050507\nstderr-foreground = #FF5C6C\nstderr-background = #050507\nconsole-foreground = #FF9254\nconsole-background = #050507",
+      "copySnippet": "[Cyclorama Dawn]\nnormal-foreground = #F4F5F8\nnormal-background = #050507\nkeyword-foreground = #74B8E8\nkeyword-background = #050507\nbuiltin-foreground = #56D4E0\nbuiltin-background = #050507\ncomment-foreground = #8C8F9D\ncomment-background = #050507\nstring-foreground = #FFC247\nstring-background = #050507\ndefinition-foreground = #FF9254\ndefinition-background = #050507\nhilite-foreground = #F4F5F8\nhilite-background = #2B2220\nbreak-foreground = #F4F5F8\nbreak-background = #2C2113\nhit-foreground = #FFFFFF\nhit-background = #BD4811\nerror-foreground = #FFFFFF\nerror-background = #C92438\ncontext-foreground = #F4F5F8\ncontext-background = #14141A\nlinenumber-foreground = #8C8F9D\nlinenumber-background = #0C0C10\ncursor-foreground = #FF9254\nstdout-foreground = #74B8E8\nstdout-background = #050507\nstderr-foreground = #FF5C6C\nstderr-background = #050507\nconsole-foreground = #FF9254\nconsole-background = #050507",
       "swatches": [
         {
           "label": "Background",
@@ -94,7 +94,7 @@
       "file": "apps/python-idle/cyclorama-steel.cfg",
       "copyLang": "ini",
       "copyLabel": "IDLE config-highlight.cfg section",
-      "copySnippet": "[Cyclorama Steel]\nnormal-foreground = #F4F5F8\nnormal-background = #050507\nkeyword-foreground = #74B8E8\nkeyword-background = #050507\nbuiltin-foreground = #56D4E0\nbuiltin-background = #050507\ncomment-foreground = #8C96A6\ncomment-background = #050507\nstring-foreground = #FFC247\nstring-background = #050507\ndefinition-foreground = #FF9254\ndefinition-background = #050507\nhilite-foreground = #F4F5F8\nhilite-background = #1D3B57\nbreak-foreground = #F4F5F8\nbreak-background = #3B3117\nhit-foreground = #FFFFFF\nhit-background = #18496B\nerror-foreground = #FFFFFF\nerror-background = #C92438\ncontext-foreground = #F4F5F8\ncontext-background = #131820\nlinenumber-foreground = #8C96A6\nlinenumber-background = #0C0C10\ncursor-foreground = #74B8E8\nstdout-foreground = #FF9254\nstdout-background = #050507\nstderr-foreground = #FF5C6C\nstderr-background = #050507\nconsole-foreground = #74B8E8\nconsole-background = #050507",
+      "copySnippet": "[Cyclorama Steel]\nnormal-foreground = #F4F5F8\nnormal-background = #050507\nkeyword-foreground = #74B8E8\nkeyword-background = #050507\nbuiltin-foreground = #56D4E0\nbuiltin-background = #050507\ncomment-foreground = #8C96A6\ncomment-background = #050507\nstring-foreground = #FFC247\nstring-background = #050507\ndefinition-foreground = #FF9254\ndefinition-background = #050507\nhilite-foreground = #F4F5F8\nhilite-background = #15293D\nbreak-foreground = #F4F5F8\nbreak-background = #231E11\nhit-foreground = #FFFFFF\nhit-background = #18496B\nerror-foreground = #FFFFFF\nerror-background = #C92438\ncontext-foreground = #F4F5F8\ncontext-background = #131820\nlinenumber-foreground = #8C96A6\nlinenumber-background = #0C0C10\ncursor-foreground = #74B8E8\nstdout-foreground = #FF9254\nstdout-background = #050507\nstderr-foreground = #FF5C6C\nstderr-background = #050507\nconsole-foreground = #74B8E8\nconsole-background = #050507",
       "swatches": [
         {
           "label": "Background",
@@ -133,7 +133,7 @@
       "file": "apps/python-idle/cyclorama-day.cfg",
       "copyLang": "ini",
       "copyLabel": "IDLE config-highlight.cfg section",
-      "copySnippet": "[Cyclorama Day]\nnormal-foreground = #0D1016\nnormal-background = #F5F7F9\nkeyword-foreground = #164669\nkeyword-background = #F5F7F9\nbuiltin-foreground = #0E6674\nbuiltin-background = #F5F7F9\ncomment-foreground = #58606E\ncomment-background = #F5F7F9\nstring-foreground = #885800\nstring-background = #F5F7F9\ndefinition-foreground = #AD3D0A\ndefinition-background = #F5F7F9\nhilite-foreground = #0D1016\nhilite-background = #C6DAEB\nbreak-foreground = #0D1016\nbreak-background = #F5DFB0\nhit-foreground = #FFFFFF\nhit-background = #18496B\nerror-foreground = #FFFFFF\nerror-background = #B91C2E\ncontext-foreground = #0D1016\ncontext-background = #E3E8EE\nlinenumber-foreground = #58606E\nlinenumber-background = #FFFFFF\ncursor-foreground = #AD3D0A\nstdout-foreground = #164669\nstdout-background = #F5F7F9\nstderr-foreground = #B91C2E\nstderr-background = #F5F7F9\nconsole-foreground = #AD3D0A\nconsole-background = #F5F7F9",
+      "copySnippet": "[Cyclorama Day]\nnormal-foreground = #0D1016\nnormal-background = #F5F7F9\nkeyword-foreground = #164669\nkeyword-background = #F5F7F9\nbuiltin-foreground = #0E6674\nbuiltin-background = #F5F7F9\ncomment-foreground = #58606E\ncomment-background = #F5F7F9\nstring-foreground = #885800\nstring-background = #F5F7F9\ndefinition-foreground = #AD3D0A\ndefinition-background = #F5F7F9\nhilite-foreground = #0D1016\nhilite-background = #DCE7F0\nbreak-foreground = #0D1016\nbreak-background = #F5E9CE\nhit-foreground = #FFFFFF\nhit-background = #18496B\nerror-foreground = #FFFFFF\nerror-background = #B91C2E\ncontext-foreground = #0D1016\ncontext-background = #E3E8EE\nlinenumber-foreground = #58606E\nlinenumber-background = #FFFFFF\ncursor-foreground = #AD3D0A\nstdout-foreground = #164669\nstdout-background = #F5F7F9\nstderr-foreground = #B91C2E\nstderr-background = #F5F7F9\nconsole-foreground = #AD3D0A\nconsole-background = #F5F7F9",
       "swatches": [
         {
           "label": "Background",

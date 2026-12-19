@@ -1,6 +1,6 @@
 # Cyclorama Dawn for k9s
 
-Full k9s YAML skins defining `body`, `prompt`, `info`, `help`, `dialog`, `frame` (borders, menus, crumbs, status, title), and `views` (charts, tables, xray, yaml, logs). Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[k9s](https://k9scli.io/)** (`k9s YAML Skin`).
+Full k9s YAML skins defining `body`, `prompt`, `info`, `help`, `dialog`, `frame` (borders, menus, crumbs, status, title), and `views` (charts, tables, xray, yaml, logs). Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[k9s](https://k9scli.io/)** (`k9s YAML Skin`).
 
 ## Install
 

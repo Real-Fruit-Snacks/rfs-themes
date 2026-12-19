@@ -1,5 +1,5 @@
 # Cyclorama Steel (LX 263 · Dark) for btop++
-# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 
 # Main background, empty for terminal default
 theme[main_bg]="#050507"

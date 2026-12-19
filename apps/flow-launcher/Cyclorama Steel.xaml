@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Cyclorama Steel (LX 263 · Steel Blue) — Flow Launcher WPF XAML Theme
-  Author: Real-Fruit-Snacks · Cyclorama Dawn v3.1.0
+  Author: Real-Fruit-Snacks · Cyclorama Dawn v3.3.0
   Source: https://github.com/Real-Fruit-Snacks/rfs-themes
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -18,7 +18,7 @@
         <Setter Property="Background" Value="#FF131820" />
         <Setter Property="Foreground" Value="#FFF4F5F8" />
         <Setter Property="CaretBrush" Value="#FF74B8E8" />
-        <Setter Property="SelectionBrush" Value="#FF1D3B57" />
+        <Setter Property="SelectionBrush" Value="#FF15293D" />
         <Setter Property="BorderBrush" Value="#FF27313D" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="FontSize" Value="24" />
@@ -30,7 +30,7 @@
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="#FFF4F5F8" />
         <Setter Property="CaretBrush" Value="#FF74B8E8" />
-        <Setter Property="SelectionBrush" Value="#FF1D3B57" />
+        <Setter Property="SelectionBrush" Value="#FF15293D" />
     </Style>
 
     <!-- Autocomplete Suggestion Overlay -->

@@ -1,7 +1,7 @@
 /**
  * @name Cyclorama Day
  * @author Real-Fruit-Snacks
- * @version 3.1.0
+ * @version 3.3.0
  * @description Crisp #F5F7F9 Alabaster Day light workspace with white panels, burnt Beacon links, and Steel buttons. (LX 512 · Alabaster Day)
  * @source https://github.com/Real-Fruit-Snacks/rfs-themes
  * @website https://real-fruit-snacks.github.io/rfs-themes/
@@ -14,11 +14,11 @@
   --bg-overlay-chat: #F5F7F9;
   --bg-overlay-home: #F5F7F9;
   --bg-overlay-selected: #F5E8E2;
-  --bg-overlay-hover: rgba(215, 223, 232, 0.45);
+  --bg-overlay-hover: rgba(219, 227, 237, 0.45);
   --bg-overlay-active: rgba(173, 61, 10, 0.14);
   --bg-overlay-1: #FFFFFF;
   --bg-overlay-2: #E3E8EE;
-  --bg-overlay-3: #D7DFE8;
+  --bg-overlay-3: #DBE3ED;
   --bg-overlay-4: #EAEEF2;
 
   /* Core Backgrounds */
@@ -31,7 +31,7 @@
   --background-nested-floating: #E3E8EE;
   --background-mobile-primary: #F5F7F9;
   --background-mobile-secondary: #FFFFFF;
-  --background-modifier-hover: rgba(215, 223, 232, 0.45);
+  --background-modifier-hover: rgba(219, 227, 237, 0.45);
   --background-modifier-active: rgba(173, 61, 10, 0.14);
   --background-modifier-selected: #F5E8E2;
   --background-modifier-accent: #C8D0DA;
@@ -102,8 +102,8 @@
 }
 
 .theme-light ::selection {
-  background-color: #C6DAEB;
-  color: #0D1016;
+  background-color: #164669;
+  color: #FFFFFF;
 }
 
 .theme-light [class*="embedFull"] {

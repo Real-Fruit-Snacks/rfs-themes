@@ -26,13 +26,13 @@
 				<key>lineHighlight</key>
 				<string>#E3E8EE</string>
 				<key>selection</key>
-				<string>#C6DAEB</string>
+				<string>#DCE7F0</string>
 				<key>selectionBorder</key>
 				<string>#6E7682</string>
 				<key>inactiveSelection</key>
-				<string>#DCE7F0</string>
+				<string>#EBF0F5</string>
 				<key>findHighlight</key>
-				<string>#F5DFB0</string>
+				<string>#F5E9CE</string>
 				<key>findHighlightForeground</key>
 				<string>#0D1016</string>
 				<key>gutter</key>

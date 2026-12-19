@@ -1,5 +1,5 @@
 # Cyclorama Steel (LX 263 · Dark) for Helix Editor
-# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 
 # Syntax highlighting (Tree-sitter scopes)
 "attribute" = { fg = "parameter" }
@@ -137,8 +137,8 @@ warning = "#FFC247"
 fault = "#FF5C6C"
 fault_fill = "#C92438"
 cyan = "#56D4E0"
-selection_bg = "#15293D"
-selection_active = "#1D3B57"
+selection_bg = "#0F1C29"
+selection_active = "#15293D"
 cursor = "#74B8E8"
 cursor_text = "#050507"
 keyword = "#74B8E8"

@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>dev.realfruitsnacks.themes.cyclorama-dawn</id>
   <name>Cyclorama Dawn Theme</name>
-  <version>3.1.0</version>
+  <version>3.3.0</version>
   <vendor url="https://github.com/Real-Fruit-Snacks/rfs-themes">Real-Fruit-Snacks</vendor>
   <description><![CDATA[
     Cyclorama Dawn (Steel &amp; Beacon Orange) WCAG AA color themes for JetBrains IDEs:

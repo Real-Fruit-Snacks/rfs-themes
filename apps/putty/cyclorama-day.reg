@@ -1,7 +1,7 @@
 Windows Registry Editor Version 5.00
 
 ; Cyclorama Day (LX 512 · Light) for PuTTY
-; Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+; Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 ; Creates a saved session named 'Cyclorama Day'. Replace 'Cyclorama%20Day' with 'Default%20Settings' to update defaults.
 
 [HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\Cyclorama%20Day]

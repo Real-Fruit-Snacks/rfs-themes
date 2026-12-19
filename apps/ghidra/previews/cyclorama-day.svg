@@ -22,7 +22,7 @@
     <rect x="10" y="46" width="326" height="24" rx="5" fill="#FFFFFF"/>
     <line x1="10" y1="70" x2="336" y2="70" stroke="#C8D0DA" stroke-width="1"/>
     <text x="22" y="61.5" fill="#AD3D0A" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">Listing: verify_sig.elf</text>
-    <rect x="12" y="128" width="322" height="21" fill="#C6DAEB"/>
+    <rect x="12" y="128" width="322" height="21" fill="#DCE7F0"/>
     <g font-family="ui-monospace,Consolas,monospace" font-size="8.8">
       <text x="18" y="92"><tspan fill="#58606E">; FUN_001011a0 (XREF: main+0x1c)</tspan></text>
       <text x="18" y="114"><tspan fill="#58606E">001011a0</tspan> <tspan fill="#474D59">55</tspan>          <tspan fill="#164669" font-weight="700">PUSH</tspan>   <tspan fill="#943207">RBP</tspan></text>
@@ -41,7 +41,7 @@
     <rect x="344" y="46" width="306" height="24" rx="5" fill="#FFFFFF"/>
     <line x1="344" y1="70" x2="650" y2="70" stroke="#C8D0DA" stroke-width="1"/>
     <text x="356" y="61.5" fill="#164669" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">Decompile: verify_sig</text>
-    <rect x="346" y="152" width="302" height="20" fill="#DCE7F0"/>
+    <rect x="346" y="152" width="302" height="20" fill="#EBF0F5"/>
     <g font-family="ui-monospace,Consolas,monospace" font-size="9.2">
       <text x="356" y="96"><tspan fill="#0E6674">bool </tspan><tspan fill="#AD3D0A" font-weight="700">verify_sig</tspan><tspan fill="#474D59">(</tspan><tspan fill="#0E6674">byte *</tspan><tspan fill="#943207">buf</tspan><tspan fill="#474D59">, </tspan><tspan fill="#0E6674">size_t </tspan><tspan fill="#943207">len</tspan><tspan fill="#474D59">)</tspan></text>
       <text x="356" y="118" fill="#474D59">&#123;</text>

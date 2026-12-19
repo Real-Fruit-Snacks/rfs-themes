@@ -1,6 +1,6 @@
 # Cyclorama Dawn for KDE Konsole
 
-KDE Konsole `.colorscheme` packs with complete `Background`/`Foreground` + `Color0..7` Normal, Faint, and Intense RGB tables. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[KDE Konsole](https://konsole.kde.org/)** (`Konsole .colorscheme INI`).
+KDE Konsole `.colorscheme` packs with complete `Background`/`Foreground` + `Color0..7` Normal, Faint, and Intense RGB tables. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[KDE Konsole](https://konsole.kde.org/)** (`Konsole .colorscheme INI`).
 
 ## Install
 
@@ -21,7 +21,7 @@ KDE Konsole `.colorscheme` packs with complete `Background`/`Foreground` + `Colo
 
 | Variant | Lighting Cue | Mode | Background | Foreground | Cursor |
 |---|---|---|---|---|---|
-| **Cyclorama Dawn** | `LX 263` | Dark | `#050507` | `#F4F5F8` | `#F06E2B` |
+| **Cyclorama Dawn** | `LX 263` | Dark | `#050507` | `#F4F5F8` | `#FF9254` |
 | **Cyclorama Steel** | `LX 263` | Dark | `#050507` | `#F4F5F8` | `#74B8E8` |
 | **Cyclorama Day** | `LX 512` | Light | `#F5F7F9` | `#0D1016` | `#AD3D0A` |
 

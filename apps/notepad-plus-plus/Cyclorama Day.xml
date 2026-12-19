@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- Cyclorama Day (LX 512 LIGHT) for Notepad++ 8.x · Cyclorama Dawn v3.1.0 -->
+<!-- Cyclorama Day (LX 512 LIGHT) for Notepad++ 8.x · Cyclorama Dawn v3.3.0 -->
 <NotepadPlus>
     <LexerStyles>
         <LexerType name="c" desc="C" ext="">
@@ -109,7 +109,7 @@
             <WordsStyle name="IDENTIFIER" styleID="17" fgColor="0D1016" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" />
             <WordsStyle name="LIFETIME" styleID="18" fgColor="943207" bgColor="F5F7F9" fontName="" fontStyle="2" fontSize="" />
             <WordsStyle name="MACRO" styleID="19" fgColor="AD3D0A" bgColor="F5F7F9" fontName="" fontStyle="1" fontSize="" />
-            <WordsStyle name="LEXICAL ERROR" styleID="20" fgColor="B91C2E" bgColor="F8DADF" fontName="" fontStyle="1" fontSize="" />
+            <WordsStyle name="LEXICAL ERROR" styleID="20" fgColor="B91C2E" bgColor="F7E8EC" fontName="" fontStyle="1" fontSize="" />
             <WordsStyle name="BYTE STRING" styleID="21" fgColor="885800" bgColor="F5F7F9" fontName="" fontStyle="2" fontSize="" />
             <WordsStyle name="RAW BYTE STRING" styleID="22" fgColor="885800" bgColor="F5F7F9" fontName="" fontStyle="2" fontSize="" />
             <WordsStyle name="BYTE CHARACTER" styleID="23" fgColor="885800" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" />
@@ -167,7 +167,7 @@
         </LexerType>
         <LexerType name="bash" desc="bash" ext="">
             <WordsStyle name="DEFAULT" styleID="0" fgColor="0D1016" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" />
-            <WordsStyle name="ERROR" styleID="1" fgColor="B91C2E" bgColor="F8DADF" fontName="" fontStyle="1" fontSize="" />
+            <WordsStyle name="ERROR" styleID="1" fgColor="B91C2E" bgColor="F7E8EC" fontName="" fontStyle="1" fontSize="" />
             <WordsStyle name="INSTRUCTION WORD" styleID="4" fgColor="164669" bgColor="F5F7F9" fontName="" fontStyle="1" fontSize="" keywordClass="instre1" />
             <WordsStyle name="NUMBER" styleID="3" fgColor="127247" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" />
             <WordsStyle name="STRING" styleID="5" fgColor="885800" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" />
@@ -247,7 +247,7 @@
             <WordsStyle name="DEFAULT" styleID="0" fgColor="0D1016" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" />
             <WordsStyle name="NUMBER" styleID="1" fgColor="127247" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" />
             <WordsStyle name="STRING" styleID="2" fgColor="885800" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" />
-            <WordsStyle name="STRING EOL" styleID="3" fgColor="B91C2E" bgColor="F8DADF" fontName="" fontStyle="0" fontSize="" />
+            <WordsStyle name="STRING EOL" styleID="3" fgColor="B91C2E" bgColor="F7E8EC" fontName="" fontStyle="0" fontSize="" />
             <WordsStyle name="PROPERTY NAME" styleID="4" fgColor="1F547A" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" />
             <WordsStyle name="ESCAPE SEQUENCE" styleID="5" fgColor="6B38B8" bgColor="F5F7F9" fontName="" fontStyle="1" fontSize="" />
             <WordsStyle name="LINE COMMENT" styleID="6" fgColor="58606E" bgColor="F5F7F9" fontName="" fontStyle="2" fontSize="" />
@@ -257,7 +257,7 @@
             <WordsStyle name="COMPACT IRI" styleID="10" fgColor="0E6674" bgColor="F5F7F9" fontName="" fontStyle="1" fontSize="" />
             <WordsStyle name="KEYWORD" styleID="11" fgColor="164669" bgColor="F5F7F9" fontName="" fontStyle="1" fontSize="" keywordClass="instre1" />
             <WordsStyle name="LD KEYWORD" styleID="12" fgColor="6B38B8" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" keywordClass="instre2" />
-            <WordsStyle name="ERROR" styleID="13" fgColor="B91C2E" bgColor="F8DADF" fontName="" fontStyle="1" fontSize="" />
+            <WordsStyle name="ERROR" styleID="13" fgColor="B91C2E" bgColor="F7E8EC" fontName="" fontStyle="1" fontSize="" />
         </LexerType>
         <LexerType name="yaml" desc="YAML" ext="">
             <WordsStyle name="DEFAULT" styleID="0" fgColor="0D1016" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" />
@@ -268,7 +268,7 @@
             <WordsStyle name="REFERENCE" styleID="5" fgColor="6B38B8" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" />
             <WordsStyle name="DOCUMENT" styleID="6" fgColor="AD3D0A" bgColor="F5F7F9" fontName="" fontStyle="1" fontSize="" />
             <WordsStyle name="TEXT" styleID="7" fgColor="885800" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" />
-            <WordsStyle name="ERROR" styleID="8" fgColor="B91C2E" bgColor="F8DADF" fontName="" fontStyle="2" fontSize="" />
+            <WordsStyle name="ERROR" styleID="8" fgColor="B91C2E" bgColor="F7E8EC" fontName="" fontStyle="2" fontSize="" />
         </LexerType>
         <LexerType name="html" desc="HTML" ext="">
             <WordsStyle name="DEFAULT" styleID="0" fgColor="0D1016" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" />
@@ -402,8 +402,8 @@
             <WordsStyle name="COMMAND" styleID="2" fgColor="164669" bgColor="F5F7F9" fontName="" fontStyle="1" fontSize="" />
             <WordsStyle name="HEADER" styleID="3" fgColor="AD3D0A" bgColor="FFFFFF" fontName="" fontStyle="1" fontSize="" />
             <WordsStyle name="POSITION" styleID="4" fgColor="164669" bgColor="DCE8F3" fontName="" fontStyle="1" fontSize="" />
-            <WordsStyle name="DELETED" styleID="5" fgColor="B91C2E" bgColor="F8DADF" fontName="" fontStyle="0" fontSize="" />
-            <WordsStyle name="ADDED" styleID="6" fgColor="127247" bgColor="D9F0E4" fontName="" fontStyle="0" fontSize="" />
+            <WordsStyle name="DELETED" styleID="5" fgColor="B91C2E" bgColor="F7E8EC" fontName="" fontStyle="0" fontSize="" />
+            <WordsStyle name="ADDED" styleID="6" fgColor="127247" bgColor="E7F3EE" fontName="" fontStyle="0" fontSize="" />
         </LexerType>
         <LexerType name="batch" desc="Batch" ext="">
             <WordsStyle name="DEFAULT" styleID="0" fgColor="0D1016" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" />
@@ -422,10 +422,10 @@
         <WidgetStyle name="Default Style" styleID="32" fgColor="0D1016" bgColor="F5F7F9" fontName="Consolas" fontStyle="0" fontSize="10" />
         <WidgetStyle name="Indent guideline style" styleID="37" fgColor="C8D0DA" bgColor="F5F7F9" fontName="" fontStyle="0" fontSize="" />
         <WidgetStyle name="Brace highlight style" styleID="34" fgColor="AD3D0A" bgColor="E3E8EE" fontName="" fontStyle="1" fontSize="" />
-        <WidgetStyle name="Bad brace colour" styleID="35" fgColor="B91C2E" bgColor="F8DADF" fontName="" fontStyle="1" fontSize="" />
+        <WidgetStyle name="Bad brace colour" styleID="35" fgColor="B91C2E" bgColor="F7E8EC" fontName="" fontStyle="1" fontSize="" />
         <WidgetStyle name="Current line background colour" styleID="0" bgColor="E3E8EE" />
-        <WidgetStyle name="Selected text colour" styleID="0" fgColor="0D1016" bgColor="C6DAEB" />
-        <WidgetStyle name="Multi-selected text color" styleID="0" bgColor="DCE7F0" />
+        <WidgetStyle name="Selected text colour" styleID="0" fgColor="0D1016" bgColor="DCE7F0" />
+        <WidgetStyle name="Multi-selected text color" styleID="0" bgColor="EBF0F5" />
         <WidgetStyle name="Caret colour" styleID="2069" fgColor="AD3D0A" />
         <WidgetStyle name="Multi-edit carets color" styleID="0" fgColor="164669" />
         <WidgetStyle name="Edge colour" styleID="0" fgColor="CFD5DC" />
@@ -441,7 +441,7 @@
         <WidgetStyle name="Fold margin" styleID="0" fgColor="FFFFFF" bgColor="EAEEF2" />
         <WidgetStyle name="White space symbol" styleID="0" fgColor="6E7682" />
         <WidgetStyle name="Smart Highlighting" styleID="29" bgColor="DCE7F0" />
-        <WidgetStyle name="Find Mark Style" styleID="31" bgColor="F5DFB0" />
+        <WidgetStyle name="Find Mark Style" styleID="31" bgColor="F5E9CE" />
         <WidgetStyle name="Find status: Not found" styleID="0" fgColor="B91C2E" />
         <WidgetStyle name="Find status: Message" styleID="0" fgColor="164669" />
         <WidgetStyle name="Find status: Search end reached" styleID="0" fgColor="127247" />
@@ -450,8 +450,8 @@
         <WidgetStyle name="Mark Style 3" styleID="23" bgColor="E7B2B8" />
         <WidgetStyle name="Mark Style 4" styleID="22" bgColor="B0C0CC" />
         <WidgetStyle name="Mark Style 5" styleID="21" bgColor="CDBBE7" />
-        <WidgetStyle name="Incremental highlight all" styleID="28" bgColor="F5DFB0" />
-        <WidgetStyle name="Tags match highlighting" styleID="27" bgColor="DCE7F0" />
+        <WidgetStyle name="Incremental highlight all" styleID="28" bgColor="F5E9CE" />
+        <WidgetStyle name="Tags match highlighting" styleID="27" bgColor="EBF0F5" />
         <WidgetStyle name="Tags attribute" styleID="26" bgColor="E3E8EE" />
         <WidgetStyle name="Active tab focused indicator" styleID="0" fgColor="AD3D0A" />
         <WidgetStyle name="Active tab unfocused indicator" styleID="0" fgColor="164669" />

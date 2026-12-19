@@ -1,5 +1,5 @@
 // Cyclorama Day (LX 512 · Light) for Zellij (v0.41+ component KDL schema)
-// Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+// Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 
 themes {
     cyclorama-day {
@@ -28,10 +28,10 @@ themes {
             emphasis_3 107 56 184
         }
         ribbon_selected {
-            base 255 255 255
-            background 24 73 107
+            base 13 16 22
+            background 220 231 240
             emphasis_0 136 88 0
-            emphasis_1 255 255 255
+            emphasis_1 13 16 22
             emphasis_2 18 114 71
             emphasis_3 14 102 116
         }
@@ -53,7 +53,7 @@ themes {
         }
         table_cell_selected {
             base 13 16 22
-            background 198 218 235
+            background 220 231 240
             emphasis_0 173 61 10
             emphasis_1 14 102 116
             emphasis_2 18 114 71
@@ -68,10 +68,10 @@ themes {
             emphasis_3 107 56 184
         }
         list_selected {
-            base 255 255 255
-            background 24 73 107
+            base 13 16 22
+            background 220 231 240
             emphasis_0 136 88 0
-            emphasis_1 255 255 255
+            emphasis_1 13 16 22
             emphasis_2 18 114 71
             emphasis_3 14 102 116
         }
@@ -103,7 +103,7 @@ themes {
             base 18 114 71
             background 245 247 249
             emphasis_0 14 102 116
-            emphasis_1 245 247 249
+            emphasis_1 13 16 22
             emphasis_2 18 114 71
             emphasis_3 22 70 105
         }
@@ -111,7 +111,7 @@ themes {
             base 185 28 46
             background 245 247 249
             emphasis_0 136 88 0
-            emphasis_1 245 247 249
+            emphasis_1 13 16 22
             emphasis_2 185 28 46
             emphasis_3 107 56 184
         }

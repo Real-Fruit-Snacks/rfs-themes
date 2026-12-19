@@ -28,7 +28,7 @@
 
     <!-- Col 1: Parent (x=10..146) -->
     <rect x="10" y="68" width="136" height="248" rx="4" fill="#0C0C10" stroke="#2A2C35" stroke-width="1"/>
-    <rect x="14" y="76" width="128" height="22" rx="3" fill="#2B2220"/>
+    <rect x="14" y="76" width="128" height="22" rx="3" fill="#181414"/>
     <g font-family="ui-monospace,Consolas,monospace" font-size="9.2">
       <text x="22" y="91" fill="#74B8E8" font-weight="700">apps/</text>
       <text x="22" y="115" fill="#74B8E8">brand/</text>

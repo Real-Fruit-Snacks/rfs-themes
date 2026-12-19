@@ -1,5 +1,5 @@
 /* Cyclorama Steel (LX 263 · Dark) for Logseq
- * Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+ * Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
  * Copy into <your-graph>/logseq/custom.css
  */
 
@@ -30,8 +30,8 @@
   --ls-active-primary-color: #74B8E8;
   --ls-active-secondary-color: #FF9254;
   --ls-external-link-color: #FF9254;
-  --ls-selection-background-color: #1D3B57;
-  --ls-block-highlight-color: #15293D;
+  --ls-selection-background-color: #15293D;
+  --ls-block-highlight-color: #0F1C29;
   --ls-page-checkbox-color: #18496B;
   --ls-page-checkbox-border-color: #637284;
   --ls-page-blockquote-color: #D6DCE4;

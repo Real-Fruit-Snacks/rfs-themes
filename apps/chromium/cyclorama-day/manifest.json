@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Cyclorama Day (LX 512)",
-  "version": "3.1.0",
-  "description": "Crisp #F5F7F9 Alabaster Day light workspace with white panels, burnt Beacon links, and Steel buttons. (Cyclorama Dawn v3.1.0 by Real-Fruit-Snacks)",
+  "version": "3.3.0",
+  "description": "Crisp #F5F7F9 Alabaster Day light workspace with white panels, burnt Beacon links, and Steel buttons. (Cyclorama Dawn v3.3.0 by Real-Fruit-Snacks)",
   "theme": {
     "colors": {
       "frame": [
@@ -16,9 +16,9 @@
         234
       ],
       "frame_incognito": [
-        225,
-        231,
-        237
+        227,
+        233,
+        240
       ],
       "toolbar": [
         255,

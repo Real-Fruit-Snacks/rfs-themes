@@ -27,7 +27,7 @@
       <text x="26" y="118"><tspan fill="#127247" font-weight="700">[ok]</tspan><tspan fill="#0D1016"> test contrast::wcag_aa ... </tspan><tspan fill="#127247">ok</tspan></text>
       <text x="26" y="140"><tspan fill="#127247" font-weight="700">[ok]</tspan><tspan fill="#0D1016"> test tokens::oklab_sync ... </tspan><tspan fill="#127247">ok</tspan></text>
       <text x="26" y="162"><tspan fill="#885800" font-weight="700">[i] </tspan><tspan fill="#252A34"> 168 variants · 0 warnings</tspan></text>
-      <rect x="24" y="182" width="348" height="22" rx="3" fill="#C6DAEB"/>
+      <rect x="24" y="182" width="348" height="22" rx="3" fill="#DCE7F0"/>
       <text x="30" y="196.5" fill="#0D1016" font-weight="700">COPY MODE  [42/128]  selection active</text>
       <text x="26" y="228"><tspan fill="#164669" font-weight="700">kali@lab</tspan><tspan fill="#474D59">:</tspan><tspan fill="#0E6674">~/rfs-themes</tspan><tspan fill="#AD3D0A" font-weight="700"> $</tspan></text>
       <rect x="172" y="217" width="7" height="14" fill="#AD3D0A"/>

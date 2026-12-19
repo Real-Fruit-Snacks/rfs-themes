@@ -1,6 +1,6 @@
 # Cyclorama Dawn for lsd
 
-Official `lsd` `colors.yaml` themes covering user, group, permissions, dates, file sizes, inodes, links, tree edges, and git status. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.1.0**) for **[lsd](https://github.com/lsd-rs/lsd)** (`lsd colors.yaml`).
+Official `lsd` `colors.yaml` themes covering user, group, permissions, dates, file sizes, inodes, links, tree edges, and git status. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[lsd](https://github.com/lsd-rs/lsd)** (`lsd colors.yaml`).
 
 ## Install
 

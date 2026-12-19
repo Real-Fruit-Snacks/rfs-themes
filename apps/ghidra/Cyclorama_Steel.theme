@@ -1,5 +1,5 @@
 # Cyclorama Steel (LX 263 · Dark) for Ghidra 10.3+ / 11+
-# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 # Import via Edit -> Theme -> Import, or copy to ~/.ghidra/.ghidra_<version>/themes/
 
 name = Cyclorama Steel
@@ -33,12 +33,12 @@ color.bg.control = color.palette.rfs.surface
 color.bg.table = color.palette.rfs.bg
 color.bg.table.row = color.palette.rfs.bg
 color.bg.table.row.alt = color.palette.rfs.surface
-color.bg.table.selected = #1D3B57
+color.bg.table.selected = #15293D
 color.bg.tree = color.palette.rfs.surface
 color.bg.tree.selected = color.palette.rfs.accent.fill
 color.bg.currentline = color.palette.rfs.raised
-color.bg.selection = #1D3B57
-color.bg.find = #3B3117
+color.bg.selection = #15293D
+color.bg.find = #231E11
 color.bg.tooltip = color.palette.rfs.surface
 color.border = color.palette.rfs.border
 color.fg = color.palette.rfs.text
@@ -49,9 +49,9 @@ color.fg.selected = #FFFFFF
 
 # Decompiler View
 color.bg.decompiler = color.palette.rfs.code
-color.bg.decompiler.current.variable = #1D3B57
-color.bg.decompiler.highlights.default = #15293D
-color.bg.decompiler.highlights.find = #3B3117
+color.bg.decompiler.current.variable = #15293D
+color.bg.decompiler.highlights.default = #0F1C29
+color.bg.decompiler.highlights.find = #231E11
 color.fg.decompiler = color.palette.rfs.text
 color.fg.decompiler.comment = #8C96A6
 color.fg.decompiler.constant = #3DDC97

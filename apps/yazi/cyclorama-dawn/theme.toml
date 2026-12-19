@@ -1,10 +1,10 @@
 # Cyclorama Dawn (LX 263 · Dark) for Yazi (v25+)
-# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 
 [mgr]
 cwd = { fg = "#56D4E0", bold = true }
 hovered = { fg = "#FFFFFF", bg = "#BD4811", bold = true }
-preview_hovered = { bg = "#3D2B24", underline = true }
+preview_hovered = { bg = "#2B2220", underline = true }
 find_keyword = { fg = "#FFC247", bold = true, italic = true, underline = true }
 find_position = { fg = "#C996F5", bg = "reset", bold = true, italic = true }
 symlink_target = { fg = "#56D4E0", italic = true }
@@ -66,7 +66,7 @@ btn_no = { fg = "#F4F5F8", bg = "#14141A" }
 border = { fg = "#74B8E8" }
 title = { fg = "#74B8E8", bold = true }
 tbl_col = { fg = "#56D4E0" }
-tbl_cell = { fg = "#F4F5F8", bg = "#3D2B24" }
+tbl_cell = { fg = "#F4F5F8", bg = "#2B2220" }
 
 [notify]
 title_info = { fg = "#74B8E8", bold = true }
@@ -82,7 +82,7 @@ inactive = { fg = "#D6D8E0" }
 border = { fg = "#FF9254" }
 title = { fg = "#FF9254", bold = true }
 value = { fg = "#F4F5F8" }
-selected = { bg = "#3D2B24" }
+selected = { bg = "#2B2220" }
 
 [cmp]
 border = { fg = "#74B8E8" }
@@ -107,7 +107,7 @@ rules = [
   { mime = "{audio,video}/*", fg = "#C996F5" },
   { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#FF5C6C" },
   { mime = "application/{pdf,doc,rtf}", fg = "#3DDC97" },
-  { name = "*", is = "orphan", fg = "#FF5C6C", bg = "#301218" },
+  { name = "*", is = "orphan", fg = "#FF5C6C", bg = "#1B0C10" },
   { name = "*", is = "exec", fg = "#3DDC97", bold = true },
   { name = "*", is = "link", fg = "#56D4E0" },
   { name = "*/", fg = "#74B8E8", bold = true },

@@ -22,11 +22,11 @@
         <text x="630" y="70" text-anchor="end" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="9">@@ -42,6 +42,7 @@ fn palette()</text>
 
         <rect x="18" y="88" width="624" height="240" rx="6" fill="#EEF2F5" stroke="#C8D0DA" stroke-width="1"/>
-        <rect x="19" y="138" width="622" height="24" fill="#F8DADF"/>
-        <rect x="19" y="162" width="622" height="24" fill="#F8DADF"/>
-        <rect x="19" y="186" width="622" height="24" fill="#D9F0E4"/>
-        <rect x="19" y="210" width="622" height="24" fill="#D9F0E4"/>
-        <rect x="19" y="234" width="622" height="24" fill="#D9F0E4"/>
+        <rect x="19" y="138" width="622" height="24" fill="#F7E8EC"/>
+        <rect x="19" y="162" width="622" height="24" fill="#F7E8EC"/>
+        <rect x="19" y="186" width="622" height="24" fill="#E7F3EE"/>
+        <rect x="19" y="210" width="622" height="24" fill="#E7F3EE"/>
+        <rect x="19" y="234" width="622" height="24" fill="#E7F3EE"/>
 
         <g font-family="ui-monospace,Consolas,monospace" font-size="10">
           <text x="32" y="108" fill="#58606E"> 42   <tspan fill="#164669">pub fn </tspan><tspan fill="#AD3D0A">cyclorama_tokens</tspan><tspan fill="#474D59">() -&gt; </tspan><tspan fill="#0E6674">Palette </tspan><tspan fill="#474D59">&#123;</tspan></text>

@@ -27,10 +27,10 @@
       <text x="26" y="118"><tspan fill="#3DDC97" font-weight="700">[ok]</tspan><tspan fill="#F4F5F8"> test contrast::wcag_aa ... </tspan><tspan fill="#3DDC97">ok</tspan></text>
       <text x="26" y="140"><tspan fill="#3DDC97" font-weight="700">[ok]</tspan><tspan fill="#F4F5F8"> test tokens::oklab_sync ... </tspan><tspan fill="#3DDC97">ok</tspan></text>
       <text x="26" y="162"><tspan fill="#FFC247" font-weight="700">[i] </tspan><tspan fill="#D6D8E0"> 168 variants · 0 warnings</tspan></text>
-      <rect x="24" y="182" width="348" height="22" rx="3" fill="#3D2B24"/>
+      <rect x="24" y="182" width="348" height="22" rx="3" fill="#2B2220"/>
       <text x="30" y="196.5" fill="#F4F5F8" font-weight="700">COPY MODE  [42/128]  selection active</text>
       <text x="26" y="228"><tspan fill="#74B8E8" font-weight="700">kali@lab</tspan><tspan fill="#B3B5C0">:</tspan><tspan fill="#56D4E0">~/rfs-themes</tspan><tspan fill="#FF9254" font-weight="700"> $</tspan></text>
-      <rect x="172" y="217" width="7" height="14" fill="#F06E2B"/>
+      <rect x="172" y="217" width="7" height="14" fill="#FF9254"/>
     </g>
 
     <!-- Right top inactive pane (x=392..646, y=46..176) -->

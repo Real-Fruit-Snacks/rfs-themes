@@ -1,5 +1,5 @@
 # Cyclorama Dawn (LX 263 Dark · Beacon Orange) — PowerShell PSReadLine Theme
-# Author: Real-Fruit-Snacks | Brand: Cyclorama Dawn v3.1.0
+# Author: Real-Fruit-Snacks | Brand: Cyclorama Dawn v3.3.0
 # Source: https://github.com/Real-Fruit-Snacks/rfs-themes
 # Compatible with Windows PowerShell 5.1 (PSReadLine 2.0+) and PowerShell 7+ (PSReadLine 2.2+).
 
@@ -14,7 +14,7 @@ Set-PSReadLineOption -Colors @{
     Comment          = '#8C8F9D'
     Keyword          = '#74B8E8'
     Error            = '#FF5C6C'
-    Selection        = "$([char]0x1b)[38;2;244;245;248;48;2;61;43;36m" # #F4F5F8 on #3D2B24
+    Selection        = "$([char]0x1b)[38;2;244;245;248;48;2;43;34;32m" # #F4F5F8 on #2B2220
     Member           = '#99CDF2'
     Emphasis         = '#FF9254'
     Default          = '#F4F5F8'

@@ -5,7 +5,7 @@
     "palette": "Steel & Beacon Orange",
     "tagline": "Built local-first.",
     "world": "stagecraft-theater-lighting-cyclorama-dawn",
-    "version": "3.1.0"
+    "version": "3.3.0"
   },
   "color": {
     "dark": {
@@ -35,7 +35,9 @@
       "fault-fill-hover": "#E02E44",
       "on-fault": "#FFFFFF",
       "code-bg": "#08080B",
-      "focus": "#FF9254"
+      "focus": "#FF9254",
+      "selection": "#74B8E8",
+      "on-selection": "#050507"
     },
     "light": {
       "bg": "#F5F7F9",
@@ -64,7 +66,9 @@
       "fault-fill-hover": "#991525",
       "on-fault": "#FFFFFF",
       "code-bg": "#EEF2F5",
-      "focus": "#AD3D0A"
+      "focus": "#AD3D0A",
+      "selection": "#164669",
+      "on-selection": "#FFFFFF"
     },
     "nightshift": {
       "bg": "#050507",
@@ -93,7 +97,9 @@
       "fault-fill-hover": "#E02E44",
       "on-fault": "#FFFFFF",
       "code-bg": "#08080B",
-      "focus": "#FF9254"
+      "focus": "#FF9254",
+      "selection": "#74B8E8",
+      "on-selection": "#050507"
     },
     "dayshift": {
       "bg": "#F5F7F9",
@@ -122,16 +128,18 @@
       "fault-fill-hover": "#991525",
       "on-fault": "#FFFFFF",
       "code-bg": "#EEF2F5",
-      "focus": "#AD3D0A"
+      "focus": "#AD3D0A",
+      "selection": "#164669",
+      "on-selection": "#FFFFFF"
     }
   },
   "cyclorama": [
-    { "cue": 0, "lx": "001", "name": "Blackout", "mode": "dark", "stops": ["#06070A", "#090B10", "#131922"] },
-    { "cue": 1, "lx": "127", "name": "Glacial Steel", "mode": "dark", "stops": ["#070A0E", "#133954", "#1F547A"] },
-    { "cue": 2, "lx": "263", "name": "Beacon Horizon", "mode": "dark", "stops": ["#07090D", "#1E5078", "#F06E2B"] },
-    { "cue": 3, "lx": "389", "name": "Maritime Flame", "mode": "dark", "stops": ["#0B0707", "#7A2A0A", "#CC5016"] },
-    { "cue": 4, "lx": "455", "name": "Warm Frost", "mode": "light", "stops": ["#FDF8F5", "#F0E6DE", "#DCE5ED"] },
-    { "cue": 5, "lx": "512", "name": "Alabaster Day", "mode": "light", "stops": ["#F5F7F9", "#F0F4F8", "#FDF5F0"] }
+    { "cue": 0, "lx": "001", "name": "Blackout", "mode": "dark", "stops": ["#06070A", "#090B10", "#131922"], "positions": [0, 55, 100], "angle": 125, "space": "oklab" },
+    { "cue": 1, "lx": "127", "name": "Glacial Steel", "mode": "dark", "stops": ["#070A0E", "#133954", "#1F547A"], "positions": [0, 52, 100], "angle": 125, "space": "oklab" },
+    { "cue": 2, "lx": "263", "name": "Beacon Horizon", "mode": "dark", "stops": ["#07090D", "#1E5078", "#F06E2B"], "positions": [0, 46, 100], "angle": 125, "space": "oklab" },
+    { "cue": 3, "lx": "389", "name": "Maritime Flame", "mode": "dark", "stops": ["#0B0707", "#7A2A0A", "#CC5016"], "positions": [0, 54, 100], "angle": 125, "space": "oklab" },
+    { "cue": 4, "lx": "455", "name": "Warm Frost", "mode": "light", "stops": ["#FDF8F5", "#F0E6DE", "#DCE5ED"], "positions": [0, 52, 100], "angle": 125, "space": "oklab" },
+    { "cue": 5, "lx": "512", "name": "Alabaster Day", "mode": "light", "stops": ["#F5F7F9", "#F0F4F8", "#FDF5F0"], "positions": [0, 52, 100], "angle": 125, "space": "oklab" }
   ],
   "font": {
     "display": "\"Big Shoulders Stencil\", \"Arial Narrow\", sans-serif",
@@ -206,8 +214,8 @@
     ],
     "sequential-steel": ["#070A0E", "#133954", "#1F547A", "#4F88B5", "#74B8E8"],
     "diverging-oklab": ["#164669", "#74B8E8", "#B3B5C0", "#FF9254", "#AD3D0A"],
-    "gridline-dark": "rgba(255, 255, 255, 0.10)",
-    "gridline-light": "rgba(13, 16, 22, 0.12)"
+    "gridline-dark": "rgba(255, 255, 255, 0.14)",
+    "gridline-light": "rgba(13, 16, 22, 0.16)"
   },
   "icon": {
     "count": 60,

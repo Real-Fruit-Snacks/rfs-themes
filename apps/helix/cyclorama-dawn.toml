@@ -1,5 +1,5 @@
 # Cyclorama Dawn (LX 263 · Dark) for Helix Editor
-# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 
 # Syntax highlighting (Tree-sitter scopes)
 "attribute" = { fg = "parameter" }
@@ -137,9 +137,9 @@ warning = "#FFC247"
 fault = "#FF5C6C"
 fault_fill = "#C92438"
 cyan = "#56D4E0"
-selection_bg = "#2B2220"
-selection_active = "#3D2B24"
-cursor = "#F06E2B"
+selection_bg = "#181414"
+selection_active = "#2B2220"
+cursor = "#FF9254"
 cursor_text = "#050507"
 keyword = "#74B8E8"
 function = "#FF9254"

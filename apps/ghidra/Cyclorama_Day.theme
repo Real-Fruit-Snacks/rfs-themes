@@ -1,5 +1,5 @@
 # Cyclorama Day (LX 512 · Light) for Ghidra 10.3+ / 11+
-# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 # Import via Edit -> Theme -> Import, or copy to ~/.ghidra/.ghidra_<version>/themes/
 
 name = Cyclorama Day
@@ -12,7 +12,7 @@ color.palette.rfs.rail = #EAEEF2
 color.palette.rfs.code = #EEF2F5
 color.palette.rfs.surface = #FFFFFF
 color.palette.rfs.raised = #E3E8EE
-color.palette.rfs.overlay = #D7DFE8
+color.palette.rfs.overlay = #DBE3ED
 color.palette.rfs.border = #C8D0DA
 color.palette.rfs.border.strong = #6E7682
 color.palette.rfs.text = #0D1016
@@ -33,12 +33,12 @@ color.bg.control = color.palette.rfs.surface
 color.bg.table = color.palette.rfs.bg
 color.bg.table.row = color.palette.rfs.bg
 color.bg.table.row.alt = color.palette.rfs.surface
-color.bg.table.selected = #C6DAEB
+color.bg.table.selected = #DCE7F0
 color.bg.tree = color.palette.rfs.surface
 color.bg.tree.selected = color.palette.rfs.accent.fill
 color.bg.currentline = color.palette.rfs.raised
-color.bg.selection = #C6DAEB
-color.bg.find = #F5DFB0
+color.bg.selection = #DCE7F0
+color.bg.find = #F5E9CE
 color.bg.tooltip = color.palette.rfs.surface
 color.border = color.palette.rfs.border
 color.fg = color.palette.rfs.text
@@ -49,9 +49,9 @@ color.fg.selected = #FFFFFF
 
 # Decompiler View
 color.bg.decompiler = color.palette.rfs.code
-color.bg.decompiler.current.variable = #C6DAEB
-color.bg.decompiler.highlights.default = #DCE7F0
-color.bg.decompiler.highlights.find = #F5DFB0
+color.bg.decompiler.current.variable = #DCE7F0
+color.bg.decompiler.highlights.default = #EBF0F5
+color.bg.decompiler.highlights.find = #F5E9CE
 color.fg.decompiler = color.palette.rfs.text
 color.fg.decompiler.comment = #58606E
 color.fg.decompiler.constant = #127247

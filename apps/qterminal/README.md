@@ -1,6 +1,6 @@
 # Cyclorama Dawn for QTerminal
 
-Three **Cyclorama Dawn v3.1.0 (Steel & Beacon Orange)** QTermWidget / Konsole INI color schemes for **[QTerminal](https://github.com/lxqt/qterminal)** (WSL / Linux / LXQt), calibrated from [`Real-Fruit-Snacks/rfs-brand`](https://github.com/Real-Fruit-Snacks/rfs-brand).
+Three **Cyclorama Dawn v3.3.0 (Steel & Beacon Orange)** QTermWidget / Konsole INI color schemes for **[QTerminal](https://github.com/lxqt/qterminal)** (WSL / Linux / LXQt), calibrated from [`Real-Fruit-Snacks/rfs-brand`](https://github.com/Real-Fruit-Snacks/rfs-brand).
 
 ## Variants
 
@@ -50,7 +50,7 @@ Crisp #F5F7F9 Alabaster Day light workspace with white panels, burnt Beacon link
 | Role | Cyclorama Dawn (`LX 263`) | Cyclorama Steel (`LX 263`) | Cyclorama Day (`LX 512`) |
 |---|---|---|---|
 | Background / Foreground | `#050507` / `#F4F5F8` | `#050507` / `#F4F5F8` | `#F5F7F9` / `#0D1016` |
-| Cursor / Cursor Text | `#F06E2B` / `#050507` | `#74B8E8` / `#050507` | `#AD3D0A` / `#FFFFFF` |
+| Cursor / Cursor Text | `#FF9254` / `#050507` | `#74B8E8` / `#050507` | `#AD3D0A` / `#FFFFFF` |
 | Accent / Secondary | `#FF9254` / `#74B8E8` | `#74B8E8` / `#FF9254` | `#AD3D0A` / `#164669` |
 | ANSI Red / Green / Yellow | `#FF5C6C` / `#3DDC97` / `#FFC247` | `#FF5C6C` / `#3DDC97` / `#FFC247` | `#B91C2E` / `#127247` / `#885800` |
 | ANSI Blue / Magenta / Cyan | `#74B8E8` / `#C996F5` / `#56D4E0` | `#74B8E8` / `#C996F5` / `#56D4E0` | `#164669` / `#6B38B8` / `#0E6674` |

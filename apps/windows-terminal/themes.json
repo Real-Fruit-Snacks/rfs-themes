@@ -11,7 +11,7 @@
     "Optional: dot-source psreadline/cyclorama-dawn.ps1 in your PowerShell $PROFILE (PSReadLine 2.2+) for matching command-line syntax highlighting."
   ],
   "author": "Real-Fruit-Snacks",
-  "brandVersion": "3.1.0",
+  "brandVersion": "3.3.0",
   "primaryFile": "apps/windows-terminal/schemes.json",
   "files": [
     {
@@ -55,7 +55,7 @@
       "file": "apps/windows-terminal/cyclorama-dawn.json",
       "copyLang": "json",
       "copyLabel": "Copy Cyclorama Dawn Windows Terminal JSON",
-      "copySnippet": "{\n  \"name\": \"Cyclorama Dawn\",\n  \"background\": \"#050507\",\n  \"foreground\": \"#F4F5F8\",\n  \"cursorColor\": \"#F06E2B\",\n  \"selectionBackground\": \"#3D2B24\",\n  \"black\": \"#0C0C10\",\n  \"red\": \"#FF5C6C\",\n  \"green\": \"#3DDC97\",\n  \"yellow\": \"#FFC247\",\n  \"blue\": \"#74B8E8\",\n  \"purple\": \"#C996F5\",\n  \"cyan\": \"#56D4E0\",\n  \"white\": \"#D6D8E0\",\n  \"brightBlack\": \"#8C8F9D\",\n  \"brightRed\": \"#FF9254\",\n  \"brightGreen\": \"#6CE8B2\",\n  \"brightYellow\": \"#FFD475\",\n  \"brightBlue\": \"#99CDF2\",\n  \"brightPurple\": \"#DCB8FA\",\n  \"brightCyan\": \"#85E3EC\",\n  \"brightWhite\": \"#F4F5F8\"\n}",
+      "copySnippet": "{\n  \"name\": \"Cyclorama Dawn\",\n  \"background\": \"#050507\",\n  \"foreground\": \"#F4F5F8\",\n  \"cursorColor\": \"#FF9254\",\n  \"selectionBackground\": \"#2B2220\",\n  \"black\": \"#0C0C10\",\n  \"red\": \"#FF5C6C\",\n  \"green\": \"#3DDC97\",\n  \"yellow\": \"#FFC247\",\n  \"blue\": \"#74B8E8\",\n  \"purple\": \"#C996F5\",\n  \"cyan\": \"#56D4E0\",\n  \"white\": \"#D6D8E0\",\n  \"brightBlack\": \"#8C8F9D\",\n  \"brightRed\": \"#FF9254\",\n  \"brightGreen\": \"#6CE8B2\",\n  \"brightYellow\": \"#FFD475\",\n  \"brightBlue\": \"#99CDF2\",\n  \"brightPurple\": \"#DCB8FA\",\n  \"brightCyan\": \"#85E3EC\",\n  \"brightWhite\": \"#F4F5F8\"\n}",
       "swatches": [
         {
           "label": "BG",
@@ -67,11 +67,11 @@
         },
         {
           "label": "CURSOR",
-          "hex": "#F06E2B"
+          "hex": "#FF9254"
         },
         {
           "label": "SELECT",
-          "hex": "#3D2B24"
+          "hex": "#2B2220"
         },
         {
           "label": "ACCENT",
@@ -94,7 +94,7 @@
       "file": "apps/windows-terminal/cyclorama-steel.json",
       "copyLang": "json",
       "copyLabel": "Copy Cyclorama Steel Windows Terminal JSON",
-      "copySnippet": "{\n  \"name\": \"Cyclorama Steel\",\n  \"background\": \"#050507\",\n  \"foreground\": \"#F4F5F8\",\n  \"cursorColor\": \"#74B8E8\",\n  \"selectionBackground\": \"#1D3B57\",\n  \"black\": \"#0C0C10\",\n  \"red\": \"#FF5C6C\",\n  \"green\": \"#3DDC97\",\n  \"yellow\": \"#FFC247\",\n  \"blue\": \"#74B8E8\",\n  \"purple\": \"#C996F5\",\n  \"cyan\": \"#56D4E0\",\n  \"white\": \"#D6D8E0\",\n  \"brightBlack\": \"#8C96A6\",\n  \"brightRed\": \"#FF9254\",\n  \"brightGreen\": \"#6CE8B2\",\n  \"brightYellow\": \"#FFD475\",\n  \"brightBlue\": \"#99CDF2\",\n  \"brightPurple\": \"#DCB8FA\",\n  \"brightCyan\": \"#85E3EC\",\n  \"brightWhite\": \"#F4F5F8\"\n}",
+      "copySnippet": "{\n  \"name\": \"Cyclorama Steel\",\n  \"background\": \"#050507\",\n  \"foreground\": \"#F4F5F8\",\n  \"cursorColor\": \"#74B8E8\",\n  \"selectionBackground\": \"#15293D\",\n  \"black\": \"#0C0C10\",\n  \"red\": \"#FF5C6C\",\n  \"green\": \"#3DDC97\",\n  \"yellow\": \"#FFC247\",\n  \"blue\": \"#74B8E8\",\n  \"purple\": \"#C996F5\",\n  \"cyan\": \"#56D4E0\",\n  \"white\": \"#D6D8E0\",\n  \"brightBlack\": \"#8C96A6\",\n  \"brightRed\": \"#FF9254\",\n  \"brightGreen\": \"#6CE8B2\",\n  \"brightYellow\": \"#FFD475\",\n  \"brightBlue\": \"#99CDF2\",\n  \"brightPurple\": \"#DCB8FA\",\n  \"brightCyan\": \"#85E3EC\",\n  \"brightWhite\": \"#F4F5F8\"\n}",
       "swatches": [
         {
           "label": "BG",
@@ -110,7 +110,7 @@
         },
         {
           "label": "SELECT",
-          "hex": "#1D3B57"
+          "hex": "#15293D"
         },
         {
           "label": "ACCENT",
@@ -133,7 +133,7 @@
       "file": "apps/windows-terminal/cyclorama-day.json",
       "copyLang": "json",
       "copyLabel": "Copy Cyclorama Day Windows Terminal JSON",
-      "copySnippet": "{\n  \"name\": \"Cyclorama Day\",\n  \"background\": \"#F5F7F9\",\n  \"foreground\": \"#0D1016\",\n  \"cursorColor\": \"#AD3D0A\",\n  \"selectionBackground\": \"#C6DAEB\",\n  \"black\": \"#0D1016\",\n  \"red\": \"#B91C2E\",\n  \"green\": \"#127247\",\n  \"yellow\": \"#885800\",\n  \"blue\": \"#164669\",\n  \"purple\": \"#6B38B8\",\n  \"cyan\": \"#0E6674\",\n  \"white\": \"#E3E8EE\",\n  \"brightBlack\": \"#58606E\",\n  \"brightRed\": \"#AD3D0A\",\n  \"brightGreen\": \"#0D5A37\",\n  \"brightYellow\": \"#704700\",\n  \"brightBlue\": \"#1F547A\",\n  \"brightPurple\": \"#572A9E\",\n  \"brightCyan\": \"#0A525E\",\n  \"brightWhite\": \"#FFFFFF\"\n}",
+      "copySnippet": "{\n  \"name\": \"Cyclorama Day\",\n  \"background\": \"#F5F7F9\",\n  \"foreground\": \"#0D1016\",\n  \"cursorColor\": \"#AD3D0A\",\n  \"selectionBackground\": \"#DCE7F0\",\n  \"black\": \"#0D1016\",\n  \"red\": \"#B91C2E\",\n  \"green\": \"#127247\",\n  \"yellow\": \"#885800\",\n  \"blue\": \"#164669\",\n  \"purple\": \"#6B38B8\",\n  \"cyan\": \"#0E6674\",\n  \"white\": \"#E3E8EE\",\n  \"brightBlack\": \"#58606E\",\n  \"brightRed\": \"#AD3D0A\",\n  \"brightGreen\": \"#0D5A37\",\n  \"brightYellow\": \"#704700\",\n  \"brightBlue\": \"#1F547A\",\n  \"brightPurple\": \"#572A9E\",\n  \"brightCyan\": \"#0A525E\",\n  \"brightWhite\": \"#FFFFFF\"\n}",
       "swatches": [
         {
           "label": "BG",
@@ -149,7 +149,7 @@
         },
         {
           "label": "SELECT",
-          "hex": "#C6DAEB"
+          "hex": "#DCE7F0"
         },
         {
           "label": "ACCENT",

@@ -1,5 +1,5 @@
 # Cyclorama Steel (LX 263 · Dark) for lazygit
-# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 # Merge into ~/.config/lazygit/config.yml (Linux/macOS) or %LOCALAPPDATA%\lazygit\config.yml (Windows)
 
 gui:
@@ -15,7 +15,7 @@ gui:
     optionsTextColor:
       - "#FF9254"
     selectedLineBgColor:
-      - "#1D3B57"
+      - "#15293D"
     inactiveViewSelectedLineBgColor:
       - "#131820"
     cherryPickedCommitFgColor:
@@ -23,7 +23,7 @@ gui:
     cherryPickedCommitBgColor:
       - "#131820"
     markedBaseCommitFgColor:
-      - "#FF9254"
+      - "#050507"
     markedBaseCommitBgColor:
       - "#FFC247"
     unstagedChangesColor:

@@ -1,11 +1,11 @@
 /* Cyclorama Day (LX 512 · Light) for Waybar (GTK CSS)
- * Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+ * Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
  */
 
 @define-color bg          #F5F7F9;
 @define-color surface     #FFFFFF;
 @define-color raised      #E3E8EE;
-@define-color overlay     #D7DFE8;
+@define-color overlay     #DBE3ED;
 @define-color border      #C8D0DA;
 @define-color border-hi   #6E7682;
 @define-color text        #0D1016;

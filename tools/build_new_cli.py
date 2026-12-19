@@ -298,17 +298,17 @@ def _zellij_theme_inner(v: dict) -> str:
         _zellij_block("text_unselected", ui["text"], ui["bg"], ui["accent"], ui["cyan"], ui["signal"], ui["magenta"]),
         _zellij_block("text_selected", ui["text"], ui["raised"], ui["accent"], ui["cyan"], ui["signal"], ui["magenta"]),
         _zellij_block("ribbon_unselected", ui["text_soft"], ui["surface"], ui["fault"], ui["text"], ui["secondary"], ui["magenta"]),
-        _zellij_block("ribbon_selected", "#FFFFFF", ui["accent_fill"], ui["warning"], "#FFFFFF", ui["signal"], ui["cyan"]),
+        _zellij_block("ribbon_selected", ui["text"], ui["selection_active"], ui["warning"], ui["text"], ui["signal"], ui["cyan"]),
         _zellij_block("table_title", ui["accent"], ui["bg"], ui["accent"], ui["cyan"], ui["signal"], ui["magenta"]),
         _zellij_block("table_cell_unselected", ui["text"], ui["bg"], ui["accent"], ui["cyan"], ui["signal"], ui["magenta"]),
         _zellij_block("table_cell_selected", ui["text"], ui["selection_active"], ui["accent"], ui["cyan"], ui["signal"], ui["magenta"]),
         _zellij_block("list_unselected", ui["text"], ui["bg"], ui["accent"], ui["cyan"], ui["signal"], ui["magenta"]),
-        _zellij_block("list_selected", "#FFFFFF", ui["accent_fill"], ui["warning"], "#FFFFFF", ui["signal"], ui["cyan"]),
+        _zellij_block("list_selected", ui["text"], ui["selection_active"], ui["warning"], ui["text"], ui["signal"], ui["cyan"]),
         _zellij_block("frame_unselected", ui["border_strong"], ui["bg"], ui["accent"], ui["cyan"], ui["signal"], ui["magenta"]),
         _zellij_block("frame_selected", ui["accent"], ui["bg"], ui["accent"], ui["cyan"], ui["signal"], ui["magenta"]),
         _zellij_block("frame_highlight", ui["secondary"], ui["bg"], ui["accent"], ui["secondary"], ui["signal"], ui["magenta"]),
-        _zellij_block("exit_code_success", ui["signal"], ui["bg"], ui["cyan"], ui["bg"], ui["signal"], ui["secondary"]),
-        _zellij_block("exit_code_error", ui["fault"], ui["bg"], ui["warning"], ui["bg"], ui["fault"], ui["magenta"]),
+        _zellij_block("exit_code_success", ui["signal"], ui["bg"], ui["cyan"], ui["text"], ui["signal"], ui["secondary"]),
+        _zellij_block("exit_code_error", ui["fault"], ui["bg"], ui["warning"], ui["text"], ui["fault"], ui["magenta"]),
         "        multiplayer_user_colors {\n"
         f"            player_1 {_rgb_space(ui['accent'])}\n"
         f"            player_2 {_rgb_space(ui['secondary'])}\n"
@@ -614,7 +614,7 @@ gui:
     cherryPickedCommitBgColor:
       - "{ui["raised"]}"
     markedBaseCommitFgColor:
-      - "{ui["secondary"]}"
+      - "{ui["bg"]}"
     markedBaseCommitBgColor:
       - "{ui["warning"]}"
     unstagedChangesColor:

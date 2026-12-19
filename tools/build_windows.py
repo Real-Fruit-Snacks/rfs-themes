@@ -586,6 +586,10 @@ def build() -> dict:
 
         # A. Oklab 1080p + 4K wallpapers
         _generate_wallpaper_pair(vid, wp_dir)
+        preview = os.path.join(ROOT, "docs", "assets", "previews", "windows")
+        os.makedirs(preview, exist_ok=True)
+        with open(os.path.join(preview, f"{vid}-wallpaper.png"), "wb") as fh:
+            fh.write(wallpaper(vid, 960, 540))
 
         # B. Native Windows 11 .theme file
         ini_text = _build_theme_ini(v)

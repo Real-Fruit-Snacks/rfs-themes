@@ -945,8 +945,8 @@ def _build_discord_css(v: dict) -> str:
 }}
 
 {selector} ::selection {{
-  background-color: {ui["selection_active"]};
-  color: {ui["text"]};
+  background-color: {ui["web_selection"]};
+  color: {ui["web_ink"]};
 }}
 
 {selector} [class*="embedFull"] {{

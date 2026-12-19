@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="RFS"><defs><clipPath id="tile"><rect x=".5" y=".5" width="63" height="63" rx="13.5"/></clipPath><linearGradient id="dawn" x2="0%" y2="100%"><stop offset="0" stop-color="#050507"/><stop offset="0.25" stop-color="#0A111D"/><stop offset="0.5" stop-color="#0E1F35"/><stop offset="0.75" stop-color="#2D384E"/><stop offset="1" stop-color="#4D5267"/></linearGradient><linearGradient id="disc" x2="0%" y2="100%"><stop offset="0" stop-color="#FFD681"/><stop offset="0.25" stop-color="#FFBB69"/><stop offset="0.5" stop-color="#FF9F51"/><stop offset="0.75" stop-color="#F8873F"/><stop offset="1" stop-color="#F06E2B"/></linearGradient><linearGradient id="snow" x2="0%" y2="100%"><stop offset="0" stop-color="#97D4F9"/><stop offset="0.25" stop-color="#7EC3EF"/><stop offset="0.5" stop-color="#64B2E4"/><stop offset="0.75" stop-color="#4182AE"/><stop offset="1" stop-color="#1F547A"/></linearGradient><linearGradient id="lake" x2="0%" y2="100%"><stop offset="0" stop-color="#306F9E"/><stop offset="0.25" stop-color="#1F517A"/><stop offset="0.5" stop-color="#103457"/><stop offset="0.75" stop-color="#0B203A"/><stop offset="1" stop-color="#060E20"/></linearGradient><radialGradient id="wake" cy="0%" gradientTransform="scale(1 1.65)"><stop stop-color="#FFBD68" stop-opacity=".6"/><stop offset=".6" stop-color="#FC7029" stop-opacity=".17"/><stop offset="1" stop-color="#F06E2B" stop-opacity="0"/></radialGradient></defs><g clip-path="url(#tile)"><path fill="url(#dawn)" d="M0 0H64V40H0Z"/><path fill="url(#disc)" d="M13 24a19 19 0 0 1 38 0ZM14 26H50V30H14ZM16 32H48V36H16Z"/><path fill="#050507" d="M0 29 10 19 27 36H37L54 19 64 29V40H0Z"/><path fill="url(#snow)" d="M0 32 10 22 28 40H0ZM36 40 54 22 64 32V40Z"/><path fill="#1F547A" d="M0 32 10 22 7 31 12 30 23 40H0ZM54 22 64 32V40H40L51 31 47 33Z"/><path fill="#0E304D" d="M0 30 25 40H0ZM64 30 39 40H64Z"/><path fill="url(#lake)" d="M0 40H64V64H0Z"/><path fill="url(#wake)" d="M12 40H52V64H12Z"/><path fill="#050507" d="M0 35 25 40 9 44H14L0 48ZM64 35 39 40 55 44H50L64 48Z"/><path fill="#FFD681" d="M24 40H40L36 43H21Z"/><path fill="#FFBF65" d="M29 45H46L42 48H25Z"/><path fill="#F06E2B" d="M23 51H39L34 54.5H18ZM32 57H42L39 59H29Z"/></g><rect x=".5" y=".5" width="63" height="63" rx="13.5" fill="none" stroke="#354351"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="RFS Themes">
+  <defs>
+    <linearGradient id="rise" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#050507"/>
+      <stop offset=".52" stop-color="#050507"/>
+      <stop offset="1" stop-color="#1F547A" stop-opacity=".24"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#050507"/>
+  <rect width="64" height="64" rx="14" fill="url(#rise)" opacity=".72"/>
+  <rect x=".625" y=".625" width="62.75" height="62.75" rx="13.375" fill="none" stroke="#354351" stroke-width="1.25"/>
+  <path fill="#F06E2B" d="M16 40h38v14H16z"/>
+  <path fill="#FFB272" d="M40 40h14v7H40z"/>
+  <path fill="#050507" d="M13 41 41 13l14 14-27 27H15z"/>
+  <path fill="#74B8E8" d="M14 42 41 15l10 10-27 27H14z"/>
+  <path fill="#1F547A" d="m14 42 16-16 10 10-16 16H14z"/>
+  <path fill="#050507" d="M10 10h17v44H16a6 6 0 0 1-6-6z"/>
+  <path fill="#F5F7F9" d="M10 10h14v44h-8a6 6 0 0 1-6-6z"/>
+  <path fill="#C4DDEC" d="M10 24h14v12H10z"/>
+  <circle cx="17" cy="46.5" r="3.5" fill="#050507"/>
+</svg>

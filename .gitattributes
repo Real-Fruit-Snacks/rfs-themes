@@ -1,6 +1,7 @@
 # The theme generators and the gallery use the same bytes on every OS.
 * text=auto eol=lf
 *.png binary
+*.webp binary
 *.ico binary
 *.woff2 binary
 *.zip binary

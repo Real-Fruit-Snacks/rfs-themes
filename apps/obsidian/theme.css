@@ -1,5 +1,5 @@
 /*
- * Cyclorama Dawn v3.1.0 for Obsidian
+ * Cyclorama Dawn v3.3.0 for Obsidian
  * Author: Real-Fruit-Snacks
  * Source: https://github.com/Real-Fruit-Snacks/rfs-themes
  * Default dark: Cyclorama Dawn (LX 263, Beacon Orange)
@@ -71,8 +71,8 @@ settings:
   --text-error: #FF5C6C;
   --text-warning: #FFC247;
   --text-success: #3DDC97;
-  --text-selection: #3D2B24;
-  --text-highlight-bg: #4A3619;
+  --text-selection: #2B2220;
+  --text-highlight-bg: #2C2113;
   --text-accent: #FF9254;
   --text-accent-hover: #FFB07A;
 
@@ -85,7 +85,7 @@ settings:
   --interactive-accent: #BD4811;
   --interactive-accent-hover: #9E3B0C;
   --interactive-accent-rgb: 189, 72, 17;
-  --caret-color: #F06E2B;
+  --caret-color: #FF9254;
 
   /* Links, Tags & Navigation */
   --link-color: #FF9254;
@@ -206,8 +206,8 @@ settings:
   --text-error: #FF5C6C;
   --text-warning: #FFC247;
   --text-success: #3DDC97;
-  --text-selection: #1D3B57;
-  --text-highlight-bg: #3B3117;
+  --text-selection: #15293D;
+  --text-highlight-bg: #231E11;
   --text-accent: #74B8E8;
   --text-accent-hover: #99CDF2;
 
@@ -312,7 +312,7 @@ settings:
   --background-modifier-border-hover: #6E7682;
   --background-modifier-border-focus: #AD3D0A;
   --background-modifier-form-field: #E3E8EE;
-  --background-modifier-form-field-highlighted: #D7DFE8;
+  --background-modifier-form-field-highlighted: #DBE3ED;
   --background-modifier-box-shadow: rgba(13, 16, 22, 0.12);
   --background-modifier-success: #127247;
   --background-modifier-error: #B91C2E;
@@ -341,8 +341,8 @@ settings:
   --text-error: #B91C2E;
   --text-warning: #885800;
   --text-success: #127247;
-  --text-selection: #C6DAEB;
-  --text-highlight-bg: #F5DFB0;
+  --text-selection: #DCE7F0;
+  --text-highlight-bg: #F5E9CE;
   --text-accent: #AD3D0A;
   --text-accent-hover: #8B2F06;
 
@@ -351,7 +351,7 @@ settings:
   --accent-s: 89%;
   --accent-l: 36%;
   --interactive-normal: #E3E8EE;
-  --interactive-hover: #D7DFE8;
+  --interactive-hover: #DBE3ED;
   --interactive-accent: #18496B;
   --interactive-accent-hover: #113752;
   --interactive-accent-rgb: 24, 73, 107;

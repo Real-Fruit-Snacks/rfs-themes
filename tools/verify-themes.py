@@ -33,6 +33,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import rfs_palette as pal  # noqa: E402
+from windows_landscape import wallpaper  # noqa: E402
 
 # Load PrivacyNotes contrast & pn1: engine from build-privacynotes.py
 _pn_spec = importlib.util.spec_from_file_location("build_pn", os.path.join(HERE, "build-privacynotes.py"))
@@ -383,6 +384,65 @@ def verify_png_file(path: str, expected_size: tuple[int, int], expected_top_rgb:
     return errs
 
 
+def check_editor_layers(theme, fail):
+    """Measure exported TextMate ink over the composited workbench colors."""
+    colors = theme["colors"]
+    name = theme["name"]
+    ink = {t["name"]: t["settings"]["foreground"] for t in theme["tokenColors"]
+           if "foreground" in t["settings"]}
+    if len(ink) < 31:
+        fail(f"{name}: missing named syntax colors")
+        return
+    expected = next(p["editor"] for p in pal.VARIANTS.values() if p["name"] == name)
+    for key, value in expected.items():
+        if colors.get(key) != value:
+            fail(f"{name}: {key} differs from brand/rfs-editor.json")
+
+    def check(label, fill, edge):
+        worst = min(ink, key=lambda key: pal.contrast(ink[key], fill))
+        if pal.contrast(ink[worst], fill) < 4.5 or pal.contrast(colors[edge], fill) < 3:
+            fail(f"{name}: check {worst} and {edge} on {label} {fill}")
+
+    bg = colors["editor.background"]
+    backdrops = {"base": bg, "active": colors["editor.lineHighlightBackground"]}
+    check("selection", colors["editor.selectionBackground"], "editorCursor.foreground")
+    check("find", colors["editor.findMatchBackground"], "editor.findMatchBorder")
+    for state in ("removed", "inserted"):
+        key = "diffEditor." + state
+        line = pal.composite(colors[key + "LineBackground"], bg)
+        changed = pal.composite(colors[key + "TextBackground"], line)
+        check(state + " line", line, key + "TextBorder")
+        check(state + " text", changed, key + "TextBorder")
+        backdrops[state + " line"] = line
+        backdrops[state + " text"] = changed
+    for state, backdrop in backdrops.items():
+        check("inactive on " + state, pal.composite(colors["editor.inactiveSelectionBackground"], backdrop),
+              "tab.unfocusedActiveBorderTop")
+        for prop in ("editor.selectionHighlight", "editor.findMatchHighlight",
+                     "editor.wordHighlight", "editor.wordHighlightStrong"):
+            fill = pal.composite(colors[prop + "Background"], backdrop)
+            check(prop + " on " + state, fill, prop + "Border")
+        check("bracket on " + state, pal.composite(colors["editorBracketMatch.background"], backdrop),
+              "editorBracketMatch.border")
+
+
+def check_zed_layers(name, style, fail):
+    inks = [token["color"] for token in style["syntax"].values() if token.get("color")]
+    fills = [player["selection"] for player in style["players"]]
+    fills.extend(style[key] for key in ("editor.document_highlight.read_background",
+                 "editor.document_highlight.write_background", "search.match_background"))
+    for key in ("editor.background", "editor.active_line.background"):
+        for fill in fills:
+            surface = pal.composite(fill, style[key])
+            if min(pal.contrast(fg, surface) for fg in inks) < 4.5:
+                fail(f"{name}: insufficient syntax contrast with {fill} on {key}")
+    reserved = "dim_white" if name.endswith("Day") else "dim_black"
+    for key, color in style.items():
+        if key.startswith("terminal.ansi.dim_") and not key.endswith(reserved):
+            if pal.contrast(color, style["terminal.background"]) < 4.5:
+                fail(f"{name}: low contrast on {key}")
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -407,7 +467,7 @@ def main() -> int:
         ok(f"rfs.tokens.json synced (v{ver})")
 
     # ------------------------------------------------------------------
-    # 2. Canonical palette WCAG AA contrast engine (137 checks >= 4.5:1)
+    # 2. Canonical palette, including search, diff and selection states
     # ------------------------------------------------------------------
     pal_checks = pal.verify_palette_contrast()
     pal_fails = [c for c in pal_checks if not c[4]]
@@ -531,6 +591,12 @@ def main() -> int:
             ok("docs/assets/catalog.json valid (56 apps, 168 variants, snippets & swatches verified)")
 
     # ------------------------------------------------------------------
+    for vid in EXPECTED_VARIANTS:
+        sample = os.path.join(ROOT, "docs", "assets", "previews", "windows", f"{vid}-wallpaper.png")
+        with open(sample, "rb") as fh:
+            if fh.read() != wallpaper(vid, 960, 540):
+                fail(f"windows/{vid}: wallpaper preview differs from the installed artwork")
+
     # 5. All 168 SVG preview pairs (SHA-256 sync + XML parse + swatch check)
     # ------------------------------------------------------------------
     e0 = len(errors)
@@ -716,6 +782,7 @@ def main() -> int:
         for ck, cv in td["colors"].items():
             if not HEX6_8_RE.match(cv):
                 fail(f"vscode {th['label']} invalid hex colors[{ck}]={cv!r}")
+        check_editor_layers(td, fail)
         for rule in td["tokenColors"]:
             fg = rule.get("settings", {}).get("foreground")
             if fg is not None and not HEX6_8_RE.match(fg):
@@ -776,6 +843,7 @@ def main() -> int:
             if zt.get("appearance") != expected_app:
                 fail(f"zed/{zname} {zt.get('name')}: appearance={zt.get('appearance')!r} != {expected_app!r}")
             st = zt.get("style", {})
+            check_zed_layers(zt["name"], st, fail)
             for req in ("background", "editor.background", "editor.foreground", "terminal.ansi.black", "players", "syntax"):
                 if req not in st:
                     fail(f"zed/{zname} {zt.get('name')}: missing style.{req}")
@@ -995,6 +1063,12 @@ def main() -> int:
             fail(f"delta/{gname} git config parse error: {res.stderr.strip()}")
             continue
         for sec_vid in expected_sections:
+            palette = pal.VARIANTS[sec_vid]
+            for prefix, key in (("plus", "add"), ("minus", "del")):
+                for flag, role in (("", "bg"), ("-non-emph", "bg"), ("-emph", "text")):
+                    fill = palette["ui"][f"diff_{key}_{role}"]
+                    if f"delta.{sec_vid}.{prefix}{flag}-style=syntax {fill}\n" not in res.stdout:
+                        fail(f"delta/{gname}: check {sec_vid} {prefix}{flag} syntax background")
             if f"delta.{sec_vid}.syntax-theme=" not in res.stdout:
                 fail(f"delta/{gname} missing [delta \"{sec_vid}\"] syntax-theme")
     if len(errors) == e0:
@@ -1909,6 +1983,16 @@ def main() -> int:
         no_cmt = re.sub(r"//[^\n]*", "", ztxt)
         if not check_balanced_delimiters(no_cmt):
             fail(f"zellij/{zfn} unbalanced KDL braces")
+        for block, body in re.findall(r"(\w+) \{([^{}]+)\}", no_cmt):
+            if block not in zellij_blocks or block == "multiplayer_user_colors":
+                continue
+            roles = {k: pal.rgb_to_hex(tuple(map(int, rgb.split()))) for k, rgb in
+                     re.findall(r"(\w+) (\d+ \d+ \d+)", body)}
+            bg = roles.pop("background")
+            for role, color in roles.items():
+                threshold = 3 if block.startswith("frame_") and role == "base" else 4.5
+                if pal.contrast(color, bg) < threshold:
+                    fail(f"zellij/{zfn} low contrast {block}.{role} on {bg}")
         for blk in zellij_blocks:
             if f"{blk} {{" not in ztxt:
                 fail(f"zellij/{zfn} missing component block {blk!r}")
@@ -1941,6 +2025,9 @@ def main() -> int:
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         ltxt = read_utf8(os.path.join(ROOT, "apps", "lazygit", f"{vid}.yml"))
+        marks = re.findall(r'markedBaseCommit[FfBb]gColor:\s+- "(#\w{6})"', ltxt)
+        if len(marks) != 2 or pal.contrast(*marks) < 4.5:
+            fail(f"lazygit/{vid}: check marked base commit colors")
         for req_k in (
             "activeBorderColor:", "inactiveBorderColor:", "searchingActiveBorderColor:",
             "optionsTextColor:", "selectedLineBgColor:", "unstagedChangesColor:", "defaultFgColor:",

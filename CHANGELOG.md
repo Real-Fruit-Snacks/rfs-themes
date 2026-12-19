@@ -2,6 +2,13 @@
 
 Each release publishes `rfs-themes-vX.Y.Z.zip` (all application ports, canonical tokens, documentation, and builders) alongside `SHA256SUMS.txt`.
 
+## 1.3.0 (2026-12-19)
+
+- Bring the 56 app packs to RFS 3.3. Selections, search results and changes preserve syntax contrast. Improve the visibility of marked commits, exit messages and terminal colors.
+- Compare Dawn, Steel and Day against matching alpine scenes. The Windows preview now shows each included wallpaper with the desktop hidden.
+- Keep keyboard focus visible when paging through the gallery, returning from a preview or reading long settings snippets. Quick theme changes finish on the last choice.
+- Recognize the gallery by its three swatches. The README includes still covers for readers who prefer reduced motion.
+
 ## 1.2.2 (2026-12-13)
 
 - Keep the gallery, theme ZIP and PrivacyNotes SVG buttons readable in Windows contrast themes. The 56 theme packs and all 30 sidebar icons are unchanged.

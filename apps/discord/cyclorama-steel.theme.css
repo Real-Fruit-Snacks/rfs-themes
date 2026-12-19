@@ -1,7 +1,7 @@
 /**
  * @name Cyclorama Steel
  * @author Real-Fruit-Snacks
- * @version 3.1.0
+ * @version 3.3.0
  * @description Cool steel-charcoal dark stage with Steel Blue controls and Beacon Orange highlights. (LX 263 · Steel Blue)
  * @source https://github.com/Real-Fruit-Snacks/rfs-themes
  * @website https://real-fruit-snacks.github.io/rfs-themes/
@@ -102,8 +102,8 @@
 }
 
 .theme-dark ::selection {
-  background-color: #1D3B57;
-  color: #F4F5F8;
+  background-color: #74B8E8;
+  color: #050507;
 }
 
 .theme-dark [class*="embedFull"] {

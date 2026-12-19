@@ -22,7 +22,7 @@
       <text x="16" y="59" fill="#0D1016">init.vim</text>
       <text x="171" y="59">colors.json</text>
       <text x="305" y="59">README.md</text>
-      <rect x="0" y="178" width="660" height="25" fill="#DCE7F0"/>
+      <rect x="0" y="178" width="660" height="25" fill="#EBF0F5"/>
     </g>
         <text x="24" y="95" font-family="ui-monospace,Consolas,monospace" text-anchor="end" font-size="12" fill="#474D59">1</text>
         <text x="42" y="95" font-family="ui-monospace,Consolas,monospace" xml:space="preserve" font-size="13" fill="#0D1016"><tspan fill="#58606E">&quot; Set up the editor</tspan></text>

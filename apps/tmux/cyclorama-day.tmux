@@ -1,5 +1,5 @@
 # Cyclorama Day (LX 512 · Light) for tmux
-# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 
 set -g status on
 set -g status-interval 5
@@ -30,5 +30,5 @@ set -g display-panes-active-colour "#AD3D0A"
 # Messages, command prompt, and copy-mode selection
 set -g message-style "bg=#FFFFFF,fg=#AD3D0A,bold"
 set -g message-command-style "bg=#FFFFFF,fg=#164669,bold"
-setw -g mode-style "bg=#C6DAEB,fg=#0D1016,bold"
+setw -g mode-style "bg=#DCE7F0,fg=#0D1016,bold"
 setw -g clock-mode-colour "#AD3D0A"

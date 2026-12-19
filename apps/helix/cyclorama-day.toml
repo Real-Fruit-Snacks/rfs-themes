@@ -1,5 +1,5 @@
 # Cyclorama Day (LX 512 · Light) for Helix Editor
-# Generated from brand/rfs.tokens.json (rfs-brand v3.1.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
 
 # Syntax highlighting (Tree-sitter scopes)
 "attribute" = { fg = "parameter" }
@@ -120,7 +120,7 @@ rail = "#EAEEF2"
 code_bg = "#EEF2F5"
 surface = "#FFFFFF"
 raised = "#E3E8EE"
-overlay = "#D7DFE8"
+overlay = "#DBE3ED"
 border = "#C8D0DA"
 border_strong = "#6E7682"
 text = "#0D1016"
@@ -137,8 +137,8 @@ warning = "#885800"
 fault = "#B91C2E"
 fault_fill = "#B91C2E"
 cyan = "#0E6674"
-selection_bg = "#DCE7F0"
-selection_active = "#C6DAEB"
+selection_bg = "#EBF0F5"
+selection_active = "#DCE7F0"
 cursor = "#AD3D0A"
 cursor_text = "#FFFFFF"
 keyword = "#164669"

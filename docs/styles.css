@@ -12,7 +12,7 @@ button, a { touch-action: manipulation }
 button, input, select, summary { min-height: 44px }
 :focus-visible { outline: 2px solid var(--rfs-focus); outline-offset: 3px }
 a:focus-visible, button:focus-visible { border-radius: var(--rfs-radius-sm) }
-::selection { background: var(--rfs-steel-fill); color: var(--rfs-on-steel) }
+::selection { background: var(--rfs-selection); color: var(--rfs-on-selection) }
 img { display: block; max-width: 100%; height: auto }
 h1, h2, h3, h4, p, figure, pre { margin: 0 }
 h1, h2, h3, h4 { line-height: 1.08; text-wrap: balance }
@@ -72,22 +72,38 @@ footer { border-top: 1px solid var(--rfs-line); padding-block: 1.75rem; font-siz
 }
 
 /* The landscape belongs to the collection. The examples below use each app’s actual colors. */
-.hero { overflow: clip; border-bottom: 1px solid var(--rfs-line) }
-.hero .wrap { position: relative; isolation: isolate; display: grid; align-items: center }
-.lead { padding-block: clamp(3rem, 5.4vw, 5rem); max-width: 48%; position: relative }
-.lead h1 { font-size: clamp(4.4rem, 8.4vw, 6.95rem); margin: 1.1rem 0 1.35rem }
+.hero { border-bottom: 1px solid var(--rfs-line) }
+.hero .wrap { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1fr); gap: clamp(1.5rem,4vw,3.75rem); align-items: center; padding-block: clamp(2.25rem,4.6vw,4.75rem) }
+.lead { min-width: 0 }
+.lead h1 { font-size: clamp(3.7rem, 8.3vw, 6.85rem); margin: 1.1rem 0 1.35rem }
 .lead > p:not(.eyebrow) { max-width: 28em; font-size: clamp(1.03rem,1.34vw,1.21rem); font-weight: 560; line-height: 1.58 }
 .lead .actions { margin-top: 1.9rem }
-.scene { position: absolute; inset: 0 -17% 0 29%; z-index: -1 }
-.scene img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 43%; mask-image: linear-gradient(to right in oklab,transparent,#000 35%,#000 77%,transparent) }
-.fan { position: absolute; left: 50%; bottom: 11%; display: flex; justify-content: center; align-items: flex-end; transform: translateX(-50%); filter: drop-shadow(0 12px 12px #01061470) }
-.sample { width: clamp(6.1rem, 9.3vw,8.4rem); padding: .68rem .72rem .72rem; background: #0c0c10; color: #f4f5f8; border: 1px solid #ffffff45; border-radius: 10px; line-height: 1.15; box-shadow: 0 5px 13px #01061457 }
-.sample.steel { background: #0e1117; z-index: 1; margin-inline: -.5rem; transform: translateY(-.48rem) }
-.sample.day { background: #f5f7f9; color: #0d1016; transform: rotate(9deg) translateY(.52rem) }
-.sample.dawn { transform: rotate(-9deg) translateY(.52rem) }
-.sample strong { font: 650 .83rem/1.25 var(--rfs-font-mono) }
-.sample > span { display: flex; gap: 4px; margin-top: .65rem }
-.sample i { height: clamp(1.25rem, 2.15vw, 2rem); border-radius: .18rem; flex: 1 }
+/* The light study follows the gallery palette, independent of the page theme. */
+.scene { overflow: clip; border: 1px solid var(--rfs-line); border-radius: 12px; background: var(--rfs-surface); align-self: center }
+#light-study { width: 100%; aspect-ratio: 16 / 9; object-fit: cover }
+#lights { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .45rem; padding: .65rem }
+#lights button { display: flex; align-items: center; justify-content: space-between; gap: .35rem; padding: .65rem .8rem; font-size: .94rem; font-weight: 680; border: 1px solid transparent }
+#lights button:hover { background: var(--rfs-raised) }
+#lights button[aria-pressed=true] { border-color: var(--rfs-beacon-ink); background: color-mix(in oklab, var(--rfs-beacon) 8%, var(--rfs-bg)); color: var(--rfs-beacon-ink) }
+.swatch-strip { display: flex; gap: 2px; transform: skew(-12deg); margin-right: 2px }
+.swatch-strip i { display: block; height: 1rem; width: clamp(.44rem,.91vw,.85rem); border-radius: 1px; background: #FF9254 }
+.swatch-strip i:nth-child(2), [data-variant="cyclorama-steel"] .swatch-strip i:first-child { background: #74B8E8 }
+.swatch-strip i:last-child { background: #3DDC97 }
+[data-variant="cyclorama-steel"] .swatch-strip i:nth-child(2) { background: #FF9254 }
+[data-variant="cyclorama-steel"] .swatch-strip i:last-child { background: #C996F5 }
+[data-variant="cyclorama-day"] .swatch-strip i:first-child { background: #AD3D0A }
+[data-variant="cyclorama-day"] .swatch-strip i:nth-child(2) { background: #164669 }
+[data-variant="cyclorama-day"] .swatch-strip i:last-child { background: #127247 }
+#snippet pre:focus-visible { outline-offset: -3px }
+#windows-views { margin-bottom: .85rem }
+@media (max-width: 66rem) {
+  #lights button { flex-direction: column; gap: .44rem; padding: .46rem .28rem }
+  .swatch-strip i { width: .8rem; height: .62rem }
+}
+@media (forced-colors: active) {
+  #lights [aria-pressed=true], .choice [aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -4px }
+  .swatch-strip, .chip { forced-color-adjust: none }
+}
 .heading, .filters, .choice, .caption, .list-meta, #pager, .steps h3, .dialog-head, .detail-controls, .dialog-footer, figcaption, .code-head, details summary, .code-head button, .setup a, .text-button, #full-size { display: flex; align-items: center }
 .heading, .filters, .caption, .list-meta, .dialog-head, .detail-controls, .dialog-footer, figcaption { justify-content: space-between; gap: 1rem }
 .heading { align-items: end; flex-wrap: wrap; margin-bottom: 1.8rem }
@@ -141,7 +157,8 @@ dialog#detail.rfs-dialog { width: min(70rem, 95vw); max-height: min(95dvh,60rem)
 .dialog-footer .rfs-btn span { margin-left: -.18rem }
 .detail-controls { margin-bottom: 1.4rem }
 .detail-columns { display: grid; grid-template-columns: minmax(0, 1.52fr) minmax(0,1fr); gap: clamp(1.5rem, 3vw, 2.5rem); padding-bottom: 1.5rem }
-#preview { width: 100%; aspect-ratio: 660/390; background: var(--rfs-code-bg); border-radius: 10px; border: 1px solid var(--rfs-line) }
+#preview { width: 100%; aspect-ratio: 660 / 390; object-fit: contain; background: var(--rfs-code-bg); border-radius: 10px; border: 1px solid var(--rfs-line) }
+#preview.wallpaper { aspect-ratio: 16 / 9 }
 figcaption { padding-block: .62rem .72rem; font-size: .93rem }
 figcaption a, .setup > a:not(.rfs-btn) { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .95rem }
 #full-size .rfs-icon, .setup > a:not(.rfs-btn) .rfs-icon { width: 1rem; height: 1rem }
@@ -225,8 +242,7 @@ pre #code { font-size: .84rem; white-space: pre-wrap; line-height: 1.58 }
 }
 @media (max-width: 65rem) {
   .cards { grid-template-columns: repeat(2,minmax(0,1fr)) }
-  .lead h1 { font-size: 7.8vw }
-  .lead { max-width: 51% }
+  .lead h1 { font-size: 8vw }
   .lead .actions { gap: .5rem }
   .lead .actions .rfs-btn { padding-inline: .8rem }
   .detail-columns { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) }
@@ -237,16 +253,9 @@ pre #code { font-size: .84rem; white-space: pre-wrap; line-height: 1.58 }
 @media (max-width: 50rem) {
   .step, .detail-columns, .steps { grid-template-columns: minmax(0,1fr) }
   .steps { margin: 1.8rem 0 }
-  .lead { max-width: none; padding-block: 2.6rem 0 }
+  .hero .wrap { grid-template-columns: minmax(0,1fr); gap: 1.8rem }
   .lead h1 { font-size: clamp(3.55rem,14vw,5rem); margin-block: 1rem }
   .lead > p:not(.eyebrow) { max-width: 38em }
-  .scene { position: relative; inset: auto; margin: 1.25rem -7% 0; height: clamp(14rem,57vw,20rem); grid-row: 2 }
-  .scene img { mask-image: linear-gradient(to bottom in oklab,transparent,#000 18%); object-position: 53% 45% }
-  .sample { width: clamp(5.35rem, 25vw, 7rem); padding: .58rem }
-  .sample strong { font-size: .75rem }
-  .sample > span { margin-top: .4rem; gap: 3px }
-  .sample i { height: clamp(1.18rem, 5.7vw, 1.6rem) }
-  .fan { left: 54%; bottom: 10% }
   .dialog-head, .dialog-footer { padding-block: .68rem }
   .choice button { padding-inline: .7rem }
   #swatches { grid-template-columns: repeat(3,minmax(0,1fr)) }

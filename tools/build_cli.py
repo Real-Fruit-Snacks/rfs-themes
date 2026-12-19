@@ -801,8 +801,6 @@ def build_bat() -> dict:
 def _delta_feature_block(v: dict) -> str:
     ui = v["ui"]
     is_dark = v["mode"] == "dark"
-    plus_emph = mix(ui["diff_add_bg"], ui["signal"], 0.28 if is_dark else 0.24)
-    minus_emph = mix(ui["diff_del_bg"], ui["fault"], 0.30 if is_dark else 0.24)
     blame = " ".join([ui["bg"], ui["surface"], ui["raised"], ui["overlay"], ui["diff_chg_bg"]])
 
     return (
@@ -812,11 +810,11 @@ def _delta_feature_block(v: dict) -> str:
         f'    syntax-theme = {v["name"]}\n'
         f'    plus-style = syntax "{ui["diff_add_bg"]}"\n'
         f'    plus-non-emph-style = syntax "{ui["diff_add_bg"]}"\n'
-        f'    plus-emph-style = syntax "{plus_emph}"\n'
+        f'    plus-emph-style = syntax "{ui["diff_add_text"]}"\n'
         f'    plus-empty-line-marker-style = normal "{ui["diff_add_bg"]}"\n'
         f'    minus-style = syntax "{ui["diff_del_bg"]}"\n'
         f'    minus-non-emph-style = syntax "{ui["diff_del_bg"]}"\n'
-        f'    minus-emph-style = syntax "{minus_emph}"\n'
+        f'    minus-emph-style = syntax "{ui["diff_del_text"]}"\n'
         f'    minus-empty-line-marker-style = normal "{ui["diff_del_bg"]}"\n'
         "    zero-style = syntax\n"
         "    line-numbers = true\n"

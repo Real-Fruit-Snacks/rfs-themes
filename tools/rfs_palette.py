@@ -79,8 +79,17 @@ def min_contrast(fg: str, bgs: list[str]) -> float:
     return min(contrast(fg, bg) for bg in bgs)
 
 
+def composite(ink: str, bg: str) -> str:
+    """Flatten sRGB bytes for apps without translucent editor layers."""
+    alpha = int(ink[7:], 16) if len(ink) == 9 else 255
+    return rgb_to_hex(tuple((a * alpha + b * (255 - alpha)) / 255
+                            for a, b in zip(hex_to_rgb(ink), hex_to_rgb(bg))))
+
+
 def _build_variants() -> dict[str, dict]:
     tok = load_brand_tokens()
+    with open(os.path.join(ROOT, "brand", "rfs-editor.json"), encoding="utf-8") as fh:
+        editors = json.load(fh)["workbench.colorCustomizations"]
     d = tok["color"]["dark"]
     l = tok["color"]["light"]
     ver = tok["meta"]["version"]
@@ -123,13 +132,7 @@ def _build_variants() -> dict[str, dict]:
         "magenta": "#C996F5",
         "steel_wash": "#133954",
         "beacon_wash": d["beacon-wash"].upper(),  # #CC5016
-        "selection_bg": "#2B2220",
-        "selection_active": "#3D2B24",
-        "find_match": "#4A3619",
-        "diff_add_bg": "#0D291E",
-        "diff_del_bg": "#301218",
         "diff_chg_bg": "#112436",
-        "cursor": d["beacon"].upper(),          # #F06E2B
         "cursor_text": d["bg"].upper(),         # #050507
         "beam_start": d["steel-ink"].upper(),   # #74B8E8
         "beam_end": d["beacon"].upper(),        # #F06E2B
@@ -170,13 +173,7 @@ def _build_variants() -> dict[str, dict]:
         "magenta": "#C996F5",
         "steel_wash": "#133954",
         "beacon_wash": d["beacon-wash"].upper(),
-        "selection_bg": "#15293D",
-        "selection_active": "#1D3B57",
-        "find_match": "#3B3117",
-        "diff_add_bg": "#0D291E",
-        "diff_del_bg": "#301218",
         "diff_chg_bg": "#13293D",
-        "cursor": d["steel-ink"].upper(),       # #74B8E8
         "cursor_text": d["bg"].upper(),         # #050507
         "beam_start": d["steel-ink"].upper(),   # #74B8E8
         "beam_end": d["beacon"].upper(),        # #F06E2B
@@ -189,7 +186,7 @@ def _build_variants() -> dict[str, dict]:
         "surface": l["surface"].upper(),        # #FFFFFF
         "list": "#F0F3F7",
         "raised": l["raised"].upper(),          # #E3E8EE
-        "overlay": "#D7DFE8",
+        "overlay": "#DBE3ED",
         "border_subtle": l["line"].upper(),     # #CFD5DC
         "border": "#C8D0DA",
         "border_strong": l["line-strong"].upper(),  # #6E7682
@@ -203,7 +200,7 @@ def _build_variants() -> dict[str, dict]:
         "accent_fill": l["steel-fill"].upper(), # #18496B
         "accent_fill_hover": "#113752",
         "on_accent": "#FFFFFF",
-        "on_vivid": "#FFFFFF",
+        "on_vivid": d["on-primary"].upper(),
         "secondary": l["steel-ink"].upper(),    # #164669
         "secondary_vivid": l["steel"].upper(),  # #1F547A
         "secondary_fill": l["beacon-ink"].upper(),  # #AD3D0A
@@ -217,17 +214,28 @@ def _build_variants() -> dict[str, dict]:
         "magenta": "#6B38B8",                   # >= 5.8:1 on #E3E8EE
         "steel_wash": "#DCE7F0",
         "beacon_wash": "#F8E3D6",
-        "selection_bg": "#DCE7F0",
-        "selection_active": "#C6DAEB",
-        "find_match": "#F5DFB0",
-        "diff_add_bg": "#D9F0E4",
-        "diff_del_bg": "#F8DADF",
         "diff_chg_bg": "#DCE8F3",
-        "cursor": l["beacon-ink"].upper(),      # #AD3D0A
         "cursor_text": "#FFFFFF",
         "beam_start": l["steel-fill"].upper(),  # #18496B
         "beam_end": l["beacon-ink"].upper(),    # #AD3D0A
     }
+
+    # Web selections replace both colors. Native editors retain their syntax
+    # colors, so use the quieter editor fills and keep the caret distinct.
+    for name, ui, theme in (("Dawn", dawn_ui, d), ("Steel", steel_ui, d), ("Day", day_ui, l)):
+        editor = editors[f"[Cyclorama {name}]"]
+        ui.update(
+            web_selection=theme["selection"],
+            web_ink=theme["on-selection"],
+            selection_active=editor["editor.selectionBackground"],
+            selection_bg=composite(editor["editor.inactiveSelectionBackground"], ui["bg"]),
+            find_match=editor["editor.findMatchBackground"],
+            cursor=editor["editorCursor.foreground"],
+        )
+        for state, short in (("inserted", "add"), ("removed", "del")):
+            base = composite(editor[f"diffEditor.{state}LineBackground"], ui["bg"])
+            ui[f"diff_{short}_bg"] = base
+            ui[f"diff_{short}_text"] = composite(editor[f"diffEditor.{state}TextBackground"], base)
 
     def dark_syntax(ui: dict) -> dict:
         return {
@@ -318,6 +326,7 @@ def _build_variants() -> dict[str, dict]:
             "accentRole": "Beacon Orange",
             "version": ver,
             "summary": "Matte #050507 dark stage with Beacon Orange focus and Steel Blue secondary accents.",
+            "editor": editors["[Cyclorama Dawn]"],
             "ui": dawn_ui,
             "syntax": dark_syntax(dawn_ui),
             "ansi": dark_ansi(dawn_ui),
@@ -331,6 +340,7 @@ def _build_variants() -> dict[str, dict]:
             "accentRole": "Steel Blue",
             "version": ver,
             "summary": "Cool steel-charcoal dark stage with Steel Blue controls and Beacon Orange highlights.",
+            "editor": editors["[Cyclorama Steel]"],
             "ui": steel_ui,
             "syntax": dark_syntax(steel_ui),
             "ansi": dark_ansi(steel_ui),
@@ -344,6 +354,7 @@ def _build_variants() -> dict[str, dict]:
             "accentRole": "Alabaster Day",
             "version": ver,
             "summary": "Crisp #F5F7F9 Alabaster Day light workspace with white panels, burnt Beacon links, and Steel buttons.",
+            "editor": editors["[Cyclorama Day]"],
             "ui": day_ui,
             "syntax": light_syntax(day_ui),
             "ansi": light_ansi(day_ui),
@@ -385,7 +396,14 @@ def verify_palette_contrast() -> list[tuple[str, str, float, float, bool]]:
             ratio = contrast("#FFFFFF", ui[btn_bg])
             results.append((vid, f"white-on-{btn_bg}", ratio, 4.5, ratio >= 4.5))
 
-        syn_grounds = [ui["bg"], ui["code_bg"], ui["surface"]]
+        for fg, bg in (("web_ink", "web_selection"), ("cursor_text", "cursor"), ("on_vivid", "accent_vivid")):
+            ratio = contrast(ui[fg], ui[bg])
+            results.append((vid, f"{fg} on {bg}", ratio, 4.5, ratio >= 4.5))
+
+        syn_grounds = grounds + [ui[key] for key in (
+            "selection_active", "selection_bg", "find_match", "overlay",
+            "diff_add_bg", "diff_del_bg", "diff_add_text", "diff_del_text", "diff_chg_bg",
+        )]
         for key, hx in syn.items():
             ratio = min_contrast(hx, syn_grounds)
             results.append((vid, f"syntax.{key}", ratio, 4.5, ratio >= 4.5))

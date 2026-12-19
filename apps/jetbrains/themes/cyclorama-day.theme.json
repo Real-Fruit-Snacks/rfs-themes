@@ -8,7 +8,7 @@
     "rail": "#EAEEF2",
     "surface": "#FFFFFF",
     "raised": "#E3E8EE",
-    "overlay": "#D7DFE8",
+    "overlay": "#DBE3ED",
     "border": "#C8D0DA",
     "borderSubtle": "#CFD5DC",
     "borderStrong": "#6E7682",
@@ -26,8 +26,8 @@
     "signal": "#127247",
     "warning": "#885800",
     "fault": "#B91C2E",
-    "selectionBg": "#DCE7F0",
-    "selectionActive": "#C6DAEB",
+    "selectionBg": "#EBF0F5",
+    "selectionActive": "#DCE7F0",
     "hoverBg": "#F8EEE9"
   },
   "ui": {

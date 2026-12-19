@@ -37,8 +37,8 @@
     "background": "var(bg)",
     "foreground": "var(text)",
     "invisibles": "var(border)",
-    "caret": "#F06E2B",
-    "block_caret": "#F06E2B66",
+    "caret": "#FF9254",
+    "block_caret": "#FF925466",
     "line_highlight": "var(raised)",
     "misspelling": "var(fault)",
     "fold_marker": "var(accent)",
@@ -51,11 +51,11 @@
     "line_diff_added": "var(signal)",
     "line_diff_modified": "var(secondary)",
     "line_diff_deleted": "var(fault)",
-    "selection": "#3D2B24",
+    "selection": "#2B2220",
     "selection_foreground": "var(text)",
     "selection_border": "var(border_strong)",
-    "inactive_selection": "#2B2220",
-    "find_highlight": "#4A3619",
+    "inactive_selection": "#181414",
+    "find_highlight": "#2C2113",
     "find_highlight_foreground": "var(text)",
     "guide": "var(border)",
     "active_guide": "var(border_strong)",
@@ -178,13 +178,13 @@
       "name": "Diff Inserted",
       "scope": "markup.inserted",
       "foreground": "var(signal)",
-      "background": "#0D291E"
+      "background": "#091713"
     },
     {
       "name": "Diff Deleted",
       "scope": "markup.deleted",
       "foreground": "var(fault)",
-      "background": "#301218"
+      "background": "#1B0C10"
     },
     {
       "name": "Diff Changed",

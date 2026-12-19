@@ -2,12 +2,12 @@
 
 ;; Author: Real-Fruit-Snacks
 ;; URL: https://github.com/Real-Fruit-Snacks/rfs-themes
-;; Version: 3.1.0
+;; Version: 3.3.0
 ;; Package-Requires: ((emacs "27.1"))
 
 ;;; Commentary:
 ;; Cool steel-charcoal dark stage with Steel Blue controls and Beacon Orange highlights.
-;; Generated deterministically from brand/rfs.tokens.json (rfs-brand v3.1.0).
+;; Generated deterministically from brand/rfs.tokens.json (rfs-brand v3.3.0).
 
 ;;; Code:
 
@@ -35,10 +35,10 @@
       (fault "#FF5C6C")
       (fault-fill "#C92438")
       (cyan "#56D4E0")
-      (sel-bg "#1D3B57")
-      (find-bg "#3B3117")
-      (diff-add "#0D291E")
-      (diff-del "#301218")
+      (sel-bg "#15293D")
+      (find-bg "#231E11")
+      (diff-add "#091713")
+      (diff-del "#1B0C10")
       (diff-chg "#13293D")
       (cursor "#74B8E8")
       (kw "#74B8E8")
