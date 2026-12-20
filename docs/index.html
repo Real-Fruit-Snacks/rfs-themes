@@ -19,13 +19,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://real-fruit-snacks.github.io/rfs-themes/assets/social-dark.png">
   <meta name="twitter:image:alt" content="RFS Themes. Dawn and Day color samples fan out from a miniature lake scene drawn in the Steel palette.">
-  <link rel="icon" href="favicon.ico?v=1.3.0" sizes="16x16 32x32 48x48">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=1.3.0">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1.3.0">
-  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.3.0">
-  <link rel="icon" type="image/svg+xml" href="icon.svg?v=1.3.0">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1.3.0">
-  <link rel="manifest" href="manifest.webmanifest?v=1.3.0">
+  <link rel="icon" href="favicon.ico?v=1.3.1" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=1.3.1">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1.3.1">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.3.1">
+  <link rel="icon" type="image/svg+xml" href="icon.svg?v=1.3.1">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1.3.1">
+  <link rel="manifest" href="manifest.webmanifest?v=1.3.1">
   <script>
     try {
       if ((localStorage.getItem('rfs-theme') || localStorage.getItem('color-scheme')) === 'light') {
@@ -36,9 +36,9 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="assets/rfs-fonts.css">
-  <link rel="stylesheet" href="assets/rfs.css?v=3.3.0">
-  <link rel="stylesheet" href="assets/rfs-components.css?v=3.3.0">
-  <link rel="stylesheet" href="styles.css?v=1.3.0">
+  <link rel="stylesheet" href="assets/rfs.css?v=3.3.2">
+  <link rel="stylesheet" href="assets/rfs-components.css?v=3.3.2">
+  <link rel="stylesheet" href="styles.css?v=1.3.1">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -55,14 +55,14 @@
       }
     }
   </script>
-  <script defer src="assets/rfs-motion.js?v=3.3.0"></script>
-  <script defer src="app.js?v=1.3.0"></script>
+  <script defer src="assets/rfs-motion.js?v=3.3.2"></script>
+  <script defer src="app.js?v=1.3.1"></script>
 </head>
 <body class="rfs-shell">
   <a class="skip" href="#apps">Skip to the gallery</a>
   <header class="site-header rfs-shell-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top"><img src="icon.svg?v=1.3.0" width="38" height="38" alt="">RFS Themes</a>
+      <a class="brand" href="#top"><img src="icon.svg?v=1.3.1" width="38" height="38" alt=""><span>RFS Themes</span></a>
       <nav aria-label="Primary">
         <a href="#apps" class="medium">Gallery</a>
         <a href="#architecture" class="wide">Installation</a>
@@ -78,14 +78,14 @@
         <div class="lead">
           <p class="eyebrow">Real-Fruit-Snacks</p>
           <h1 id="title">RFS Themes</h1>
-          <p>Choose a palette for your editor, terminal and desktop. Preview the colors in your app, then download all three themes in one ZIP.</p>
+          <p>Choose a palette for your editor, terminal and desktop. Compare three themes for your app and download them together.</p>
           <div class="actions">
             <a class="rfs-btn rfs-btn-beacon" id="browse" href="#apps"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-search"></use></svg> Browse 56 apps</a>
             <a class="rfs-btn" id="inspector" href="https://github.com/Real-Fruit-Snacks/rfs-themes/tree/main/apps/vscode">Try VS Code <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-right"></use></svg></a>
           </div>
         </div>
         <div class="scene">
-          <img id="light-study" src="assets/landscapes/afterglow.webp" width="1920" height="1080" alt="An orange sunrise reflected in an alpine lake.">
+          <img id="light-study" src="assets/landscapes/afterglow.webp?v=3.3.2" width="1920" height="1080" alt="An orange sunrise reflected in an alpine lake.">
           <div id="lights" role="group" aria-label="Choose a gallery palette">
             <button type="button" data-variant="cyclorama-dawn" aria-pressed="true">
               Dawn <span class="swatch-strip" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -113,28 +113,31 @@
       </div>
       <div class="filters">
         <label class="search" for="app-search"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-search"></use></svg><span class="visually-hidden">Search apps or file formats</span>
-          <input id="app-search" type="search" autocomplete="off" placeholder="Search apps or file formats">
+          <input id="app-search" type="search" autocomplete="off" placeholder="Search apps or formats" aria-keyshortcuts="/" title="Press / to search apps and file formats">
         </label>
         <label class="category"><span class="visually-hidden">Filter by category</span>
           <select id="category"><option value="">All categories</option></select><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-chevron-down"></use></svg>
         </label>
       </div>
-      <div class="list-meta">
-        <p role="status" id="result-count">Loading themes…</p>
-        <button type="button" class="text-button" id="reset" hidden>Clear filters</button>
+      <div class="list-controls">
+        <div class="list-meta">
+          <p role="status" id="result-count">Loading themes…</p>
+          <button type="button" class="text-button" id="reset" disabled>Clear filters</button>
+        </div>
+        <nav id="pager" aria-label="Gallery pages">
+          <button id="previous" aria-label="Previous page" title="Previous page" disabled class="rfs-btn" type="button"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-left"></use></svg> <span>Previous</span></button>
+          <span id="page-number">Page 1 of 1</span>
+          <button id="next" aria-label="Next page" title="Next page" disabled class="rfs-btn" type="button"><span>Next</span> <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-right"></use></svg></button>
+        </nav>
       </div>
-      <noscript><style>.filters, .list-meta, #pager, .choice, #theme, #lights {display:none}</style><p><a href="https://github.com/Real-Fruit-Snacks/rfs-themes/blob/main/docs/PORTS.md">Open the full installation guide</a> to choose an app without JavaScript.</p></noscript>
+      <noscript><style>.filters, .list-controls, #pager, .choice, #theme, #lights {display:none}</style><p><a href="https://github.com/Real-Fruit-Snacks/rfs-themes/blob/main/docs/PORTS.md">Open the full installation guide</a> to choose an app without JavaScript.</p></noscript>
       <div id="listing-error" hidden>
         <h3>Couldn’t load the gallery</h3>
         <p>Check your connection or use the <a href="https://github.com/Real-Fruit-Snacks/rfs-themes/tree/main/apps">app folders on GitHub</a>.</p>
         <button id="reload" class="rfs-btn" type="button">Try again</button>
       </div>
+      <p id="no-results" hidden>Try a different app name or clear the filters.</p>
       <ul class="cards" id="apps-grid"></ul>
-      <nav id="pager" aria-label="Gallery pages">
-        <button id="previous" class="rfs-btn" type="button"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-left"></use></svg> Previous</button>
-        <span id="page-number"></span>
-        <button id="next" class="rfs-btn" type="button">Next <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-right"></use></svg></button>
-      </nav>
     </section>
 
     <section class="install section" id="architecture" aria-labelledby="install-title">
@@ -165,7 +168,7 @@
 
   <dialog id="detail" class="rfs-dialog" aria-labelledby="detail-title">
     <header class="dialog-head">
-      <div><p id="detail-category"></p><h2 id="detail-title">Theme preview</h2></div>
+      <div aria-live="polite" aria-atomic="true"><p id="detail-category"></p><h2 id="detail-title">Theme preview</h2></div>
       <button type="button" class="icon-button" id="close" aria-label="Close preview" autofocus><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-close"></use></svg></button>
     </header>
     <div class="dialog-scroll" tabindex="0" role="region" aria-label="Preview and installation">
@@ -173,25 +176,35 @@
         <div class="choice" role="group" id="detail-theme" aria-label="App theme"><button type="button" data-variant="cyclorama-dawn" aria-pressed="true"><span class="chip dawn"></span>Dawn</button>
 <button type="button" data-variant="cyclorama-steel" aria-pressed="false"><span class="chip steel"></span>Steel</button>
 <button type="button" data-variant="cyclorama-day" aria-pressed="false"><span class="chip day"></span>Day</button></div>
-        <label class="category"><span class="visually-hidden">Choose another app</span><select id="app-select"></select><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-chevron-down"></use></svg></label>
+        <label class="category app-picker">
+            <span class="visually-hidden">Change app</span>
+            <select id="app-select"></select>
+            <span class="picker-caption" aria-hidden="true">Change app</span>
+            <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-chevron-down"></use></svg>
+          </label>
       </div>
       <div class="detail-columns">
         <div>
-          <div id="windows-views" class="choice" role="group" aria-label="Windows preview" hidden>
-            <button type="button" aria-pressed="true" data-view="desktop">Desktop</button>
-            <button type="button" aria-pressed="false" data-view="wallpaper">Wallpaper</button>
-          </div>
           <figure class="preview">
             <img id="preview" alt="" width="660" height="390">
-            <figcaption><strong id="color-name"></strong><a id="full-size" target="_blank" rel="noopener" aria-label="Open preview in a new tab">Open preview <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-up-right"></use></svg></a></figcaption>
+            <figcaption>
+              <div class="preview-caption rfs-panel-stack">
+                <strong id="color-name"></strong>
+                <div id="windows-views" class="choice" role="group" aria-label="Windows preview" hidden>
+                  <button type="button" aria-pressed="true" data-view="desktop">Desktop</button>
+                  <button type="button" aria-pressed="false" data-view="wallpaper">Wallpaper</button>
+                </div>
+              </div>
+              <a id="full-size" target="_blank" rel="noopener" aria-label="Open preview in a new tab">Open preview <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-up-right"></use></svg></a>
+            </figcaption>
           </figure>
           <div id="swatches" role="group" aria-label="Copy a theme color"></div>
         </div>
         <div class="setup">
           <h3 id="setup-title">Installation</h3>
-          <p id="format"></p>
           <a class="rfs-btn rfs-btn-beacon" id="pack" download><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-archive"></use></svg> <span>Download ZIP</span></a>
           <p class="hint" id="package-size"></p>
+          <p id="format"></p>
           <p id="extract">Extract the ZIP, then follow these steps.</p>
           <ol id="steps"></ol>
           <div id="sidebar-actions" hidden>
@@ -221,7 +234,7 @@
             <button type="button" id="copy"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-copy"></use></svg> Copy</button>
             <button type="button" id="save"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-download"></use></svg> Save snippet</button>
           </div>
-          <pre tabindex="0" role="region" aria-labelledby="code-label"><code id="code"></code></pre>
+          <pre class="rfs-reading-area" tabindex="0" role="region" aria-labelledby="code-label"><code id="code"></code></pre>
         </div>
       </details>
       <details class="code-details">
@@ -230,9 +243,9 @@
       </details>
     </div>
     <div class="dialog-footer">
-      <button type="button" id="prev-app" class="rfs-btn"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-left"></use></svg> Previous<span> app</span></button>
-      <button type="button" id="share" class="text-button"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-link"></use></svg> Copy link</button>
-      <button type="button" id="next-app" class="rfs-btn">Next<span> app</span> <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-right"></use></svg></button>
+      <button type="button" id="prev-app" aria-label="Previous app" title="Previous app" class="rfs-btn"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-left"></use></svg> <span>Previous<span> app</span></span></button>
+      <button type="button" id="share" aria-label="Copy link" title="Copy link" class="text-button"><svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-link"></use></svg> <span>Copy link</span></button>
+      <button type="button" id="next-app" aria-label="Next app" title="Next app" class="rfs-btn"><span>Next<span> app</span></span> <svg class="rfs-icon" aria-hidden="true" width="20" height="20"><use href="assets/rfs-icons.svg#rfs-i-arrow-right"></use></svg></button>
     </div>
     <p id="feedback" class="rfs-toast is-ok" role="status" hidden></p>
   </dialog>

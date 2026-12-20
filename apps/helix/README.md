@@ -1,6 +1,6 @@
 # Cyclorama Dawn for Helix
 
-Complete Helix Editor TOML themes covering Tree-sitter scopes, LSP curly diagnostics, modal statuslines, and a clean `[palette]` block. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[Helix](https://helix-editor.com/)** (`Helix TOML Theme`).
+Complete Helix Editor TOML themes covering Tree-sitter scopes, LSP curly diagnostics, modal statuslines, and a clean `[palette]` block. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.2**) for **[Helix](https://helix-editor.com/)** (`Helix TOML Theme`).
 
 ## Install
 

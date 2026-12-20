@@ -13,7 +13,7 @@ Dark and light themes for 56 editors, terminals and apps
 
 ## Install a theme
 
-1. Find your app in the gallery and compare **Dawn**, **Steel** and **Day**.
+1. In the gallery, press `/` to search by app or file format. Compare **Dawn**, **Steel** and **Day**.
 2. Download the app ZIP, extract it and open the README inside `apps/<app>/`.
 3. Back up any settings you intend to change. Follow the steps for your app.
 

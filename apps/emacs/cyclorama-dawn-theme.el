@@ -2,12 +2,12 @@
 
 ;; Author: Real-Fruit-Snacks
 ;; URL: https://github.com/Real-Fruit-Snacks/rfs-themes
-;; Version: 3.3.0
+;; Version: 3.3.2
 ;; Package-Requires: ((emacs "27.1"))
 
 ;;; Commentary:
 ;; Matte #050507 dark stage with Beacon Orange focus and Steel Blue secondary accents.
-;; Generated deterministically from brand/rfs.tokens.json (rfs-brand v3.3.0).
+;; Generated deterministically from brand/rfs.tokens.json (rfs-brand v3.3.2).
 
 ;;; Code:
 

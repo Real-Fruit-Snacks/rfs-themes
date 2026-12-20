@@ -2,12 +2,12 @@
 
 ;; Author: Real-Fruit-Snacks
 ;; URL: https://github.com/Real-Fruit-Snacks/rfs-themes
-;; Version: 3.3.0
+;; Version: 3.3.2
 ;; Package-Requires: ((emacs "27.1"))
 
 ;;; Commentary:
 ;; Crisp #F5F7F9 Alabaster Day light workspace with white panels, burnt Beacon links, and Steel buttons.
-;; Generated deterministically from brand/rfs.tokens.json (rfs-brand v3.3.0).
+;; Generated deterministically from brand/rfs.tokens.json (rfs-brand v3.3.2).
 
 ;;; Code:
 

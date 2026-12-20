@@ -1,6 +1,6 @@
 # Cyclorama Dawn for YASB Reborn
 
-Hot-reloading YASB Reborn `styles.css` themes for Windows 11 styling `.yasb-bar`, Komorebi workspaces, telemetry widgets, and context menus. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[YASB Reborn](https://github.com/amnweb/yasb)** (`YASB styles.css (Windows 11)`).
+Hot-reloading YASB Reborn `styles.css` themes for Windows 11 styling `.yasb-bar`, Komorebi workspaces, telemetry widgets, and context menus. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.2**) for **[YASB Reborn](https://github.com/amnweb/yasb)** (`YASB styles.css (Windows 11)`).
 
 ## Install
 

@@ -1,6 +1,6 @@
 # Cyclorama Dawn for Rofi
 
-Complete Rofi `.rasi` themes styling the popup window, inputbar, prompt, listview, normal/active/urgent/selected elements, and icons. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[Rofi](https://github.com/davatorium/rofi)** (`Rofi .rasi Theme`).
+Complete Rofi `.rasi` themes styling the popup window, inputbar, prompt, listview, normal/active/urgent/selected elements, and icons. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.2**) for **[Rofi](https://github.com/davatorium/rofi)** (`Rofi .rasi Theme`).
 
 ## Install
 

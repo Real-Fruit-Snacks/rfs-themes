@@ -1,6 +1,6 @@
 # Cyclorama Dawn for Zellij
 
-Complete Zellij v0.41+ KDL component themes (unified `cyclorama.kdl` pack + standalone files) covering all 14 UI blocks and multiplayer colors. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[Zellij](https://zellij.dev/)** (`Zellij KDL Theme`).
+Complete Zellij v0.41+ KDL component themes (unified `cyclorama.kdl` pack + standalone files) covering all 14 UI blocks and multiplayer colors. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.2**) for **[Zellij](https://zellij.dev/)** (`Zellij KDL Theme`).
 
 ## Install
 

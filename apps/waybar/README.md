@@ -1,6 +1,6 @@
 # Cyclorama Dawn for Waybar
 
-GTK CSS Waybar themes using `@define-color` tokens for Sway, Hyprland, and Wayland compositors. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[Waybar](https://github.com/Alexays/Waybar)** (`Waybar GTK CSS`).
+GTK CSS Waybar themes using `@define-color` tokens for Sway, Hyprland, and Wayland compositors. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.2**) for **[Waybar](https://github.com/Alexays/Waybar)** (`Waybar GTK CSS`).
 
 ## Install
 

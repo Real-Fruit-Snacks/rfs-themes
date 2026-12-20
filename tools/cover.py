@@ -134,6 +134,8 @@ def main():
         art = "cover-art-light.svg" if mode == "light" else "cover-art.svg"
         source = (BRAND / "docs" / "assets" / art).read_text(encoding="utf-8")
         # Keep the birds clear of the Day card in both crops.
+        if source.count('<g class="birds"') != 1:
+            raise ValueError(f"Expected one flock in {art}. Check the matching RFS Brand checkout.")
         source = source.replace('<g class="birds"', '<g class="birds" transform="translate(-70 -81)"')
         dest = ASSETS / f"palettes-{mode}.svg"
         dest.write_text(source.rstrip() + "\n" + cards + "\n", encoding="utf-8", newline="\n")

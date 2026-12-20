@@ -1,6 +1,6 @@
 # Cyclorama Dawn for GNU Emacs
 
-Self-contained GNU Emacs 27+ `deftheme` packages covering UI chrome, `font-lock`, `diff`, `org-mode`, `tab-bar`, and `ansi-color-names-vector`. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[GNU Emacs](https://www.gnu.org/software/emacs/)** (`Emacs Lisp deftheme (.el)`).
+Self-contained GNU Emacs 27+ `deftheme` packages covering UI chrome, `font-lock`, `diff`, `org-mode`, `tab-bar`, and `ansi-color-names-vector`. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.2**) for **[GNU Emacs](https://www.gnu.org/software/emacs/)** (`Emacs Lisp deftheme (.el)`).
 
 ## Install
 
