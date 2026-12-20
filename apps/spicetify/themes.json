@@ -44,7 +44,7 @@
       "file": "apps/spicetify/cyclorama-dawn.ini",
       "copyLang": "ini",
       "copyLabel": "Copy cyclorama-dawn.ini",
-      "copySnippet": "; Cyclorama Dawn (LX 263 · Dark) for Spicetify\n; Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[Dawn]\ntext               = F4F5F8\nsubtext            = B3B5C0\nmain               = 050507\nmain-elevated      = 0C0C10\nhighlight          = 14141A\nhighlight-elevated = 1C1D26\nsidebar            = 070709\nplayer             = 0C0C10\ncard               = 14141A\nshadow             = 050507\nselected-row       = 2B2220\nbutton             = BD4811\nbutton-active      = FF9254\nbutton-disabled    = 62646D\ntab-active         = 14141A\nnotification       = 18496B\nnotification-error = C92438\nmisc               = 74B8E8\n",
+      "copySnippet": "; Cyclorama Dawn (LX 263 · Dark) for Spicetify\n; Generated from brand/rfs.tokens.json (rfs-brand v3.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[Dawn]\ntext               = F4F5F8\nsubtext            = B3B5C0\nmain               = 050507\nmain-elevated      = 0C0C10\nhighlight          = 14141A\nhighlight-elevated = 1C1D26\nsidebar            = 070709\nplayer             = 0C0C10\ncard               = 14141A\nshadow             = 050507\nselected-row       = 2B2220\nbutton             = BD4811\nbutton-active      = FF9254\nbutton-disabled    = 62646D\ntab-active         = 14141A\nnotification       = 18496B\nnotification-error = C92438\nmisc               = 74B8E8\n",
       "swatches": [
         {
           "label": "BG",
@@ -83,7 +83,7 @@
       "file": "apps/spicetify/cyclorama-steel.ini",
       "copyLang": "ini",
       "copyLabel": "Copy cyclorama-steel.ini",
-      "copySnippet": "; Cyclorama Steel (LX 263 · Dark) for Spicetify\n; Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[Steel]\ntext               = F4F5F8\nsubtext            = B3B5C0\nmain               = 050507\nmain-elevated      = 0C0C10\nhighlight          = 131820\nhighlight-elevated = 1A222E\nsidebar            = 07080B\nplayer             = 0C0C10\ncard               = 131820\nshadow             = 050507\nselected-row       = 15293D\nbutton             = 18496B\nbutton-active      = 74B8E8\nbutton-disabled    = 637284\ntab-active         = 131820\nnotification       = BD4811\nnotification-error = C92438\nmisc               = FF9254\n",
+      "copySnippet": "; Cyclorama Steel (LX 263 · Dark) for Spicetify\n; Generated from brand/rfs.tokens.json (rfs-brand v3.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[Steel]\ntext               = F4F5F8\nsubtext            = B3B5C0\nmain               = 050507\nmain-elevated      = 0C0C10\nhighlight          = 131820\nhighlight-elevated = 1A222E\nsidebar            = 07080B\nplayer             = 0C0C10\ncard               = 131820\nshadow             = 050507\nselected-row       = 15293D\nbutton             = 18496B\nbutton-active      = 74B8E8\nbutton-disabled    = 637284\ntab-active         = 131820\nnotification       = BD4811\nnotification-error = C92438\nmisc               = FF9254\n",
       "swatches": [
         {
           "label": "BG",
@@ -122,7 +122,7 @@
       "file": "apps/spicetify/cyclorama-day.ini",
       "copyLang": "ini",
       "copyLabel": "Copy cyclorama-day.ini",
-      "copySnippet": "; Cyclorama Day (LX 512 · Light) for Spicetify\n; Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[Day]\ntext               = 0D1016\nsubtext            = 474D59\nmain               = F5F7F9\nmain-elevated      = FFFFFF\nhighlight          = E3E8EE\nhighlight-elevated = DBE3ED\nsidebar            = EAEEF2\nplayer             = FFFFFF\ncard               = E3E8EE\nshadow             = F5F7F9\nselected-row       = DCE7F0\nbutton             = 18496B\nbutton-active      = AD3D0A\nbutton-disabled    = 6E7682\ntab-active         = E3E8EE\nnotification       = AD3D0A\nnotification-error = B91C2E\nmisc               = 164669\n",
+      "copySnippet": "; Cyclorama Day (LX 512 · Light) for Spicetify\n; Generated from brand/rfs.tokens.json (rfs-brand v3.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n\n[Day]\ntext               = 0D1016\nsubtext            = 474D59\nmain               = F5F7F9\nmain-elevated      = FFFFFF\nhighlight          = E3E8EE\nhighlight-elevated = DBE3ED\nsidebar            = EAEEF2\nplayer             = FFFFFF\ncard               = E3E8EE\nshadow             = F5F7F9\nselected-row       = DCE7F0\nbutton             = 18496B\nbutton-active      = AD3D0A\nbutton-disabled    = 6E7682\ntab-active         = E3E8EE\nnotification       = AD3D0A\nnotification-error = B91C2E\nmisc               = 164669\n",
       "swatches": [
         {
           "label": "BG",

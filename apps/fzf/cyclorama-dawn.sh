@@ -1,4 +1,4 @@
-# Cyclorama Dawn v3.3.0 — fzf Color Palette (POSIX sh / bash / zsh)
+# Cyclorama Dawn v3.3.2 — fzf Color Palette (POSIX sh / bash / zsh)
 # Variant: Cyclorama Dawn (LX 263 · Dark · Beacon Orange)
 # Author:  Real-Fruit-Snacks
 # Source:  https://github.com/Real-Fruit-Snacks/rfs-themes

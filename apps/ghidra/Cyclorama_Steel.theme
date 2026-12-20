@@ -1,5 +1,5 @@
 # Cyclorama Steel (LX 263 · Dark) for Ghidra 10.3+ / 11+
-# Generated from brand/rfs.tokens.json (rfs-brand v3.3.0) · https://github.com/Real-Fruit-Snacks/rfs-themes
+# Generated from brand/rfs.tokens.json (rfs-brand v3.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes
 # Import via Edit -> Theme -> Import, or copy to ~/.ghidra/.ghidra_<version>/themes/
 
 name = Cyclorama Steel

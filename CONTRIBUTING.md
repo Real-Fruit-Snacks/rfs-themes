@@ -23,13 +23,17 @@ python -m http.server 8080 --bind 127.0.0.1 --directory docs
 
 Open the local site in a browser. Search for your app, switch among Dawn, Steel and Day, download the ZIP and compare it with the files in the app folder. Check keyboard navigation, narrow screens, site themes and reduced motion. Verify the copied snippet separately from the full package.
 
+For gallery changes, try all seven pages with and without a filter. Check a search with one result, a search with no matches and Clear filters. Previous and Next should stay in place for pointer users. Keyboard paging should focus the first matching card. At 320 px and 200% text, compare the dialog for VS Code, Discord and Windows. Switch between Desktop and Wallpaper, try the PrivacyNotes icons and confirm that the shared controls stay put.
+
 Run the build a second time. The output should be identical. The gallery and each standalone package need their own copy of the previews. Keep these copies in sync with the generator. Files use UTF-8 and LF line endings.
+
+The PrivacyNotes builder reads the hand-maintained themes in [themes.json](apps/privacynotes/themes.json). When updating the shared tokens, check its three sidebar palettes and contrast results before updating its `brandVersion` to match.
 
 The Windows gallery preview and both wallpaper sizes use the same drawing in `tools/windows_landscape.py`. To preview an installation without changing Windows, run a script from `apps/windows/` with `-WhatIf`.
 
 ## Shared artwork
 
-The optional cover build uses [rfs-brand](https://github.com/Real-Fruit-Snacks/rfs-brand) v3.3.0 and its graphics dependencies in a sibling checkout. These commands prepare the artwork and export the README images and social preview.
+The optional cover build uses [rfs-brand](https://github.com/Real-Fruit-Snacks/rfs-brand) v3.3.2 and its graphics dependencies in a sibling checkout. These commands prepare the artwork and export the README images and social preview.
 
 ```sh
 python tools/cover.py

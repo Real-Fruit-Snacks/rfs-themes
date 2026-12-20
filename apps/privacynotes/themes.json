@@ -4,7 +4,7 @@
   "homepage": "https://privacynotes.app/",
   "spec": "pn1",
   "author": "Real-Fruit-Snacks",
-  "brandVersion": "3.3.0",
+  "brandVersion": "3.3.2",
   "themes": [
     {
       "id": "cyclorama-dawn",

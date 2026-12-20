@@ -2,6 +2,12 @@
 
 Each release publishes `rfs-themes-vX.Y.Z.zip` (all application ports, canonical tokens, documentation, and builders) alongside `SHA256SUMS.txt`.
 
+## 1.3.1 (2026-12-20)
+
+- Keep page controls, previews and download buttons in place when changing apps or palettes. The gallery also fits narrow screens with enlarged text.
+- Use the updated Afterglow flock on the gallery and README covers. The Windows wallpapers retain their original illustrated landscapes.
+- Update the offline gallery in the complete ZIP. All 56 app ZIPs now reference RFS Brand 3.3.2, including the version shown in T3 Code previews. The colors, settings, installer behavior and installation steps stay the same.
+
 ## 1.3.0 (2026-12-19)
 
 - Bring the 56 app packs to RFS 3.3. Selections, search results and changes preserve syntax contrast. Improve the visibility of marked commits, exit messages and terminal colors.

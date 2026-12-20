@@ -1,6 +1,6 @@
 # Cyclorama Dawn for Thunderbird
 
-Thunderbird 115+/128+ WebExtension static themes with valid `browser_specific_settings.gecko` IDs and complete folder/toolbar/tab/popup color maps. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[Thunderbird](https://www.thunderbird.net/)** (`Thunderbird WebExtension Theme`).
+Thunderbird 115+/128+ WebExtension static themes with valid `browser_specific_settings.gecko` IDs and complete folder/toolbar/tab/popup color maps. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.2**) for **[Thunderbird](https://www.thunderbird.net/)** (`Thunderbird WebExtension Theme`).
 
 ## Install
 

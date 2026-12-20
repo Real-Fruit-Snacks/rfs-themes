@@ -1,6 +1,6 @@
 # Cyclorama Dawn for btop++
 
-Complete btop++ `.theme` files covering every box border, meter gradient, thermal ramp, and process selection slot. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[btop++](https://github.com/aristocratos/btop)** (`btop .theme`).
+Complete btop++ `.theme` files covering every box border, meter gradient, thermal ramp, and process selection slot. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.2**) for **[btop++](https://github.com/aristocratos/btop)** (`btop .theme`).
 
 ## Install
 

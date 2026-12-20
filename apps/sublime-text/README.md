@@ -1,6 +1,6 @@
 # Cyclorama Dawn for Sublime Text
 
-Sublime Text 3.1+/4 JSON color schemes with CSS-like `variables`, complete `globals`, and TextMate `rules`. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[Sublime Text](https://www.sublimetext.com/)** (`.sublime-color-scheme JSON`).
+Sublime Text 3.1+/4 JSON color schemes with CSS-like `variables`, complete `globals`, and TextMate `rules`. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.2**) for **[Sublime Text](https://www.sublimetext.com/)** (`.sublime-color-scheme JSON`).
 
 ## Install
 

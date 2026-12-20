@@ -275,7 +275,15 @@ const dialog = $('#detail');
 const list = $('#apps-grid');
 const search = $('#app-search');
 const category = $('#category');
-const limit = 9;
+// The unfiltered collection fills seven equal pages. Keep the controls
+// above the results so even a one-card search leaves them in place.
+const limit = 8;
+const reserve = window.RFS.reserveLabel;
+const packLabel = reserve($('#pack span'), 'Preparing ZIP…');
+const pageNumber = reserve($('#page-number'), 'Page 8 of 8', 'No pages');
+const countLabel = reserve($('#result-count'), 'Showing 88–88 of 88 apps', 'Theme list unavailable.');
+let appTitle, categoryTitle, paletteTitle, iconSelection, packageSize;
+let categoryNames, appNames;
 let catalog, selected, variant, page = 0, visible = [];
 let activeDownload;
 let theme = 'cyclorama-dawn', lastCard, feedbackTimer, loadAttempt = 0;
@@ -302,15 +310,16 @@ function selectPage(index, move = false) {
   const pages = Math.ceil(visible.length / limit);
   page = Math.max(0, Math.min(pages - 1, index));
   const start = page * limit;
-  $('#result-count').textContent = visible.length
+  countLabel.textContent = visible.length
     ? 'Showing ' + (start + 1) + '–' + Math.min(start + limit, visible.length) + ' of ' + visible.length
       + (visible.length === 1 ? ' app' : ' apps')
-    : 'No apps match. Try a different name or clear the filters.';
-  $('#reset').hidden = !query && !category.value;
-  $('#pager').hidden = pages < 2;
-  $('#page-number').textContent = 'Page ' + (page + 1) + ' of ' + pages;
+    : 'No apps match.';
+  $('#no-results').hidden = !!visible.length;
+  $('#reset').disabled = !query && !category.value;
+  pageNumber.textContent = pages ? 'Page ' + (page + 1) + ' of ' + pages : 'No pages';
   $('#previous').disabled = !page;
   $('#next').disabled = page + 1 >= pages;
+  $('#pager').setAttribute('aria-label', 'Gallery pages · ' + pageNumber.textContent);
 
   const items = visible.slice(start, start + limit).map(a => {
     const v = a.variants.find(t => t.id === theme);
@@ -330,7 +339,11 @@ function selectPage(index, move = false) {
     image.src = v.preview;
     const row = el('div', null, 'caption');
     const title = el('div');
-    title.append(el('h3', a.name), el('span', a.category));
+    const name = el('h3', a.name);
+    const group = el('span', a.category, 'app-category');
+    reserve(name, ...appNames);
+    reserve(group, ...categoryNames);
+    title.append(name, group);
     row.append(title, $('#inspector svg').cloneNode(true));
     link.append(image, row);
     li.append(link);
@@ -375,6 +388,8 @@ function mountIcons(app, requested) {
   iconId = sidebar?.icons.find(icon => icon.id === requested)?.id;
   if (!sidebar || designList.childElementCount) return;
 
+  iconSelection = reserve($('#icon-selection'), ...sidebar.icons.flatMap(icon =>
+    app.variants.map(v => icon.label + ' · ' + v.name)));
   for (const icon of sidebar.icons) {
     const button = iconChoice(icon.label, 64);
     button.setAttribute('role', 'radio');
@@ -425,7 +440,7 @@ function renderIcons() {
     button.setAttribute('aria-pressed', String(v === variant));
     setDrawing(button, currentIcon(v));
   });
-  $('#icon-selection').textContent = active.label + ' · ' + variant.name;
+  iconSelection.textContent = active.label + ' · ' + variant.name;
   $('#feedback').hidden = true;
 }
 
@@ -468,10 +483,10 @@ function updateRoute() {
 function renderPreview() {
   const views = $('#windows-views');
   views.hidden = selected.slug !== 'windows';
+  $('#color-name').hidden = !views.hidden;
   const wallpaper = !views.hidden && views.querySelector('[data-view=wallpaper]').getAttribute('aria-pressed') === 'true';
   const path = wallpaper ? 'assets/previews/windows/' + variant.id + '-wallpaper.png' : variant.preview;
   $('#preview').src = $('#full-size').href = path;
-  $('#preview').classList.toggle('wallpaper', wallpaper);
   $('#preview').alt = wallpaper ? variant.name + ' desktop wallpaper without windows.'
     : selected.name + ' in ' + variant.name + ' with the theme colors below.';
 }
@@ -488,8 +503,9 @@ function renderSample(id) {
   variant = selected.variants.find(v => v.id === id) || selected.variants[0];
   labelVariant($('#detail-theme'), variant.id);
   renderPreview();
-  $('#color-name').textContent = variant.name + ' · ' + (variant.mode === 'light' ? 'Light' : 'Dark');
+  paletteTitle.textContent = variant.name + ' · ' + (variant.mode === 'light' ? 'Light' : 'Dark');
   $('#code-label').textContent = variant.copyLabel || 'Settings snippet';
+  reserve($('#code-label'), ...selected.variants.map(v => v.copyLabel || 'Settings snippet'));
   $('#language').textContent = variant.copyLang.toUpperCase();
   renderHighlightedCode($('#code'), variant.copySnippet, variant.copyLang);
   $('#swatches').replaceChildren(...variant.swatches.map(({hex, label}) => {
@@ -499,7 +515,9 @@ function renderSample(id) {
     button.setAttribute('aria-label', button.title);
     const swatch = el('i');
     swatch.style.backgroundColor = hex;
-    button.append(swatch, el('span', label), el('code', hex));
+    const name = el('span', label, 'color-label');
+    reserve(name, 'Background', 'Secondary');
+    button.append(swatch, name, el('code', hex));
     button.addEventListener('click', () => copy(hex, hex + ' copied.'));
     return button;
   }));
@@ -508,19 +526,24 @@ function renderSample(id) {
   updateRoute();
 }
 
+function sizeLabel(download) {
+  const size = download.bytes < 1048576
+    ? Math.ceil(download.bytes / 1024) + ' KB' : (download.bytes / 1048576).toFixed(1) + ' MB';
+  return 'All three themes · ' + size;
+}
+
 function inspect(a, id, requestedIcon) {
   cancelDownload();
   selected = a;
   mountIcons(a, requestedIcon);
-  $('#detail-title').textContent = a.name;
-  $('#detail-category').textContent = a.category;
+  appTitle.textContent = a.name;
+  categoryTitle.textContent = a.category;
   $('#app-select').value = a.slug;
-  $('#setup-title').textContent = 'Install in ' + a.name;
+  $('#pack').setAttribute('aria-label', 'Download ZIP for ' + a.name);
   $('#format').textContent = a.format;
   $('#pack').href = a.download.path;
   $('#pack').download = a.download.path.split('/').pop();
-  $('#package-size').textContent = 'All three themes · ' + (a.download.bytes < 1048576
-    ? Math.ceil(a.download.bytes / 1024) + ' KB' : (a.download.bytes / 1048576).toFixed(1) + ' MB');
+  packageSize.textContent = sizeLabel(a.download);
   $('#steps').replaceChildren(...a.installSteps.map(text => {
     const li = el('li');
     appendRichText(li, text);
@@ -607,7 +630,7 @@ function cancelDownload() {
   activeDownload?.abort();
   activeDownload = null;
   $('#pack').removeAttribute('aria-busy');
-  $('#pack span').textContent = 'Download ZIP';
+  packLabel.textContent = 'Download ZIP';
 }
 
 $('#pack').addEventListener('click', async e => {
@@ -617,7 +640,7 @@ $('#pack').addEventListener('click', async e => {
   const link = e.currentTarget;
   const controller = activeDownload = new AbortController();
   link.setAttribute('aria-busy', 'true');
-  $('#pack span').textContent = 'Preparing ZIP…';
+  packLabel.textContent = 'Preparing ZIP…';
   try {
     const response = await fetch(link.href, {signal:controller.signal});
     if (!response.ok) throw Error(response.status);
@@ -655,7 +678,7 @@ function choosePalette(e) {
   labelVariant($('#gallery-theme'), theme);
   labelVariant($('#lights'), theme);
   const [file, description] = studies[theme];
-  $('#light-study').src = 'assets/landscapes/' + file + '.webp';
+  $('#light-study').src = 'assets/landscapes/' + file + '.webp?v=3.3.2';
   $('#light-study').alt = description;
   $('#inspector').href = '#app=vscode&variant=' + theme;
   if (catalog) selectPage(page);
@@ -691,8 +714,10 @@ $('#share').addEventListener('click', () => copy(location.href, 'Preview link co
 $('#copy').addEventListener('click', () => copy(variant.copySnippet, 'Snippet copied.'));
 $('#copy-theme').addEventListener('click', () => copy(variant.copySnippet, 'Theme code copied.'));
 $('#save').addEventListener('click', () => triggerDownload(deriveDownloadFilename(selected, variant), variant.copySnippet));
-$('#previous').addEventListener('click', () => selectPage(page-1, true));
-$('#next').addEventListener('click', () => selectPage(page+1, true));
+// Keyboard users can continue from the first result. Pointer users can
+// page repeatedly without having their scroll position reset.
+$('#previous').addEventListener('click', e => selectPage(page - 1, e.detail === 0));
+$('#next').addEventListener('click', e => selectPage(page + 1, e.detail === 0));
 search.addEventListener('input', () => { if (catalog) selectPage(0); });
 category.addEventListener('change', () => { if (catalog) selectPage(0); });
 $('#reset').addEventListener('click', () => {
@@ -711,12 +736,22 @@ $('#reload').addEventListener('click', load);
 
 async function load() {
   const attempt = ++loadAttempt;
-  $('#listing-error').hidden = $('#pager').hidden = true;
-  $('#result-count').textContent = 'Loading themes…';
+  $('#listing-error').hidden = true;
+  countLabel.textContent = 'Loading themes…';
   try {
-    const response = await fetch('assets/catalog.json?v=1.3.0');
+    const response = await fetch('assets/catalog.json?v=1.3.1');
     if (!response.ok) throw Error(response.status);
-    catalog = await response.json();
+    const data = await response.json();
+    if (!data.apps?.length || !data.categories?.length) throw Error('Empty catalog');
+    catalog = data;
+    // Use the visible labels as the size reference even when a shorter item is selected.
+    appNames = catalog.apps.map(a => a.name);
+    categoryNames = catalog.categories.map(c => c.name);
+    packageSize = reserve($('#package-size'), ...new Set(catalog.apps.map(a => sizeLabel(a.download))));
+    appTitle = reserve($('#detail-title'), ...appNames);
+    categoryTitle = reserve($('#detail-category'), ...categoryNames);
+    paletteTitle = reserve($('#color-name'), ...catalog.apps[0].variants.map(v =>
+      v.name + ' · ' + (v.mode === 'light' ? 'Light' : 'Dark')));
     $('#inspector').href = '#app=vscode&variant=' + theme;
     const categories = catalog.categories.map(c => new Option(c.name + ' (' + c.count + ')', c.name));
     category.replaceChildren(new Option('All categories', ''), ...categories);
@@ -728,7 +763,7 @@ async function load() {
   } catch {
     catalog = null;
     $('#listing-error').hidden = false;
-    $('#result-count').textContent = 'Theme list unavailable.';
+    countLabel.textContent = 'Theme list unavailable.';
     if (attempt > 1) $('#reload').focus();
   }
 }

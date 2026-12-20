@@ -1,6 +1,6 @@
 # Cyclorama Dawn for Firefox
 
-Complete Gecko WebExtension static themes styling tabs, address bar, popups, sidebars, and New Tab Page for Firefox, LibreWolf, and Waterfox. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[Firefox](https://www.mozilla.org/firefox/)** (`Firefox WebExtension Theme`).
+Complete Gecko WebExtension static themes styling tabs, address bar, popups, sidebars, and New Tab Page for Firefox, LibreWolf, and Waterfox. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.2**) for **[Firefox](https://www.mozilla.org/firefox/)** (`Firefox WebExtension Theme`).
 
 ## Install
 

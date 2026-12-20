@@ -1,6 +1,6 @@
 # Cyclorama Dawn for Vivaldi
 
-Official Vivaldi Theme export JSON definitions with deterministic UUIDs, crisp 6px chrome radius, and disabled page-accent bleed. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.0**) for **[Vivaldi](https://vivaldi.com/)** (`Vivaldi Theme JSON`).
+Official Vivaldi Theme export JSON definitions with deterministic UUIDs, crisp 6px chrome radius, and disabled page-accent bleed. Built deterministically from [`brand/rfs.tokens.json`](../../brand/rfs.tokens.json) (**Cyclorama Dawn v3.3.2**) for **[Vivaldi](https://vivaldi.com/)** (`Vivaldi Theme JSON`).
 
 ## Install
 
