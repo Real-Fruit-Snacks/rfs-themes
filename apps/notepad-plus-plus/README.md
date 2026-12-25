@@ -9,7 +9,7 @@ Three **Cyclorama Dawn v3.3.2 (Steel & Beacon Orange)** themes for **[Notepad++]
 ## Install
 
 1. Close Notepad++ so it does not overwrite `config.xml` on exit.
-2. Run `powershell -ExecutionPolicy Bypass -File apps/notepad-plus-plus/apply-cyclorama-dawn.ps1` (or `steel` / `day`). The script copies all three `.xml` files into `%APPDATA%\Notepad++\themes\`, writes a one-time `config.xml.pre-rfs.bak` backup, and configures Notepad++ 8.x Custom Dark Mode (`colorTone="32"`) or Day light mode.
+2. Run `powershell -ExecutionPolicy Bypass -File apps/notepad-plus-plus/apply-cyclorama-dawn.ps1` (or `steel` / `day`). The script copies all three `.xml` files into `%APPDATA%\Notepad++\themes\`, writes a one-time `config.xml.pre-rfs.bak` backup, and configures Notepad++ 8.x Custom Dark Mode (`colorTone="32"`) or Day light mode. Add `-WhatIf` to preview the change first.
 3. Alternatively, copy `Cyclorama Dawn.xml`, `Cyclorama Steel.xml`, and `Cyclorama Day.xml` into `%APPDATA%\Notepad++\themes\` and select the theme in **Settings -> Style Configurator**.
 
 Includes 19 authentic Notepad++ 8.x `<LexerType>` syntax definitions (`c`, `cpp`, `cs`, `rust`, `python`, `powershell`, `bash`, `javascript.js`, `typescript`, `json`, `yaml`, `html`, `css`, `xml`, `markdown`, `sql`, `ini`, `diff`, `batch`) plus backup-first PowerShell appliers: [`apply-cyclorama-dawn.ps1`](apply-cyclorama-dawn.ps1), [`apply-cyclorama-steel.ps1`](apply-cyclorama-steel.ps1), and [`apply-cyclorama-day.ps1`](apply-cyclorama-day.ps1).

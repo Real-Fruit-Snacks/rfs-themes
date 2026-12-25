@@ -7,7 +7,7 @@
     and stores the theme in PowerShell ISE via StoreTheme(). If executed inside
     PowerShell ISE ($psISE present), also applies the theme immediately.
 #>
-[CmdletBinding()]
+[CmdletBinding(SupportsShouldProcess)]
 param()
 
 Set-StrictMode -Version Latest
@@ -62,6 +62,9 @@ if ($ValidationErrors.Count -ne 0) {
     throw "Theme validation failed with $($ValidationErrors.Count) error(s): $Joined"
 }
 
+if (-not $PSCmdlet.ShouldProcess('Windows PowerShell ISE', "Save the validated theme $($Theme.Name) to the theme list")) {
+    return
+}
 [void](Invoke-ClrMethod $StoreMethod $null $Theme)
 Write-Host "[ok] Validated (0 errors) and registered '$($Theme.Name)' in Windows PowerShell ISE."
 

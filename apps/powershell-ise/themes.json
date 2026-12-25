@@ -6,7 +6,7 @@
   "format": ".StorableColorTheme.ps1xml",
   "install": "Run install-cyclorama-dawn.ps1 in Windows PowerShell 5.1 or import .StorableColorTheme.ps1xml via Tools -> Options -> Manage Themes",
   "installSteps": [
-    "Run `powershell.exe -ExecutionPolicy Bypass -File apps/powershell-ise/install-cyclorama-dawn.ps1` (or `steel` / `day`) in Windows PowerShell 5.1 to validate and register the theme via `StorableColorTheme::StoreTheme()`.",
+    "Run `powershell.exe -ExecutionPolicy Bypass -File apps/powershell-ise/install-cyclorama-dawn.ps1` (or `steel` / `day`) in Windows PowerShell 5.1 to validate and register the theme via `StorableColorTheme::StoreTheme()`. Add `-WhatIf` to validate the theme without saving it.",
     "Open **Windows PowerShell ISE** -> **Tools -> Options -> Colors and Fonts -> Manage Themes** and select **Cyclorama Dawn**, **Cyclorama Steel**, or **Cyclorama Day**.",
     "Alternatively, click **Import...** inside **Manage Themes** and choose any `.StorableColorTheme.ps1xml` file directly."
   ],

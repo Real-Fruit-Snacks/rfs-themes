@@ -1,0 +1,103 @@
+#Requires -Version 5.1
+<#
+.SYNOPSIS
+    Run every Windows installer with -WhatIf and check that it changes nothing.
+.DESCRIPTION
+    Each script runs in its own process with a temporary profile that holds a sample
+    Notepad++ config.xml. It has to describe the change, exit cleanly and leave the
+    profile, the Windows color settings and the saved ISE settings as they were.
+    Scripts also run in PowerShell 7 when it is installed, except the ISE installers,
+    which only support Windows PowerShell 5.1.
+.EXAMPLE
+    powershell -ExecutionPolicy Bypass -File tools/test-installers.ps1
+#>
+[CmdletBinding()]
+param()
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+$Apps = Join-Path (Split-Path -Parent $PSScriptRoot) 'apps'
+$Installers = @(Get-ChildItem -LiteralPath $Apps -Recurse -File -Filter '*.ps1' |
+    Where-Object { $_.Name -match '^(install|apply)-' } | Sort-Object FullName)
+if ($Installers.Count -eq 0) {
+    throw "No installers found in $Apps"
+}
+
+$Shells = @('powershell.exe', 'pwsh.exe') | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue }
+$ColorKeys = @(
+    'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize',
+    'HKCU:\Software\Microsoft\Windows\DWM',
+    'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent',
+    'HKCU:\Control Panel\Desktop',
+    'HKCU:\Control Panel\Colors'
+)
+$IseSettings = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Microsoft_Corporation'
+$HasIse = $true
+try { Add-Type -AssemblyName Microsoft.PowerShell.GPowerShell } catch { $HasIse = $false }
+
+$TempProfile = Join-Path ([System.IO.Path]::GetTempPath()) ('rfs themes ' + [guid]::NewGuid().ToString('N'))
+$NppDir = Join-Path $TempProfile 'Roaming\Notepad++'
+
+function Get-State {
+    $folders = @($TempProfile, $IseSettings) | Where-Object { Test-Path -LiteralPath $_ }
+    Get-ChildItem -LiteralPath $folders -Recurse -Force | Sort-Object FullName | ForEach-Object {
+        if ($_.PSIsContainer) { $_.FullName } else { "$($_.FullName) $((Get-FileHash -LiteralPath $_.FullName).Hash)" }
+    }
+    foreach ($key in $ColorKeys) {
+        if (Test-Path -LiteralPath $key) {
+            $item = Get-Item -LiteralPath $key
+            foreach ($name in ($item.GetValueNames() | Sort-Object)) {
+                "$key $name = $($item.GetValue($name) -join ',')"
+            }
+        }
+    }
+}
+
+$Saved = @{ APPDATA = $env:APPDATA; LOCALAPPDATA = $env:LOCALAPPDATA }
+$Failed = 0
+try {
+    New-Item -ItemType Directory -Path $NppDir, (Join-Path $TempProfile 'Local') -Force | Out-Null
+    '<?xml version="1.0" encoding="UTF-8" ?><NotepadPlus><GUIConfigs /></NotepadPlus>' |
+        Set-Content -LiteralPath (Join-Path $NppDir 'config.xml') -Encoding Ascii
+    $env:APPDATA = Join-Path $TempProfile 'Roaming'
+    $env:LOCALAPPDATA = Join-Path $TempProfile 'Local'
+
+    foreach ($script in $Installers) {
+        $isIse = $script.Directory.Name -eq 'powershell-ise'
+        foreach ($shell in $Shells) {
+            $label = "$($script.Directory.Name)/$($script.Name) ($shell)"
+            if ($isIse -and $shell -ne 'powershell.exe') { continue }
+            if ($isIse -and -not $HasIse) {
+                Write-Host "[skip] $label needs PowerShell ISE, which this computer does not have"
+                continue
+            }
+            $before = @(Get-State) -join "`n"
+            # A child's error text must not stop this script before the result is reported.
+            $ErrorActionPreference = 'Continue'
+            $output = (& $shell -NoProfile -ExecutionPolicy Bypass -File $script.FullName -WhatIf 2>&1 | Out-String).Trim()
+            $code = $LASTEXITCODE
+            $ErrorActionPreference = 'Stop'
+
+            $problem = if ($code -ne 0) { "exited with $code" }
+                elseif ($output -notmatch 'What if:') { 'did not describe the change' }
+                elseif ((@(Get-State) -join "`n") -ne $before) { 'changed files or settings' }
+            if ($problem) {
+                $Failed++
+                Write-Host "[x] $label $problem`n$output"
+            } else {
+                Write-Host "[ok] $label"
+            }
+        }
+    }
+} finally {
+    $env:APPDATA = $Saved.APPDATA
+    $env:LOCALAPPDATA = $Saved.LOCALAPPDATA
+    Remove-Item -LiteralPath $TempProfile -Recurse -Force -ErrorAction SilentlyContinue
+}
+
+if ($Failed -gt 0) {
+    Write-Host "[x] $Failed installer run(s) failed"
+    exit 1
+}
+Write-Host "[ok] $($Installers.Count) installers previewed their changes and left everything as it was"

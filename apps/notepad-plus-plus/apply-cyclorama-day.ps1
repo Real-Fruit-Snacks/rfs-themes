@@ -6,7 +6,7 @@
     creates a one-time backup of config.xml (config.xml.pre-rfs.bak), and configures
     Notepad++ DarkMode (Light mode + stylerTheme).
 #>
-[CmdletBinding()]
+[CmdletBinding(SupportsShouldProcess)]
 param()
 
 Set-StrictMode -Version Latest
@@ -24,6 +24,10 @@ $BackupPath = Join-Path $NppDir 'config.xml.pre-rfs.bak'
 $Running = Get-Process -Name 'notepad++' -ErrorAction SilentlyContinue
 if ($null -ne $Running) {
     Write-Warning '[!] Notepad++ is currently running. Close Notepad++ before applying so it does not overwrite config.xml on exit, or re-run this script after closing Notepad++.'
+}
+
+if (-not $PSCmdlet.ShouldProcess($NppDir, "Copy the three Cyclorama themes, save a one-time config.xml backup and apply $ThemeName")) {
+    return
 }
 
 if (-not (Test-Path -LiteralPath $ThemesDir)) {
