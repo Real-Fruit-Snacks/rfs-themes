@@ -28,7 +28,7 @@ jobs:
         run: |
           python tools/build_all.py
           python tools/verify-themes.py
-          git diff --exit-code -- apps/ docs/assets/catalog.json docs/assets/previews/ docs/assets/packs/
+          git diff --exit-code -- apps/ docs/assets/catalog.json docs/assets/catalog-index.json docs/assets/previews/ docs/assets/packs/
           test -z "$(git ls-files --others --exclude-standard -- apps/ docs/assets/)"
 
   installers:

@@ -1,0 +1,1987 @@
+{
+  "version": "3.3.2",
+  "categories": [
+    {
+      "name": "Editors & IDEs",
+      "slug": "editors-ides",
+      "count": 12
+    },
+    {
+      "name": "Terminals",
+      "slug": "terminals",
+      "count": 13
+    },
+    {
+      "name": "CLI & TUI",
+      "slug": "cli-tui",
+      "count": 14
+    },
+    {
+      "name": "Notes & Writing",
+      "slug": "notes-writing",
+      "count": 3
+    },
+    {
+      "name": "Browsers & Desktop",
+      "slug": "browsers-desktop",
+      "count": 12
+    },
+    {
+      "name": "Security & Analysis",
+      "slug": "security-analysis",
+      "count": 2
+    }
+  ],
+  "apps": [
+    {
+      "slug": "vscode",
+      "name": "VS Code",
+      "category": "Editors & IDEs",
+      "format": "VS Code JSON Theme Extension",
+      "download": {
+        "path": "assets/packs/rfs-vscode.zip",
+        "bytes": 92883
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/vscode/cyclorama-dawn.svg",
+          "file": "apps/vscode/themes/cyclorama-dawn.json"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/vscode/cyclorama-steel.svg",
+          "file": "apps/vscode/themes/cyclorama-steel.json"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/vscode/cyclorama-day.svg",
+          "file": "apps/vscode/themes/cyclorama-day.json"
+        }
+      ]
+    },
+    {
+      "slug": "neovim",
+      "name": "Neovim",
+      "category": "Editors & IDEs",
+      "format": "Lua Colorscheme Plugin",
+      "download": {
+        "path": "assets/packs/rfs-neovim.zip",
+        "bytes": 56174
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/neovim/cyclorama-dawn.svg",
+          "file": "apps/neovim/colors/cyclorama-dawn.lua"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/neovim/cyclorama-steel.svg",
+          "file": "apps/neovim/colors/cyclorama-steel.lua"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/neovim/cyclorama-day.svg",
+          "file": "apps/neovim/colors/cyclorama-day.lua"
+        }
+      ]
+    },
+    {
+      "slug": "zed",
+      "name": "Zed",
+      "category": "Editors & IDEs",
+      "format": "Zed JSON Theme (v0.2.0)",
+      "download": {
+        "path": "assets/packs/rfs-zed.zip",
+        "bytes": 104981
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/zed/cyclorama-dawn.svg",
+          "file": "apps/zed/themes/cyclorama-dawn.json"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/zed/cyclorama-steel.svg",
+          "file": "apps/zed/themes/cyclorama-steel.json"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/zed/cyclorama-day.svg",
+          "file": "apps/zed/themes/cyclorama-day.json"
+        }
+      ]
+    },
+    {
+      "slug": "jetbrains",
+      "name": "JetBrains IDEs",
+      "category": "Editors & IDEs",
+      "format": "IntelliJ .icls + .theme.json",
+      "download": {
+        "path": "assets/packs/rfs-jetbrains.zip",
+        "bytes": 102046
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/jetbrains/cyclorama-dawn.svg",
+          "file": "apps/jetbrains/schemes/Cyclorama Dawn.icls"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/jetbrains/cyclorama-steel.svg",
+          "file": "apps/jetbrains/schemes/Cyclorama Steel.icls"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/jetbrains/cyclorama-day.svg",
+          "file": "apps/jetbrains/schemes/Cyclorama Day.icls"
+        }
+      ]
+    },
+    {
+      "slug": "notepad-plus-plus",
+      "name": "Notepad++",
+      "category": "Editors & IDEs",
+      "format": "Notepad++ XML + Dark Mode .ps1",
+      "download": {
+        "path": "assets/packs/rfs-notepad-plus-plus.zip",
+        "bytes": 224426
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/notepad-plus-plus/cyclorama-dawn.svg",
+          "file": "apps/notepad-plus-plus/Cyclorama Dawn.xml"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/notepad-plus-plus/cyclorama-steel.svg",
+          "file": "apps/notepad-plus-plus/Cyclorama Steel.xml"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/notepad-plus-plus/cyclorama-day.svg",
+          "file": "apps/notepad-plus-plus/Cyclorama Day.xml"
+        }
+      ]
+    },
+    {
+      "slug": "python-idle",
+      "name": "Python IDLE",
+      "category": "Editors & IDEs",
+      "format": "IDLE config-highlight.cfg",
+      "download": {
+        "path": "assets/packs/rfs-python-idle.zip",
+        "bytes": 45221
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/python-idle/cyclorama-dawn.svg",
+          "file": "apps/python-idle/cyclorama-dawn.cfg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/python-idle/cyclorama-steel.svg",
+          "file": "apps/python-idle/cyclorama-steel.cfg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/python-idle/cyclorama-day.svg",
+          "file": "apps/python-idle/cyclorama-day.cfg"
+        }
+      ]
+    },
+    {
+      "slug": "powershell-ise",
+      "name": "Windows PowerShell ISE",
+      "category": "Editors & IDEs",
+      "format": ".StorableColorTheme.ps1xml",
+      "download": {
+        "path": "assets/packs/rfs-powershell-ise.zip",
+        "bytes": 102700
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/powershell-ise/cyclorama-dawn.svg",
+          "file": "apps/powershell-ise/Cyclorama Dawn.StorableColorTheme.ps1xml"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/powershell-ise/cyclorama-steel.svg",
+          "file": "apps/powershell-ise/Cyclorama Steel.StorableColorTheme.ps1xml"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/powershell-ise/cyclorama-day.svg",
+          "file": "apps/powershell-ise/Cyclorama Day.StorableColorTheme.ps1xml"
+        }
+      ]
+    },
+    {
+      "slug": "t3code",
+      "name": "T3 Code",
+      "category": "Editors & IDEs",
+      "format": "T3 Code Theme JSON + CSS (v1)",
+      "download": {
+        "path": "assets/packs/rfs-t3code.zip",
+        "bytes": 64102
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/t3code/cyclorama-dawn.svg",
+          "file": "apps/t3code/cyclorama-dawn.json"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/t3code/cyclorama-steel.svg",
+          "file": "apps/t3code/cyclorama-steel.json"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/t3code/cyclorama-day.svg",
+          "file": "apps/t3code/cyclorama-day.json"
+        }
+      ]
+    },
+    {
+      "slug": "vim",
+      "name": "Vim",
+      "category": "Editors & IDEs",
+      "format": "Vimscript colors/*.vim",
+      "download": {
+        "path": "assets/packs/rfs-vim.zip",
+        "bytes": 87871
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/vim/cyclorama-dawn.svg",
+          "file": "apps/vim/colors/cyclorama-dawn.vim"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/vim/cyclorama-steel.svg",
+          "file": "apps/vim/colors/cyclorama-steel.vim"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/vim/cyclorama-day.svg",
+          "file": "apps/vim/colors/cyclorama-day.vim"
+        }
+      ]
+    },
+    {
+      "slug": "helix",
+      "name": "Helix",
+      "category": "Editors & IDEs",
+      "format": "Helix TOML Theme",
+      "download": {
+        "path": "assets/packs/rfs-helix.zip",
+        "bytes": 79571
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/helix/cyclorama-dawn.svg",
+          "file": "apps/helix/cyclorama-dawn.toml"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/helix/cyclorama-steel.svg",
+          "file": "apps/helix/cyclorama-steel.toml"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/helix/cyclorama-day.svg",
+          "file": "apps/helix/cyclorama-day.toml"
+        }
+      ]
+    },
+    {
+      "slug": "sublime-text",
+      "name": "Sublime Text",
+      "category": "Editors & IDEs",
+      "format": ".sublime-color-scheme JSON",
+      "download": {
+        "path": "assets/packs/rfs-sublime-text.zip",
+        "bytes": 77842
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/sublime-text/cyclorama-dawn.svg",
+          "file": "apps/sublime-text/Cyclorama Dawn.sublime-color-scheme"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/sublime-text/cyclorama-steel.svg",
+          "file": "apps/sublime-text/Cyclorama Steel.sublime-color-scheme"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/sublime-text/cyclorama-day.svg",
+          "file": "apps/sublime-text/Cyclorama Day.sublime-color-scheme"
+        }
+      ]
+    },
+    {
+      "slug": "emacs",
+      "name": "GNU Emacs",
+      "category": "Editors & IDEs",
+      "format": "Emacs Lisp deftheme (.el)",
+      "download": {
+        "path": "assets/packs/rfs-emacs.zip",
+        "bytes": 72749
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/emacs/cyclorama-dawn.svg",
+          "file": "apps/emacs/cyclorama-dawn-theme.el"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/emacs/cyclorama-steel.svg",
+          "file": "apps/emacs/cyclorama-steel-theme.el"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/emacs/cyclorama-day.svg",
+          "file": "apps/emacs/cyclorama-day-theme.el"
+        }
+      ]
+    },
+    {
+      "slug": "windows-terminal",
+      "name": "Windows Terminal",
+      "category": "Terminals",
+      "format": "JSON Schemes + PSReadLine .ps1",
+      "download": {
+        "path": "assets/packs/rfs-windows-terminal.zip",
+        "bytes": 47301
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/windows-terminal/cyclorama-dawn.svg",
+          "file": "apps/windows-terminal/cyclorama-dawn.json"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/windows-terminal/cyclorama-steel.svg",
+          "file": "apps/windows-terminal/cyclorama-steel.json"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/windows-terminal/cyclorama-day.svg",
+          "file": "apps/windows-terminal/cyclorama-day.json"
+        }
+      ]
+    },
+    {
+      "slug": "wezterm",
+      "name": "WezTerm",
+      "category": "Terminals",
+      "format": "WezTerm .toml Color Scheme",
+      "download": {
+        "path": "assets/packs/rfs-wezterm.zip",
+        "bytes": 44326
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/wezterm/cyclorama-dawn.svg",
+          "file": "apps/wezterm/cyclorama-dawn.toml"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/wezterm/cyclorama-steel.svg",
+          "file": "apps/wezterm/cyclorama-steel.toml"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/wezterm/cyclorama-day.svg",
+          "file": "apps/wezterm/cyclorama-day.toml"
+        }
+      ]
+    },
+    {
+      "slug": "alacritty",
+      "name": "Alacritty",
+      "category": "Terminals",
+      "format": "Alacritty v0.13+ .toml",
+      "download": {
+        "path": "assets/packs/rfs-alacritty.zip",
+        "bytes": 43455
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/alacritty/cyclorama-dawn.svg",
+          "file": "apps/alacritty/cyclorama-dawn.toml"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/alacritty/cyclorama-steel.svg",
+          "file": "apps/alacritty/cyclorama-steel.toml"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/alacritty/cyclorama-day.svg",
+          "file": "apps/alacritty/cyclorama-day.toml"
+        }
+      ]
+    },
+    {
+      "slug": "ghostty",
+      "name": "Ghostty",
+      "category": "Terminals",
+      "format": "Ghostty Theme File",
+      "download": {
+        "path": "assets/packs/rfs-ghostty.zip",
+        "bytes": 40442
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/ghostty/cyclorama-dawn.svg",
+          "file": "apps/ghostty/cyclorama-dawn"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/ghostty/cyclorama-steel.svg",
+          "file": "apps/ghostty/cyclorama-steel"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/ghostty/cyclorama-day.svg",
+          "file": "apps/ghostty/cyclorama-day"
+        }
+      ]
+    },
+    {
+      "slug": "kitty",
+      "name": "Kitty",
+      "category": "Terminals",
+      "format": "Kitty .conf Theme",
+      "download": {
+        "path": "assets/packs/rfs-kitty.zip",
+        "bytes": 45823
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/kitty/cyclorama-dawn.svg",
+          "file": "apps/kitty/cyclorama-dawn.conf"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/kitty/cyclorama-steel.svg",
+          "file": "apps/kitty/cyclorama-steel.conf"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/kitty/cyclorama-day.svg",
+          "file": "apps/kitty/cyclorama-day.conf"
+        }
+      ]
+    },
+    {
+      "slug": "git-bash",
+      "name": "Git Bash (Mintty)",
+      "category": "Terminals",
+      "format": "Mintty .minttyrc + Git .gitconfig",
+      "download": {
+        "path": "assets/packs/rfs-git-bash.zip",
+        "bytes": 44798
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/git-bash/cyclorama-dawn.svg",
+          "file": "apps/git-bash/cyclorama-dawn.minttyrc"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/git-bash/cyclorama-steel.svg",
+          "file": "apps/git-bash/cyclorama-steel.minttyrc"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/git-bash/cyclorama-day.svg",
+          "file": "apps/git-bash/cyclorama-day.minttyrc"
+        }
+      ]
+    },
+    {
+      "slug": "qterminal",
+      "name": "QTerminal",
+      "category": "Terminals",
+      "format": "QTermWidget .colorscheme INI",
+      "download": {
+        "path": "assets/packs/rfs-qterminal.zip",
+        "bytes": 44411
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/qterminal/cyclorama-dawn.svg",
+          "file": "apps/qterminal/Cyclorama Dawn.colorscheme"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/qterminal/cyclorama-steel.svg",
+          "file": "apps/qterminal/Cyclorama Steel.colorscheme"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/qterminal/cyclorama-day.svg",
+          "file": "apps/qterminal/Cyclorama Day.colorscheme"
+        }
+      ]
+    },
+    {
+      "slug": "windows-console",
+      "name": "Windows Console",
+      "category": "Terminals",
+      "format": "Windows Registry .reg (HKCU\\Console)",
+      "download": {
+        "path": "assets/packs/rfs-windows-console.zip",
+        "bytes": 46094
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/windows-console/cyclorama-dawn.svg",
+          "file": "apps/windows-console/cyclorama-dawn.reg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/windows-console/cyclorama-steel.svg",
+          "file": "apps/windows-console/cyclorama-steel.reg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/windows-console/cyclorama-day.svg",
+          "file": "apps/windows-console/cyclorama-day.reg"
+        }
+      ]
+    },
+    {
+      "slug": "iterm2",
+      "name": "iTerm2",
+      "category": "Terminals",
+      "format": "iTerm2 .itermcolors Plist",
+      "download": {
+        "path": "assets/packs/rfs-iterm2.zip",
+        "bytes": 98907
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/iterm2/cyclorama-dawn.svg",
+          "file": "apps/iterm2/Cyclorama Dawn.itermcolors"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/iterm2/cyclorama-steel.svg",
+          "file": "apps/iterm2/Cyclorama Steel.itermcolors"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/iterm2/cyclorama-day.svg",
+          "file": "apps/iterm2/Cyclorama Day.itermcolors"
+        }
+      ]
+    },
+    {
+      "slug": "konsole",
+      "name": "KDE Konsole",
+      "category": "Terminals",
+      "format": "Konsole .colorscheme INI",
+      "download": {
+        "path": "assets/packs/rfs-konsole.zip",
+        "bytes": 51602
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/konsole/cyclorama-dawn.svg",
+          "file": "apps/konsole/CycloramaDawn.colorscheme"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/konsole/cyclorama-steel.svg",
+          "file": "apps/konsole/CycloramaSteel.colorscheme"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/konsole/cyclorama-day.svg",
+          "file": "apps/konsole/CycloramaDay.colorscheme"
+        }
+      ]
+    },
+    {
+      "slug": "warp",
+      "name": "Warp",
+      "category": "Terminals",
+      "format": "Warp YAML Theme",
+      "download": {
+        "path": "assets/packs/rfs-warp.zip",
+        "bytes": 49169
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/warp/cyclorama-dawn.svg",
+          "file": "apps/warp/cyclorama_dawn.yaml"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/warp/cyclorama-steel.svg",
+          "file": "apps/warp/cyclorama_steel.yaml"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/warp/cyclorama-day.svg",
+          "file": "apps/warp/cyclorama_day.yaml"
+        }
+      ]
+    },
+    {
+      "slug": "putty",
+      "name": "PuTTY",
+      "category": "Terminals",
+      "format": "Windows Registry .reg",
+      "download": {
+        "path": "assets/packs/rfs-putty.zip",
+        "bytes": 50812
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/putty/cyclorama-dawn.svg",
+          "file": "apps/putty/cyclorama-dawn.reg"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/putty/cyclorama-steel.svg",
+          "file": "apps/putty/cyclorama-steel.reg"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/putty/cyclorama-day.svg",
+          "file": "apps/putty/cyclorama-day.reg"
+        }
+      ]
+    },
+    {
+      "slug": "mobaxterm",
+      "name": "MobaXterm",
+      "category": "Terminals",
+      "format": "MobaXterm.ini [Colors]",
+      "download": {
+        "path": "assets/packs/rfs-mobaxterm.zip",
+        "bytes": 49252
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/mobaxterm/cyclorama-dawn.svg",
+          "file": "apps/mobaxterm/cyclorama-dawn.ini"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/mobaxterm/cyclorama-steel.svg",
+          "file": "apps/mobaxterm/cyclorama-steel.ini"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/mobaxterm/cyclorama-day.svg",
+          "file": "apps/mobaxterm/cyclorama-day.ini"
+        }
+      ]
+    },
+    {
+      "slug": "starship",
+      "name": "Starship",
+      "category": "CLI & TUI",
+      "format": "Starship .toml Palette",
+      "download": {
+        "path": "assets/packs/rfs-starship.zip",
+        "bytes": 52138
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/starship/cyclorama-dawn.svg",
+          "file": "apps/starship/cyclorama-dawn.toml"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/starship/cyclorama-steel.svg",
+          "file": "apps/starship/cyclorama-steel.toml"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/starship/cyclorama-day.svg",
+          "file": "apps/starship/cyclorama-day.toml"
+        }
+      ]
+    },
+    {
+      "slug": "oh-my-posh",
+      "name": "Oh My Posh",
+      "category": "CLI & TUI",
+      "format": "Oh My Posh v3 .omp.json",
+      "download": {
+        "path": "assets/packs/rfs-oh-my-posh.zip",
+        "bytes": 42085
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/oh-my-posh/cyclorama-dawn.svg",
+          "file": "apps/oh-my-posh/cyclorama-dawn.omp.json"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/oh-my-posh/cyclorama-steel.svg",
+          "file": "apps/oh-my-posh/cyclorama-steel.omp.json"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/oh-my-posh/cyclorama-day.svg",
+          "file": "apps/oh-my-posh/cyclorama-day.omp.json"
+        }
+      ]
+    },
+    {
+      "slug": "bat",
+      "name": "bat",
+      "category": "CLI & TUI",
+      "format": "TextMate .tmTheme XML",
+      "download": {
+        "path": "assets/packs/rfs-bat.zip",
+        "bytes": 57240
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/bat/cyclorama-dawn.svg",
+          "file": "apps/bat/Cyclorama Dawn.tmTheme"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/bat/cyclorama-steel.svg",
+          "file": "apps/bat/Cyclorama Steel.tmTheme"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/bat/cyclorama-day.svg",
+          "file": "apps/bat/Cyclorama Day.tmTheme"
+        }
+      ]
+    },
+    {
+      "slug": "delta",
+      "name": "git-delta",
+      "category": "CLI & TUI",
+      "format": "Git Config .gitconfig",
+      "download": {
+        "path": "assets/packs/rfs-delta.zip",
+        "bytes": 44677
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/delta/cyclorama-dawn.svg",
+          "file": "apps/delta/cyclorama-dawn.gitconfig"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/delta/cyclorama-steel.svg",
+          "file": "apps/delta/cyclorama-steel.gitconfig"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/delta/cyclorama-day.svg",
+          "file": "apps/delta/cyclorama-day.gitconfig"
+        }
+      ]
+    },
+    {
+      "slug": "fzf",
+      "name": "fzf",
+      "category": "CLI & TUI",
+      "format": "Shell .sh & PowerShell .ps1",
+      "download": {
+        "path": "assets/packs/rfs-fzf.zip",
+        "bytes": 35615
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/fzf/cyclorama-dawn.svg",
+          "file": "apps/fzf/cyclorama-dawn.sh"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/fzf/cyclorama-steel.svg",
+          "file": "apps/fzf/cyclorama-steel.sh"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/fzf/cyclorama-day.svg",
+          "file": "apps/fzf/cyclorama-day.sh"
+        }
+      ]
+    },
+    {
+      "slug": "tmux",
+      "name": "tmux",
+      "category": "CLI & TUI",
+      "format": "tmux .conf Theme",
+      "download": {
+        "path": "assets/packs/rfs-tmux.zip",
+        "bytes": 52075
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/tmux/cyclorama-dawn.svg",
+          "file": "apps/tmux/cyclorama-dawn.tmux"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/tmux/cyclorama-steel.svg",
+          "file": "apps/tmux/cyclorama-steel.tmux"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/tmux/cyclorama-day.svg",
+          "file": "apps/tmux/cyclorama-day.tmux"
+        }
+      ]
+    },
+    {
+      "slug": "zellij",
+      "name": "Zellij",
+      "category": "CLI & TUI",
+      "format": "Zellij KDL Theme",
+      "download": {
+        "path": "assets/packs/rfs-zellij.zip",
+        "bytes": 78495
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/zellij/cyclorama-dawn.svg",
+          "file": "apps/zellij/cyclorama-dawn.kdl"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/zellij/cyclorama-steel.svg",
+          "file": "apps/zellij/cyclorama-steel.kdl"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/zellij/cyclorama-day.svg",
+          "file": "apps/zellij/cyclorama-day.kdl"
+        }
+      ]
+    },
+    {
+      "slug": "btop",
+      "name": "btop++",
+      "category": "CLI & TUI",
+      "format": "btop .theme",
+      "download": {
+        "path": "assets/packs/rfs-btop.zip",
+        "bytes": 60676
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/btop/cyclorama-dawn.svg",
+          "file": "apps/btop/cyclorama_dawn.theme"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/btop/cyclorama-steel.svg",
+          "file": "apps/btop/cyclorama_steel.theme"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/btop/cyclorama-day.svg",
+          "file": "apps/btop/cyclorama_day.theme"
+        }
+      ]
+    },
+    {
+      "slug": "lazygit",
+      "name": "lazygit",
+      "category": "CLI & TUI",
+      "format": "lazygit config.yml",
+      "download": {
+        "path": "assets/packs/rfs-lazygit.zip",
+        "bytes": 47274
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/lazygit/cyclorama-dawn.svg",
+          "file": "apps/lazygit/cyclorama-dawn.yml"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/lazygit/cyclorama-steel.svg",
+          "file": "apps/lazygit/cyclorama-steel.yml"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/lazygit/cyclorama-day.svg",
+          "file": "apps/lazygit/cyclorama-day.yml"
+        }
+      ]
+    },
+    {
+      "slug": "yazi",
+      "name": "Yazi",
+      "category": "CLI & TUI",
+      "format": "Yazi theme.toml (v25+)",
+      "download": {
+        "path": "assets/packs/rfs-yazi.zip",
+        "bytes": 67926
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/yazi/cyclorama-dawn.svg",
+          "file": "apps/yazi/cyclorama-dawn/theme.toml"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/yazi/cyclorama-steel.svg",
+          "file": "apps/yazi/cyclorama-steel/theme.toml"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/yazi/cyclorama-day.svg",
+          "file": "apps/yazi/cyclorama-day/theme.toml"
+        }
+      ]
+    },
+    {
+      "slug": "eza",
+      "name": "eza + LS_COLORS",
+      "category": "CLI & TUI",
+      "format": "eza theme.yml + LS_COLORS",
+      "download": {
+        "path": "assets/packs/rfs-eza.zip",
+        "bytes": 73423
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/eza/cyclorama-dawn.svg",
+          "file": "apps/eza/cyclorama-dawn/theme.yml"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/eza/cyclorama-steel.svg",
+          "file": "apps/eza/cyclorama-steel/theme.yml"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/eza/cyclorama-day.svg",
+          "file": "apps/eza/cyclorama-day/theme.yml"
+        }
+      ]
+    },
+    {
+      "slug": "lsd",
+      "name": "lsd",
+      "category": "CLI & TUI",
+      "format": "lsd colors.yaml",
+      "download": {
+        "path": "assets/packs/rfs-lsd.zip",
+        "bytes": 48685
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/lsd/cyclorama-dawn.svg",
+          "file": "apps/lsd/cyclorama-dawn/colors.yaml"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/lsd/cyclorama-steel.svg",
+          "file": "apps/lsd/cyclorama-steel/colors.yaml"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/lsd/cyclorama-day.svg",
+          "file": "apps/lsd/cyclorama-day/colors.yaml"
+        }
+      ]
+    },
+    {
+      "slug": "k9s",
+      "name": "k9s",
+      "category": "CLI & TUI",
+      "format": "k9s YAML Skin",
+      "download": {
+        "path": "assets/packs/rfs-k9s.zip",
+        "bytes": 57621
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/k9s/cyclorama-dawn.svg",
+          "file": "apps/k9s/cyclorama-dawn.yaml"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/k9s/cyclorama-steel.svg",
+          "file": "apps/k9s/cyclorama-steel.yaml"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/k9s/cyclorama-day.svg",
+          "file": "apps/k9s/cyclorama-day.yaml"
+        }
+      ]
+    },
+    {
+      "slug": "glow",
+      "name": "glow (Glamour)",
+      "category": "CLI & TUI",
+      "format": "Glamour JSON Style",
+      "download": {
+        "path": "assets/packs/rfs-glow.zip",
+        "bytes": 61780
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/glow/cyclorama-dawn.svg",
+          "file": "apps/glow/cyclorama-dawn.json"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/glow/cyclorama-steel.svg",
+          "file": "apps/glow/cyclorama-steel.json"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/glow/cyclorama-day.svg",
+          "file": "apps/glow/cyclorama-day.json"
+        }
+      ]
+    },
+    {
+      "slug": "privacynotes",
+      "name": "PrivacyNotes",
+      "category": "Notes & Writing",
+      "format": "pn1: theme code",
+      "download": {
+        "path": "assets/packs/rfs-privacynotes.zip",
+        "bytes": 87006
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/privacynotes/cyclorama-dawn.svg",
+          "file": "apps/privacynotes/codes.txt",
+          "sidebar": {
+            "icons": [
+              {
+                "label": "Folded P"
+              },
+              {
+                "label": "PN monogram"
+              },
+              {
+                "label": "Page and lock"
+              },
+              {
+                "label": "Stencil lock"
+              },
+              {
+                "label": "Shield note"
+              },
+              {
+                "label": "Vault book"
+              },
+              {
+                "label": "Folder vault"
+              },
+              {
+                "label": "Key frame"
+              },
+              {
+                "label": "Pen nib"
+              },
+              {
+                "label": "Cipher eye"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/privacynotes/cyclorama-steel.svg",
+          "file": "apps/privacynotes/codes.txt",
+          "sidebar": {
+            "icons": [
+              {
+                "label": "Folded P"
+              },
+              {
+                "label": "PN monogram"
+              },
+              {
+                "label": "Page and lock"
+              },
+              {
+                "label": "Stencil lock"
+              },
+              {
+                "label": "Shield note"
+              },
+              {
+                "label": "Vault book"
+              },
+              {
+                "label": "Folder vault"
+              },
+              {
+                "label": "Key frame"
+              },
+              {
+                "label": "Pen nib"
+              },
+              {
+                "label": "Cipher eye"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/privacynotes/cyclorama-day.svg",
+          "file": "apps/privacynotes/codes.txt",
+          "sidebar": {
+            "icons": [
+              {
+                "label": "Folded P"
+              },
+              {
+                "label": "PN monogram"
+              },
+              {
+                "label": "Page and lock"
+              },
+              {
+                "label": "Stencil lock"
+              },
+              {
+                "label": "Shield note"
+              },
+              {
+                "label": "Vault book"
+              },
+              {
+                "label": "Folder vault"
+              },
+              {
+                "label": "Key frame"
+              },
+              {
+                "label": "Pen nib"
+              },
+              {
+                "label": "Cipher eye"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "obsidian",
+      "name": "Obsidian",
+      "category": "Notes & Writing",
+      "format": "Obsidian Theme (manifest.json + theme.css)",
+      "download": {
+        "path": "assets/packs/rfs-obsidian.zip",
+        "bytes": 74702
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/obsidian/cyclorama-dawn.svg",
+          "file": "apps/obsidian/snippets/cyclorama-dawn.css"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/obsidian/cyclorama-steel.svg",
+          "file": "apps/obsidian/snippets/cyclorama-steel.css"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/obsidian/cyclorama-day.svg",
+          "file": "apps/obsidian/snippets/cyclorama-day.css"
+        }
+      ]
+    },
+    {
+      "slug": "logseq",
+      "name": "Logseq",
+      "category": "Notes & Writing",
+      "format": "Logseq custom.css",
+      "download": {
+        "path": "assets/packs/rfs-logseq.zip",
+        "bytes": 56052
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/logseq/cyclorama-dawn.svg",
+          "file": "apps/logseq/cyclorama-dawn.css"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/logseq/cyclorama-steel.svg",
+          "file": "apps/logseq/cyclorama-steel.css"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/logseq/cyclorama-day.svg",
+          "file": "apps/logseq/cyclorama-day.css"
+        }
+      ]
+    },
+    {
+      "slug": "windows",
+      "name": "Windows 11",
+      "category": "Browsers & Desktop",
+      "format": "Windows 11 .theme + Wallpapers + .ps1",
+      "download": {
+        "path": "assets/packs/rfs-windows.zip",
+        "bytes": 5686172
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/windows/cyclorama-dawn.svg",
+          "file": "apps/windows/Cyclorama Dawn.theme"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/windows/cyclorama-steel.svg",
+          "file": "apps/windows/Cyclorama Steel.theme"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/windows/cyclorama-day.svg",
+          "file": "apps/windows/Cyclorama Day.theme"
+        }
+      ]
+    },
+    {
+      "slug": "chromium",
+      "name": "Brave / Chrome / Edge",
+      "category": "Browsers & Desktop",
+      "format": "Chromium MV3 Browser Theme",
+      "download": {
+        "path": "assets/packs/rfs-chromium.zip",
+        "bytes": 52783
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/chromium/cyclorama-dawn.svg",
+          "file": "apps/chromium/cyclorama-dawn/manifest.json"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/chromium/cyclorama-steel.svg",
+          "file": "apps/chromium/cyclorama-steel/manifest.json"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/chromium/cyclorama-day.svg",
+          "file": "apps/chromium/cyclorama-day/manifest.json"
+        }
+      ]
+    },
+    {
+      "slug": "firefox",
+      "name": "Firefox",
+      "category": "Browsers & Desktop",
+      "format": "Firefox WebExtension Theme",
+      "download": {
+        "path": "assets/packs/rfs-firefox.zip",
+        "bytes": 53657
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/firefox/cyclorama-dawn.svg",
+          "file": "apps/firefox/cyclorama-dawn/manifest.json"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/firefox/cyclorama-steel.svg",
+          "file": "apps/firefox/cyclorama-steel/manifest.json"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/firefox/cyclorama-day.svg",
+          "file": "apps/firefox/cyclorama-day/manifest.json"
+        }
+      ]
+    },
+    {
+      "slug": "vivaldi",
+      "name": "Vivaldi",
+      "category": "Browsers & Desktop",
+      "format": "Vivaldi Theme JSON",
+      "download": {
+        "path": "assets/packs/rfs-vivaldi.zip",
+        "bytes": 44957
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/vivaldi/cyclorama-dawn.svg",
+          "file": "apps/vivaldi/cyclorama-dawn.json"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/vivaldi/cyclorama-steel.svg",
+          "file": "apps/vivaldi/cyclorama-steel.json"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/vivaldi/cyclorama-day.svg",
+          "file": "apps/vivaldi/cyclorama-day.json"
+        }
+      ]
+    },
+    {
+      "slug": "thunderbird",
+      "name": "Thunderbird",
+      "category": "Browsers & Desktop",
+      "format": "Thunderbird WebExtension Theme",
+      "download": {
+        "path": "assets/packs/rfs-thunderbird.zip",
+        "bytes": 53458
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/thunderbird/cyclorama-dawn.svg",
+          "file": "apps/thunderbird/cyclorama-dawn/manifest.json"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/thunderbird/cyclorama-steel.svg",
+          "file": "apps/thunderbird/cyclorama-steel/manifest.json"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/thunderbird/cyclorama-day.svg",
+          "file": "apps/thunderbird/cyclorama-day/manifest.json"
+        }
+      ]
+    },
+    {
+      "slug": "discord",
+      "name": "Discord (Vencord / BetterDiscord)",
+      "category": "Browsers & Desktop",
+      "format": "Vencord / BetterDiscord .theme.css",
+      "download": {
+        "path": "assets/packs/rfs-discord.zip",
+        "bytes": 55121
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/discord/cyclorama-dawn.svg",
+          "file": "apps/discord/cyclorama-dawn.theme.css"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/discord/cyclorama-steel.svg",
+          "file": "apps/discord/cyclorama-steel.theme.css"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/discord/cyclorama-day.svg",
+          "file": "apps/discord/cyclorama-day.theme.css"
+        }
+      ]
+    },
+    {
+      "slug": "spicetify",
+      "name": "Spicetify (Spotify)",
+      "category": "Browsers & Desktop",
+      "format": "Spicetify color.ini",
+      "download": {
+        "path": "assets/packs/rfs-spicetify.zip",
+        "bytes": 47490
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/spicetify/cyclorama-dawn.svg",
+          "file": "apps/spicetify/cyclorama-dawn.ini"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/spicetify/cyclorama-steel.svg",
+          "file": "apps/spicetify/cyclorama-steel.ini"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/spicetify/cyclorama-day.svg",
+          "file": "apps/spicetify/cyclorama-day.ini"
+        }
+      ]
+    },
+    {
+      "slug": "qbittorrent",
+      "name": "qBittorrent",
+      "category": "Browsers & Desktop",
+      "format": "Qt QSS Stylesheet + config.json",
+      "download": {
+        "path": "assets/packs/rfs-qbittorrent.zip",
+        "bytes": 71691
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/qbittorrent/cyclorama-dawn.svg",
+          "file": "apps/qbittorrent/cyclorama-dawn/stylesheet.qss"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/qbittorrent/cyclorama-steel.svg",
+          "file": "apps/qbittorrent/cyclorama-steel/stylesheet.qss"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/qbittorrent/cyclorama-day.svg",
+          "file": "apps/qbittorrent/cyclorama-day/stylesheet.qss"
+        }
+      ]
+    },
+    {
+      "slug": "flow-launcher",
+      "name": "Flow Launcher",
+      "category": "Browsers & Desktop",
+      "format": "WPF XAML Theme",
+      "download": {
+        "path": "assets/packs/rfs-flow-launcher.zip",
+        "bytes": 61208
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/flow-launcher/cyclorama-dawn.svg",
+          "file": "apps/flow-launcher/Cyclorama Dawn.xaml"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/flow-launcher/cyclorama-steel.svg",
+          "file": "apps/flow-launcher/Cyclorama Steel.xaml"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/flow-launcher/cyclorama-day.svg",
+          "file": "apps/flow-launcher/Cyclorama Day.xaml"
+        }
+      ]
+    },
+    {
+      "slug": "rofi",
+      "name": "Rofi",
+      "category": "Browsers & Desktop",
+      "format": "Rofi .rasi Theme",
+      "download": {
+        "path": "assets/packs/rfs-rofi.zip",
+        "bytes": 53393
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/rofi/cyclorama-dawn.svg",
+          "file": "apps/rofi/cyclorama-dawn.rasi"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/rofi/cyclorama-steel.svg",
+          "file": "apps/rofi/cyclorama-steel.rasi"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/rofi/cyclorama-day.svg",
+          "file": "apps/rofi/cyclorama-day.rasi"
+        }
+      ]
+    },
+    {
+      "slug": "waybar",
+      "name": "Waybar",
+      "category": "Browsers & Desktop",
+      "format": "Waybar GTK CSS",
+      "download": {
+        "path": "assets/packs/rfs-waybar.zip",
+        "bytes": 54635
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/waybar/cyclorama-dawn.svg",
+          "file": "apps/waybar/cyclorama-dawn.css"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/waybar/cyclorama-steel.svg",
+          "file": "apps/waybar/cyclorama-steel.css"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/waybar/cyclorama-day.svg",
+          "file": "apps/waybar/cyclorama-day.css"
+        }
+      ]
+    },
+    {
+      "slug": "yasb",
+      "name": "YASB Reborn",
+      "category": "Browsers & Desktop",
+      "format": "YASB styles.css (Windows 11)",
+      "download": {
+        "path": "assets/packs/rfs-yasb.zip",
+        "bytes": 55421
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/yasb/cyclorama-dawn.svg",
+          "file": "apps/yasb/cyclorama-dawn.css"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/yasb/cyclorama-steel.svg",
+          "file": "apps/yasb/cyclorama-steel.css"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/yasb/cyclorama-day.svg",
+          "file": "apps/yasb/cyclorama-day.css"
+        }
+      ]
+    },
+    {
+      "slug": "ghidra",
+      "name": "Ghidra",
+      "category": "Security & Analysis",
+      "format": "Ghidra .theme Properties",
+      "download": {
+        "path": "assets/packs/rfs-ghidra.zip",
+        "bytes": 66372
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/ghidra/cyclorama-dawn.svg",
+          "file": "apps/ghidra/Cyclorama_Dawn.theme"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/ghidra/cyclorama-steel.svg",
+          "file": "apps/ghidra/Cyclorama_Steel.theme"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/ghidra/cyclorama-day.svg",
+          "file": "apps/ghidra/Cyclorama_Day.theme"
+        }
+      ]
+    },
+    {
+      "slug": "wireshark",
+      "name": "Wireshark",
+      "category": "Security & Analysis",
+      "format": "Wireshark colorfilters Profile",
+      "download": {
+        "path": "assets/packs/rfs-wireshark.zip",
+        "bytes": 56980
+      },
+      "variants": [
+        {
+          "id": "cyclorama-dawn",
+          "name": "Cyclorama Dawn",
+          "mode": "dark",
+          "preview": "assets/previews/wireshark/cyclorama-dawn.svg",
+          "file": "apps/wireshark/Cyclorama Dawn/colorfilters"
+        },
+        {
+          "id": "cyclorama-steel",
+          "name": "Cyclorama Steel",
+          "mode": "dark",
+          "preview": "assets/previews/wireshark/cyclorama-steel.svg",
+          "file": "apps/wireshark/Cyclorama Steel/colorfilters"
+        },
+        {
+          "id": "cyclorama-day",
+          "name": "Cyclorama Day",
+          "mode": "light",
+          "preview": "assets/previews/wireshark/cyclorama-day.svg",
+          "file": "apps/wireshark/Cyclorama Day/colorfilters"
+        }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ Runs all 13 zero-dependency theme port builders in deterministic order, then
 compiles:
   - apps/manifest.json        (repo-root machine-readable registry of all 56 apps)
   - docs/assets/catalog.json  (normalized gallery catalog for docs/index.html)
+  - docs/assets/catalog-index.json  (the small part the gallery needs before a preview opens)
 
 Zero external dependencies (Python 3.11+ standard library only).
 
@@ -28,6 +29,7 @@ from theme_packs import write_packs  # noqa: E402
 
 MANIFEST_PATH = os.path.join(ROOT, "apps", "manifest.json")
 CATALOG_PATH = os.path.join(ROOT, "docs", "assets", "catalog.json")
+INDEX_PATH = os.path.join(ROOT, "docs", "assets", "catalog-index.json")
 BRAND_SOURCE = "https://github.com/Real-Fruit-Snacks/rfs-brand"
 
 # Ordered categories and app slugs (56 apps across 6 categories)
@@ -258,6 +260,23 @@ def _normalize_standard_app(raw: dict, expected_category: str) -> tuple[dict, di
     return manifest_app, catalog_app
 
 
+def catalog_index(catalog: dict) -> dict:
+    """Keep what the gallery needs to list, search and filter apps before a preview opens."""
+    apps = []
+    for app in catalog["apps"]:
+        variants = []
+        for v in app["variants"]:
+            entry = {key: v[key] for key in ("id", "name", "mode", "preview", "file")}
+            if "sidebar" in v:
+                entry["sidebar"] = {"icons": [{"label": icon["label"]} for icon in v["sidebar"]["icons"]]}
+            variants.append(entry)
+        apps.append({
+            **{key: app[key] for key in ("slug", "name", "category", "format", "download")},
+            "variants": variants,
+        })
+    return {"version": catalog["version"], "categories": catalog["categories"], "apps": apps}
+
+
 def run_builders() -> int:
     """Execute all 13 theme builders in deterministic order."""
     print("==> Running build-privacynotes.py")
@@ -360,6 +379,7 @@ def compile_registries() -> tuple[dict, dict]:
     write_packs(catalog_apps)
     _write_json(MANIFEST_PATH, manifest)
     _write_json(CATALOG_PATH, catalog)
+    _write_json(INDEX_PATH, catalog_index(catalog))
     print(
         f"[ok] wrote apps/manifest.json & docs/assets/catalog.json "
         f"({len(catalog_apps)} apps, {total_variants} variants, {len(categories_out)} categories)"
