@@ -33,7 +33,6 @@ from rfs_palette import (  # noqa: E402
     VARIANT_ORDER,
     VARIANTS,
     hex_to_rgb,
-    mix,
 )
 from windows_landscape import wallpaper  # noqa: E402
 from svg_previews import render_windows_preview, write_preview_pair  # noqa: E402
@@ -669,7 +668,7 @@ def build() -> dict:
     )
     _write_text(os.path.join(app_dir, "README.md"), readme)
 
-    print(f"[ok] built apps/windows/ (3 .theme, 3 .ps1, 6 Oklab PNG wallpapers, 3 SVG preview pairs)")
+    print("[ok] built apps/windows/ (3 .theme, 3 .ps1, 6 Oklab PNG wallpapers, 3 SVG preview pairs)")
     return {
         "slug": slug,
         "name": app_name,

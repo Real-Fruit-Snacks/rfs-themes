@@ -1,0 +1,9 @@
+# Rules that find mistakes in the Python tools. Layout and import order stay with the author.
+target-version = "py311"
+
+[lint]
+select = ["E9", "F", "B", "PLE", "PLW1510"]
+
+[lint.per-file-ignores]
+# This small function only runs in the loop pass that defines it.
+"tools/verify-themes.py" = ["B023"]

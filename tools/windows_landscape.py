@@ -134,12 +134,12 @@ def wallpaper(vid: str, width: int, height: int) -> bytes:
     def shape(points, color):
         top = max(0, int(min(y for _, y in points) * scale))
         end = min(height, int(max(y for _, y in points) * scale) + 1)
-        edges = list(zip(points, points[1:] + points[:1]))
+        edges = list(zip(points, points[1:] + points[:1], strict=True))
         for y in range(top, end):
             level = (y + .5) / scale
             cuts = sorted(x + (level - a) * (xx - x) / (b - a)
                           for (x, a), (xx, b) in edges if min(a, b) <= level < max(a, b))
-            for x, xx in zip(cuts[::2], cuts[1::2]):
+            for x, xx in zip(cuts[::2], cuts[1::2], strict=False):
                 stroke(y, x, xx, color)
 
     # Dither a vertical Oklab sky over a wide horizontal pool of light.
@@ -232,7 +232,7 @@ def wallpaper(vid: str, width: int, height: int) -> bytes:
             shade = paint(mountain, nearest, strength)
             tint = paint(shade, horizon, .32 if n == 0 else .10 if n == 1 else 0)
             ridge = []
-            for (x1, y1), (x2, y2) in zip(peaks, peaks[1:]):
+            for (x1, y1), (x2, y2) in zip(peaks, peaks[1:], strict=False):
                 ridge.extend(edge(x1, y1, x2, y2))
             ridge.append(peaks[-1])
             first, last = peaks[0][0], peaks[-1][0]
@@ -304,7 +304,7 @@ def wallpaper(vid: str, width: int, height: int) -> bytes:
         stroke(y, x-8, x+rng.uniform(3,66), paint(color, steel, rng.uniform(.02,.17)))
 
     # A short path of broken gold or blue light across the water.
-    for index in range(620):
+    for _ in range(620):
         t = rng.random()
         x = sx + rng.uniform(-1,1)**3 * (60 + 197*t)
         y = 753 + 323*t

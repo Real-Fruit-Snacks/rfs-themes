@@ -17,7 +17,7 @@ from html import escape
 import re
 import os
 
-from rfs_palette import VARIANTS, ansi_list, mix
+from rfs_palette import ansi_list, mix
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -241,7 +241,7 @@ def render_terminal_preview(app_name: str, slug: str, variant: dict, shell_cmd: 
 
 
 def render_cli_preview(app_name: str, slug: str, variant: dict, kind: str) -> str:
-    ui, syn, a = variant["ui"], variant["syntax"], variant["ansi"]
+    ui, syn = variant["ui"], variant["syntax"]
     if kind == "prompt":
         body = f'''
         <rect x="0" y="36" width="660" height="310" fill="{ui["bg"]}"/>

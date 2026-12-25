@@ -30,7 +30,6 @@ from rfs_palette import (  # noqa: E402
     VARIANT_ORDER,
     VARIANTS,
     hex_to_rgb,
-    mix,
     with_alpha,
 )
 from svg_previews import render_editor_preview, write_preview_pair  # noqa: E402
