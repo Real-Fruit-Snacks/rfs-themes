@@ -41,7 +41,7 @@ The Windows gallery preview and both wallpaper sizes use the same drawing in `to
 powershell -ExecutionPolicy Bypass -File tools/test-installers.ps1
 ```
 
-Add `-App notepad-plus-plus` to check one folder.
+Add `-App notepad-plus-plus` to check one folder. The Notepad++ scripts also run for real in a temporary profile.
 
 ## Package a release
 

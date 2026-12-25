@@ -8,6 +8,9 @@
     profile, the Windows color settings and the saved ISE settings as they were.
     Scripts also run in PowerShell 7 when it is installed, except the ISE installers,
     which only support Windows PowerShell 5.1.
+
+    The Notepad++ installers then run for real, because the temporary profile holds
+    everything they write. The Windows and ISE installers never do.
 .PARAMETER App
     Check only this folder under apps/, for example notepad-plus-plus.
 .EXAMPLE
@@ -92,6 +95,41 @@ try {
                 Write-Host "[x] $label $problem`n$output"
             } else {
                 Write-Host "[ok] $label"
+            }
+        }
+    }
+
+    foreach ($script in ($Installers | Where-Object { $_.Directory.Name -eq 'notepad-plus-plus' })) {
+        foreach ($shell in $Shells) {
+            $label = "$($script.Directory.Name)/$($script.Name) ($shell)"
+            # Closing the window while the settings are being saved must leave the old file in place.
+            $source = [System.IO.File]::ReadAllText($script.FullName)
+            $cut = Join-Path $TempProfile 'interrupted.ps1'
+            [System.IO.File]::WriteAllText($cut, $source.Replace('$Doc.Save($Writer)', 'Stop-Process -Id $PID -Force'))
+            foreach ($case in @{ Name = 'saved'; File = $script.FullName }, @{ Name = 'interrupted'; File = $cut }) {
+                Get-ChildItem -LiteralPath $NppDir | Remove-Item -Recurse -Force
+                [System.IO.File]::WriteAllText($Config, $Sample)
+                $ErrorActionPreference = 'Continue'
+                $output = (& $shell -NoProfile -ExecutionPolicy Bypass -File $case.File 2>&1 | Out-String).Trim()
+                $code = $LASTEXITCODE
+                $ErrorActionPreference = 'Stop'
+
+                $text = [System.IO.File]::ReadAllText($Config)
+                $backup = Join-Path $NppDir 'config.xml.pre-rfs.bak'
+                $problem = if (-not (Test-Path -LiteralPath $backup) -or [System.IO.File]::ReadAllText($backup) -cne $Sample) { 'did not keep a backup' }
+                    elseif ($case.Name -eq 'interrupted') {
+                        if ($code -eq 0) { 'was not interrupted, so check this test' }
+                        elseif ($text -cne $Sample) { "left a damaged config.xml of $($text.Length) characters" }
+                    }
+                    elseif ($code -ne 0) { "exited with $code" }
+                    elseif (-not ([xml]$text).SelectSingleNode("/NotepadPlus/GUIConfigs/GUIConfig[@name='DarkMode']")) { 'did not apply the theme' }
+                    elseif (Test-Path -LiteralPath "$Config.tmp") { 'left a temporary file behind' }
+                if ($problem) {
+                    $Failed++
+                    Write-Host "[x] $label $($case.Name): $problem`n$output"
+                } else {
+                    Write-Host "[ok] $label $($case.Name)"
+                }
             }
         }
     }

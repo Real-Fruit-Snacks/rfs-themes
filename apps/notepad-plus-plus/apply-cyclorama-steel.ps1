@@ -104,11 +104,20 @@ $Settings.Encoding = $Utf8NoBom
 $Settings.Indent = $true
 $Settings.OmitXmlDeclaration = $false
 
-$Writer = [System.Xml.XmlWriter]::Create($ConfigPath, $Settings)
+# Finish a copy first, then swap it in. Stopping halfway leaves the old config.xml in place.
+$TempPath = "$ConfigPath.tmp"
 try {
-    $Doc.Save($Writer)
+    $Writer = [System.Xml.XmlWriter]::Create($TempPath, $Settings)
+    try {
+        $Doc.Save($Writer)
+    } finally {
+        $Writer.Dispose()
+    }
+    [System.IO.File]::Replace($TempPath, $ConfigPath, [NullString]::Value)
 } finally {
-    $Writer.Dispose()
+    if ((Test-Path -LiteralPath $TempPath) -and (Test-Path -LiteralPath $ConfigPath)) {
+        Remove-Item -LiteralPath $TempPath -Force
+    }
 }
 
 Write-Host "[ok] Applied '$ThemeName' to $ConfigPath"
