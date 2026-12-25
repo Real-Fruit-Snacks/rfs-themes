@@ -87,7 +87,8 @@ class GalleryTest(unittest.TestCase):
         for name, change in {
             "next page": lambda: self.page.locator("#next").click(),
             "search": lambda: self.page.locator("#app-search").fill("json"),
-            "category": lambda: self.page.locator("#category").select_option(index=2),
+            "category": lambda: (self.page.locator("#category").focus(),
+                                 self.page.locator("#category").select_option(index=2)),
             "theme": lambda: self.page.locator("#gallery-theme button").nth(1).click(),
         }.items():
             with self.subTest(name):
@@ -221,6 +222,45 @@ class GalleryTest(unittest.TestCase):
             self.cards.nth(1).click()
             self.expect_open(1)
             self.close()
+
+        self.for_each_change(check)
+
+    def test_error_goes_away_once_previews_work_again(self):
+        self.start()
+        self.fail_to_open(0)
+        self.answers["catalog.json"] = "pass"
+        # Pointing at the hero preview loads the details, so the next preview opens at once.
+        with self.page.expect_response("**/assets/catalog.json*") as loaded:
+            self.page.locator("#inspector").hover()
+        loaded.value.finished()
+        self.page.wait_for_timeout(300)
+        self.cards.nth(1).click()
+        self.expect_open(1)
+        self.close()
+        expect(self.error).to_be_hidden()
+
+    def test_closing_does_not_jump_when_the_card_is_gone(self):
+        def check(change):
+            change()
+            used = self.page.evaluate_handle("document.activeElement")
+            before = self.page.evaluate("scrollY")
+            self.release("catalog.json")
+            expect(self.dialog).to_be_visible()
+            self.close()
+            self.assertTrue(used.evaluate("used => used === document.activeElement"))
+            self.assertEqual(self.page.evaluate("scrollY"), before)
+
+        self.for_each_change(check)
+
+    def test_closing_goes_to_the_search_when_nothing_has_the_focus(self):
+        def check(change):
+            change()
+            # Some browsers do not focus a button that is tapped.
+            self.page.evaluate("document.activeElement.blur()")
+            self.release("catalog.json")
+            expect(self.dialog).to_be_visible()
+            self.close()
+            expect(self.page.locator("#app-search")).to_be_focused()
 
         self.for_each_change(check)
 
