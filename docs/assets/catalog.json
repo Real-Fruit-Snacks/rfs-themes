@@ -193,7 +193,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-vscode.zip",
-        "bytes": 92829
+        "bytes": 92883
       }
     },
     {
@@ -357,7 +357,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-neovim.zip",
-        "bytes": 56120
+        "bytes": 56174
       }
     },
     {
@@ -513,7 +513,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-zed.zip",
-        "bytes": 104927
+        "bytes": 104981
       }
     },
     {
@@ -681,7 +681,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-jetbrains.zip",
-        "bytes": 101992
+        "bytes": 102046
       }
     },
     {
@@ -845,7 +845,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-notepad-plus-plus.zip",
-        "bytes": 223773
+        "bytes": 223827
       }
     },
     {
@@ -1013,7 +1013,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-python-idle.zip",
-        "bytes": 45167
+        "bytes": 45221
       }
     },
     {
@@ -1177,7 +1177,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-powershell-ise.zip",
-        "bytes": 102065
+        "bytes": 102119
       }
     },
     {
@@ -1337,7 +1337,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-t3code.zip",
-        "bytes": 64048
+        "bytes": 64102
       }
     },
     {
@@ -1493,7 +1493,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-vim.zip",
-        "bytes": 87817
+        "bytes": 87871
       }
     },
     {
@@ -1649,7 +1649,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-helix.zip",
-        "bytes": 79517
+        "bytes": 79571
       }
     },
     {
@@ -1805,7 +1805,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-sublime-text.zip",
-        "bytes": 77788
+        "bytes": 77842
       }
     },
     {
@@ -1961,7 +1961,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-emacs.zip",
-        "bytes": 72695
+        "bytes": 72749
       }
     },
     {
@@ -2129,7 +2129,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-windows-terminal.zip",
-        "bytes": 47247
+        "bytes": 47301
       }
     },
     {
@@ -2281,7 +2281,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-wezterm.zip",
-        "bytes": 44272
+        "bytes": 44326
       }
     },
     {
@@ -2433,7 +2433,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-alacritty.zip",
-        "bytes": 43401
+        "bytes": 43455
       }
     },
     {
@@ -2585,7 +2585,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-ghostty.zip",
-        "bytes": 40388
+        "bytes": 40442
       }
     },
     {
@@ -2737,7 +2737,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-kitty.zip",
-        "bytes": 45769
+        "bytes": 45823
       }
     },
     {
@@ -2901,7 +2901,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-git-bash.zip",
-        "bytes": 44744
+        "bytes": 44798
       }
     },
     {
@@ -3053,7 +3053,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-qterminal.zip",
-        "bytes": 44357
+        "bytes": 44411
       }
     },
     {
@@ -3209,7 +3209,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-windows-console.zip",
-        "bytes": 46040
+        "bytes": 46094
       }
     },
     {
@@ -3365,7 +3365,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-iterm2.zip",
-        "bytes": 98853
+        "bytes": 98907
       }
     },
     {
@@ -3521,7 +3521,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-konsole.zip",
-        "bytes": 51548
+        "bytes": 51602
       }
     },
     {
@@ -3677,7 +3677,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-warp.zip",
-        "bytes": 49115
+        "bytes": 49169
       }
     },
     {
@@ -3833,7 +3833,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-putty.zip",
-        "bytes": 50758
+        "bytes": 50812
       }
     },
     {
@@ -3989,7 +3989,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-mobaxterm.zip",
-        "bytes": 49198
+        "bytes": 49252
       }
     },
     {
@@ -4145,7 +4145,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-starship.zip",
-        "bytes": 52084
+        "bytes": 52138
       }
     },
     {
@@ -4297,7 +4297,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-oh-my-posh.zip",
-        "bytes": 42031
+        "bytes": 42085
       }
     },
     {
@@ -4449,7 +4449,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-bat.zip",
-        "bytes": 57186
+        "bytes": 57240
       }
     },
     {
@@ -4605,7 +4605,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-delta.zip",
-        "bytes": 44623
+        "bytes": 44677
       }
     },
     {
@@ -4769,7 +4769,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-fzf.zip",
-        "bytes": 35561
+        "bytes": 35615
       }
     },
     {
@@ -4925,7 +4925,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-tmux.zip",
-        "bytes": 52021
+        "bytes": 52075
       }
     },
     {
@@ -5085,7 +5085,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-zellij.zip",
-        "bytes": 78441
+        "bytes": 78495
       }
     },
     {
@@ -5241,7 +5241,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-btop.zip",
-        "bytes": 60622
+        "bytes": 60676
       }
     },
     {
@@ -5397,7 +5397,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-lazygit.zip",
-        "bytes": 47220
+        "bytes": 47274
       }
     },
     {
@@ -5553,7 +5553,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-yazi.zip",
-        "bytes": 67872
+        "bytes": 67926
       }
     },
     {
@@ -5733,7 +5733,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-eza.zip",
-        "bytes": 73369
+        "bytes": 73423
       }
     },
     {
@@ -5889,7 +5889,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-lsd.zip",
-        "bytes": 48631
+        "bytes": 48685
       }
     },
     {
@@ -6045,7 +6045,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-k9s.zip",
-        "bytes": 57567
+        "bytes": 57621
       }
     },
     {
@@ -6201,7 +6201,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-glow.zip",
-        "bytes": 61726
+        "bytes": 61780
       }
     },
     {
@@ -6561,7 +6561,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-privacynotes.zip",
-        "bytes": 86952
+        "bytes": 87006
       }
     },
     {
@@ -6721,7 +6721,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-obsidian.zip",
-        "bytes": 74648
+        "bytes": 74702
       }
     },
     {
@@ -6877,7 +6877,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-logseq.zip",
-        "bytes": 55998
+        "bytes": 56052
       }
     },
     {
@@ -7066,7 +7066,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-windows.zip",
-        "bytes": 5686118
+        "bytes": 5686172
       }
     },
     {
@@ -7218,7 +7218,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-chromium.zip",
-        "bytes": 52729
+        "bytes": 52783
       }
     },
     {
@@ -7374,7 +7374,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-firefox.zip",
-        "bytes": 53603
+        "bytes": 53657
       }
     },
     {
@@ -7530,7 +7530,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-vivaldi.zip",
-        "bytes": 44903
+        "bytes": 44957
       }
     },
     {
@@ -7686,7 +7686,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-thunderbird.zip",
-        "bytes": 53404
+        "bytes": 53458
       }
     },
     {
@@ -7838,7 +7838,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-discord.zip",
-        "bytes": 55067
+        "bytes": 55121
       }
     },
     {
@@ -7998,7 +7998,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-spicetify.zip",
-        "bytes": 47436
+        "bytes": 47490
       }
     },
     {
@@ -8162,7 +8162,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-qbittorrent.zip",
-        "bytes": 71637
+        "bytes": 71691
       }
     },
     {
@@ -8314,7 +8314,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-flow-launcher.zip",
-        "bytes": 61154
+        "bytes": 61208
       }
     },
     {
@@ -8470,7 +8470,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-rofi.zip",
-        "bytes": 53339
+        "bytes": 53393
       }
     },
     {
@@ -8626,7 +8626,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-waybar.zip",
-        "bytes": 54581
+        "bytes": 54635
       }
     },
     {
@@ -8782,7 +8782,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-yasb.zip",
-        "bytes": 55367
+        "bytes": 55421
       }
     },
     {
@@ -8938,7 +8938,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-ghidra.zip",
-        "bytes": 66318
+        "bytes": 66372
       }
     },
     {
@@ -9094,7 +9094,7 @@
       ],
       "download": {
         "path": "assets/packs/rfs-wireshark.zip",
-        "bytes": 56926
+        "bytes": 56980
       }
     }
   ]
