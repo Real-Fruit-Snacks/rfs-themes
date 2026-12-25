@@ -838,7 +838,7 @@ $ActiveThemePath = Join-Path $ThemesDir $ThemeFileName
     creates a one-time backup of config.xml (config.xml.pre-rfs.bak), and configures
     Notepad++ DarkMode{' Custom Tone (colorTone="32")' if is_dark else ' (Light mode + stylerTheme)'}.
 #>
-[CmdletBinding()]
+[CmdletBinding(SupportsShouldProcess)]
 param()
 
 Set-StrictMode -Version Latest
@@ -856,6 +856,10 @@ $BackupPath = Join-Path $NppDir 'config.xml.pre-rfs.bak'
 $Running = Get-Process -Name 'notepad++' -ErrorAction SilentlyContinue
 if ($null -ne $Running) {{
     Write-Warning '[!] Notepad++ is currently running. Close Notepad++ before applying so it does not overwrite config.xml on exit, or re-run this script after closing Notepad++.'
+}}
+
+if (-not $PSCmdlet.ShouldProcess($NppDir, "Copy the three Cyclorama themes, save a one-time config.xml backup and apply $ThemeName")) {{
+    return
 }}
 
 if (-not (Test-Path -LiteralPath $ThemesDir)) {{
@@ -935,7 +939,7 @@ def build_notepad_plus_plus() -> dict:
     install = "Run apply-cyclorama-dawn.ps1 (copies XMLs + sets Custom Dark Mode) or copy *.xml to %APPDATA%\\Notepad++\\themes\\"
     install_steps = [
         "Close Notepad++ so it does not overwrite `config.xml` on exit.",
-        "Run `powershell -ExecutionPolicy Bypass -File apps/notepad-plus-plus/apply-cyclorama-dawn.ps1` (or `steel` / `day`). The script copies all three `.xml` files into `%APPDATA%\\Notepad++\\themes\\`, writes a one-time `config.xml.pre-rfs.bak` backup, and configures Notepad++ 8.x Custom Dark Mode (`colorTone=\"32\"`) or Day light mode.",
+        "Run `powershell -ExecutionPolicy Bypass -File apps/notepad-plus-plus/apply-cyclorama-dawn.ps1` (or `steel` / `day`). The script copies all three `.xml` files into `%APPDATA%\\Notepad++\\themes\\`, writes a one-time `config.xml.pre-rfs.bak` backup, and configures Notepad++ 8.x Custom Dark Mode (`colorTone=\"32\"`) or Day light mode. Add `-WhatIf` to preview the change first.",
         "Alternatively, copy `Cyclorama Dawn.xml`, `Cyclorama Steel.xml`, and `Cyclorama Day.xml` into `%APPDATA%\\Notepad++\\themes\\` and select the theme in **Settings -> Style Configurator**.",
     ]
 
@@ -1472,7 +1476,7 @@ def _ise_install_ps1(v: dict) -> str:
     and stores the theme in PowerShell ISE via StoreTheme(). If executed inside
     PowerShell ISE ($psISE present), also applies the theme immediately.
 #>
-[CmdletBinding()]
+[CmdletBinding(SupportsShouldProcess)]
 param()
 
 Set-StrictMode -Version Latest
@@ -1527,6 +1531,9 @@ if ($ValidationErrors.Count -ne 0) {{
     throw "Theme validation failed with $($ValidationErrors.Count) error(s): $Joined"
 }}
 
+if (-not $PSCmdlet.ShouldProcess('Windows PowerShell ISE', "Save the validated theme $($Theme.Name) to the theme list")) {{
+    return
+}}
 [void](Invoke-ClrMethod $StoreMethod $null $Theme)
 Write-Host "[ok] Validated (0 errors) and registered '$($Theme.Name)' in Windows PowerShell ISE."
 
@@ -1547,7 +1554,7 @@ def build_powershell_ise() -> dict:
     fmt = ".StorableColorTheme.ps1xml"
     install = "Run install-cyclorama-dawn.ps1 in Windows PowerShell 5.1 or import .StorableColorTheme.ps1xml via Tools -> Options -> Manage Themes"
     install_steps = [
-        "Run `powershell.exe -ExecutionPolicy Bypass -File apps/powershell-ise/install-cyclorama-dawn.ps1` (or `steel` / `day`) in Windows PowerShell 5.1 to validate and register the theme via `StorableColorTheme::StoreTheme()`.",
+        "Run `powershell.exe -ExecutionPolicy Bypass -File apps/powershell-ise/install-cyclorama-dawn.ps1` (or `steel` / `day`) in Windows PowerShell 5.1 to validate and register the theme via `StorableColorTheme::StoreTheme()`. Add `-WhatIf` to validate the theme without saving it.",
         "Open **Windows PowerShell ISE** -> **Tools -> Options -> Colors and Fonts -> Manage Themes** and select **Cyclorama Dawn**, **Cyclorama Steel**, or **Cyclorama Day**.",
         "Alternatively, click **Import...** inside **Manage Themes** and choose any `.StorableColorTheme.ps1xml` file directly.",
     ]

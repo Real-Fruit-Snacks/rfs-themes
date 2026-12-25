@@ -29,7 +29,11 @@ Run the build a second time. The output should be identical. The gallery and eac
 
 The PrivacyNotes builder reads the hand-maintained themes in [themes.json](apps/privacynotes/themes.json). When updating the shared tokens, check its three sidebar palettes and contrast results before updating its `brandVersion` to match.
 
-The Windows gallery preview and both wallpaper sizes use the same drawing in `tools/windows_landscape.py`. To preview an installation without changing Windows, run a script from `apps/windows/` with `-WhatIf`.
+The Windows gallery preview and both wallpaper sizes use the same drawing in `tools/windows_landscape.py`. To preview an installation without changing Windows, run a script from `apps/windows/` with `-WhatIf`. The Notepad++ and PowerShell ISE scripts accept it too. After changing any installer, preview all of them on Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/test-installers.ps1
+```
 
 ## Shared artwork
 

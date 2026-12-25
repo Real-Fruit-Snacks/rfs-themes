@@ -30,3 +30,14 @@ jobs:
           python tools/verify-themes.py
           git diff --exit-code -- apps/ docs/assets/catalog.json docs/assets/previews/ docs/assets/packs/
           test -z "$(git ls-files --others --exclude-standard -- apps/ docs/assets/)"
+
+  installers:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Preview each Windows installer without changing anything
+        shell: powershell
+        run: ./tools/test-installers.ps1
