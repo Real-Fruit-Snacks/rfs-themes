@@ -83,7 +83,7 @@ def composite(ink: str, bg: str) -> str:
     """Flatten sRGB bytes for apps without translucent editor layers."""
     alpha = int(ink[7:], 16) if len(ink) == 9 else 255
     return rgb_to_hex(tuple((a * alpha + b * (255 - alpha)) / 255
-                            for a, b in zip(hex_to_rgb(ink), hex_to_rgb(bg))))
+                            for a, b in zip(hex_to_rgb(ink), hex_to_rgb(bg), strict=True)))
 
 
 def _build_variants() -> dict[str, dict]:

@@ -760,7 +760,7 @@ def build_spicetify() -> None:
 
     ver = VARIANTS["cyclorama-dawn"]["version"]
     combined_lines = [
-        f"; Cyclorama Dawn (Dawn, Steel, Day) color schemes for Spicetify",
+        "; Cyclorama Dawn (Dawn, Steel, Day) color schemes for Spicetify",
         f"; Generated from brand/rfs.tokens.json (rfs-brand v{ver}) · {REPO_URL}",
         "",
     ]

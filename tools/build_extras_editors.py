@@ -30,7 +30,6 @@ from rfs_palette import (  # noqa: E402
     AUTHOR,
     BRAND_NAME,
     GALLERY_URL,
-    REPO_URL,
     ROOT,
     VARIANT_ORDER,
     VARIANTS,
@@ -1809,7 +1808,7 @@ def _verify_generated(entries: list[dict]) -> None:
             "if ($e.Count -gt 0) { Write-Error ($f + ': ' + $e[0].Message); $bad++ } }; "
             "if ($bad -gt 0) { exit 2 }"
         )
-        res = subprocess.run([ps_exe, "-NoProfile", "-Command", ast_cmd], capture_output=True, text=True)
+        res = subprocess.run([ps_exe, "-NoProfile", "-Command", ast_cmd], capture_output=True, text=True, check=False)
         if res.returncode != 0:
             raise AssertionError(f"PowerShell 5.1 AST parse failed:\n{res.stderr.strip()}")
 
@@ -1834,7 +1833,7 @@ def _verify_generated(entries: list[dict]) -> None:
             "  Write-Output ('[ok] ISE Validate 0 errors: ' + $obj.Name + ' (' + $obj.Keys.Count + ' keys)') "
             "}"
         )
-        res2 = subprocess.run([ps_exe, "-NoProfile", "-STA", "-Command", ise_cmd], capture_output=True, text=True)
+        res2 = subprocess.run([ps_exe, "-NoProfile", "-STA", "-Command", ise_cmd], capture_output=True, text=True, check=False)
         if res2.returncode != 0:
             raise AssertionError(f"ISE StorableColorTheme::FromFile().Validate() failed:\n{res2.stdout}\n{res2.stderr}")
         for line in res2.stdout.strip().splitlines():

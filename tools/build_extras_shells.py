@@ -512,7 +512,7 @@ def _qterminal_colorscheme(v: dict) -> str:
         f"Color={_rgb_decimal(ui['text'])}",
         "",
     ]
-    for idx, (norm_hx, int_hx) in enumerate(zip(normal_ansi, intense_ansi)):
+    for idx, (norm_hx, int_hx) in enumerate(zip(normal_ansi, intense_ansi, strict=True)):
         lines.extend([
             f"[Color{idx}]",
             "Bold=false",
@@ -996,7 +996,7 @@ def _verify_generated(entries: list[dict]) -> None:
                     assert set(found.keys()) == mintty_keys, f"{fn}: key mismatch {set(found.keys()) ^ mintty_keys}"
 
                 elif fn.endswith(".gitconfig"):
-                    res = subprocess.run([git_exe, "config", "--file", fp, "--list"], capture_output=True, text=True)
+                    res = subprocess.run([git_exe, "config", "--file", fp, "--list"], capture_output=True, text=True, check=False)
                     if res.returncode != 0:
                         raise AssertionError(f"{fn} git config --list failed: {res.stderr.strip()}")
                     for req_key in (
@@ -1029,7 +1029,7 @@ def _verify_generated(entries: list[dict]) -> None:
                         k, _ = line.split("=", 1)
                         if k == "color.ui":
                             continue
-                        gc = subprocess.run([git_exe, "config", "--file", fp, "--get-color", k], capture_output=True, text=True)
+                        gc = subprocess.run([git_exe, "config", "--file", fp, "--get-color", k], capture_output=True, text=True, check=False)
                         if gc.returncode != 0:
                             raise AssertionError(f"{fn}: git --get-color {k} failed: {gc.stderr.strip()}")
                     gitconfig_count += 1
@@ -1078,7 +1078,7 @@ def _verify_generated(entries: list[dict]) -> None:
                     rects = [el for el in svg_root.iter("{http://www.w3.org/2000/svg}rect") if el.attrib.get("y") == "357"]
                     texts = [el for el in svg_root.iter("{http://www.w3.org/2000/svg}text") if el.attrib.get("y") == "378"]
                     if len(rects) == 10 and len(texts) == 10:
-                        ribbon = {("".join(t.itertext())).strip(): r.attrib.get("fill", "").upper() for r, t in zip(rects, texts)}
+                        ribbon = {("".join(t.itertext())).strip(): r.attrib.get("fill", "").upper() for r, t in zip(rects, texts, strict=True)}
                         if "STEEL" in ribbon:
                             vid = fn[:-4]
                             exp_steel = VARIANTS[vid]["ui"]["accent"] if vid == "cyclorama-steel" else VARIANTS[vid]["ui"]["secondary"]

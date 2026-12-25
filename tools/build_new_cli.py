@@ -35,7 +35,6 @@ from rfs_palette import (  # noqa: E402
     VARIANT_ORDER,
     VARIANTS,
     hex_to_rgb,
-    mix,
 )
 from svg_previews import (  # noqa: E402
     render_btop_preview,
@@ -1010,10 +1009,10 @@ broken_path_overlay: {{ foreground: "{ui["fault"]}", is_underline: true }}
 def _ls_colors_value(v: dict) -> str:
     ui = v["ui"]
     entries = [
-        f"rs=0",
+        "rs=0",
         f"di=1;{_rgb_semi(ui['secondary'])}",
         f"ln={_rgb_semi(ui['cyan'])}",
-        f"mh=0",
+        "mh=0",
         f"pi={_rgb_semi(ui['warning'])}",
         f"so=1;{_rgb_semi(ui['magenta'])}",
         f"do=1;{_rgb_semi(ui['magenta'])}",

@@ -26,7 +26,7 @@ ROOT = os.path.dirname(HERE)
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-from rfs_palette import AUTHOR, BRAND_NAME, REPO_URL, VARIANT_ORDER, VARIANTS, mix
+from rfs_palette import AUTHOR, BRAND_NAME, REPO_URL, VARIANT_ORDER, VARIANTS
 from svg_previews import render_cli_preview, write_preview_pair
 
 

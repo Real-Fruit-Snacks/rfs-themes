@@ -641,7 +641,7 @@ def check_previews(slugs: Collection[str] = EXPECTED_APPS) -> None:
             rects = [el for el in svg_root.iter("{http://www.w3.org/2000/svg}rect") if el.attrib.get("y") == "357"]
             texts = [el for el in svg_root.iter("{http://www.w3.org/2000/svg}text") if el.attrib.get("y") == "378"]
             if len(rects) == 10 and len(texts) == 10:
-                ribbon = {("".join(t.itertext())).strip(): r.attrib.get("fill", "").upper() for r, t in zip(rects, texts)}
+                ribbon = {("".join(t.itertext())).strip(): r.attrib.get("fill", "").upper() for r, t in zip(rects, texts, strict=True)}
                 if "STEEL" in ribbon:
                     expected_steel = pal.VARIANTS[vid]["ui"]["accent"] if vid == "cyclorama-steel" else pal.VARIANTS[vid]["ui"]["secondary"]
                     if ribbon["STEEL"] != expected_steel:
@@ -1104,7 +1104,7 @@ def check_delta() -> None:
         *((f"{vid}.gitconfig", [vid]) for vid in EXPECTED_VARIANTS),
     ]:
         gp = os.path.join(delta_dir, gname)
-        res = subprocess.run(["git", "config", "--file", gp, "--list"], capture_output=True, text=True)
+        res = subprocess.run(["git", "config", "--file", gp, "--list"], capture_output=True, text=True, check=False)
         if res.returncode != 0:
             fail(f"delta/{gname} git config parse error: {res.stderr.strip()}")
             continue
@@ -1553,7 +1553,7 @@ def check_powershell_ise() -> None:
                 fail(f"powershell-ise/{ps1xml_name}: expected exact 73 keys/values, got {len(keys)}/{len(colors)}")
             if xroot.findtext("./Name") != v["name"] or not xroot.findtext("./FontFamily") or not (xroot.findtext("./FontSize") or "").isdigit():
                 fail(f"powershell-ise/{ps1xml_name}: missing or invalid Name, FontFamily, or FontSize")
-            for k_name, c_el in zip(keys, colors):
+            for k_name, c_el in zip(keys, colors, strict=False):
                 try:
                     ca = int(c_el.findtext("A") or "-1")
                     cr_i = int(c_el.findtext("R") or "-1")
@@ -1616,7 +1616,7 @@ def check_powershell_ise() -> None:
             "  if ($errs.Count -ne 0) { Write-Error ($pair[0] + ': ' + ($errs -join '; ')); exit 3 } "
             "}"
         )
-        ise_res = subprocess.run([win_ps51, "-NoProfile", "-STA", "-Command", ise_validate_cmd], capture_output=True, text=True)
+        ise_res = subprocess.run([win_ps51, "-NoProfile", "-STA", "-Command", ise_validate_cmd], capture_output=True, text=True, check=False)
         if ise_res.returncode != 0:
             fail(f"powershell-ise StorableColorTheme::FromFile().Validate() failed: {ise_res.stderr.strip()}")
 
@@ -1655,13 +1655,14 @@ def check_git_bash() -> None:
             if sec_hdr not in gtxt:
                 fail(f"git-bash/git-colors-{short}.gitconfig missing section {sec_hdr}")
         if git_exe:
-            gres = subprocess.run([git_exe, "config", "--file", gpath, "--list"], capture_output=True, text=True)
+            gres = subprocess.run([git_exe, "config", "--file", gpath, "--list"], capture_output=True, text=True, check=False)
             if gres.returncode != 0:
                 fail(f"git-bash/git-colors-{short}.gitconfig git config --list failed: {gres.stderr.strip()}")
             gc_res = subprocess.run(
                 [git_exe, "config", "--file", gpath, "--get-color", "color.diff.new", ""],
                 capture_output=True,
                 text=True,
+                check=False,
             )
             if gc_res.returncode != 0 or not gc_res.stdout.startswith("\x1b["):
                 fail(f"git-bash/git-colors-{short}.gitconfig git --get-color color.diff.new failed")
@@ -1980,7 +1981,7 @@ def check_konsole() -> None:
         "cyclorama-steel": "CycloramaSteel.colorscheme",
         "cyclorama-day": "CycloramaDay.colorscheme",
     }
-    for vid, kfn in konsole_files.items():
+    for kfn in konsole_files.values():
         kcp = parse_ini_strict(read_utf8(os.path.join(ROOT, "apps", "konsole", kfn)))
         if set(kcp.sections()) != konsole_expected_sections:
             fail(f"konsole/{kfn} section mismatch: {set(kcp.sections()) ^ konsole_expected_sections}")
@@ -2016,7 +2017,6 @@ def check_putty() -> None:
     """PuTTY (.reg HKCU\\Software\\SimonTatham\\PuTTY\\Sessions\\...)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
-        v = pal.VARIANTS[vid]
         rlines = read_utf8(os.path.join(ROOT, "apps", "putty", f"{vid}.reg")).splitlines()
         if not rlines or rlines[0] != "Windows Registry Editor Version 5.00":
             fail(f"putty/{vid}.reg missing Windows Registry Editor Version 5.00 header")
@@ -2411,7 +2411,7 @@ def check_powershell_syntax() -> None:
             "if ($e.Count -gt 0) { Write-Error ($f + ': ' + $e[0].Message); $bad++ } }; "
             "if ($bad -gt 0) { exit 2 }"
         )
-        ps_res = subprocess.run([ps_exe, "-NoProfile", "-Command", ps_cmd], capture_output=True, text=True)
+        ps_res = subprocess.run([ps_exe, "-NoProfile", "-Command", ps_cmd], capture_output=True, text=True, check=False)
         if ps_res.returncode != 0:
             fail(f"PowerShell AST parser reported syntax error(s): {ps_res.stderr.strip()}")
         else:
@@ -2533,7 +2533,7 @@ def check_hygiene() -> None:
     if "${REPO_BLOB_BASE}${f.path}" in app_js or "${REPO_BLOB_BASE}${variant.file}" in app_js:
         fail("docs/app.js constructs GitHub URLs without encodeURI() for file paths containing spaces")
     if shutil.which("node"):
-        chk = subprocess.run(["node", "--check", app_js_path], capture_output=True, text=True)
+        chk = subprocess.run(["node", "--check", app_js_path], capture_output=True, text=True, check=False)
         if chk.returncode != 0:
             fail(f"node --check docs/app.js failed: {chk.stderr.strip()}")
         m_fn = re.search(r"const deriveDownloadFilename = \(app, variant\) => \{.*?\n\};", app_js, flags=re.S)
@@ -2557,7 +2557,7 @@ def check_hygiene() -> None:
                 "  if (!okExts.includes(ext)) { console.error(`${a.slug}/${v.id}: download filename '${fn}' mismatches copyLang='${v.copyLang}'`); process.exit(2); }\n"
                 "} }\n"
             )
-            probe = subprocess.run(["node", "-e", js_probe], capture_output=True, text=True)
+            probe = subprocess.run(["node", "-e", js_probe], capture_output=True, text=True, check=False)
             if probe.returncode != 0:
                 for err_ln in probe.stderr.strip().splitlines():
                     fail(f"docs/app.js deriveDownloadFilename: {err_ln}")

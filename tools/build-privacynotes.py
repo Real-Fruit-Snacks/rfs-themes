@@ -11,7 +11,6 @@ Usage:
 from html import escape
 import json
 import os
-import re
 import sys
 
 import rfs_palette as pal
