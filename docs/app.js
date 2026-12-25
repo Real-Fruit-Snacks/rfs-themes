@@ -350,6 +350,7 @@ function selectPage(index, move = false) {
     return li;
   });
   list.replaceChildren(...items);
+  if (!loadingBar.hidden && !loadingBar.isConnected) document.body.append(loadingBar);
   if (move) {
     const first = list.querySelector('a');
     first?.focus({preventScroll:true});
@@ -549,15 +550,16 @@ function loadDetails() {
 }
 
 // Show that a preview is on its way, on the card that was chosen. Fast connections never see it.
+// Keep hold of the bar. New cards replace the old ones, and a bar inside one leaves the page with it.
+const loadingBar = $('#loading');
 let loadingTimer;
 function showLoading(on) {
-  const bar = $('#loading');
   clearTimeout(loadingTimer);
-  bar.hidden = true;
+  loadingBar.hidden = true;
   $('#loading-status').textContent = '';
   if (on) loadingTimer = setTimeout(() => {
-    (lastCard || document.body).append(bar);
-    bar.hidden = false;
+    (lastCard?.isConnected ? lastCard : document.body).append(loadingBar);
+    loadingBar.hidden = false;
     $('#loading-status').textContent = 'Loading preview…';
   }, 200);
 }
@@ -799,7 +801,7 @@ $('#reload').addEventListener('click', () => {
   if (!catalog) return load();
   // The theme list is here. Only the preview has to be loaded again.
   $('#listing-error').hidden = true;
-  (lastCard || search).focus({preventScroll:true});
+  (lastCard?.isConnected ? lastCard : search).focus({preventScroll:true});
   navigate();
 });
 

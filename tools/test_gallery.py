@@ -82,6 +82,21 @@ class GalleryTest(unittest.TestCase):
         self.page.wait_for_timeout(300)
         expect(self.dialog).to_be_hidden()
 
+    def for_each_change(self, check):
+        """Start from a fresh page with a slow preview, once for each way to rebuild the cards."""
+        for name, change in {
+            "next page": lambda: self.page.locator("#next").click(),
+            "search": lambda: self.page.locator("#app-search").fill("json"),
+            "category": lambda: self.page.locator("#category").select_option(index=2),
+            "theme": lambda: self.page.locator("#gallery-theme button").nth(1).click(),
+        }.items():
+            with self.subTest(name):
+                self.answers["catalog.json"] = "hold"
+                self.start()
+                self.cards.first.click()
+                expect(self.bar).to_be_visible()
+                check(change)
+
     def fail_to_open(self, card):
         self.answers["catalog.json"] = "fail"
         self.cards.nth(card).click()
@@ -163,6 +178,51 @@ class GalleryTest(unittest.TestCase):
         expect(self.dialog).to_be_visible()
         expect(self.bar).to_be_hidden()
         expect(self.status).to_be_empty()
+
+    def test_previews_close_after_a_slow_one_and_new_cards(self):
+        def check(change):
+            self.release("catalog.json")
+            expect(self.dialog).to_be_visible()
+            self.close()
+            change()
+            self.cards.nth(1).click()
+            self.expect_open(1)
+            self.close()
+
+        self.for_each_change(check)
+
+    def test_new_cards_while_a_preview_loads(self):
+        def check(change):
+            change()
+            # The chosen card is gone, so the bar moves to the top of the window.
+            expect(self.page.locator("body > #loading")).to_be_visible()
+            self.release("catalog.json")
+            expect(self.dialog).to_be_visible()
+            expect(self.bar).to_be_hidden()
+            self.close()
+
+        self.for_each_change(check)
+
+    def test_new_cards_after_a_preview_fails(self):
+        def check(change):
+            self.answers["catalog.json"] = "fail"
+            while self.held["catalog.json"]:
+                self.held["catalog.json"].pop().abort()
+            expect(self.error).to_be_visible()
+            change()
+            self.answers["catalog.json"] = "hold"
+            self.page.locator("#reload").click()
+            # The chosen card is gone, so the search field takes the keyboard focus.
+            expect(self.page.locator("#app-search")).to_be_focused()
+            expect(self.page.locator("body > #loading")).to_be_visible()
+            self.release("catalog.json")
+            expect(self.dialog).to_be_visible()
+            self.close()
+            self.cards.nth(1).click()
+            self.expect_open(1)
+            self.close()
+
+        self.for_each_change(check)
 
     def test_loading_sign_stops_when_a_preview_fails_or_is_left(self):
         self.start()
