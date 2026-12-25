@@ -4,9 +4,9 @@ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 The self-hosted variable WOFF2 fonts bundled in this directory are distributed
 under the SIL Open Font License, Version 1.1:
 
-- Big Shoulders Stencil (Copyright 2019 The Big Shoulders Project Authors)
-- Albert Sans (Copyright 2022 The Albert Sans Project Authors)
-- Azeret Mono (Copyright 2021 The Azeret Mono Project Authors, Displaay)
+- Big Shoulders Stencil (Copyright 2019 The Big Shoulders Project Authors, https://github.com/xotypeco/big_shoulders)
+- Albert Sans (Copyright 2021 The Albert Sans Project Authors, https://github.com/usted/Albert-Sans)
+- Azeret Mono (Copyright 2021 The Azeret Project Authors, https://github.com/displaay/azeret)
 
 Full license text: https://openfontlicense.org/open-font-license-official-text/
 
