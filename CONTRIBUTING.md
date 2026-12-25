@@ -21,6 +21,12 @@ python tools/verify-themes.py
 python -m http.server 8080 --bind 127.0.0.1 --directory docs
 ```
 
+While you work on one app, check only its files, previews and download. Run the full check before submitting.
+
+```sh
+python tools/verify-themes.py --app vscode
+```
+
 Open the local site in a browser. Search for your app, switch among Dawn, Steel and Day, download the ZIP and compare it with the files in the app folder. Check keyboard navigation, narrow screens, site themes and reduced motion. Verify the copied snippet separately from the full package.
 
 For gallery changes, try all seven pages with and without a filter. Check a search with one result, a search with no matches and Clear filters. Previous and Next should stay in place for pointer users. Keyboard paging should focus the first matching card. At 320 px and 200% text, compare the dialog for VS Code, Discord and Windows. Switch between Desktop and Wallpaper, try the PrivacyNotes icons and confirm that the shared controls stay put.

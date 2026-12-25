@@ -5,13 +5,17 @@ Cyclorama Dawn invariants.
 
 Zero external dependencies (Python 3.11+ standard library only).
 
+Check one app with --app, for example --app vscode. CI runs every check.
+
 Exit codes (RFS CLI standard):
     0  all checks passed
     1  one or more checks failed
 """
 from __future__ import annotations
 
+import argparse
 import configparser
+import functools
 import hashlib
 import importlib.util
 import json
@@ -26,6 +30,7 @@ import tomllib
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zlib
+from collections.abc import Collection
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -41,10 +46,14 @@ assert _pn_spec is not None and _pn_spec.loader is not None
 build_pn = importlib.util.module_from_spec(_pn_spec)
 _pn_spec.loader.exec_module(build_pn)
 
+CATALOG_PATH = os.path.join(ROOT, "docs", "assets", "catalog.json")
+DOCS_HTML_PATH = os.path.join(ROOT, "docs", "index.html")
+
 HEX6_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 HEX6_8_RE = re.compile(r"^#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?$")
 XAML_HEX_RE = re.compile(r"^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
 ICLS_HEX_RE = re.compile(r"^[0-9A-F]{6}$")
+RGB_CSV_RE = re.compile(r"^(\d{1,3}),(\d{1,3}),(\d{1,3})$")
 GUID_RE = re.compile(r"^\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\}$")
 
 LUA_RESERVED = {
@@ -443,19 +452,26 @@ def check_zed_layers(name, style, fail):
                 fail(f"{name}: low contrast on {key}")
 
 
-def main() -> int:
-    errors: list[str] = []
+errors: list[str] = []
+ps1_files_to_parse: list[str] = []
 
-    def ok(msg: str) -> None:
-        print(f"[ok] {msg}")
 
-    def fail(msg: str) -> None:
-        print(f"[x]  {msg}")
-        errors.append(msg)
+def ok(msg: str) -> None:
+    print(f"[ok] {msg}")
 
-    # ------------------------------------------------------------------
-    # 1. Brand token sync
-    # ------------------------------------------------------------------
+
+def fail(msg: str) -> None:
+    print(f"[x]  {msg}")
+    errors.append(msg)
+
+
+@functools.cache
+def load_catalog() -> dict:
+    return json.loads(read_utf8(CATALOG_PATH)) if os.path.exists(CATALOG_PATH) else {"apps": []}
+
+
+def check_tokens() -> None:
+    """Brand token sync."""
     b_tok = os.path.join(ROOT, "brand", "rfs.tokens.json")
     d_tok = os.path.join(ROOT, "docs", "assets", "rfs.tokens.json")
     if not os.path.exists(b_tok) or not os.path.exists(d_tok):
@@ -466,9 +482,9 @@ def main() -> int:
         ver = json.loads(read_utf8(b_tok))["meta"]["version"]
         ok(f"rfs.tokens.json synced (v{ver})")
 
-    # ------------------------------------------------------------------
-    # 2. Canonical palette, including search, diff and selection states
-    # ------------------------------------------------------------------
+
+def check_palette() -> None:
+    """Canonical palette, including search, diff and selection states."""
     pal_checks = pal.verify_palette_contrast()
     pal_fails = [c for c in pal_checks if not c[4]]
     if len(pal_checks) < 137:
@@ -479,9 +495,9 @@ def main() -> int:
     else:
         ok(f"rfs_palette WCAG AA contrast verified ({len(pal_checks)}/{len(pal_checks)} checks >= 4.5:1)")
 
-    # ------------------------------------------------------------------
-    # 3. apps/manifest.json validation (56 apps x 3 variants = 168)
-    # ------------------------------------------------------------------
+
+def check_manifest() -> None:
+    """apps/manifest.json validation (56 apps x 3 variants = 168)"""
     e0 = len(errors)
     manifest_path = os.path.join(ROOT, "apps", "manifest.json")
     manifest = json.loads(read_utf8(manifest_path))
@@ -503,16 +519,15 @@ def main() -> int:
     if len(errors) == e0:
         ok(f"apps/manifest.json valid ({len(m_apps)} apps, {sum(len(a['variants']) for a in m_apps)} variants)")
 
-    # ------------------------------------------------------------------
-    # 4. docs/assets/catalog.json validation (56 apps x 3 variants = 168)
-    # ------------------------------------------------------------------
+
+def check_catalog() -> None:
+    """docs/assets/catalog.json validation (56 apps x 3 variants = 168)"""
     e0 = len(errors)
-    catalog_path = os.path.join(ROOT, "docs", "assets", "catalog.json")
-    if not os.path.exists(catalog_path):
+    if not os.path.exists(CATALOG_PATH):
         fail("missing docs/assets/catalog.json")
-        catalog = {"apps": []}
     else:
-        catalog = json.loads(read_utf8(catalog_path))
+        catalog = load_catalog()
+        m_slugs = [a.get("slug") for a in json.loads(read_utf8(os.path.join(ROOT, "apps", "manifest.json"))).get("apps", [])]
         c_apps = catalog.get("apps", [])
         if [a.get("slug") for a in c_apps] != m_slugs:
             fail("docs/assets/catalog.json app order/slugs do not match apps/manifest.json")
@@ -594,18 +609,21 @@ def main() -> int:
         if not os.path.exists(INDEX_PATH) or json.loads(read_utf8(INDEX_PATH)) != catalog_index(catalog):
             fail("docs/assets/catalog-index.json does not match the catalog: run tools/build_all.py")
 
-    # ------------------------------------------------------------------
+
+def check_wallpaper_previews() -> None:
+    """The gallery shows the same wallpapers the Windows pack installs."""
     for vid in EXPECTED_VARIANTS:
         sample = os.path.join(ROOT, "docs", "assets", "previews", "windows", f"{vid}-wallpaper.png")
         with open(sample, "rb") as fh:
             if fh.read() != wallpaper(vid, 960, 540):
                 fail(f"windows/{vid}: wallpaper preview differs from the installed artwork")
 
-    # 5. All 168 SVG preview pairs (SHA-256 sync + XML parse + swatch check)
-    # ------------------------------------------------------------------
+
+def check_previews(slugs: Collection[str] = EXPECTED_APPS) -> None:
+    """All 168 SVG preview pairs (SHA-256 sync + XML parse + swatch check)"""
     e0 = len(errors)
     svg_count = 0
-    for slug in sorted(EXPECTED_APPS):
+    for slug in sorted(slugs):
         for vid in EXPECTED_VARIANTS:
             p1 = os.path.join(ROOT, "apps", slug, "previews", f"{vid}.svg")
             p2 = os.path.join(ROOT, "docs", "assets", "previews", slug, f"{vid}.svg")
@@ -657,14 +675,12 @@ def main() -> int:
                                 if ry_pos < cy + crx - 0.5 or (ry_pos + rh_val) > (cy + ch - crx + 0.5):
                                     fail(f"t3code/{vid}.svg left stripe at ({rx_pos},{ry_pos},h={rh_val}) bleeds over rx={crx} card corners")
             svg_count += 1
-    if len(errors) == e0 and svg_count == 168:
-        ok("all 168 SVG preview pairs synced, XML-valid, and swatch-accurate")
+    if len(errors) == e0 and svg_count == 3 * len(slugs):
+        ok(f"all {svg_count} SVG preview pairs synced, XML-valid, and swatch-accurate")
 
-    # ------------------------------------------------------------------
-    # 6. Native format schema & syntax verification for ALL 56 apps
-    # ------------------------------------------------------------------
 
-    # 6.1 PrivacyNotes
+def check_privacynotes() -> None:
+    """PrivacyNotes."""
     e0 = len(errors)
     pn_data = json.loads(read_utf8(build_pn.THEMES_JSON))
     pn_author = pn_data.get("author", "Real-Fruit-Snacks")
@@ -686,9 +702,16 @@ def main() -> int:
     if len(errors) == e0:
         ok("privacynotes: 3 pn1: codes & 51/51 contrast checks verified")
 
-    # 6.1b PrivacyNotes custom logo icons (rasterised by the app inside a detached <img>,
-    # so no text, fonts, scripts, styles or external references may be relied on)
+
+def check_privacynotes_icons() -> None:
+    """PrivacyNotes custom logo icons.
+
+    The app rasterizes them inside a detached <img>, so they cannot rely on text, fonts,
+    scripts, styles or external references.
+    """
     e0 = len(errors)
+    catalog = load_catalog()
+    pn_data = json.loads(read_utf8(build_pn.THEMES_JSON))
     svg_ns = "{http://www.w3.org/2000/svg}"
     banned = {"text", "image", "script", "style", "foreignObject", "use"}
     favicon = ET.parse(os.path.join(ROOT, "docs", "icon.svg")).getroot()
@@ -763,7 +786,9 @@ def main() -> int:
     if len(errors) == e0:
         ok(f"privacynotes: {len(expected)} logo icons ({len(build_pn.ICON_OPTIONS)} options) built on product tiles, self-contained")
 
-    # 6.2 VS Code
+
+def check_vscode() -> None:
+    """VS Code."""
     e0 = len(errors)
     vsc_dir = os.path.join(ROOT, "apps", "vscode")
     vsc_pkg = json.loads(read_utf8(os.path.join(vsc_dir, "package.json")))
@@ -794,7 +819,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("vscode: package.json + 3 workbench/TextMate/semantic JSON themes verified")
 
-    # 6.3 Neovim
+
+def check_neovim() -> None:
+    """Neovim."""
     e0 = len(errors)
     nvim_dir = os.path.join(ROOT, "apps", "neovim")
     nvim_files = [
@@ -827,7 +854,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("neovim: 6 Lua plugin & colorscheme files verified")
 
-    # 6.4 Zed (v0.2.0 schema)
+
+def check_zed() -> None:
+    """Zed (v0.2.0 schema)"""
     e0 = len(errors)
     zed_dir = os.path.join(ROOT, "apps", "zed", "themes")
     zed_specs = [("cyclorama.json", 3)] + [(f"{vid}.json", 1) for vid in EXPECTED_VARIANTS]
@@ -866,7 +895,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("zed: unified + 3 standalone v0.2.0 JSON theme packs verified")
 
-    # 6.5 JetBrains (.icls + .theme.json + plugin.xml)
+
+def check_jetbrains() -> None:
+    """JetBrains (.icls + .theme.json + plugin.xml)"""
     e0 = len(errors)
     jb_dir = os.path.join(ROOT, "apps", "jetbrains")
     plug_xml = ET.fromstring(read_utf8(os.path.join(jb_dir, "META-INF", "plugin.xml")))
@@ -911,7 +942,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("jetbrains: plugin.xml, 3 .theme.json UI themes, and 3 .icls schemes verified")
 
-    # 6.6 Windows Terminal + PSReadLine (including PSReadLine 2.0 / <2.1.0 guard)
+
+def check_windows_terminal() -> None:
+    """Windows Terminal + PSReadLine (including PSReadLine 2.0 / <2.1.0 guard)"""
     e0 = len(errors)
     wt_dir = os.path.join(ROOT, "apps", "windows-terminal")
     wt_req_keys = {
@@ -923,7 +956,6 @@ def main() -> int:
     wt_schemes = json.loads(read_utf8(os.path.join(wt_dir, "schemes.json")))
     if not isinstance(wt_schemes, list) or len(wt_schemes) != 3:
         fail("windows-terminal/schemes.json must be a 3-item array")
-    ps1_files_to_parse: list[str] = []
     for idx, vid in enumerate(EXPECTED_VARIANTS):
         single = json.loads(read_utf8(os.path.join(wt_dir, f"{vid}.json")))
         if idx < len(wt_schemes) and single != wt_schemes[idx]:
@@ -952,7 +984,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("windows-terminal: schemes.json, 3 scheme JSONs, and 3 PSReadLine 2.0-safe .ps1 scripts verified")
 
-    # 6.7 WezTerm, Alacritty, Starship (.toml via tomllib)
+
+def check_wezterm_alacritty_starship() -> None:
+    """WezTerm, Alacritty, Starship (.toml via tomllib)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         wz = tomllib.loads(read_utf8(os.path.join(ROOT, "apps", "wezterm", f"{vid}.toml")))
@@ -977,7 +1011,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("wezterm, alacritty, starship: all 10 .toml configs parsed & verified via tomllib")
 
-    # 6.8 Ghostty & Kitty
+
+def check_ghostty_kitty() -> None:
+    """Ghostty & Kitty."""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         gh_lines = read_utf8(os.path.join(ROOT, "apps", "ghostty", vid)).splitlines()
@@ -1014,7 +1050,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("ghostty & kitty: all 6 terminal configs verified")
 
-    # 6.9 Oh My Posh (v3 JSON + p:<key> resolution + segment contrast)
+
+def check_oh_my_posh() -> None:
+    """Oh My Posh (v3 JSON + p:<key> resolution + segment contrast)"""
     e0 = len(errors)
     omp_ref_rx = re.compile(r"\bp:([A-Za-z0-9_-]+)\b")
     for vid in EXPECTED_VARIANTS:
@@ -1041,7 +1079,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("oh-my-posh: 3 v3 configs & all p:<key> palette references verified")
 
-    # 6.10 bat (.tmTheme XML + plistlib)
+
+def check_bat() -> None:
+    """bat (.tmTheme XML + plistlib)"""
     e0 = len(errors)
     for tname in ("Cyclorama Dawn.tmTheme", "Cyclorama Steel.tmTheme", "Cyclorama Day.tmTheme"):
         bp = os.path.join(ROOT, "apps", "bat", tname)
@@ -1054,7 +1094,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("bat: 3 .tmTheme files verified via ElementTree & plistlib")
 
-    # 6.11 delta (.gitconfig via git config --file --list)
+
+def check_delta() -> None:
+    """delta (.gitconfig via git config --file --list)"""
     e0 = len(errors)
     delta_dir = os.path.join(ROOT, "apps", "delta")
     for gname, expected_sections in [
@@ -1078,7 +1120,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("delta: unified + 3 standalone .gitconfig files verified via git config")
 
-    # 6.12 fzf (.sh + .ps1 + active-row WCAG AA text contrast)
+
+def check_fzf() -> None:
+    """fzf (.sh + .ps1 + active-row WCAG AA text contrast)"""
     e0 = len(errors)
     fzf_slots = {
         "bg", "bg+", "fg", "fg+", "hl", "hl+", "info", "marker",
@@ -1103,7 +1147,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("fzf: 3 .sh + 3 .ps1 configs & active-row contrast verified")
 
-    # 6.13 Obsidian
+
+def check_obsidian() -> None:
+    """Obsidian."""
     e0 = len(errors)
     obs_dir = os.path.join(ROOT, "apps", "obsidian")
     obs_manifest = json.loads(read_utf8(os.path.join(obs_dir, "manifest.json")))
@@ -1119,7 +1165,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("obsidian: manifest.json, theme.css, and 3 snippets verified")
 
-    # 6.14 Chromium MV3
+
+def check_chromium() -> None:
+    """Chromium MV3."""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         cm = json.loads(read_utf8(os.path.join(ROOT, "apps", "chromium", vid, "manifest.json")))
@@ -1135,7 +1183,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("chromium: 3 MV3 browser theme manifests verified")
 
-    # 6.15 Discord (BetterDiscord / Vencord)
+
+def check_discord() -> None:
+    """Discord (BetterDiscord / Vencord)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         dcss = read_utf8(os.path.join(ROOT, "apps", "discord", f"{vid}.theme.css"))
@@ -1148,7 +1198,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("discord: 3 Vencord/BetterDiscord .theme.css files verified")
 
-    # 6.16 qBittorrent (including 5.x colors.dark / colors.light FolderThemeSource backport)
+
+def check_qbittorrent() -> None:
+    """qBittorrent (including 5.x colors.dark / colors.light FolderThemeSource backport)"""
     e0 = len(errors)
     qb_root = os.path.join(ROOT, "apps", "qbittorrent")
     qb_readme = read_utf8(os.path.join(qb_root, "README.md"))
@@ -1178,7 +1230,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("qbittorrent: 3 config.json palettes (colors + colors.dark/light) + 3 Qt QSS stylesheets verified")
 
-    # 6.17 Flow Launcher (WPF XAML)
+
+def check_flow_launcher() -> None:
+    """Flow Launcher (WPF XAML)"""
     e0 = len(errors)
     xaml_req = {
         "ItemSelectedBackgroundColor", "BaseQueryTextBoxStyle", "QueryBoxStyle",
@@ -1204,7 +1258,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("flow-launcher: 3 WPF ResourceDictionary .xaml themes verified")
 
-    # 6.18 Windows 11 (.theme INI + 6 Oklab PNG wallpapers + 3 backup-first .ps1 installers)
+
+def check_windows() -> None:
+    """Windows 11 (.theme INI + 6 Oklab PNG wallpapers + 3 backup-first .ps1 installers)"""
     e0 = len(errors)
     win_dir = os.path.join(ROOT, "apps", "windows")
     seen_theme_guids: set[str] = set()
@@ -1331,7 +1387,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("windows: 3 .theme packs, 6 Oklab PNG wallpapers (1080p + 4K), and 3 .ps1 installers verified")
 
-    # 6.19 Notepad++ (3 XML themes + 19 LexerTypes + GlobalStyles + 3 backup-first Dark Mode .ps1 appliers)
+
+def check_notepad_plus_plus() -> None:
+    """Notepad++ (3 XML themes + 19 LexerTypes + GlobalStyles + 3 backup-first Dark Mode .ps1 appliers)"""
     e0 = len(errors)
     npp_dir = os.path.join(ROOT, "apps", "notepad-plus-plus")
 
@@ -1426,7 +1484,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("notepad-plus-plus: 3 XML themes (19 lexers + GlobalStyles) & 3 Custom Dark Mode .ps1 appliers verified")
 
-    # 6.20 Python IDLE (config-highlight.cfg + cyclorama-*.cfg + config-main-*.cfg + 48 WCAG AA pairs)
+
+def check_python_idle() -> None:
+    """Python IDLE (config-highlight.cfg + cyclorama-*.cfg + config-main-*.cfg + 48 WCAG AA pairs)"""
     e0 = len(errors)
     idle_dir = os.path.join(ROOT, "apps", "python-idle")
     idle_unified_cp = parse_ini_strict(read_utf8(os.path.join(idle_dir, "config-highlight.cfg")))
@@ -1467,7 +1527,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("python-idle: unified + 3 highlight .cfg + 3 config-main .cfg (31 keys & 48/48 AA checks) verified")
 
-    # 6.21 Windows PowerShell ISE (3 .StorableColorTheme.ps1xml + 73 keys + 3 .ps1 installers)
+
+def check_powershell_ise() -> None:
+    """Windows PowerShell ISE (3 .StorableColorTheme.ps1xml + 73 keys + 3 .ps1 installers)"""
     e0 = len(errors)
     ise_dir = os.path.join(ROOT, "apps", "powershell-ise")
     ise_xml_paths: list[tuple[str, str]] = []
@@ -1561,10 +1623,11 @@ def main() -> int:
     if len(errors) == e0:
         ok("powershell-ise: 3 .StorableColorTheme.ps1xml (73 keys, ScRGB, live Validate) & 3 .ps1 installers verified")
 
-    # 6.22 Git Bash (Mintty .minttyrc + Native Git CLI .gitconfig)
+
+def check_git_bash() -> None:
+    """Git Bash (Mintty .minttyrc + Native Git CLI .gitconfig)"""
     e0 = len(errors)
     gb_dir = os.path.join(ROOT, "apps", "git-bash")
-    rgb_csv_rx = re.compile(r"^(\d{1,3}),(\d{1,3}),(\d{1,3})$")
     git_exe = shutil.which("git")
     for vid in EXPECTED_VARIANTS:
         v = pal.VARIANTS[vid]
@@ -1579,7 +1642,7 @@ def main() -> int:
                 fail(f"git-bash/{vid}.minttyrc malformed line: {ln!r}")
                 continue
             mk, mv = ln.split("=", 1)
-            m_rgb = rgb_csv_rx.match(mv.strip())
+            m_rgb = RGB_CSV_RE.match(mv.strip())
             if not m_rgb or not all(0 <= int(x) <= 255 for x in m_rgb.groups()):
                 fail(f"git-bash/{vid}.minttyrc invalid RGB {mk}={mv!r}")
             rc_map[mk.strip()] = mv.strip()
@@ -1605,7 +1668,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("git-bash: 3 Mintty .minttyrc (19 keys) + 3 native Git CLI .gitconfig files verified")
 
-    # 6.23 QTerminal (.colorscheme INI)
+
+def check_qterminal() -> None:
+    """QTerminal (.colorscheme INI)"""
     e0 = len(errors)
     qt_dir = os.path.join(ROOT, "apps", "qterminal")
     for vid in EXPECTED_VARIANTS:
@@ -1619,13 +1684,15 @@ def main() -> int:
             fail(f"qterminal/{cs_name} Description mismatch")
         for sec in QTERMINAL_EXPECTED_SECTIONS - {"General"}:
             c_str = cs_cp.get(sec, "Color", fallback="")
-            m_rgb = rgb_csv_rx.match(c_str)
+            m_rgb = RGB_CSV_RE.match(c_str)
             if not m_rgb or not all(0 <= int(x) <= 255 for x in m_rgb.groups()):
                 fail(f"qterminal/{cs_name} invalid Color={c_str!r} in [{sec}]")
     if len(errors) == e0:
         ok("qterminal: 3 QTermWidget6 .colorscheme INI files verified")
 
-    # 6.24 Windows Console Host (.reg HKCU\Console + restore-defaults.reg + VGA order + WCAG AA)
+
+def check_windows_console() -> None:
+    """Windows Console Host (.reg HKCU\\Console + restore-defaults.reg + VGA order + WCAG AA)"""
     e0 = len(errors)
     wc_dir = os.path.join(ROOT, "apps", "windows-console")
     dword_colorref_rx = re.compile(r"^dword:00([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$")
@@ -1683,7 +1750,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("windows-console: 3 Cyclorama .reg + restore-defaults.reg (VGA 00bbggrr & Screen/Popup AA) verified")
 
-    # 6.25 T3 Code (3 v1 Theme JSON + CSS files, 61 THEME_COLOR_ROLES, CSS security, WCAG AA w/ RGBA compositing)
+
+def check_t3code() -> None:
+    """T3 Code (3 v1 Theme JSON + CSS files, 61 THEME_COLOR_ROLES, CSS security, WCAG AA w/ RGBA compositing)"""
     e0 = len(errors)
     t3_dir = os.path.join(ROOT, "apps", "t3code")
     t3_themes_meta = json.loads(read_utf8(os.path.join(t3_dir, "themes.json")))
@@ -1804,7 +1873,9 @@ def main() -> int:
             f"{len(T3CODE_CONTRAST_PAIRS) * 3}/{len(T3CODE_CONTRAST_PAIRS) * 3} AA checks) verified"
         )
 
-    # 6.26 Classic Vim (colors/cyclorama-*.vim)
+
+def check_vim() -> None:
+    """Classic Vim (colors/cyclorama-*.vim)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         v = pal.VARIANTS[vid]
@@ -1820,7 +1891,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("vim: 3 pure Vimscript colorschemes (termguicolors + 256-color cterm) verified")
 
-    # 6.27 Helix Editor (.toml)
+
+def check_helix() -> None:
+    """Helix Editor (.toml)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         htoml = tomllib.loads(read_utf8(os.path.join(ROOT, "apps", "helix", f"{vid}.toml")))
@@ -1836,7 +1909,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("helix: 3 TOML themes (Tree-sitter scopes, UI, diagnostics, [palette]) verified")
 
-    # 6.28 Sublime Text (.sublime-color-scheme JSON)
+
+def check_sublime_text() -> None:
+    """Sublime Text (.sublime-color-scheme JSON)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         v = pal.VARIANTS[vid]
@@ -1850,7 +1925,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("sublime-text: 3 .sublime-color-scheme JSON files verified")
 
-    # 6.29 GNU Emacs (cyclorama-*-theme.el)
+
+def check_emacs() -> None:
+    """GNU Emacs (cyclorama-*-theme.el)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         etxt = read_utf8(os.path.join(ROOT, "apps", "emacs", f"{vid}-theme.el"))
@@ -1867,7 +1944,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("emacs: 3 deftheme .el files verified")
 
-    # 6.30 iTerm2 (.itermcolors sRGB XML plist)
+
+def check_iterm2() -> None:
+    """iTerm2 (.itermcolors sRGB XML plist)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         v = pal.VARIANTS[vid]
@@ -1885,7 +1964,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("iterm2: 3 sRGB .itermcolors XML plist presets verified")
 
-    # 6.31 KDE Konsole (.colorscheme INI)
+
+def check_konsole() -> None:
+    """KDE Konsole (.colorscheme INI)"""
     e0 = len(errors)
     konsole_expected_sections = {
         "General", "Background", "BackgroundFaint", "BackgroundIntense",
@@ -1906,13 +1987,15 @@ def main() -> int:
             continue
         for sec in konsole_expected_sections - {"General"}:
             c_str = kcp.get(sec, "Color", fallback="")
-            m_rgb = rgb_csv_rx.match(c_str)
+            m_rgb = RGB_CSV_RE.match(c_str)
             if not m_rgb or not all(0 <= int(x) <= 255 for x in m_rgb.groups()):
                 fail(f"konsole/{kfn} invalid Color={c_str!r} in [{sec}]")
     if len(errors) == e0:
         ok("konsole: 3 KDE .colorscheme INI files (31 sections each) verified")
 
-    # 6.32 Warp Terminal (.yaml)
+
+def check_warp() -> None:
+    """Warp Terminal (.yaml)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         v = pal.VARIANTS[vid]
@@ -1928,7 +2011,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("warp: 3 Warp YAML themes (4 UI + 16 ANSI colors) verified")
 
-    # 6.33 PuTTY (.reg HKCU\Software\SimonTatham\PuTTY\Sessions\...)
+
+def check_putty() -> None:
+    """PuTTY (.reg HKCU\\Software\\SimonTatham\\PuTTY\\Sessions\\...)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         v = pal.VARIANTS[vid]
@@ -1943,13 +2028,15 @@ def main() -> int:
         psec = rcp.sections()[0]
         for idx in range(22):
             raw_v = rcp.get(psec, f'"Colour{idx}"', fallback="").strip('"')
-            m_rgb = rgb_csv_rx.match(raw_v)
+            m_rgb = RGB_CSV_RE.match(raw_v)
             if not m_rgb or not all(0 <= int(x) <= 255 for x in m_rgb.groups()):
                 fail(f"putty/{vid}.reg invalid Colour{idx}={raw_v!r}")
     if len(errors) == e0:
         ok("putty: 3 Windows Registry .reg files (Colour0..Colour21) verified")
 
-    # 6.34 MobaXterm (.ini [Colors])
+
+def check_mobaxterm() -> None:
+    """MobaXterm (.ini [Colors])"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         mcp = parse_ini_strict(read_utf8(os.path.join(ROOT, "apps", "mobaxterm", f"{vid}.ini")))
@@ -1958,13 +2045,15 @@ def main() -> int:
             continue
         for k in MINTTY_EXPECTED_KEYS:
             val = mcp.get("Colors", k, fallback="")
-            m_rgb = rgb_csv_rx.match(val)
+            m_rgb = RGB_CSV_RE.match(val)
             if not m_rgb or not all(0 <= int(x) <= 255 for x in m_rgb.groups()):
                 fail(f"mobaxterm/{vid}.ini invalid {k}={val!r}")
     if len(errors) == e0:
         ok("mobaxterm: 3 MobaXterm [Colors] INI packs verified")
 
-    # 6.35 tmux (.tmux)
+
+def check_tmux() -> None:
+    """tmux (.tmux)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         ttxt = read_utf8(os.path.join(ROOT, "apps", "tmux", f"{vid}.tmux"))
@@ -1974,7 +2063,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("tmux: 3 .tmux true-color config files verified")
 
-    # 6.36 Zellij (.kdl v0.41+ 14 component blocks)
+
+def check_zellij() -> None:
+    """Zellij (.kdl v0.41+ 14 component blocks)"""
     e0 = len(errors)
     zellij_blocks = (
         "text_unselected", "text_selected", "ribbon_unselected", "ribbon_selected",
@@ -2003,7 +2094,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("zellij: unified + 3 standalone v0.41+ KDL themes (14 components + multiplayer) verified")
 
-    # 6.37 btop++ (.theme)
+
+def check_btop() -> None:
+    """btop++ (.theme)"""
     e0 = len(errors)
     btop_req = {
         "main_bg", "main_fg", "title", "hi_fg", "selected_bg", "selected_fg", "inactive_fg",
@@ -2025,7 +2118,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("btop: 3 .theme packs (42/42 official keys) verified")
 
-    # 6.38 lazygit (.yml)
+
+def check_lazygit() -> None:
+    """lazygit (.yml)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         ltxt = read_utf8(os.path.join(ROOT, "apps", "lazygit", f"{vid}.yml"))
@@ -2041,7 +2136,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("lazygit: 3 gui.theme YAML files verified")
 
-    # 6.39 Yazi (theme.toml v25+)
+
+def check_yazi() -> None:
+    """Yazi (theme.toml v25+)"""
     e0 = len(errors)
     yazi_sections = {"mgr", "tabs", "mode", "status", "which", "confirm", "spot", "notify", "pick", "input", "cmp", "tasks", "help", "filetype"}
     for vid in EXPECTED_VARIANTS:
@@ -2051,7 +2148,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("yazi: 3 v25+ theme.toml packs (14 sections each) verified")
 
-    # 6.40 eza + LS_COLORS (theme.yml + .sh + .ps1)
+
+def check_eza() -> None:
+    """eza + LS_COLORS (theme.yml + .sh + .ps1)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         etxt = read_utf8(os.path.join(ROOT, "apps", "eza", vid, "theme.yml"))
@@ -2068,7 +2167,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("eza: 3 theme.yml + 6 LS_COLORS (.sh/.ps1) packs verified")
 
-    # 6.41 lsd (colors.yaml)
+
+def check_lsd() -> None:
+    """lsd (colors.yaml)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         ltxt = read_utf8(os.path.join(ROOT, "apps", "lsd", vid, "colors.yaml"))
@@ -2078,7 +2179,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("lsd: 3 colors.yaml packs verified")
 
-    # 6.42 k9s (skins/*.yaml)
+
+def check_k9s() -> None:
+    """k9s (skins/*.yaml)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         ktxt = read_utf8(os.path.join(ROOT, "apps", "k9s", f"{vid}.yaml"))
@@ -2088,7 +2191,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("k9s: 3 Kubernetes YAML skins verified")
 
-    # 6.43 glow / Glamour (.json)
+
+def check_glow() -> None:
+    """glow / Glamour (.json)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         gj = json.loads(read_utf8(os.path.join(ROOT, "apps", "glow", f"{vid}.json")))
@@ -2100,7 +2205,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("glow: 3 Glamour JSON styles with embedded Chroma palettes verified")
 
-    # 6.44 Logseq (custom.css)
+
+def check_logseq() -> None:
+    """Logseq (custom.css)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         v = pal.VARIANTS[vid]
@@ -2113,7 +2220,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("logseq: 3 custom.css stylesheets verified")
 
-    # 6.45 Firefox (WebExtension manifest.json)
+
+def check_firefox() -> None:
+    """Firefox (WebExtension manifest.json)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         fm = json.loads(read_utf8(os.path.join(ROOT, "apps", "firefox", vid, "manifest.json")))
@@ -2126,7 +2235,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("firefox: 3 Gecko WebExtension static theme manifests verified")
 
-    # 6.46 Vivaldi (Theme JSON)
+
+def check_vivaldi() -> None:
+    """Vivaldi (Theme JSON)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         vj = json.loads(read_utf8(os.path.join(ROOT, "apps", "vivaldi", f"{vid}.json")))
@@ -2138,7 +2249,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("vivaldi: 3 Vivaldi Theme JSON exports verified")
 
-    # 6.47 Thunderbird (WebExtension manifest.json)
+
+def check_thunderbird() -> None:
+    """Thunderbird (WebExtension manifest.json)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         tm = json.loads(read_utf8(os.path.join(ROOT, "apps", "thunderbird", vid, "manifest.json")))
@@ -2152,7 +2265,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("thunderbird: 3 Thunderbird WebExtension manifests verified")
 
-    # 6.48 Spicetify (Cyclorama/color.ini + 3 standalone .ini)
+
+def check_spicetify() -> None:
+    """Spicetify (Cyclorama/color.ini + 3 standalone .ini)"""
     e0 = len(errors)
     sp_hex_re = re.compile(r"^[0-9A-F]{6}$")
     sp_req_keys = {
@@ -2178,7 +2293,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("spicetify: combined Cyclorama/color.ini + 3 standalone schemes (18 keys each) verified")
 
-    # 6.49 Rofi (.rasi)
+
+def check_rofi() -> None:
+    """Rofi (.rasi)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         rtxt = read_utf8(os.path.join(ROOT, "apps", "rofi", f"{vid}.rasi"))
@@ -2190,7 +2307,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("rofi: 3 .rasi launcher themes verified")
 
-    # 6.50 Waybar (GTK CSS with @define-color)
+
+def check_waybar() -> None:
+    """Waybar (GTK CSS with @define-color)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         wtxt = read_utf8(os.path.join(ROOT, "apps", "waybar", f"{vid}.css"))
@@ -2203,7 +2322,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("waybar: 3 GTK CSS themes (@define-color) verified")
 
-    # 6.51 YASB Reborn (Windows 11 styles.css)
+
+def check_yasb() -> None:
+    """YASB Reborn (Windows 11 styles.css)"""
     e0 = len(errors)
     for vid in EXPECTED_VARIANTS:
         ytxt = read_utf8(os.path.join(ROOT, "apps", "yasb", f"{vid}.css"))
@@ -2215,7 +2336,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("yasb: 3 Windows 11 YASB Reborn styles.css themes verified")
 
-    # 6.52 Ghidra (.theme properties)
+
+def check_ghidra() -> None:
+    """Ghidra (.theme properties)"""
     e0 = len(errors)
     ghidra_files = {
         "cyclorama-dawn": "Cyclorama_Dawn.theme",
@@ -2240,7 +2363,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("ghidra: 3 Ghidra 10.3+/11+ .theme property files verified")
 
-    # 6.53 Wireshark (colorfilters 16-bit RGB + WCAG AA on every rule)
+
+def check_wireshark() -> None:
+    """Wireshark (colorfilters 16-bit RGB + WCAG AA on every rule)"""
     e0 = len(errors)
     ws_rule_rx = re.compile(r"^@([^@]+)@([^@]+)@\[(\d+),(\d+),(\d+)\]\[(\d+),(\d+),(\d+)\]$")
     for vid in EXPECTED_VARIANTS:
@@ -2273,7 +2398,9 @@ def main() -> int:
     if len(errors) == e0:
         ok("wireshark: 3 profile colorfilters (60/60 16-bit RGB rules >= 4.5:1 AA) verified")
 
-    # Optional native PowerShell AST Parser check across ALL .ps1 scripts when running on Windows
+
+def check_powershell_syntax() -> None:
+    """Parse every collected .ps1 script with PowerShell's own parser, where it is installed."""
     ps_exe = shutil.which("powershell.exe") or shutil.which("pwsh")
     if ps_exe and ps1_files_to_parse:
         ps_list_lit = ", ".join("'" + p.replace("'", "''") + "'" for p in ps1_files_to_parse)
@@ -2290,9 +2417,9 @@ def main() -> int:
         else:
             ok(f"powershell AST: all {len(ps1_files_to_parse)} .ps1 scripts parsed with 0 syntax errors")
 
-    # ------------------------------------------------------------------
-    # 7. Relative Markdown & HTML link integrity + 56-app/168-variant telemetry
-    # ------------------------------------------------------------------
+
+def check_links() -> None:
+    """Relative Markdown & HTML link integrity + 56-app/168-variant telemetry."""
     e0 = len(errors)
     md_files = [
         os.path.join(ROOT, "README.md"),
@@ -2334,8 +2461,8 @@ def main() -> int:
                     if clean and not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(mf), clean))):
                         fail(f"broken HTML asset link in {rel_mf}: {u}")
 
-    docs_html_path = os.path.join(ROOT, "docs", "index.html")
-    docs_html = read_utf8(docs_html_path)
+    docs_html = read_utf8(DOCS_HTML_PATH)
+    catalog = load_catalog()
     # User-facing counts come from the same manifest as the filter options.
     stats = catalog["stats"]
     for label in (f'{stats["apps"]} apps', f'{stats["variants"]} themes'):
@@ -2371,12 +2498,15 @@ def main() -> int:
     if len(errors) == e0:
         ok(f"all relative links & gallery counts verified across {len(md_files)} Markdown files and docs/index.html")
 
-    # ------------------------------------------------------------------
-    # Every download must contain the actual install files and its guide.
+
+def check_packs(slugs: Collection[str] = EXPECTED_APPS) -> None:
+    """Every download must contain the actual install files and its guide."""
     from theme_packs import OUTPUT, build_pack
 
     expected_packs = set()
-    for app in catalog["apps"]:
+    for app in load_catalog()["apps"]:
+        if app["slug"] not in slugs:
+            continue
         name = f"rfs-{app['slug']}.zip"
         expected_packs.add(name)
         download = app.get("download", {})
@@ -2385,11 +2515,14 @@ def main() -> int:
                 or download.get("bytes") != bundle.stat().st_size
                 or bundle.read_bytes() != build_pack(app)):
             fail(f"{name}: rebuild the gallery download with tools/build_all.py")
-    if expected_packs != {path.name for path in OUTPUT.glob("*.zip")}:
+    if slugs == EXPECTED_APPS and expected_packs != {path.name for path in OUTPUT.glob("*.zip")}:
         fail("Unexpected or missing gallery downloads")
 
-    # 8. Brand & hygiene invariants (oklch, modals, innerHTML, URLs, CRLF)
-    # ------------------------------------------------------------------
+
+def check_hygiene() -> None:
+    """Brand & hygiene invariants (oklch, modals, innerHTML, URLs, CRLF)"""
+    docs_html = read_utf8(DOCS_HTML_PATH)
+    catalog = load_catalog()
     if "rfs-shell" not in docs_html or "rfs-scroll-region" not in docs_html:
         fail("docs/index.html missing below-header .rfs-shell / .rfs-scroll-region layout")
 
@@ -2409,7 +2542,7 @@ def main() -> int:
         if m_fn and catalog.get("apps"):
             js_probe = (
                 f"{m_fn.group(0)}\n"
-                f"const cat = JSON.parse(require('fs').readFileSync({json.dumps(catalog_path)}, 'utf8'));\n"
+                f"const cat = JSON.parse(require('fs').readFileSync({json.dumps(CATALOG_PATH)}, 'utf8'));\n"
                 "const allowed = {"
                 "json:['.json','.sublime-color-scheme'],toml:['.toml'],lua:['.lua'],css:['.css','.rasi'],sh:['.sh'],ps1:['.ps1'],"
                 "ini:['.gitconfig','.ini','.theme','.cfg','.colorscheme','.reg'],"
@@ -2467,7 +2600,107 @@ def main() -> int:
 
     if not errors:
         ok("zero `in oklch`, native modals, `innerHTML`, private-repo leaks, or CRLF drift")
-        ok("all rfs-themes checks passed (56 apps · 168 variants)")
+
+
+# Some formats are checked together, so several apps can share a check.
+APP_CHECKS = {
+    "privacynotes": check_privacynotes,
+    "vscode": check_vscode,
+    "neovim": check_neovim,
+    "zed": check_zed,
+    "jetbrains": check_jetbrains,
+    "windows-terminal": check_windows_terminal,
+    "wezterm": check_wezterm_alacritty_starship,
+    "alacritty": check_wezterm_alacritty_starship,
+    "starship": check_wezterm_alacritty_starship,
+    "ghostty": check_ghostty_kitty,
+    "kitty": check_ghostty_kitty,
+    "oh-my-posh": check_oh_my_posh,
+    "bat": check_bat,
+    "delta": check_delta,
+    "fzf": check_fzf,
+    "obsidian": check_obsidian,
+    "chromium": check_chromium,
+    "discord": check_discord,
+    "qbittorrent": check_qbittorrent,
+    "flow-launcher": check_flow_launcher,
+    "windows": check_windows,
+    "notepad-plus-plus": check_notepad_plus_plus,
+    "python-idle": check_python_idle,
+    "powershell-ise": check_powershell_ise,
+    "git-bash": check_git_bash,
+    "qterminal": check_qterminal,
+    "windows-console": check_windows_console,
+    "t3code": check_t3code,
+    "vim": check_vim,
+    "helix": check_helix,
+    "sublime-text": check_sublime_text,
+    "emacs": check_emacs,
+    "iterm2": check_iterm2,
+    "konsole": check_konsole,
+    "warp": check_warp,
+    "putty": check_putty,
+    "mobaxterm": check_mobaxterm,
+    "tmux": check_tmux,
+    "zellij": check_zellij,
+    "btop": check_btop,
+    "lazygit": check_lazygit,
+    "yazi": check_yazi,
+    "eza": check_eza,
+    "lsd": check_lsd,
+    "k9s": check_k9s,
+    "glow": check_glow,
+    "logseq": check_logseq,
+    "firefox": check_firefox,
+    "vivaldi": check_vivaldi,
+    "thunderbird": check_thunderbird,
+    "spicetify": check_spicetify,
+    "rofi": check_rofi,
+    "waybar": check_waybar,
+    "yasb": check_yasb,
+    "ghidra": check_ghidra,
+    "wireshark": check_wireshark,
+}
+assert set(APP_CHECKS) == EXPECTED_APPS
+
+
+def check_apps(slugs: Collection[str]) -> None:
+    """Check the native files of these apps, then every PowerShell script among them."""
+    for check in dict.fromkeys(check for slug, check in APP_CHECKS.items() if slug in slugs):
+        check()
+        if check is check_privacynotes:
+            check_privacynotes_icons()
+    check_powershell_syntax()
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Verify the themes, gallery and downloads.")
+    parser.add_argument("--app", action="append", choices=sorted(EXPECTED_APPS), metavar="NAME",
+                        help="check only this folder from apps/, with its previews and download (repeatable)")
+    selected = set(parser.parse_args().app or ())
+
+    if selected:
+        check_previews(selected)
+        if "windows" in selected:
+            check_wallpaper_previews()
+        check_apps(selected)
+        check_packs(selected)
+        summary = f"{', '.join(sorted(selected))} passed. Run without --app before you submit."
+    else:
+        check_tokens()
+        check_palette()
+        check_manifest()
+        check_catalog()
+        check_wallpaper_previews()
+        check_previews()
+        check_apps(EXPECTED_APPS)
+        check_links()
+        check_packs()
+        check_hygiene()
+        summary = "all rfs-themes checks passed (56 apps · 168 variants)"
+
+    if not errors:
+        ok(summary)
         return 0
 
     print(f"[x]  verification failed with {len(errors)} error(s)")
