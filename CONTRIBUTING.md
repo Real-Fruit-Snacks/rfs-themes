@@ -41,6 +41,8 @@ The Windows gallery preview and both wallpaper sizes use the same drawing in `to
 powershell -ExecutionPolicy Bypass -File tools/test-installers.ps1
 ```
 
+Add `-App notepad-plus-plus` to check one folder.
+
 ## Package a release
 
 Add the version to the top of the changelog and push a matching `vX.Y.Z` tag. The release workflow builds `rfs-themes-vX.Y.Z.zip` and `SHA256SUMS.txt` from that commit, rebuilds and verifies the themes from the extracted ZIP and keeps both files with the run. Download them, then publish the release by hand.

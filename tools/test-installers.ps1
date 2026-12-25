@@ -8,29 +8,33 @@
     profile, the Windows color settings and the saved ISE settings as they were.
     Scripts also run in PowerShell 7 when it is installed, except the ISE installers,
     which only support Windows PowerShell 5.1.
+.PARAMETER App
+    Check only this folder under apps/, for example notepad-plus-plus.
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File tools/test-installers.ps1
 #>
 [CmdletBinding()]
-param()
+param([string]$App = '*')
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $Apps = Join-Path (Split-Path -Parent $PSScriptRoot) 'apps'
 $Installers = @(Get-ChildItem -LiteralPath $Apps -Recurse -File -Filter '*.ps1' |
-    Where-Object { $_.Name -match '^(install|apply)-' } | Sort-Object FullName)
+    Where-Object { $_.Name -match '^(install|apply)-' -and $_.Directory.Name -like $App } | Sort-Object FullName)
 if ($Installers.Count -eq 0) {
-    throw "No installers found in $Apps"
+    throw "No installers found in $(Join-Path $Apps $App)"
 }
 
 $Shells = @('powershell.exe', 'pwsh.exe') | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue }
-$ColorKeys = @(
+# These settings can't be moved to the temporary profile, so they are only read and compared.
+$SettingsKeys = @(
     'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize',
     'HKCU:\Software\Microsoft\Windows\DWM',
     'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent',
     'HKCU:\Control Panel\Desktop',
-    'HKCU:\Control Panel\Colors'
+    'HKCU:\Control Panel\Colors',
+    'HKCU:\Software\Microsoft\PowerShell\3\Hosts\PowerShellISE\ColorThemes'
 )
 $IseSettings = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Microsoft_Corporation'
 $HasIse = $true
@@ -44,7 +48,7 @@ function Get-State {
     Get-ChildItem -LiteralPath $folders -Recurse -Force | Sort-Object FullName | ForEach-Object {
         if ($_.PSIsContainer) { $_.FullName } else { "$($_.FullName) $((Get-FileHash -LiteralPath $_.FullName).Hash)" }
     }
-    foreach ($key in $ColorKeys) {
+    foreach ($key in $SettingsKeys) {
         if (Test-Path -LiteralPath $key) {
             $item = Get-Item -LiteralPath $key
             foreach ($name in ($item.GetValueNames() | Sort-Object)) {
@@ -58,8 +62,9 @@ $Saved = @{ APPDATA = $env:APPDATA; LOCALAPPDATA = $env:LOCALAPPDATA }
 $Failed = 0
 try {
     New-Item -ItemType Directory -Path $NppDir, (Join-Path $TempProfile 'Local') -Force | Out-Null
-    '<?xml version="1.0" encoding="UTF-8" ?><NotepadPlus><GUIConfigs /></NotepadPlus>' |
-        Set-Content -LiteralPath (Join-Path $NppDir 'config.xml') -Encoding Ascii
+    $Config = Join-Path $NppDir 'config.xml'
+    $Sample = '<?xml version="1.0" encoding="UTF-8" ?><NotepadPlus><GUIConfigs /></NotepadPlus>'
+    [System.IO.File]::WriteAllText($Config, $Sample)
     $env:APPDATA = Join-Path $TempProfile 'Roaming'
     $env:LOCALAPPDATA = Join-Path $TempProfile 'Local'
 
