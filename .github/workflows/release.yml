@@ -1,0 +1,46 @@
+# Build and check the complete ZIP for a version tag. Publishing stays manual.
+name: release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Match the tag with the changelog
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(grep -m1 '^## ' CHANGELOG.md | cut -d' ' -f2)" = "$version"
+      - name: Build the ZIP and its checksum
+        run: |
+          mkdir dist
+          git archive --format=zip --prefix="rfs-themes-$GITHUB_REF_NAME/" -o "dist/rfs-themes-$GITHUB_REF_NAME.zip" HEAD
+          cd dist
+          sha256sum "rfs-themes-$GITHUB_REF_NAME.zip" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Rebuild and verify the themes from the ZIP
+        run: |
+          unzip -q "dist/rfs-themes-$GITHUB_REF_NAME.zip" -d "$RUNNER_TEMP/kit"
+          kit="$RUNNER_TEMP/kit/rfs-themes-$GITHUB_REF_NAME"
+          cp -R "$kit" "$RUNNER_TEMP/rebuilt"
+          python "$RUNNER_TEMP/rebuilt/tools/build_all.py"
+          python "$RUNNER_TEMP/rebuilt/tools/verify-themes.py"
+          diff -r --exclude=__pycache__ "$kit" "$RUNNER_TEMP/rebuilt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rfs-themes-${{ github.ref_name }}
+          path: dist/
+          if-no-files-found: error
