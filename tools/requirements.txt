@@ -1,0 +1,2 @@
+# Only tools/test_gallery.py needs this. The theme generators use the standard library.
+playwright==1.65.0

@@ -31,6 +31,14 @@ Open the local site in a browser. Search for your app, switch among Dawn, Steel 
 
 For gallery changes, try all seven pages with and without a filter. Check a search with one result, a search with no matches and Clear filters. Previous and Next should stay in place for pointer users. Keyboard paging should focus the first matching card. At 320 px and 200% text, compare the dialog for VS Code, Discord and Windows. Switch between Desktop and Wallpaper, try the PrivacyNotes icons and confirm that the shared controls stay put.
 
+After changing how previews open in `docs/app.js`, run the browser tests. They cover slow and failed connections.
+
+```sh
+python -m pip install -r tools/requirements.txt
+python -m playwright install chromium
+python tools/test_gallery.py
+```
+
 Run the build a second time. The output should be identical. The gallery and each standalone package need their own copy of the previews. Keep these copies in sync with the generator. Files use UTF-8 and LF line endings.
 
 The PrivacyNotes builder reads the hand-maintained themes in [themes.json](apps/privacynotes/themes.json). When updating the shared tokens, check its three sidebar palettes and contrast results before updating its `brandVersion` to match.

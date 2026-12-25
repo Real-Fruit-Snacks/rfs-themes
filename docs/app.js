@@ -363,7 +363,9 @@ function route(a, id) {
 }
 function openApp(a, id, trigger) {
   lastCard = trigger;
-  history.pushState({gallery:true}, '', route(a, id));
+  // A preview that failed or is still loading gives up its place in the history.
+  if (linkedApp().app) history.replaceState(history.state, '', route(a, id));
+  else history.pushState({gallery:true}, '', route(a, id));
   inspect(a, id);
 }
 
@@ -546,19 +548,36 @@ function loadDetails() {
   }).catch(error => { details = null; throw error; });
 }
 
+// Show that a preview is on its way, on the card that was chosen. Fast connections never see it.
+let loadingTimer;
+function showLoading(on) {
+  const bar = $('#loading');
+  clearTimeout(loadingTimer);
+  bar.hidden = true;
+  $('#loading-status').textContent = '';
+  if (on) loadingTimer = setTimeout(() => {
+    (lastCard || document.body).append(bar);
+    bar.hidden = false;
+    $('#loading-status').textContent = 'Loading preview…';
+  }, 200);
+}
+
 async function inspect(a, id, requestedIcon) {
   const request = ++opening;
   if (!a.installSteps) {
+    showLoading(true);
     try {
       await loadDetails();
     } catch {
       if (request !== opening) return;
+      showLoading(false);
       $('#listing-error').hidden = false;
       $('#reload').focus();
       return;
     }
     // A newer choice or the Back button replaces this one.
     if (request !== opening) return;
+    showLoading(false);
     $('#listing-error').hidden = true;
   }
   cancelDownload();
@@ -598,17 +617,22 @@ async function inspect(a, id, requestedIcon) {
   if (iconId) showIcons();
 }
 
-function navigate() {
-  if (!catalog) return;
+function linkedApp() {
   const raw = location.hash.slice(1);
   const params = new URLSearchParams(raw);
   const slug = raw === 'inspector' ? 'vscode' : params.get('app') || raw;
-  const a = catalog.apps.find(t => t.slug === slug);
+  return {app: catalog.apps.find(t => t.slug === slug), params};
+}
+
+function navigate() {
+  if (!catalog) return;
+  const {app: a, params} = linkedApp();
   if (a) {
     inspect(a, params.get('variant') || theme, params.get('icon'));
     return;
   }
   opening++;
+  showLoading(false);
   if (dialog.open) {
     cancelDownload();
     dialog.close();
@@ -771,7 +795,13 @@ document.addEventListener('keydown', e => {
   search.focus({preventScroll:true});
 });
 window.addEventListener('hashchange', navigate);
-$('#reload').addEventListener('click', load);
+$('#reload').addEventListener('click', () => {
+  if (!catalog) return load();
+  // The theme list is here. Only the preview has to be loaded again.
+  $('#listing-error').hidden = true;
+  (lastCard || search).focus({preventScroll:true});
+  navigate();
+});
 
 async function load() {
   const attempt = ++loadAttempt;

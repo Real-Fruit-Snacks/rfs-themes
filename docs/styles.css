@@ -137,7 +137,7 @@ input[type=search]::placeholder { color: var(--rfs-mute); opacity: 1 }
 #listing-error { padding-block: 1.8rem }
 #listing-error p { margin: .85rem 0 1.3rem }
 .cards { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(1rem, 2vw, 1.62rem); list-style: none; padding: 0; margin: 0 }
-.app-card { display: flex; flex-flow: column; height: 100%; overflow: clip; text-decoration: none; color: var(--rfs-text); border: 1px solid var(--rfs-line); border-radius: var(--rfs-radius-md); background: var(--rfs-surface); padding: .56rem }
+.app-card { display: flex; flex-flow: column; height: 100%; text-decoration: none; color: var(--rfs-text); border: 1px solid var(--rfs-line); border-radius: var(--rfs-radius-md); background: var(--rfs-surface); padding: .56rem }
 .app-card img { border-radius: 6px; width: 100%; aspect-ratio: 660/390; background: var(--rfs-code-bg) }
 .caption { padding: .84rem .42rem .42rem; flex: 1; align-items: center; gap: .6rem }
 .caption h3 { font-size: 1.08rem; line-height: 1.2; overflow-wrap: anywhere }
@@ -150,6 +150,13 @@ input[type=search]::placeholder { color: var(--rfs-mute); opacity: 1 }
 .caption svg { flex-shrink: 0; color: var(--rfs-steel-ink) }
 .app-card:hover { border-color: var(--rfs-steel-ink) }
 .app-card:active { border-color: var(--rfs-beacon-ink) }
+/* A preview on its way. Without a chosen card, the bar sits at the top of the window. */
+.app-card, #inspector { position: relative; overflow: clip }
+#loading { position: absolute; inset: auto 0 0; height: 4px; border-radius: 0; box-shadow: none }
+body > #loading { position: fixed; inset: 0 0 auto; z-index: 500 }
+@media (forced-colors: active) {
+  #loading { forced-color-adjust: none; --progress-bar-fill: Highlight }
+}
 #pager { gap: clamp(.55rem, 2vw, 1.4rem); justify-content: center; min-width: 0 }
 #pager .rfs-btn { min-width: 8rem }
 /* Hover feedback stays inside the target when paging or preparing a file. */
