@@ -579,9 +579,9 @@ async function inspect(a, id, requestedIcon) {
     }
     // A newer choice or the Back button replaces this one.
     if (request !== opening) return;
-    showLoading(false);
-    $('#listing-error').hidden = true;
   }
+  showLoading(false);
+  $('#listing-error').hidden = true;
   cancelDownload();
   selected = a;
   mountIcons(a, requestedIcon);
@@ -638,7 +638,9 @@ function navigate() {
   if (dialog.open) {
     cancelDownload();
     dialog.close();
-    const back = lastCard?.isConnected ? lastCard : $('#browse');
+    // If the card is gone, stay at what was used last, such as Next. The browser has just given it the focus again.
+    const used = document.activeElement === document.body ? search : document.activeElement;
+    const back = lastCard?.isConnected ? lastCard : lastCard ? used : $('#browse');
     back.focus({preventScroll:true});
     back.scrollIntoView({block:'nearest'});
     back.querySelector('.caption')?.scrollIntoView({block:'nearest'});
