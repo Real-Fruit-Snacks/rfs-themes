@@ -589,6 +589,10 @@ def main() -> int:
                         fail(f"catalog {slug}/{vid}: invalid swatch {sw}")
         if len(errors) == e0:
             ok("docs/assets/catalog.json valid (56 apps, 168 variants, snippets & swatches verified)")
+        from build_all import INDEX_PATH, catalog_index
+
+        if not os.path.exists(INDEX_PATH) or json.loads(read_utf8(INDEX_PATH)) != catalog_index(catalog):
+            fail("docs/assets/catalog-index.json does not match the catalog: run tools/build_all.py")
 
     # ------------------------------------------------------------------
     for vid in EXPECTED_VARIANTS:
@@ -2344,8 +2348,11 @@ def main() -> int:
             fail(f"Category out of sync: {c['name']}")
 
     doc_ids = set(re.findall(r'\bid="([^"]+)"', docs_html))
+    docs_urls = []
     for m in html_attr_rx.finditer(docs_html):
-        u = m.group(1).strip()
+        parts = m.group(1).split(",") if m.group(0).startswith("srcset") else [m.group(1)]
+        docs_urls += [part.split()[0] for part in parts]
+    for u in docs_urls:
         if placeholder_rx.search(u):
             fail(f"placeholder/localhost URL in docs/index.html: {u}")
         elif u.startswith("#"):

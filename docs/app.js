@@ -532,7 +532,35 @@ function sizeLabel(download) {
   return 'All three themes · ' + size;
 }
 
-function inspect(a, id, requestedIcon) {
+// Install steps, snippets and swatches load for the first preview. The cards only need the index.
+let details, opening = 0;
+function loadDetails() {
+  return details ??= fetch('assets/catalog.json?v=1.3.1').then(async response => {
+    if (!response.ok) throw Error(response.status);
+    const {apps} = await response.json();
+    for (const app of catalog.apps) {
+      const {variants, ...info} = apps.find(a => a.slug === app.slug);
+      app.variants.forEach((v, i) => Object.assign(v, variants[i]));
+      Object.assign(app, info);
+    }
+  }).catch(error => { details = null; throw error; });
+}
+
+async function inspect(a, id, requestedIcon) {
+  const request = ++opening;
+  if (!a.installSteps) {
+    try {
+      await loadDetails();
+    } catch {
+      if (request !== opening) return;
+      $('#listing-error').hidden = false;
+      $('#reload').focus();
+      return;
+    }
+    // A newer choice or the Back button replaces this one.
+    if (request !== opening) return;
+    $('#listing-error').hidden = true;
+  }
   cancelDownload();
   selected = a;
   mountIcons(a, requestedIcon);
@@ -578,7 +606,10 @@ function navigate() {
   const a = catalog.apps.find(t => t.slug === slug);
   if (a) {
     inspect(a, params.get('variant') || theme, params.get('icon'));
-  } else if (dialog.open) {
+    return;
+  }
+  opening++;
+  if (dialog.open) {
     cancelDownload();
     dialog.close();
     const back = lastCard?.isConnected ? lastCard : $('#browse');
@@ -678,7 +709,9 @@ function choosePalette(e) {
   labelVariant($('#gallery-theme'), theme);
   labelVariant($('#lights'), theme);
   const [file, description] = studies[theme];
-  $('#light-study').src = 'assets/landscapes/' + file + '.webp?v=3.3.2';
+  const path = 'assets/landscapes/' + file, full = path + '.webp?v=3.3.2';
+  $('#light-study').srcset = path + '-1280.webp?v=3.3.2 1280w, ' + full + ' 1920w';
+  $('#light-study').src = full;
   $('#light-study').alt = description;
   $('#inspector').href = '#app=vscode&variant=' + theme;
   if (catalog) selectPage(page);
@@ -690,6 +723,12 @@ $('#inspector').addEventListener('click', e => {
   e.preventDefault();
   openApp(catalog.apps.find(a => a.slug === 'vscode'), theme, e.currentTarget);
 });
+// Pointing at a preview fetches the details early, so opening it feels immediate.
+for (const target of [list, $('#inspector')]) {
+  for (const type of ['pointerover', 'focusin']) {
+    target.addEventListener(type, () => { if (catalog) loadDetails().catch(() => {}); }, {once:true});
+  }
+}
 $('#browse').addEventListener('click', () => requestAnimationFrame(() => {
   $('#apps').scrollIntoView();
   search.focus({preventScroll:true});
@@ -739,7 +778,7 @@ async function load() {
   $('#listing-error').hidden = true;
   countLabel.textContent = 'Loading themes…';
   try {
-    const response = await fetch('assets/catalog.json?v=1.3.1');
+    const response = await fetch('assets/catalog-index.json?v=1.3.1');
     if (!response.ok) throw Error(response.status);
     const data = await response.json();
     if (!data.apps?.length || !data.categories?.length) throw Error('Empty catalog');

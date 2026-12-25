@@ -55,7 +55,7 @@ python ../rfs-brand/tools/make-cover.py docs/assets/cover.toml
 
 Keep the light and dark SVG covers, their still PNGs and the dark social image. The light social preview and intermediate palette drawings are local working files.
 
-The gallery pairs each palette with a 1920 × 1080 WebP still from the [Afterglow collection](https://github.com/Real-Fruit-Snacks/rfs-brand/blob/main/docs/LANDSCAPES.md). These generated stills illustrate the palettes. The Windows pack includes the separate illustrated wallpapers shown in its preview.
+The gallery pairs each palette with a 1920 × 1080 WebP still from the [Afterglow collection](https://github.com/Real-Fruit-Snacks/rfs-brand/blob/main/docs/LANDSCAPES.md). These generated stills illustrate the palettes. Most screens load the 1280 px copy of each still. Export it again at WebP quality 85 when a still changes. The Windows pack includes the separate illustrated wallpapers shown in its preview.
 
 The three swatches in docs/icon.svg identify the gallery. Rebuild the browser icon family with the v3.3 generator.
 
