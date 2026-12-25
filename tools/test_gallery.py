@@ -1,0 +1,201 @@
+"""Check how the gallery opens previews when the connection is slow or fails."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+import unittest
+
+from playwright.sync_api import expect, sync_playwright
+
+DOCS = Path(__file__).resolve().parents[1] / "docs"
+expect.set_options(timeout=20_000)  # A busy computer can take a while.
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+class Server(ThreadingHTTPServer):
+    request_queue_size = 64  # Windows refuses connections beyond the default of 5.
+
+
+class GalleryTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = Server(("127.0.0.1", 0), partial(Quiet, directory=DOCS))
+        Thread(target=cls.server.serve_forever, daemon=True).start()
+        cls.addClassCleanup(cls.server.shutdown)
+        cls.url = f"http://127.0.0.1:{cls.server.server_port}/"
+        playwright = sync_playwright().start()
+        cls.addClassCleanup(playwright.stop)
+        cls.browser = playwright.chromium.launch()
+        cls.addClassCleanup(cls.browser.close)
+
+    def setUp(self):
+        self.page = self.browser.new_page()
+        self.addCleanup(self.page.close)
+        self.page.set_default_timeout(20_000)
+        self.refused = []
+        self.page.on("requestfailed", lambda request: self.refused.append(request.url)
+                     if "/assets/catalog" not in request.url else None)
+        self.addCleanup(lambda: self.assertEqual(self.refused, []))
+        self.answers = {"catalog.json": "pass", "catalog-index.json": "pass"}
+        self.held = {name: [] for name in self.answers}
+        for name in self.answers:
+            self.page.route(f"**/assets/{name}*", partial(self.answer, name))
+        self.dialog = self.page.locator("#detail")
+        self.error = self.page.locator("#listing-error")
+        self.cards = self.page.locator("#apps-grid a")
+        self.bar = self.page.locator("#loading")
+        self.status = self.page.locator("#loading-status")
+
+    def answer(self, name, route):
+        """Pass a request on, fail it, or keep it until release()."""
+        if self.answers[name] == "hold":
+            self.held[name].append(route)
+        elif self.answers[name] == "fail":
+            route.abort()
+        else:
+            route.continue_()
+
+    def release(self, name):
+        self.answers[name] = "pass"
+        while self.held[name]:
+            self.held[name].pop(0).continue_()
+
+    def start(self, address=""):
+        self.page.goto(self.url + address)
+        expect(self.cards.first).to_be_visible()
+
+    def expect_open(self, card):
+        expect(self.dialog).to_be_visible()
+        slug = self.cards.nth(card).get_attribute("href").split("app=")[1].split("&")[0]
+        self.assertIn(f"#app={slug}&", self.page.url)
+        self.assertEqual(self.page.locator("#app-select").input_value(), slug)
+        self.assertGreater(self.page.locator("#steps li").count(), 0)
+
+    def close(self):
+        self.page.locator("#close").click()
+        expect(self.dialog).to_be_hidden()
+        # A second preview would open a moment after this one closes.
+        self.page.wait_for_timeout(300)
+        expect(self.dialog).to_be_hidden()
+
+    def fail_to_open(self, card):
+        self.answers["catalog.json"] = "fail"
+        self.cards.nth(card).click()
+        expect(self.error).to_be_visible()
+
+    def test_previews_open_one_after_another(self):
+        self.start()
+        for card in (0, 1):
+            self.cards.nth(card).click()
+            self.expect_open(card)
+            self.close()
+        self.assertNotIn("#app=", self.page.url)
+
+    def test_try_again_opens_the_failed_preview(self):
+        self.start()
+        self.fail_to_open(1)
+        self.answers["catalog.json"] = "pass"
+        self.page.locator("#reload").click()
+        self.expect_open(1)
+        expect(self.error).to_be_hidden()
+        self.close()
+
+    def test_try_again_while_another_preview_loads(self):
+        self.start()
+        self.fail_to_open(0)
+        self.answers.update({"catalog.json": "hold", "catalog-index.json": "hold"})
+        self.cards.nth(1).click()
+        self.page.locator("#reload").click()
+        # The preview arrives first, then the theme list if it was requested again.
+        self.release("catalog.json")
+        self.expect_open(1)
+        self.release("catalog-index.json")
+        self.page.wait_for_timeout(300)
+        self.close()
+        for card in (2, 0):
+            self.cards.nth(card).click()
+            self.expect_open(card)
+            self.close()
+
+    def test_closing_a_preview_does_not_open_a_failed_one(self):
+        self.start()
+        self.fail_to_open(0)
+        self.answers["catalog.json"] = "pass"
+        self.cards.nth(1).click()
+        self.expect_open(1)
+        self.close()
+        self.assertNotIn("#app=", self.page.url)
+
+    def test_closing_a_preview_does_not_open_a_skipped_one(self):
+        self.start()
+        self.answers["catalog.json"] = "hold"
+        self.cards.nth(0).click()
+        self.cards.nth(1).click()
+        self.release("catalog.json")
+        self.expect_open(1)
+        self.close()
+
+    def test_failed_link_keeps_the_visitor_on_the_page(self):
+        self.answers["catalog.json"] = "fail"
+        self.start("#app=vscode&variant=cyclorama-day")
+        expect(self.error).to_be_visible()
+        # The address stays, so reloading the page tries the same preview.
+        self.assertIn("#app=vscode", self.page.url)
+        self.answers["catalog.json"] = "pass"
+        self.cards.nth(1).click()
+        self.expect_open(1)
+        self.close()
+        self.assertTrue(self.page.url.startswith(self.url))
+
+    def test_slow_preview_shows_that_it_is_loading(self):
+        self.start()
+        self.answers["catalog.json"] = "hold"
+        for trigger, scope in ((self.cards.nth(2), "#apps-grid li:nth-child(3) #loading"),
+                               (self.page.locator("#inspector"), "#inspector #loading")):
+            trigger.click()
+            expect(self.page.locator(scope)).to_be_visible()
+            expect(self.status).to_have_text("Loading preview…")
+        self.release("catalog.json")
+        expect(self.dialog).to_be_visible()
+        expect(self.bar).to_be_hidden()
+        expect(self.status).to_be_empty()
+
+    def test_loading_sign_stops_when_a_preview_fails_or_is_left(self):
+        self.start()
+        self.answers["catalog.json"] = "hold"
+        self.cards.first.click()
+        expect(self.bar).to_be_visible()
+        self.page.go_back()
+        expect(self.bar).to_be_hidden()
+        self.cards.first.click()
+        expect(self.bar).to_be_visible()
+        while self.held["catalog.json"]:
+            self.held["catalog.json"].pop().abort()
+        expect(self.error).to_be_visible()
+        expect(self.bar).to_be_hidden()
+        expect(self.status).to_be_empty()
+
+    def test_slow_link_shows_that_it_is_loading(self):
+        self.answers["catalog.json"] = "hold"
+        self.start("#app=vscode&variant=cyclorama-day")
+        expect(self.page.locator("body > #loading")).to_be_visible()
+        self.release("catalog.json")
+        expect(self.dialog).to_be_visible()
+        expect(self.bar).to_be_hidden()
+
+    def test_theme_list_can_be_loaded_again(self):
+        self.answers["catalog-index.json"] = "fail"
+        self.page.goto(self.url)
+        expect(self.error).to_be_visible()
+        self.answers["catalog-index.json"] = "pass"
+        self.page.locator("#reload").click()
+        self.cards.first.click()
+        self.expect_open(0)
+
+
+if __name__ == "__main__":
+    unittest.main()
