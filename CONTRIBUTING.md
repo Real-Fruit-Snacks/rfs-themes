@@ -35,6 +35,15 @@ The Windows gallery preview and both wallpaper sizes use the same drawing in `to
 powershell -ExecutionPolicy Bypass -File tools/test-installers.ps1
 ```
 
+## Package a release
+
+Add the version to the top of the changelog and push a matching `vX.Y.Z` tag. The release workflow builds `rfs-themes-vX.Y.Z.zip` and `SHA256SUMS.txt` from that commit, rebuilds and verifies the themes from the extracted ZIP and keeps both files with the run. Download them, then publish the release by hand.
+
+```sh
+gh run download <run-id> --dir dist
+gh release create vX.Y.Z dist/*/* --verify-tag --title "RFS Themes vX.Y.Z" --notes-file notes.md
+```
+
 ## Shared artwork
 
 The optional cover build uses [rfs-brand](https://github.com/Real-Fruit-Snacks/rfs-brand) v3.3.2 and its graphics dependencies in a sibling checkout. These commands prepare the artwork and export the README images and social preview.
