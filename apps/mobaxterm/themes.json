@@ -118,7 +118,7 @@
       "file": "apps/mobaxterm/cyclorama-day.ini",
       "copyLang": "ini",
       "copyLabel": "Copy cyclorama-day.ini",
-      "copySnippet": "; Cyclorama Day (LX 512 · Light) for MobaXterm\n; Generated from brand/rfs.tokens.json (rfs-brand v3.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n; Close MobaXterm, then replace the [Colors] section in MobaXterm.ini with this block.\n\n[Colors]\nDefaultColorScheme=0\nForegroundColour=13,16,22\nBackgroundColour=245,247,249\nCursorColour=173,61,10\nBlack=13,16,22\nBoldBlack=88,96,110\nRed=185,28,46\nBoldRed=173,61,10\nGreen=18,114,71\nBoldGreen=13,90,55\nYellow=136,88,0\nBoldYellow=112,71,0\nBlue=22,70,105\nBoldBlue=31,84,122\nMagenta=107,56,184\nBoldMagenta=87,42,158\nCyan=14,102,116\nBoldCyan=10,82,94\nWhite=227,232,238\nBoldWhite=255,255,255\nSyntaxType=1\n",
+      "copySnippet": "; Cyclorama Day (LX 512 · Light) for MobaXterm\n; Generated from brand/rfs.tokens.json (rfs-brand v3.3.2) · https://github.com/Real-Fruit-Snacks/rfs-themes\n; Close MobaXterm, then replace the [Colors] section in MobaXterm.ini with this block.\n\n[Colors]\nDefaultColorScheme=0\nForegroundColour=13,16,22\nBackgroundColour=245,247,249\nCursorColour=173,61,10\nBlack=13,16,22\nBoldBlack=88,96,110\nRed=185,28,46\nBoldRed=173,61,10\nGreen=18,114,71\nBoldGreen=13,90,55\nYellow=136,88,0\nBoldYellow=112,71,0\nBlue=22,70,105\nBoldBlue=31,84,122\nMagenta=107,56,184\nBoldMagenta=87,42,158\nCyan=14,102,116\nBoldCyan=10,82,94\nWhite=100,109,123\nBoldWhite=75,84,98\nSyntaxType=1\n",
       "swatches": [
         {
           "label": "BG",

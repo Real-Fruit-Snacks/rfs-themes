@@ -601,7 +601,7 @@
       "format": "Mintty .minttyrc + Git .gitconfig",
       "download": {
         "path": "assets/packs/rfs-git-bash.zip",
-        "bytes": 44798
+        "bytes": 44792
       },
       "variants": [
         {
@@ -634,7 +634,7 @@
       "format": "QTermWidget .colorscheme INI",
       "download": {
         "path": "assets/packs/rfs-qterminal.zip",
-        "bytes": 44411
+        "bytes": 44405
       },
       "variants": [
         {
@@ -700,7 +700,7 @@
       "format": "iTerm2 .itermcolors Plist",
       "download": {
         "path": "assets/packs/rfs-iterm2.zip",
-        "bytes": 98907
+        "bytes": 98937
       },
       "variants": [
         {
@@ -733,7 +733,7 @@
       "format": "Konsole .colorscheme INI",
       "download": {
         "path": "assets/packs/rfs-konsole.zip",
-        "bytes": 51602
+        "bytes": 51596
       },
       "variants": [
         {
@@ -799,7 +799,7 @@
       "format": "Windows Registry .reg",
       "download": {
         "path": "assets/packs/rfs-putty.zip",
-        "bytes": 50812
+        "bytes": 50806
       },
       "variants": [
         {
@@ -832,7 +832,7 @@
       "format": "MobaXterm.ini [Colors]",
       "download": {
         "path": "assets/packs/rfs-mobaxterm.zip",
-        "bytes": 49252
+        "bytes": 49246
       },
       "variants": [
         {

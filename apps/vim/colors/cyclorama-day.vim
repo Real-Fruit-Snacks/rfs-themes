@@ -12,9 +12,9 @@ let g:colors_name = "cyclorama-day"
 if has("terminal")
   let g:terminal_ansi_colors = [
         \ '#0D1016', '#B91C2E', '#127247', '#885800',
-        \ '#164669', '#6B38B8', '#0E6674', '#E3E8EE',
+        \ '#164669', '#6B38B8', '#0E6674', '#646D7B',
         \ '#58606E', '#AD3D0A', '#0D5A37', '#704700',
-        \ '#1F547A', '#572A9E', '#0A525E', '#FFFFFF'
+        \ '#1F547A', '#572A9E', '#0A525E', '#4B5462'
         \ ]
 endif
 

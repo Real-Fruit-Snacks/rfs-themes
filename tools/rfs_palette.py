@@ -305,7 +305,7 @@ def _build_variants() -> dict[str, dict]:
             "blue": "#164669",              # 4  steel-ink
             "magenta": "#6B38B8",           # 5  deep iris
             "cyan": "#0E6674",              # 6  deep cyan
-            "white": "#E3E8EE",             # 7  raised surface
+            "white": "#646D7B",             # 7  slate, so white text shows on a light ground
             "brightBlack": "#58606E",       # 8  subtle (>= 5.0:1)
             "brightRed": "#AD3D0A",         # 9  beacon-ink (cli.prompt!)
             "brightGreen": "#0D5A37",       # 10 deep signal
@@ -313,7 +313,7 @@ def _build_variants() -> dict[str, dict]:
             "brightBlue": "#1F547A",        # 12 steel
             "brightMagenta": "#572A9E",     # 13 royal iris
             "brightCyan": "#0A525E",        # 14 dark teal
-            "brightWhite": "#FFFFFF",       # 15 white surface
+            "brightWhite": "#4B5462",       # 15 deep slate
         }
 
     return {
@@ -408,9 +408,9 @@ def verify_palette_contrast() -> list[tuple[str, str, float, float, bool]]:
             ratio = min_contrast(hx, syn_grounds)
             results.append((vid, f"syntax.{key}", ratio, 4.5, ratio >= 4.5))
 
-        # Terminal ANSI foreground readability on terminal bg (skip color 0/7 bg-matching swatches)
+        # Terminal ANSI foreground readability on terminal bg (skip black, which matches the dark ground)
         term_bg = [ui["bg"], ui["code_bg"]]
-        skip_ansi = ("black",) if v["mode"] == "dark" else ("white", "brightWhite")
+        skip_ansi = ("black",) if v["mode"] == "dark" else ()
         for key, hx in ansi.items():
             if key in skip_ansi:
                 continue

@@ -228,7 +228,7 @@
     "terminal.ansiBlue": "#164669",
     "terminal.ansiMagenta": "#6B38B8",
     "terminal.ansiCyan": "#0E6674",
-    "terminal.ansiWhite": "#E3E8EE",
+    "terminal.ansiWhite": "#646D7B",
     "terminal.ansiBrightBlack": "#58606E",
     "terminal.ansiBrightRed": "#AD3D0A",
     "terminal.ansiBrightGreen": "#0D5A37",
@@ -236,7 +236,7 @@
     "terminal.ansiBrightBlue": "#1F547A",
     "terminal.ansiBrightMagenta": "#572A9E",
     "terminal.ansiBrightCyan": "#0A525E",
-    "terminal.ansiBrightWhite": "#FFFFFF"
+    "terminal.ansiBrightWhite": "#4B5462"
   },
   "semanticTokenColors": {
     "namespace": "#0E6674",
