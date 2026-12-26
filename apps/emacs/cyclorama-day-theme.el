@@ -107,7 +107,7 @@
 
   (custom-theme-set-variables
    'cyclorama-day
-   `(ansi-color-names-vector ["#0D1016" "#B91C2E" "#127247" "#885800" "#164669" "#6B38B8" "#0E6674" "#E3E8EE"])))
+   `(ansi-color-names-vector ["#0D1016" "#B91C2E" "#127247" "#885800" "#164669" "#6B38B8" "#0E6674" "#646D7B"])))
 
 ;;;###autoload
 (when load-file-name

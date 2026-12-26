@@ -281,7 +281,7 @@ M["cyclorama-day"] = {
     blue = "#164669",
     magenta = "#6B38B8",
     cyan = "#0E6674",
-    white = "#E3E8EE",
+    white = "#646D7B",
     brightBlack = "#58606E",
     brightRed = "#AD3D0A",
     brightGreen = "#0D5A37",
@@ -289,10 +289,10 @@ M["cyclorama-day"] = {
     brightBlue = "#1F547A",
     brightMagenta = "#572A9E",
     brightCyan = "#0A525E",
-    brightWhite = "#FFFFFF",
+    brightWhite = "#4B5462",
   },
   terminal = {
-    "#0D1016", "#B91C2E", "#127247", "#885800", "#164669", "#6B38B8", "#0E6674", "#E3E8EE", "#58606E", "#AD3D0A", "#0D5A37", "#704700", "#1F547A", "#572A9E", "#0A525E", "#FFFFFF"
+    "#0D1016", "#B91C2E", "#127247", "#885800", "#164669", "#6B38B8", "#0E6674", "#646D7B", "#58606E", "#AD3D0A", "#0D5A37", "#704700", "#1F547A", "#572A9E", "#0A525E", "#4B5462"
   },
 }
 

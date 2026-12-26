@@ -58,7 +58,7 @@
     "blue": "#164669",
     "purple": "#6B38B8",
     "cyan": "#0E6674",
-    "white": "#E3E8EE",
+    "white": "#646D7B",
     "brightBlack": "#58606E",
     "brightRed": "#AD3D0A",
     "brightGreen": "#0D5A37",
@@ -66,6 +66,6 @@
     "brightBlue": "#1F547A",
     "brightPurple": "#572A9E",
     "brightCyan": "#0A525E",
-    "brightWhite": "#FFFFFF"
+    "brightWhite": "#4B5462"
   }
 ]

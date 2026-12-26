@@ -680,8 +680,8 @@ def _windows_console_table(v: dict) -> tuple[list[str], int, int]:
     screen_colors = 0x07  # bg=00 (ui["bg"]), fg=07 (ui["text"])
     # Distinct high-contrast popup palette (F7 history dialog):
     #   Dark mode : bg=15 (brightWhite) / fg=00 (dark bg) -> 0xF0 (~18.7:1)
-    #   Light mode: bg=07 (dark text)   / fg=15 (white)   -> 0x7F (~19.0:1)
-    popup_colors = 0xF0 if v["mode"] == "dark" else 0x7F
+    #   Light mode: bg=07 (dark text)   / fg=00 (light bg) -> 0x70 (~17.7:1)
+    popup_colors = 0xF0 if v["mode"] == "dark" else 0x70
     return table, screen_colors, popup_colors
 
 

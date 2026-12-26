@@ -133,7 +133,7 @@
       "file": "apps/windows-terminal/cyclorama-day.json",
       "copyLang": "json",
       "copyLabel": "Copy Cyclorama Day Windows Terminal JSON",
-      "copySnippet": "{\n  \"name\": \"Cyclorama Day\",\n  \"background\": \"#F5F7F9\",\n  \"foreground\": \"#0D1016\",\n  \"cursorColor\": \"#AD3D0A\",\n  \"selectionBackground\": \"#DCE7F0\",\n  \"black\": \"#0D1016\",\n  \"red\": \"#B91C2E\",\n  \"green\": \"#127247\",\n  \"yellow\": \"#885800\",\n  \"blue\": \"#164669\",\n  \"purple\": \"#6B38B8\",\n  \"cyan\": \"#0E6674\",\n  \"white\": \"#E3E8EE\",\n  \"brightBlack\": \"#58606E\",\n  \"brightRed\": \"#AD3D0A\",\n  \"brightGreen\": \"#0D5A37\",\n  \"brightYellow\": \"#704700\",\n  \"brightBlue\": \"#1F547A\",\n  \"brightPurple\": \"#572A9E\",\n  \"brightCyan\": \"#0A525E\",\n  \"brightWhite\": \"#FFFFFF\"\n}",
+      "copySnippet": "{\n  \"name\": \"Cyclorama Day\",\n  \"background\": \"#F5F7F9\",\n  \"foreground\": \"#0D1016\",\n  \"cursorColor\": \"#AD3D0A\",\n  \"selectionBackground\": \"#DCE7F0\",\n  \"black\": \"#0D1016\",\n  \"red\": \"#B91C2E\",\n  \"green\": \"#127247\",\n  \"yellow\": \"#885800\",\n  \"blue\": \"#164669\",\n  \"purple\": \"#6B38B8\",\n  \"cyan\": \"#0E6674\",\n  \"white\": \"#646D7B\",\n  \"brightBlack\": \"#58606E\",\n  \"brightRed\": \"#AD3D0A\",\n  \"brightGreen\": \"#0D5A37\",\n  \"brightYellow\": \"#704700\",\n  \"brightBlue\": \"#1F547A\",\n  \"brightPurple\": \"#572A9E\",\n  \"brightCyan\": \"#0A525E\",\n  \"brightWhite\": \"#4B5462\"\n}",
       "swatches": [
         {
           "label": "BG",
