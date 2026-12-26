@@ -19,7 +19,7 @@ Includes 19 authentic Notepad++ 8.x `<LexerType>` syntax definitions (`c`, `cpp`
 Close Notepad++ first. These commands put back the `config.xml` from before the first run, with every Notepad++ setting it held then, and delete the three theme files.
 
 ```powershell
-Move-Item "$env:APPDATA\Notepad++\config.xml.pre-rfs.bak" "$env:APPDATA\Notepad++\config.xml" -Force
+Move-Item -LiteralPath "$env:APPDATA\Notepad++\config.xml.pre-rfs.bak" "$env:APPDATA\Notepad++\config.xml" -Force
 Remove-Item -LiteralPath "$env:APPDATA\Notepad++\themes\Cyclorama Dawn.xml"
 Remove-Item -LiteralPath "$env:APPDATA\Notepad++\themes\Cyclorama Steel.xml"
 Remove-Item -LiteralPath "$env:APPDATA\Notepad++\themes\Cyclorama Day.xml"
