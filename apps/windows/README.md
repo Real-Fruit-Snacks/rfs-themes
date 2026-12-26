@@ -25,7 +25,7 @@ Native Windows 11 `.theme` packs, alpine lake wallpapers in 1080p and 4K, and ba
 ### Removing the theme
 
 1. Choose another theme in **Settings > Personalization > Themes**.
-2. To get back the exact colors and wallpaper from before the first run, double-click `%LOCALAPPDATA%\rfs-themes\windows\backup-pre-rfs.reg`. Sign out and in again to see them.
+2. To get back the exact colors and wallpaper from before the first run, double-click `%LOCALAPPDATA%\rfs-themes\windows\backup-pre-rfs.reg`. The file holds every setting under `HKCU\Control Panel\Desktop` from that day, so others go back too, such as the screen saver. Sign out and in again to see them.
 3. Once the desktop looks right, delete the files the installer copied. The backup and any files of your own stay in these folders.
 
 ```powershell
