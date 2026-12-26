@@ -47,4 +47,4 @@ See [Contributing](CONTRIBUTING.md) for local previews and checks.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) for the themes, tools and artwork. The site's fonts use the [SIL Open Font License](docs/assets/fonts/OFL.txt). The RFS name and logo are not covered.
