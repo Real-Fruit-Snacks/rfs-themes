@@ -1,7 +1,9 @@
-"""Check how the gallery opens previews when the connection is slow or fails."""
+"""Check how the gallery opens previews when the connection is slow or fails, and what it weighs."""
 from functools import partial
+import gzip
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import re
 from threading import Thread
 import unittest
 
@@ -9,6 +11,11 @@ from playwright.sync_api import expect, sync_playwright
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 expect.set_options(timeout=20_000)  # A busy computer can take a while.
+
+# What the gallery may load before the visitor does anything, with text compressed as GitHub Pages
+# sends it. It is 242 KiB in 14 requests. Raise a limit only for something the first view needs.
+FIRST_VIEW_KIB = 270
+FIRST_VIEW_REQUESTS = 17
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -102,6 +109,23 @@ class GalleryTest(unittest.TestCase):
         self.answers["catalog.json"] = "fail"
         self.cards.nth(card).click()
         expect(self.error).to_be_visible()
+
+    def test_first_view_stays_light(self):
+        for width in (412, 1350):
+            with self.subTest(width=width):
+                page = self.browser.new_page(viewport={"width": width, "height": 900})
+                self.addCleanup(page.close)
+                responses = []
+                page.on("response", lambda response, seen=responses: seen.append(response))
+                page.goto(self.url, wait_until="networkidle")
+                size = 0
+                for response in responses:
+                    body = response.body()
+                    text = re.match(r"text/|application/(javascript|json|manifest)|image/svg", response.headers["content-type"])
+                    size += len(gzip.compress(body, 6) if text else body)
+                print(f"First view at {width} px: {size / 1024:.0f} KiB in {len(responses)} requests")
+                self.assertLessEqual(size / 1024, FIRST_VIEW_KIB)
+                self.assertLessEqual(len(responses), FIRST_VIEW_REQUESTS)
 
     def test_previews_open_one_after_another(self):
         self.start()
