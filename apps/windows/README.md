@@ -22,9 +22,16 @@ Native Windows 11 `.theme` packs, alpine lake wallpapers in 1080p and 4K, and ba
 .\install-cyclorama-steel.ps1 -Resolution 4k -TintTaskbar
 ```
 
-### Reverting
+### Removing the theme
 
-Double-click `%LOCALAPPDATA%\rfs-themes\windows\backup-pre-rfs.reg` (created automatically on first run) or choose any prior theme under **Settings -> Personalization -> Themes**.
+1. Choose another theme in **Settings > Personalization > Themes**.
+2. To get back the exact colors and wallpaper from before the first run, double-click `%LOCALAPPDATA%\rfs-themes\windows\backup-pre-rfs.reg`. Sign out and in again to see them.
+3. Once the desktop looks right, delete the copied themes and wallpapers. The last folder also holds the backup.
+
+```powershell
+Remove-Item "$env:LOCALAPPDATA\Microsoft\Windows\Themes\Cyclorama *.theme"
+Remove-Item "$env:LOCALAPPDATA\rfs-themes\windows" -Recurse
+```
 
 ## Included Files
 

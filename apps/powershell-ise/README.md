@@ -14,6 +14,10 @@ Three **Cyclorama Dawn v3.3.2 (Steel & Beacon Orange)** themes for **[Windows Po
 
 Each `.StorableColorTheme.ps1xml` defines all 73 `StorableColorTheme` keys (13 pane/stream colors, 20 `TokenColors\*`, 20 `ConsoleTokenColors\*`, and 20 `XmlTokenColors\*`) with exact sRGB-to-linear `ScA`/`ScR`/`ScG`/`ScB` floats. Installers: [`install-cyclorama-dawn.ps1`](install-cyclorama-dawn.ps1), [`install-cyclorama-steel.ps1`](install-cyclorama-steel.ps1), and [`install-cyclorama-day.ps1`](install-cyclorama-day.ps1).
 
+### Removing the theme
+
+In PowerShell ISE, open **Tools -> Options -> Colors and Fonts** and choose another theme. Then open **Manage Themes**, select each Cyclorama theme and choose **Delete...**.
+
 ## Variants
 
 | Variant | LX | Mode | Accent Role | Background | Accent | Secondary | File |

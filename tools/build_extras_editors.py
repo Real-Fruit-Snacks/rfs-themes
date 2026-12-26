@@ -1025,7 +1025,17 @@ def build_notepad_plus_plus() -> dict:
                 "`json`, `yaml`, `html`, `css`, `xml`, `markdown`, `sql`, `ini`, `diff`, `batch`) plus "
                 "backup-first PowerShell appliers: [`apply-cyclorama-dawn.ps1`](apply-cyclorama-dawn.ps1), "
                 "[`apply-cyclorama-steel.ps1`](apply-cyclorama-steel.ps1), and "
-                "[`apply-cyclorama-day.ps1`](apply-cyclorama-day.ps1)."
+                "[`apply-cyclorama-day.ps1`](apply-cyclorama-day.ps1).\n\n"
+                "### Removing the theme\n\n"
+                "Close Notepad++ first. These commands put back the `config.xml` from before the first run, "
+                "with every Notepad++ setting it held then, and delete the three theme files.\n\n"
+                "```powershell\n"
+                "Move-Item \"$env:APPDATA\\Notepad++\\config.xml.pre-rfs.bak\" "
+                "\"$env:APPDATA\\Notepad++\\config.xml\" -Force\n"
+                "Remove-Item \"$env:APPDATA\\Notepad++\\themes\\Cyclorama *.xml\"\n"
+                "```\n\n"
+                "To keep settings you have changed since, skip the first command. Choose another theme in "
+                "**Settings -> Style Configurator** and another tone in **Settings -> Preferences -> Dark Mode**."
             ),
         ),
     )
@@ -1641,7 +1651,10 @@ def build_powershell_ise() -> dict:
                 "20 `XmlTokenColors\\*`) with exact sRGB-to-linear `ScA`/`ScR`/`ScG`/`ScB` floats. "
                 "Installers: [`install-cyclorama-dawn.ps1`](install-cyclorama-dawn.ps1), "
                 "[`install-cyclorama-steel.ps1`](install-cyclorama-steel.ps1), and "
-                "[`install-cyclorama-day.ps1`](install-cyclorama-day.ps1)."
+                "[`install-cyclorama-day.ps1`](install-cyclorama-day.ps1).\n\n"
+                "### Removing the theme\n\n"
+                "In PowerShell ISE, open **Tools -> Options -> Colors and Fonts** and choose another theme. "
+                "Then open **Manage Themes**, select each Cyclorama theme and choose **Delete...**."
             ),
         ),
     )
