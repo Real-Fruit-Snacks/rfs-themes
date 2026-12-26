@@ -13,7 +13,7 @@
     everything they write. The Windows and ISE installers never do.
 
     The commands under "Removing the theme" in the Notepad++ and Windows guides run in
-    the same profile. They have to delete the theme files and nothing else.
+    the same profile. They have to delete the files the installers copy and nothing else.
 .PARAMETER App
     Check only this folder under apps/, for example notepad-plus-plus.
 .EXAMPLE
@@ -137,36 +137,56 @@ try {
         }
     }
     foreach ($name in ('notepad-plus-plus', 'windows' | Where-Object { $_ -like $App })) {
-        $guide = [System.IO.File]::ReadAllText((Join-Path $Apps "$name\README.md"))
-        $commands = [regex]::Match($guide, '(?s)### Removing the theme\n.*?```powershell\n(.*?)```').Groups[1].Value
-        Get-ChildItem -LiteralPath $TempProfile | Remove-Item -Recurse -Force
-        # Each folder holds one file of the visitor's own.
-        $folder, $keep, $delete = if ($name -eq 'windows') {
-            'Local', @('Microsoft\Windows\Themes\Mine.theme'), @('Microsoft\Windows\Themes\Cyclorama Dawn.theme',
-                'rfs-themes\windows\backup-pre-rfs.reg', 'rfs-themes\windows\wallpapers\cyclorama-dawn-4k.png')
+        $source = Join-Path $Apps $name
+        $guide = [System.IO.File]::ReadAllText((Join-Path $source 'README.md'))
+        $section = [regex]::Match($guide, '(?s)### Removing the theme\n(.*?)\n## ').Groups[1].Value
+        $steps = @([regex]::Matches($section, '(?s)```powershell\n(.*?)```') | ForEach-Object { $_.Groups[1].Value })
+        # Everything the installers copy, and files of the visitor's own that look like it.
+        if ($name -eq 'windows') {
+            $folder, $backup, $kept = 'Local', 'rfs-themes\windows\backup-pre-rfs.reg', @()
+            $mine = 'Microsoft\Windows\Themes\Cyclorama Custom.theme', 'rfs-themes\windows\Cyclorama Custom.theme',
+                'rfs-themes\windows\wallpapers\cyclorama-mine-4k.png'
+            $copied = @(foreach ($file in Get-ChildItem -LiteralPath $source -Filter 'Cyclorama *.theme') {
+                "Microsoft\Windows\Themes\$($file.Name)", "rfs-themes\windows\$($file.Name)"
+            }) + @(foreach ($file in Get-ChildItem -LiteralPath (Join-Path $source 'wallpapers') -Filter 'cyclorama-*.png') {
+                "rfs-themes\windows\wallpapers\$($file.Name)"
+            })
         } else {
-            'Roaming\Notepad++', @('config.xml', 'themes\Mine.xml'), @('config.xml.pre-rfs.bak', 'themes\Cyclorama Day.xml')
+            $folder, $backup, $kept = 'Roaming\Notepad++', 'config.xml.pre-rfs.bak', @('config.xml')
+            $mine = 'themes\Cyclorama Mine.xml', 'themes\Mine.xml'
+            $copied = @(foreach ($file in Get-ChildItem -LiteralPath $source -Filter 'Cyclorama *.xml') { "themes\$($file.Name)" })
         }
-        foreach ($file in $keep + $delete) {
-            $path = Join-Path (Join-Path $TempProfile $folder) $file
-            New-Item -ItemType Directory -Path (Split-Path -Parent $path) -Force | Out-Null
-            [System.IO.File]::WriteAllText($path, $file)
-        }
-        $script = Join-Path $TempProfile 'remove.ps1'
-        [System.IO.File]::WriteAllText($script, $commands)
-        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script
         $root = Join-Path $TempProfile $folder
-        $left = @(Get-ChildItem -LiteralPath $root -Recurse -File | Sort-Object FullName | ForEach-Object {
-            $_.FullName.Substring($root.Length + 1)
-        }) -join ', '
-        $problem = if (-not $commands) { 'has no commands to check' }
-            elseif ($left -ne ($keep -join ', ')) { "left these files: $left" }
-            elseif ($name -ne 'windows' -and [System.IO.File]::ReadAllText($Config) -ne 'config.xml.pre-rfs.bak') { 'did not restore config.xml' }
-        if ($problem) {
-            $Failed++
-            Write-Host "[x] $name/README.md removal $problem"
-        } else {
-            Write-Host "[ok] $name/README.md removal"
+        foreach ($case in @{ Name = 'with files of your own'; Files = $mine }, @{ Name = 'without'; Files = @() }) {
+            Get-ChildItem -LiteralPath $TempProfile | Remove-Item -Recurse -Force
+            foreach ($file in $case.Files + $kept + $copied + $backup) {
+                $path = Join-Path $root $file
+                New-Item -ItemType Directory -Path (Split-Path -Parent $path) -Force | Out-Null
+                [System.IO.File]::WriteAllText($path, $file)
+            }
+            $problem = if ($copied.Count -lt 3 -or -not $steps) { 'has nothing to check' }
+            for ($i = 0; $i -lt $steps.Count -and -not $problem; $i++) {
+                $script = Join-Path $TempProfile 'remove.ps1'
+                [System.IO.File]::WriteAllText($script, $steps[$i])
+                $ErrorActionPreference = 'Continue'
+                $output = (& powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $script 2>&1 | Out-String).Trim()
+                $ErrorActionPreference = 'Stop'
+                # The backup goes last, in a step of its own, or back to where it came from.
+                $expected = @($case.Files + $kept + $(if ($i -lt $steps.Count - 1) { $backup }) | Where-Object { $_ } | Sort-Object)
+                $left = @(Get-ChildItem -LiteralPath $root -Recurse -File | ForEach-Object { $_.FullName.Substring($root.Length + 1) } | Sort-Object)
+                $problem = if ($output) { "printed an error in step $($i + 1): $output" }
+                    elseif (($left -join ', ') -ne ($expected -join ', ')) { "left these files in step $($i + 1): $($left -join ', ')" }
+            }
+            if (-not $problem -and $name -eq 'windows' -and (Test-Path -LiteralPath (Join-Path $root 'rfs-themes')) -ne [bool]$case.Files) {
+                $problem = 'has to remove its folders only when they are empty'
+            }
+            if (-not $problem -and $name -ne 'windows' -and [System.IO.File]::ReadAllText($Config) -ne $backup) { $problem = 'did not restore config.xml' }
+            if ($problem) {
+                $Failed++
+                Write-Host "[x] $name/README.md removal $($case.Name): $problem"
+            } else {
+                Write-Host "[ok] $name/README.md removal $($case.Name)"
+            }
         }
     }
 } finally {

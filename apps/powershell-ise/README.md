@@ -16,7 +16,7 @@ Each `.StorableColorTheme.ps1xml` defines all 73 `StorableColorTheme` keys (13 p
 
 ### Removing the theme
 
-In PowerShell ISE, open **Tools -> Options -> Colors and Fonts** and choose another theme. Then open **Manage Themes**, select each Cyclorama theme and choose **Delete...**.
+In PowerShell ISE, open **Tools -> Options -> Colors and Fonts** and choose another theme. Then open **Manage Themes**, select Cyclorama Dawn, Cyclorama Steel and Cyclorama Day in turn and choose **Delete...**.
 
 ## Variants
 
