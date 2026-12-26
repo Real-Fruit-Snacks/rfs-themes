@@ -2,6 +2,10 @@
 
 Each release publishes `rfs-themes-vX.Y.Z.zip` (all application ports, canonical tokens, documentation, and builders) alongside `SHA256SUMS.txt`.
 
+## Unreleased
+
+- The MIT license now covers everything here: the themes for every app, the wallpapers and the other artwork, not only the tools. The site's fonts keep their own license, and the RFS name and logo are not covered. Every app ZIP has the new text. Colors, settings and installation steps stay the same.
+
 ## 1.3.3 (2026-12-26)
 
 - White terminal text is readable in the Day theme: `#646D7B` reaches 4.87:1 on the light ground, where the old `#E3E8EE` had 1.15:1. In return, programs that print plain white on a red, green or blue ground are now hard to read in Day (between 1.1:1 and 1.9:1, before 4.8:1 or more), and black on white drops to 3.6:1. Bright white stays `#FFFFFF`. It keeps 5.9:1 or more on colored grounds and is still faint on the light ground itself.
