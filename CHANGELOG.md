@@ -2,6 +2,12 @@
 
 Each release publishes `rfs-themes-vX.Y.Z.zip` (all application ports, canonical tokens, documentation, and builders) alongside `SHA256SUMS.txt`.
 
+## 1.3.2 (2026-12-25)
+
+- Preview the Notepad++ and PowerShell ISE installers with `-WhatIf` before they change anything. The Notepad++ installers no longer leave half a settings file behind when they are interrupted.
+- The gallery opens sooner, with a smaller first picture and only the app list. A preview shows that it is loading. If it can't load, it says so and you can try again.
+- The license names the bundled fonts, also in the copy in every app ZIP. Colors, settings and installation steps stay the same.
+
 ## 1.3.1 (2026-12-20)
 
 - Keep page controls, previews and download buttons in place when changing apps or palettes. The gallery also fits narrow screens with enlarged text.

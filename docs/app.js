@@ -538,7 +538,7 @@ function sizeLabel(download) {
 // Install steps, snippets and swatches load for the first preview. The cards only need the index.
 let details, opening = 0;
 function loadDetails() {
-  return details ??= fetch('assets/catalog.json?v=1.3.1').then(async response => {
+  return details ??= fetch('assets/catalog.json?v=1.3.2').then(async response => {
     if (!response.ok) throw Error(response.status);
     const {apps} = await response.json();
     for (const app of catalog.apps) {
@@ -812,7 +812,7 @@ async function load() {
   $('#listing-error').hidden = true;
   countLabel.textContent = 'Loading themes…';
   try {
-    const response = await fetch('assets/catalog-index.json?v=1.3.1');
+    const response = await fetch('assets/catalog-index.json?v=1.3.2');
     if (!response.ok) throw Error(response.status);
     const data = await response.json();
     if (!data.apps?.length || !data.categories?.length) throw Error('Empty catalog');
