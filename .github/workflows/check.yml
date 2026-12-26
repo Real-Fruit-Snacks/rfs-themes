@@ -26,6 +26,8 @@ jobs:
           python-version: "3.12"
       - name: Look for mistakes in the Python tools
         run: pipx run ruff==0.17.8 check .
+      - name: Test the theme check itself
+        run: python tools/test_verify.py
       - name: Rebuild generated theme outputs and verify contrast & schema
         run: |
           python tools/build_all.py
