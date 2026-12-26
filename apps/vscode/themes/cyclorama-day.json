@@ -236,7 +236,7 @@
     "terminal.ansiBrightBlue": "#1F547A",
     "terminal.ansiBrightMagenta": "#572A9E",
     "terminal.ansiBrightCyan": "#0A525E",
-    "terminal.ansiBrightWhite": "#4B5462"
+    "terminal.ansiBrightWhite": "#FFFFFF"
   },
   "semanticTokenColors": {
     "namespace": "#0E6674",

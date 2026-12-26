@@ -476,7 +476,7 @@
     </option>
     <option name="CONSOLE_WHITE_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="4B5462" />
+        <option name="FOREGROUND" value="FFFFFF" />
       </value>
     </option>
   </attributes>

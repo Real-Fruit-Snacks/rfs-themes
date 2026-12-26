@@ -297,6 +297,10 @@ def _build_variants() -> dict[str, dict]:
         }
 
     def light_ansi(ui: dict) -> dict:
+        # White is a slate, so plain white text reads on the light ground (4.87:1, before 1.15:1). In return,
+        # white on a colored ground drops from 4.8:1 or more to between 1.1:1 and 1.9:1, and black on white from 15:1
+        # to 3.6:1. Bright white stays white for labels on those grounds (5.9:1 or more). On the light ground it is
+        # faint (1.1:1).
         return {
             "black": "#0D1016",             # 0  text
             "red": "#B91C2E",               # 1  fault
@@ -305,7 +309,7 @@ def _build_variants() -> dict[str, dict]:
             "blue": "#164669",              # 4  steel-ink
             "magenta": "#6B38B8",           # 5  deep iris
             "cyan": "#0E6674",              # 6  deep cyan
-            "white": "#646D7B",             # 7  slate, so white text shows on a light ground
+            "white": "#646D7B",             # 7  slate for text on the light ground
             "brightBlack": "#58606E",       # 8  subtle (>= 5.0:1)
             "brightRed": "#AD3D0A",         # 9  beacon-ink (cli.prompt!)
             "brightGreen": "#0D5A37",       # 10 deep signal
@@ -313,7 +317,7 @@ def _build_variants() -> dict[str, dict]:
             "brightBlue": "#1F547A",        # 12 steel
             "brightMagenta": "#572A9E",     # 13 royal iris
             "brightCyan": "#0A525E",        # 14 dark teal
-            "brightWhite": "#4B5462",       # 15 deep slate
+            "brightWhite": "#FFFFFF",       # 15 white for text on colored grounds
         }
 
     return {
@@ -408,14 +412,19 @@ def verify_palette_contrast() -> list[tuple[str, str, float, float, bool]]:
             ratio = min_contrast(hx, syn_grounds)
             results.append((vid, f"syntax.{key}", ratio, 4.5, ratio >= 4.5))
 
-        # Terminal ANSI foreground readability on terminal bg (skip black, which matches the dark ground)
+        # Terminal ANSI foreground readability on terminal bg (skip the one color that matches the ground)
         term_bg = [ui["bg"], ui["code_bg"]]
-        skip_ansi = ("black",) if v["mode"] == "dark" else ()
+        skip_ansi = ("black",) if v["mode"] == "dark" else ("brightWhite",)
         for key, hx in ansi.items():
             if key in skip_ansi:
                 continue
             ratio = min_contrast(hx, term_bg)
             results.append((vid, f"ansi.{key}", ratio, 4.5, ratio >= 4.5))
+        # On a light ground, bright white is the one white for labels on a colored ground.
+        for key, hx in ansi.items() if v["mode"] == "light" else ():
+            if key not in ("white", "brightWhite"):
+                ratio = contrast(ansi["brightWhite"], hx)
+                results.append((vid, f"ansi.brightWhite on {key}", ratio, 4.5, ratio >= 4.5))
     return results
 
 
