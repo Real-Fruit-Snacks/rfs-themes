@@ -2521,6 +2521,23 @@ def check_packs(slugs: Collection[str] = EXPECTED_APPS) -> None:
         fail("Unexpected or missing gallery downloads")
 
 
+# Names of private repositories, as SHA-256: written out, they would be in public here themselves.
+PRIVATE_NAMES = {
+    "29b566345fb23ef6e9097cb2100ba8724d8253a39f0cfee35ca0c8480588449e",
+    "c9a5b5b74cee8935f51c172600b94ace06ee8de55df3f34b5c441249475ee638",
+}
+RX_NAMES = re.compile(r"\b(?=(\w+)(-\w+)?)")
+
+
+def names_private_repo(text: str) -> bool:
+    """Whether a word of the text, or two joined by a hyphen, is the name of a private repository."""
+    words = set()
+    for word, more in RX_NAMES.findall(text):
+        words.add(word)
+        words.add(word + more)
+    return any(hashlib.sha256(w.encode()).hexdigest() in PRIVATE_NAMES for w in words)
+
+
 def check_hygiene() -> None:
     """Brand & hygiene invariants (oklch, modals, innerHTML, URLs, CRLF)"""
     docs_html = read_utf8(DOCS_HTML_PATH)
@@ -2566,7 +2583,6 @@ def check_hygiene() -> None:
 
     rx_oklch = re.compile(r"\bin\s+oklch\b", re.I)
     rx_modal = re.compile(r"\b(?:window\.)?(?:alert|confirm|prompt)\s*\(")
-    rx_private = re.compile(r"\b(?:pn-selfhost|Eddy)\b")
 
     for r, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d not in (".git", "__pycache__")]
@@ -2597,7 +2613,7 @@ def check_hygiene() -> None:
                 ".vim", ".el", ".itermcolors", ".yaml", ".yml", ".ini", ".tmux", ".kdl", ".rasi", ".sublime-color-scheme",
             )):
                 txt = open(fp, encoding="utf-8", errors="ignore").read()
-                if rx_private.search(txt):
+                if names_private_repo(txt):
                     fail(f"private repo reference in {rel_norm}")
 
     if not errors:
