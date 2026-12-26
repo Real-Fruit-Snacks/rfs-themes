@@ -445,9 +445,9 @@ def check_zed_layers(name, style, fail):
             surface = pal.composite(fill, style[key])
             if min(pal.contrast(fg, surface) for fg in inks) < 4.5:
                 fail(f"{name}: insufficient syntax contrast with {fill} on {key}")
-    reserved = "dim_white" if name.endswith("Day") else "dim_black"
     for key, color in style.items():
-        if key.startswith("terminal.ansi.dim_") and not key.endswith(reserved):
+        # In the dark themes, black matches the ground of the terminal.
+        if key.startswith("terminal.ansi.dim_") and (name.endswith("Day") or key != "terminal.ansi.dim_black"):
             if pal.contrast(color, style["terminal.background"]) < 4.5:
                 fail(f"{name}: low contrast on {key}")
 
@@ -1743,10 +1743,12 @@ def check_windows_console() -> None:
             byte_v = int(attr_dw.split(":")[1], 16)
             bg_idx, fg_idx = (byte_v >> 4) & 0xF, byte_v & 0xF
             cr = pal.contrast(slot_hexes[fg_idx], slot_hexes[bg_idx])
-            if cr < 4.5:
+            # The guide promises 18:1 for the command history popup.
+            need = 18 if key_lbl == '"PopupColors"' and rname != "restore-defaults.reg" else 4.5
+            if cr < need:
                 fail(
                     f"windows-console/{rname} {key_lbl}: slot {fg_idx:02d} ({slot_hexes[fg_idx]}) on "
-                    f"slot {bg_idx:02d} ({slot_hexes[bg_idx]}) = {cr:.2f}:1 (< 4.5:1 WCAG AA)"
+                    f"slot {bg_idx:02d} ({slot_hexes[bg_idx]}) = {cr:.2f}:1 (< {need}:1)"
                 )
     if len(errors) == e0:
         ok("windows-console: 3 Cyclorama .reg + restore-defaults.reg (VGA 00bbggrr & Screen/Popup AA) verified")
