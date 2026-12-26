@@ -144,3 +144,5 @@ if ($Failed -gt 0) {
     exit 1
 }
 Write-Host "[ok] $($Installers.Count) installers previewed their changes and left everything as it was"
+# The last installer was interrupted on purpose. Its exit code must not become the result of this check.
+exit 0
