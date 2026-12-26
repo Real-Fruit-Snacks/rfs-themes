@@ -11,6 +11,9 @@
 
     The Notepad++ installers then run for real, because the temporary profile holds
     everything they write. The Windows and ISE installers never do.
+
+    The commands under "Removing the theme" in the Notepad++ and Windows guides run in
+    the same profile. They have to delete the theme files and nothing else.
 .PARAMETER App
     Check only this folder under apps/, for example notepad-plus-plus.
 .EXAMPLE
@@ -131,6 +134,39 @@ try {
                     Write-Host "[ok] $label $($case.Name)"
                 }
             }
+        }
+    }
+    foreach ($name in ('notepad-plus-plus', 'windows' | Where-Object { $_ -like $App })) {
+        $guide = [System.IO.File]::ReadAllText((Join-Path $Apps "$name\README.md"))
+        $commands = [regex]::Match($guide, '(?s)### Removing the theme\n.*?```powershell\n(.*?)```').Groups[1].Value
+        Get-ChildItem -LiteralPath $TempProfile | Remove-Item -Recurse -Force
+        # Each folder holds one file of the visitor's own.
+        $folder, $keep, $delete = if ($name -eq 'windows') {
+            'Local', @('Microsoft\Windows\Themes\Mine.theme'), @('Microsoft\Windows\Themes\Cyclorama Dawn.theme',
+                'rfs-themes\windows\backup-pre-rfs.reg', 'rfs-themes\windows\wallpapers\cyclorama-dawn-4k.png')
+        } else {
+            'Roaming\Notepad++', @('config.xml', 'themes\Mine.xml'), @('config.xml.pre-rfs.bak', 'themes\Cyclorama Day.xml')
+        }
+        foreach ($file in $keep + $delete) {
+            $path = Join-Path (Join-Path $TempProfile $folder) $file
+            New-Item -ItemType Directory -Path (Split-Path -Parent $path) -Force | Out-Null
+            [System.IO.File]::WriteAllText($path, $file)
+        }
+        $script = Join-Path $TempProfile 'remove.ps1'
+        [System.IO.File]::WriteAllText($script, $commands)
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script
+        $root = Join-Path $TempProfile $folder
+        $left = @(Get-ChildItem -LiteralPath $root -Recurse -File | Sort-Object FullName | ForEach-Object {
+            $_.FullName.Substring($root.Length + 1)
+        }) -join ', '
+        $problem = if (-not $commands) { 'has no commands to check' }
+            elseif ($left -ne ($keep -join ', ')) { "left these files: $left" }
+            elseif ($name -ne 'windows' -and [System.IO.File]::ReadAllText($Config) -ne 'config.xml.pre-rfs.bak') { 'did not restore config.xml' }
+        if ($problem) {
+            $Failed++
+            Write-Host "[x] $name/README.md removal $problem"
+        } else {
+            Write-Host "[ok] $name/README.md removal"
         }
     }
 } finally {

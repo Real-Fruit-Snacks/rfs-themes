@@ -14,6 +14,17 @@ Three **Cyclorama Dawn v3.3.2 (Steel & Beacon Orange)** themes for **[Notepad++]
 
 Includes 19 authentic Notepad++ 8.x `<LexerType>` syntax definitions (`c`, `cpp`, `cs`, `rust`, `python`, `powershell`, `bash`, `javascript.js`, `typescript`, `json`, `yaml`, `html`, `css`, `xml`, `markdown`, `sql`, `ini`, `diff`, `batch`) plus backup-first PowerShell appliers: [`apply-cyclorama-dawn.ps1`](apply-cyclorama-dawn.ps1), [`apply-cyclorama-steel.ps1`](apply-cyclorama-steel.ps1), and [`apply-cyclorama-day.ps1`](apply-cyclorama-day.ps1).
 
+### Removing the theme
+
+Close Notepad++ first. These commands put back the `config.xml` from before the first run, with every Notepad++ setting it held then, and delete the three theme files.
+
+```powershell
+Move-Item "$env:APPDATA\Notepad++\config.xml.pre-rfs.bak" "$env:APPDATA\Notepad++\config.xml" -Force
+Remove-Item "$env:APPDATA\Notepad++\themes\Cyclorama *.xml"
+```
+
+To keep settings you have changed since, skip the first command. Choose another theme in **Settings -> Style Configurator** and another tone in **Settings -> Preferences -> Dark Mode**.
+
 ## Variants
 
 | Variant | LX | Mode | Accent Role | Background | Accent | Secondary | File |
