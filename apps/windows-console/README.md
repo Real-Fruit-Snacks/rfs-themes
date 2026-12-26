@@ -70,7 +70,7 @@ Windows Console maps `ColorTable00..15` in legacy VGA bit order (`01=Blue, 04=Re
 | `12 Red (Beacon)` | `#FF9254` (`dword:005492ff`) | `#FF9254` (`dword:005492ff`) | `#AD3D0A` (`dword:000a3dad`) |
 | `13 Magenta` | `#DCB8FA` (`dword:00fab8dc`) | `#DCB8FA` (`dword:00fab8dc`) | `#572A9E` (`dword:009e2a57`) |
 | `14 Yellow` | `#FFD475` (`dword:0075d4ff`) | `#FFD475` (`dword:0075d4ff`) | `#704700` (`dword:00004770`) |
-| `15 White` | `#F4F5F8` (`dword:00f8f5f4`) | `#F4F5F8` (`dword:00f8f5f4`) | `#4B5462` (`dword:0062544b`) |
+| `15 White` | `#F4F5F8` (`dword:00f8f5f4`) | `#F4F5F8` (`dword:00f8f5f4`) | `#FFFFFF` (`dword:00ffffff`) |
 
 ## Regenerating
 
