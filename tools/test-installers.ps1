@@ -165,9 +165,9 @@ try {
         $section = [regex]::Match($guide, '(?s)### Removing the theme\n(.*?)\n## ').Groups[1].Value
         $steps = @([regex]::Matches($section, '(?s)```powershell\n(.*?)```') | ForEach-Object { $_.Groups[1].Value })
         # Everything the installers copy, files of the visitor's own that look like it, and the order of the steps.
-        # The backup goes in the last one.
+        # The backup goes in the last one. In Windows that one runs twice, which must not print errors.
         if ($name -eq 'windows') {
-            $folder, $backup, $kept, $order = 'Local', 'rfs-themes\windows\backup-pre-rfs.reg', @(), @(0, 1)
+            $folder, $backup, $kept, $order = 'Local', 'rfs-themes\windows\backup-pre-rfs.reg', @(), @(0, 1, 1)
             $mine = 'Microsoft\Windows\Themes\Cyclorama Custom.theme', 'rfs-themes\windows\Cyclorama Custom.theme',
                 'rfs-themes\windows\wallpapers\cyclorama-mine-4k.png'
             $copied = @(foreach ($file in Get-ChildItem -LiteralPath $source -Filter 'Cyclorama *.theme') {

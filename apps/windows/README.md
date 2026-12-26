@@ -49,9 +49,12 @@ Remove-Item -LiteralPath "$copies\wallpapers\cyclorama-day-4k.png"
 
 ```powershell
 $copies = "$env:LOCALAPPDATA\rfs-themes\windows"
-Remove-Item -LiteralPath "$copies\backup-pre-rfs.reg"
+$backup = "$copies\backup-pre-rfs.reg"
+if (Test-Path -LiteralPath $backup) { Remove-Item -LiteralPath $backup }
 foreach ($folder in "$copies\wallpapers", $copies, "$env:LOCALAPPDATA\rfs-themes") {
-    if (-not (Get-ChildItem -LiteralPath $folder -Force)) { Remove-Item -LiteralPath $folder }
+    if ((Test-Path -LiteralPath $folder) -and -not (Get-ChildItem -LiteralPath $folder -Force)) {
+        Remove-Item -LiteralPath $folder
+    }
 }
 ```
 
