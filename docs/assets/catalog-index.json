@@ -172,7 +172,7 @@
       "format": "Notepad++ XML + Dark Mode .ps1",
       "download": {
         "path": "assets/packs/rfs-notepad-plus-plus.zip",
-        "bytes": 226138
+        "bytes": 226306
       },
       "variants": [
         {
@@ -238,7 +238,7 @@
       "format": ".StorableColorTheme.ps1xml",
       "download": {
         "path": "assets/packs/rfs-powershell-ise.zip",
-        "bytes": 102899
+        "bytes": 102936
       },
       "variants": [
         {
@@ -1528,7 +1528,7 @@
       "format": "Windows 11 .theme + Wallpapers + .ps1",
       "download": {
         "path": "assets/packs/rfs-windows.zip",
-        "bytes": 5686513
+        "bytes": 5687673
       },
       "variants": [
         {

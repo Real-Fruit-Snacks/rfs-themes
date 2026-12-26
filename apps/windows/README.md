@@ -26,11 +26,33 @@ Native Windows 11 `.theme` packs, alpine lake wallpapers in 1080p and 4K, and ba
 
 1. Choose another theme in **Settings > Personalization > Themes**.
 2. To get back the exact colors and wallpaper from before the first run, double-click `%LOCALAPPDATA%\rfs-themes\windows\backup-pre-rfs.reg`. Sign out and in again to see them.
-3. Once the desktop looks right, delete the copied themes and wallpapers. The last folder also holds the backup.
+3. Once the desktop looks right, delete the files the installer copied. The backup and any files of your own stay in these folders.
 
 ```powershell
-Remove-Item "$env:LOCALAPPDATA\Microsoft\Windows\Themes\Cyclorama *.theme"
-Remove-Item "$env:LOCALAPPDATA\rfs-themes\windows" -Recurse
+$themes = "$env:LOCALAPPDATA\Microsoft\Windows\Themes"
+$copies = "$env:LOCALAPPDATA\rfs-themes\windows"
+Remove-Item -LiteralPath "$themes\Cyclorama Dawn.theme"
+Remove-Item -LiteralPath "$themes\Cyclorama Steel.theme"
+Remove-Item -LiteralPath "$themes\Cyclorama Day.theme"
+Remove-Item -LiteralPath "$copies\Cyclorama Dawn.theme"
+Remove-Item -LiteralPath "$copies\Cyclorama Steel.theme"
+Remove-Item -LiteralPath "$copies\Cyclorama Day.theme"
+Remove-Item -LiteralPath "$copies\wallpapers\cyclorama-dawn-1080p.png"
+Remove-Item -LiteralPath "$copies\wallpapers\cyclorama-dawn-4k.png"
+Remove-Item -LiteralPath "$copies\wallpapers\cyclorama-steel-1080p.png"
+Remove-Item -LiteralPath "$copies\wallpapers\cyclorama-steel-4k.png"
+Remove-Item -LiteralPath "$copies\wallpapers\cyclorama-day-1080p.png"
+Remove-Item -LiteralPath "$copies\wallpapers\cyclorama-day-4k.png"
+```
+
+4. When you no longer need the backup, delete it as well. The folders go too, unless they hold files of your own.
+
+```powershell
+$copies = "$env:LOCALAPPDATA\rfs-themes\windows"
+Remove-Item -LiteralPath "$copies\backup-pre-rfs.reg"
+foreach ($folder in "$copies\wallpapers", $copies, "$env:LOCALAPPDATA\rfs-themes") {
+    if (-not (Get-ChildItem -LiteralPath $folder -Force)) { Remove-Item -LiteralPath $folder }
+}
 ```
 
 ## Included Files

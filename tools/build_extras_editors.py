@@ -1032,7 +1032,9 @@ def build_notepad_plus_plus() -> dict:
                 "```powershell\n"
                 "Move-Item \"$env:APPDATA\\Notepad++\\config.xml.pre-rfs.bak\" "
                 "\"$env:APPDATA\\Notepad++\\config.xml\" -Force\n"
-                "Remove-Item \"$env:APPDATA\\Notepad++\\themes\\Cyclorama *.xml\"\n"
+                "Remove-Item -LiteralPath \"$env:APPDATA\\Notepad++\\themes\\Cyclorama Dawn.xml\"\n"
+                "Remove-Item -LiteralPath \"$env:APPDATA\\Notepad++\\themes\\Cyclorama Steel.xml\"\n"
+                "Remove-Item -LiteralPath \"$env:APPDATA\\Notepad++\\themes\\Cyclorama Day.xml\"\n"
                 "```\n\n"
                 "To keep settings you have changed since, skip the first command. Choose another theme in "
                 "**Settings -> Style Configurator** and another tone in **Settings -> Preferences -> Dark Mode**."
@@ -1654,7 +1656,8 @@ def build_powershell_ise() -> dict:
                 "[`install-cyclorama-day.ps1`](install-cyclorama-day.ps1).\n\n"
                 "### Removing the theme\n\n"
                 "In PowerShell ISE, open **Tools -> Options -> Colors and Fonts** and choose another theme. "
-                "Then open **Manage Themes**, select each Cyclorama theme and choose **Delete...**."
+                "Then open **Manage Themes**, select Cyclorama Dawn, Cyclorama Steel and Cyclorama Day in turn "
+                "and choose **Delete...**."
             ),
         ),
     )
