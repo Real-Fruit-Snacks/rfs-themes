@@ -14,6 +14,9 @@
 
     The commands under "Removing the theme" in the Notepad++ and Windows guides run in
     the same profile. They have to delete the files the installers copy and nothing else.
+
+    The profile has square brackets in its name. A command without -LiteralPath takes them
+    for a pattern, which matches the profile next to it. No installer or guide may use one.
 .PARAMETER App
     Check only this folder under apps/, for example notepad-plus-plus.
 .EXAMPLE
@@ -46,11 +49,13 @@ $IseSettings = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 
 $HasIse = $true
 try { Add-Type -AssemblyName Microsoft.PowerShell.GPowerShell } catch { $HasIse = $false }
 
-$TempProfile = Join-Path ([System.IO.Path]::GetTempPath()) ('rfs themes ' + [guid]::NewGuid().ToString('N'))
+$TempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ('rfs themes ' + [guid]::NewGuid().ToString('N'))
+$TempProfile = Join-Path $TempRoot 'visitor [a]'
+$OtherProfile = Join-Path $TempRoot 'visitor a'
 $NppDir = Join-Path $TempProfile 'Roaming\Notepad++'
 
 function Get-State {
-    $folders = @($TempProfile, $IseSettings) | Where-Object { Test-Path -LiteralPath $_ }
+    $folders = @($TempRoot, $IseSettings) | Where-Object { Test-Path -LiteralPath $_ }
     Get-ChildItem -LiteralPath $folders -Recurse -Force | Sort-Object FullName | ForEach-Object {
         if ($_.PSIsContainer) { $_.FullName } else { "$($_.FullName) $((Get-FileHash -LiteralPath $_.FullName).Hash)" }
     }
@@ -64,13 +69,30 @@ function Get-State {
     }
 }
 
+function Write-File([string]$Path, [string]$Text) {
+    New-Item -ItemType Directory -Path (Split-Path -Parent $Path) -Force | Out-Null
+    [System.IO.File]::WriteAllText($Path, $Text)
+}
+
+function Get-Other {
+    (Get-ChildItem -LiteralPath $OtherProfile -Recurse -File | Sort-Object FullName |
+        ForEach-Object { "$($_.FullName) $([System.IO.File]::ReadAllText($_.FullName))" }) -join "`n"
+}
+
 $Saved = @{ APPDATA = $env:APPDATA; LOCALAPPDATA = $env:LOCALAPPDATA }
 $Failed = 0
+$Guides = @(Get-ChildItem -LiteralPath $Apps -Recurse -File -Filter 'README.md' | Where-Object { $_.Directory.Name -like $App })
+foreach ($hit in Select-String -LiteralPath ($Installers + $Guides).FullName -Pattern '\b(Test-Path|(Copy|Move|Rename|Remove|Get)-Item|Get-ChildItem|(Get|Set|Add|Clear)-Content)\b(?! -LiteralPath)') {
+    $Failed++
+    Write-Host "[x] $(Split-Path -Leaf (Split-Path -Parent $hit.Path))/$($hit.Filename):$($hit.LineNumber) needs -LiteralPath: $($hit.Line.Trim())"
+}
 try {
     New-Item -ItemType Directory -Path $NppDir, (Join-Path $TempProfile 'Local') -Force | Out-Null
     $Config = Join-Path $NppDir 'config.xml'
     $Sample = '<?xml version="1.0" encoding="UTF-8" ?><NotepadPlus><GUIConfigs /></NotepadPlus>'
     [System.IO.File]::WriteAllText($Config, $Sample)
+    foreach ($file in 'config.xml', 'config.xml.pre-rfs.bak') { Write-File (Join-Path $OtherProfile "Roaming\Notepad++\$file") 'other' }
+    $other = Get-Other
     $env:APPDATA = Join-Path $TempProfile 'Roaming'
     $env:LOCALAPPDATA = Join-Path $TempProfile 'Local'
 
@@ -127,6 +149,7 @@ try {
                     elseif ($code -ne 0) { "exited with $code" }
                     elseif (-not ([xml]$text).SelectSingleNode("/NotepadPlus/GUIConfigs/GUIConfig[@name='DarkMode']")) { 'did not apply the theme' }
                     elseif (Test-Path -LiteralPath "$Config.tmp") { 'left a temporary file behind' }
+                if (-not $problem -and (Get-Other) -cne $other) { $problem = 'changed another profile' }
                 if ($problem) {
                     $Failed++
                     Write-Host "[x] $label $($case.Name): $problem`n$output"
@@ -141,9 +164,10 @@ try {
         $guide = [System.IO.File]::ReadAllText((Join-Path $source 'README.md'))
         $section = [regex]::Match($guide, '(?s)### Removing the theme\n(.*?)\n## ').Groups[1].Value
         $steps = @([regex]::Matches($section, '(?s)```powershell\n(.*?)```') | ForEach-Object { $_.Groups[1].Value })
-        # Everything the installers copy, and files of the visitor's own that look like it.
+        # Everything the installers copy, files of the visitor's own that look like it, and the order of the steps.
+        # The backup goes in the last one.
         if ($name -eq 'windows') {
-            $folder, $backup, $kept = 'Local', 'rfs-themes\windows\backup-pre-rfs.reg', @()
+            $folder, $backup, $kept, $order = 'Local', 'rfs-themes\windows\backup-pre-rfs.reg', @(), @(0, 1)
             $mine = 'Microsoft\Windows\Themes\Cyclorama Custom.theme', 'rfs-themes\windows\Cyclorama Custom.theme',
                 'rfs-themes\windows\wallpapers\cyclorama-mine-4k.png'
             $copied = @(foreach ($file in Get-ChildItem -LiteralPath $source -Filter 'Cyclorama *.theme') {
@@ -152,30 +176,33 @@ try {
                 "rfs-themes\windows\wallpapers\$($file.Name)"
             })
         } else {
-            $folder, $backup, $kept = 'Roaming\Notepad++', 'config.xml.pre-rfs.bak', @('config.xml')
+            $folder, $backup, $kept, $order = 'Roaming\Notepad++', 'config.xml.pre-rfs.bak', @('config.xml'), @(0)
             $mine = 'themes\Cyclorama Mine.xml', 'themes\Mine.xml'
             $copied = @(foreach ($file in Get-ChildItem -LiteralPath $source -Filter 'Cyclorama *.xml') { "themes\$($file.Name)" })
         }
         $root = Join-Path $TempProfile $folder
         foreach ($case in @{ Name = 'with files of your own'; Files = $mine }, @{ Name = 'without'; Files = @() }) {
-            Get-ChildItem -LiteralPath $TempProfile | Remove-Item -Recurse -Force
+            Get-ChildItem -LiteralPath $TempProfile, $OtherProfile | Remove-Item -Recurse -Force
             foreach ($file in $case.Files + $kept + $copied + $backup) {
-                $path = Join-Path $root $file
-                New-Item -ItemType Directory -Path (Split-Path -Parent $path) -Force | Out-Null
-                [System.IO.File]::WriteAllText($path, $file)
+                Write-File (Join-Path $root $file) $file
+                Write-File (Join-Path (Join-Path $OtherProfile $folder) $file) 'other'
             }
-            $problem = if ($copied.Count -lt 3 -or -not $steps) { 'has nothing to check' }
-            for ($i = 0; $i -lt $steps.Count -and -not $problem; $i++) {
+            $other = Get-Other
+            $problem = if ($copied.Count -lt 3) { 'has nothing to check' }
+                elseif ($steps.Count -ne $order[-1] + 1) { "has $($steps.Count) step(s) instead of $($order[-1] + 1). The backup goes last" }
+            foreach ($i in $order) {
+                if ($problem) { break }
                 $script = Join-Path $TempProfile 'remove.ps1'
                 [System.IO.File]::WriteAllText($script, $steps[$i])
                 $ErrorActionPreference = 'Continue'
                 $output = (& powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $script 2>&1 | Out-String).Trim()
                 $ErrorActionPreference = 'Stop'
-                # The backup goes last, in a step of its own, or back to where it came from.
-                $expected = @($case.Files + $kept + $(if ($i -lt $steps.Count - 1) { $backup }) | Where-Object { $_ } | Sort-Object)
+                # The last step deletes the backup or puts it back to where it came from.
+                $expected = @($case.Files + $kept + $(if ($i -lt $order[-1]) { $backup }) | Where-Object { $_ } | Sort-Object)
                 $left = @(Get-ChildItem -LiteralPath $root -Recurse -File | ForEach-Object { $_.FullName.Substring($root.Length + 1) } | Sort-Object)
                 $problem = if ($output) { "printed an error in step $($i + 1): $output" }
                     elseif (($left -join ', ') -ne ($expected -join ', ')) { "left these files in step $($i + 1): $($left -join ', ')" }
+                    elseif ((Get-Other) -cne $other) { "changed another profile in step $($i + 1)" }
             }
             if (-not $problem -and $name -eq 'windows' -and (Test-Path -LiteralPath (Join-Path $root 'rfs-themes')) -ne [bool]$case.Files) {
                 $problem = 'has to remove its folders only when they are empty'
@@ -192,7 +219,7 @@ try {
 } finally {
     $env:APPDATA = $Saved.APPDATA
     $env:LOCALAPPDATA = $Saved.LOCALAPPDATA
-    Remove-Item -LiteralPath $TempProfile -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath $TempRoot -Recurse -Force -ErrorAction SilentlyContinue
 }
 
 if ($Failed -gt 0) {

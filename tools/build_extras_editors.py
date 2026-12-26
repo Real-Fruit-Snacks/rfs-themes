@@ -1030,7 +1030,7 @@ def build_notepad_plus_plus() -> dict:
                 "Close Notepad++ first. These commands put back the `config.xml` from before the first run, "
                 "with every Notepad++ setting it held then, and delete the three theme files.\n\n"
                 "```powershell\n"
-                "Move-Item \"$env:APPDATA\\Notepad++\\config.xml.pre-rfs.bak\" "
+                "Move-Item -LiteralPath \"$env:APPDATA\\Notepad++\\config.xml.pre-rfs.bak\" "
                 "\"$env:APPDATA\\Notepad++\\config.xml\" -Force\n"
                 "Remove-Item -LiteralPath \"$env:APPDATA\\Notepad++\\themes\\Cyclorama Dawn.xml\"\n"
                 "Remove-Item -LiteralPath \"$env:APPDATA\\Notepad++\\themes\\Cyclorama Steel.xml\"\n"
