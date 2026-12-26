@@ -111,6 +111,20 @@ class GalleryTest(unittest.TestCase):
             self.close()
         self.assertNotIn("#app=", self.page.url)
 
+    def test_closing_twice_at_once_stays_in_the_gallery(self):
+        self.page.goto(self.url + "assets/catalog-index.json")  # The page a visitor came from.
+        for twice in ("click(); close.click()", "click(); close.closest('dialog').dispatchEvent(new Event('cancel'))"):
+            with self.subTest(twice):
+                self.start()
+                # The second round shows that Close still works after the first.
+                for card in (0, 1):
+                    self.cards.nth(card).click()
+                    self.expect_open(card)
+                    self.page.evaluate(f"const close = document.querySelector('#close'); close.{twice}")
+                    expect(self.dialog).to_be_hidden()
+                    self.page.wait_for_timeout(300)
+                    self.assertEqual(self.page.url.split("#")[0], self.url)
+
     def test_try_again_opens_the_failed_preview(self):
         self.start()
         self.fail_to_open(1)

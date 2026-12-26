@@ -626,7 +626,15 @@ function linkedApp() {
   return {app: catalog.apps.find(t => t.slug === slug), params};
 }
 
+// Going back takes the browser a moment. A second Close in that time would leave the gallery.
+let goingBack = null;
+function wentBack() {
+  clearTimeout(goingBack);
+  goingBack = null;
+}
+
 function navigate() {
+  wentBack();
   if (!catalog) return;
   const {app: a, params} = linkedApp();
   if (a) {
@@ -649,8 +657,12 @@ function navigate() {
 }
 
 function closePreview() {
-  if (history.state?.gallery) history.back();
-  else {
+  if (goingBack) return;
+  if (history.state?.gallery) {
+    // If the browser never answers, Close works again after a second.
+    goingBack = setTimeout(wentBack, 1000);
+    history.back();
+  } else {
     history.replaceState(null, '', location.pathname + location.search + (lastCard ? '#apps' : '#top'));
     navigate();
   }
