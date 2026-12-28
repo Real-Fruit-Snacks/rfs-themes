@@ -2,9 +2,10 @@
 
 Each release publishes `rfs-themes-vX.Y.Z.zip` (all application ports, canonical tokens, documentation, and builders) alongside `SHA256SUMS.txt`.
 
-## Unreleased
+## 1.3.4 (2026-12-28)
 
 - The MIT license now covers everything here: the themes for every app, the wallpapers and the other artwork, not only the tools. The site's fonts keep their own license, and the RFS name and logo are not covered. Every app ZIP has the new text. Colors, settings and installation steps stay the same.
+- GitHub now signs the complete ZIP. `gh attestation verify <file> --repo Real-Fruit-Snacks/rfs-themes` checks a download.
 
 ## 1.3.3 (2026-12-26)
 

@@ -39,8 +39,8 @@
     <rect x="14" y="262" width="218" height="62" rx="5" fill="#FFFFFF" stroke="#C8D0DA" stroke-width="1"/>
     <rect x="24" y="255" width="76" height="13" fill="#F5F7F9"/>
     <text x="28" y="265" fill="#474D59" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">[4]-Commits</text>
-    <text x="26" y="286" font-family="ui-monospace,Consolas,monospace" font-size="8.8"><tspan fill="#AD3D0A">ba233c0</tspan> <tspan fill="#252A34">Add 28 new ports</tspan></text>
-    <text x="26" y="306" font-family="ui-monospace,Consolas,monospace" font-size="8.8"><tspan fill="#164669">79c227e</tspan> <tspan fill="#474D59">Sync brand</tspan></text>
+    <text x="26" y="286" font-family="ui-monospace,Consolas,monospace" font-size="8.8"><tspan fill="#AD3D0A">4986d6a</tspan> <tspan fill="#252A34">Add 28 new ports</tspan></text>
+    <text x="26" y="306" font-family="ui-monospace,Consolas,monospace" font-size="8.8"><tspan fill="#164669">9e78a07</tspan> <tspan fill="#474D59">Sync brand</tspan></text>
 
     <!-- Right diff pane (x=242..646) -->
     <rect x="242" y="48" width="404" height="276" rx="5" fill="#EEF2F5" stroke="#C8D0DA" stroke-width="1"/>

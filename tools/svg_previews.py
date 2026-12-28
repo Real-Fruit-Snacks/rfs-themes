@@ -910,8 +910,8 @@ def render_lazygit_preview(app_name: str, slug: str, variant: dict) -> str:
     <rect x="14" y="262" width="218" height="62" rx="5" fill="{ui["surface"]}" stroke="{ui["border"]}" stroke-width="1"/>
     <rect x="24" y="255" width="76" height="13" fill="{ui["bg"]}"/>
     <text x="28" y="265" fill="{ui["mute"]}" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">[4]-Commits</text>
-    <text x="26" y="286" font-family="ui-monospace,Consolas,monospace" font-size="8.8"><tspan fill="{ui["accent"]}">ba233c0</tspan> <tspan fill="{ui["text_soft"]}">Add 28 new ports</tspan></text>
-    <text x="26" y="306" font-family="ui-monospace,Consolas,monospace" font-size="8.8"><tspan fill="{ui["secondary"]}">79c227e</tspan> <tspan fill="{ui["mute"]}">Sync brand</tspan></text>
+    <text x="26" y="286" font-family="ui-monospace,Consolas,monospace" font-size="8.8"><tspan fill="{ui["accent"]}">4986d6a</tspan> <tspan fill="{ui["text_soft"]}">Add 28 new ports</tspan></text>
+    <text x="26" y="306" font-family="ui-monospace,Consolas,monospace" font-size="8.8"><tspan fill="{ui["secondary"]}">9e78a07</tspan> <tspan fill="{ui["mute"]}">Sync brand</tspan></text>
 
     <!-- Right diff pane (x=242..646) -->
     <rect x="242" y="48" width="404" height="276" rx="5" fill="{ui["code_bg"]}" stroke="{ui["border"]}" stroke-width="1"/>
